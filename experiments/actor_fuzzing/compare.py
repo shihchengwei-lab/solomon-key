@@ -64,13 +64,13 @@ def edges_seen(model, deck):
     return seen
 
 
-def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False):
+def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False, suffix_edge_trial=False):
     tasks, panels = module.fixtures()
     if action_metadata is not None and set(action_metadata) != set(tasks):
         raise ValueError("action metadata must match the published workflows")
     rows, all_hits = [], {"bathin": set(), "actors": set()}
-    diagnostic_trial = frame_trial or suffix_trial
-    latest = "suffix" if suffix_trial else "frame" if frame_trial else "lineage" if earlier else "actors"
+    diagnostic_trial = frame_trial or suffix_trial or suffix_edge_trial
+    latest = "suffix_edge" if suffix_edge_trial else "suffix" if suffix_trial else "frame" if frame_trial else "lineage" if earlier else "actors"
     if earlier is not None:
         all_hits[latest] = set()
     for key, original in sorted(tasks.items()):
@@ -161,6 +161,7 @@ def main():
     cli.add_argument("--witness", action="store_true", help="show the fixed same-count seat counterexample")
     cli.add_argument("--actions", type=Path, help="read separately frozen action labels")
     mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--suffix-edge", action="store_true", help="compare the transition-specific suffix planner")
     mode.add_argument("--suffix", action="store_true", help="compare the distinguishing-suffix planner with Bathin and the actor-only incumbent")
     mode.add_argument("--frame", action="store_true", help="compare the cross-object planner with Bathin and the actor-only incumbent")
     mode.add_argument("--lineage", action="store_true", help="compare the lineage planner with both previous arms")
@@ -172,7 +173,10 @@ def main():
         from .planner import plan_task
         metadata = json.loads(args.actions.read_text(encoding="utf-8")) if args.actions else None
         fixtures = import_module(args.fixtures)
-        if args.suffix:
+        if args.suffix_edge:
+            from .suffix_edge import plan_task as suffix_edge_plan
+            result = compare(fixtures, suffix_edge_plan, metadata, earlier=plan_task, suffix_edge_trial=True)
+        elif args.suffix:
             from .suffix import plan_task as suffix_plan
             result = compare(fixtures, suffix_plan, metadata, earlier=plan_task, suffix_trial=True)
         elif args.frame:
