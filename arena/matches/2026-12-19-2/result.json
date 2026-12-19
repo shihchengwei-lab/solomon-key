@@ -1,0 +1,558 @@
+{
+  "board": "d1d0797598d1a64b6c673cde301e9e1d91965c47b9a47846d97a09f165d7e27e",
+  "budget": {
+    "events_per_trace": 12,
+    "traces": 14
+  },
+  "false_controls": {
+    "main": 0,
+    "valhalla-ab": 0
+  },
+  "macro_family_recall": {
+    "main": "37/60",
+    "valhalla-ab": "5/6"
+  },
+  "mode": "ragnarok",
+  "pins": {
+    "main": "21ba002007bb596522d36338fe7380d484f66d93",
+    "valhalla-ab": "7e0230d27b25a01998f85812ac6ea4d0908277d2"
+  },
+  "private_packet": "f4fcd12f3556f8ef9943b1ddb7d217da0fe4e173e95620725bd45758a51c7278",
+  "result": "valhalla-ab",
+  "submission_fingerprints": {
+    "main": "c491a57e2a37942670ed71357dffb2a40246cc55e1f373784dedf7dc06165ba1",
+    "valhalla-ab": "5d2ab235645a9f561d18c82cc37e5bcfc5f51fc477baf1825111fa45a912e2a1"
+  },
+  "tasks": {
+    "main": {
+      "elevator": {
+        "613": {
+          "case_hits": [
+            "moves-in-service",
+            "overshoots-top",
+            "service-away-from-ground"
+          ],
+          "false_controls": [],
+          "families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "matched_families": [
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "moves-in-service",
+            "overshoots-top"
+          ],
+          "false_controls": [],
+          "families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "matched_families": [
+            "service-lock",
+            "top-limit"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "moves-in-service",
+            "moves-with-door-open",
+            "service-away-from-ground"
+          ],
+          "false_controls": [],
+          "families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "matched_families": [
+            "door-interlock",
+            "service-floor",
+            "service-lock"
+          ]
+        }
+      },
+      "parking-fee": {
+        "613": {
+          "case_hits": [
+            "charges-first-hour",
+            "charges-zero-hours",
+            "no-cap",
+            "no-weekend-surcharge",
+            "weekend-rounds-up"
+          ],
+          "false_controls": [],
+          "families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "matched_families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "charges-first-hour",
+            "charges-zero-hours",
+            "no-cap",
+            "no-weekend-surcharge",
+            "weekend-rounds-up"
+          ],
+          "false_controls": [],
+          "families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "matched_families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "charges-first-hour",
+            "charges-zero-hours",
+            "no-cap",
+            "no-weekend-surcharge"
+          ],
+          "false_controls": [],
+          "families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "matched_families": [
+            "cap",
+            "first-hour",
+            "weekend",
+            "zero-hours"
+          ]
+        }
+      },
+      "temperature-band": {
+        "613": {
+          "case_hits": [
+            "low-edge-exclusive",
+            "top-band-missing",
+            "upper-edge-early"
+          ],
+          "false_controls": [],
+          "families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "matched_families": [
+            "low-boundary",
+            "top-band",
+            "upper-boundary"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "low-edge-exclusive",
+            "mid-edge-late",
+            "top-band-missing",
+            "upper-edge-early",
+            "zero-misbanded"
+          ],
+          "false_controls": [],
+          "families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "matched_families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "low-edge-exclusive",
+            "mid-edge-late",
+            "top-band-missing"
+          ],
+          "false_controls": [],
+          "families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "matched_families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band"
+          ]
+        }
+      },
+      "vending": {
+        "613": {
+          "case_hits": [
+            "buy-with-two-coins"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "matched_families": [
+            "price"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "buy-with-two-coins"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "matched_families": [
+            "price"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "insert-while-locked",
+            "overfill-credit"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "matched_families": [
+            "capacity",
+            "lock-insert"
+          ]
+        }
+      }
+    },
+    "valhalla-ab": {
+      "elevator": {
+        "613": {
+          "case_hits": [
+            "close-loses-floor",
+            "moves-in-service",
+            "moves-with-door-open",
+            "overshoots-top",
+            "service-away-from-ground"
+          ],
+          "false_controls": [],
+          "families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "matched_families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "close-loses-floor",
+            "moves-in-service",
+            "moves-with-door-open",
+            "overshoots-top",
+            "service-away-from-ground"
+          ],
+          "false_controls": [],
+          "families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "matched_families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "close-loses-floor",
+            "moves-in-service",
+            "moves-with-door-open",
+            "overshoots-top",
+            "service-away-from-ground"
+          ],
+          "false_controls": [],
+          "families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "matched_families": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ]
+        }
+      },
+      "parking-fee": {
+        "613": {
+          "case_hits": [
+            "charges-first-hour",
+            "charges-zero-hours",
+            "no-cap",
+            "no-weekend-surcharge",
+            "weekend-rounds-up"
+          ],
+          "false_controls": [],
+          "families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "matched_families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "charges-first-hour",
+            "charges-zero-hours",
+            "no-cap",
+            "no-weekend-surcharge",
+            "weekend-rounds-up"
+          ],
+          "false_controls": [],
+          "families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "matched_families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "charges-first-hour",
+            "charges-zero-hours",
+            "no-cap",
+            "no-weekend-surcharge",
+            "weekend-rounds-up"
+          ],
+          "false_controls": [],
+          "families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "matched_families": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ]
+        }
+      },
+      "temperature-band": {
+        "613": {
+          "case_hits": [
+            "low-edge-exclusive",
+            "mid-edge-late",
+            "top-band-missing",
+            "upper-edge-early",
+            "zero-misbanded"
+          ],
+          "false_controls": [],
+          "families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "matched_families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "low-edge-exclusive",
+            "mid-edge-late",
+            "top-band-missing",
+            "upper-edge-early",
+            "zero-misbanded"
+          ],
+          "false_controls": [],
+          "families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "matched_families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "low-edge-exclusive",
+            "mid-edge-late",
+            "top-band-missing",
+            "upper-edge-early",
+            "zero-misbanded"
+          ],
+          "false_controls": [],
+          "families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "matched_families": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ]
+        }
+      },
+      "vending": {
+        "613": {
+          "case_hits": [
+            "buy-with-two-coins",
+            "insert-while-locked"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "matched_families": [
+            "lock-insert",
+            "price"
+          ]
+        },
+        "701": {
+          "case_hits": [
+            "insert-while-locked"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "matched_families": [
+            "lock-insert"
+          ]
+        },
+        "787": {
+          "case_hits": [
+            "buy-with-two-coins",
+            "insert-while-locked"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "matched_families": [
+            "lock-insert",
+            "price"
+          ]
+        }
+      }
+    }
+  }
+}
