@@ -1,0 +1,560 @@
+{
+  "baseline": "30b60b78f5da2549c506456007a50803cb6de85b",
+  "engine": "bathin-v1-python",
+  "budget": {
+    "slots": 14,
+    "steps": 12,
+    "seconds": 120
+  },
+  "seeds": [
+    3739,
+    4001,
+    4219
+  ],
+  "trials": [
+    {
+      "task": "handloom-practice",
+      "seed": 3739,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 80,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "committed-row-does-not-flip",
+          "face-turn-forgets-reserved-weave",
+          "unweave-clears-reservation",
+          "unweave-flips-face"
+        ],
+        "deck": [
+          "FWWSUWUFSCUU",
+          "SWFSWSFFSWWF",
+          "WWWSSUWSCWUF",
+          "FSFUFSCWUFSC",
+          "WWSUWWUFCWWU",
+          "UWSCSFUUWUFU",
+          "WSSFSCWUFCWW",
+          "USWWCWCS.FFF",
+          "FWWWSSWUFSCW",
+          "CFWSFCSUWFWC",
+          "WWWFUWFSSCWU",
+          "SSWCSSWFCCSC",
+          "WWWWCSWS.UUC",
+          "SFFWUSCCWCUU"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "committed-row-does-not-flip",
+          "face-turn-forgets-reserved-weave",
+          "unweave-clears-reservation",
+          "unweave-flips-face"
+        ],
+        "deck": [
+          "USWWCWCSFFUW",
+          "SWFSWSFFSWWF",
+          "UWSCSFUUWUWU",
+          "FSFUFSCWUFSC",
+          "WWSUWWUFCWWU",
+          "WWWSSUWSCWUW",
+          "WSSFSCWUFCWW",
+          "FWWSUWUFWCUU",
+          "FWWWSSWUFSCW",
+          "CFWSFCSUWFWC",
+          "WWWFUWFSSCWU",
+          "SSWCSSWFCCSC",
+          "WWWWCSWS.UUC",
+          "SFFWUSCCWCUU"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "handloom-practice",
+      "seed": 4001,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 80,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "committed-row-does-not-flip",
+          "unweave-flips-face"
+        ],
+        "deck": [
+          "SUW.FUFWSUWC",
+          "FWWWSFUWCWUU",
+          "FUWUCCSUFWUC",
+          "FWUWCWUFSCWU",
+          "WWSUWWUFCWWU",
+          "CUFUWFSFSWSU",
+          "FWWWSSWUFSCW",
+          "SSUFSCWUFCWW",
+          "WFFFWCFCWCSC",
+          "WSSFSCWUFCWW",
+          "WWWSFUWFSCWU",
+          "WWWFUWFSSCWU",
+          "C.WWFS.UFUCW",
+          "WWWSWUFSCWUF"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "committed-row-does-not-flip",
+          "unweave-flips-face"
+        ],
+        "deck": [
+          "SUW.FUFWSUWC",
+          "FWWWSFUWCWUW",
+          "FCWUCCSUFWUC",
+          "FWUWCWUFSCWU",
+          "WWSUWWUFFWWU",
+          "CUFUWFSFSWWU",
+          "FWWWSSWUFSCW",
+          "SSUFSCWUFCWW",
+          "WFFFWCFCWCSC",
+          "WSSFSCWUFCWW",
+          "WWWSFUWFSCWU",
+          "WWWFUWFSSCWU",
+          "C.WWFS.UFUCW",
+          "WWWSWUFSCWUF"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "handloom-practice",
+      "seed": 4219,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 80,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "committed-row-does-not-flip",
+          "face-turn-forgets-reserved-weave",
+          "unweave-clears-reservation",
+          "unweave-flips-face"
+        ],
+        "deck": [
+          "FWSUWWUFCWWU",
+          "WFFCCSSF.FWS",
+          "FCFSSWUUSSWU",
+          "WWSWUWCWFFSC",
+          "WWWSWUFSCWUF",
+          "FWWWSSWUFSCW",
+          "SWFWCSUFFUUU",
+          "UUCWUSFUUUCS",
+          "FWWS.WUFCWWU",
+          "FWSSCCWUFSCW",
+          "SSFFCCCWFUUW",
+          "FWWSUWC.....",
+          "FWWWSFFS....",
+          "WWWCSWSWSCWC"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "committed-row-does-not-flip",
+          "face-turn-forgets-reserved-weave",
+          "unweave-clears-reservation",
+          "unweave-flips-face"
+        ],
+        "deck": [
+          "FWSUWWUFCWWU",
+          "WFFCCSSF.FWS",
+          "FCFSSWUUSSWU",
+          "WWSWUWCWFFSC",
+          "WWWSWUFSCWUF",
+          "FWWWSSWUFSCW",
+          "SWFWCSUFFUUW",
+          "SSFUCCCWFUUW",
+          "FWWS.WUFCWWU",
+          "FWSSCCWUFSCW",
+          "SSFFCCCWFUUW",
+          "FWWSWSUFUWC.",
+          "FWWWSFFUW...",
+          "WWWCSWSWSCWC"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "orrery-display",
+      "seed": 3739,
+      "total_families": 5,
+      "replaced": 0,
+      "baseline_transitions": 48,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "advance-resets-clock",
+          "clock-flip-resets-direction",
+          "direction-flip-ignored",
+          "origin-reset-resets-direction",
+          "reverse-wrap-skip"
+        ],
+        "deck": [
+          ".TAF.AA.ZFZF",
+          "FFTZ.TATTZAF",
+          "ZA.ZZA.ZZTZT",
+          "FTAAFATZAATZ",
+          "AAT.AZFATZFT",
+          "ZAAFA.TZFZTA",
+          "FATZAFFATZFA",
+          "AFAAFATZFATZ",
+          "FZA.AFZFA.ZT",
+          "TA.ZZ.ZZAFZT",
+          "FATAZZAFZZAF",
+          "FT.ATZFATZFT",
+          "T.FTAZ.ZAZAF",
+          "Z.AA.TA.ZFTT"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "advance-resets-clock",
+          "clock-flip-resets-direction",
+          "direction-flip-ignored",
+          "origin-reset-resets-direction",
+          "reverse-wrap-skip"
+        ],
+        "deck": [
+          ".TAF.AA.ZFZF",
+          "FFTZ.TATTZAF",
+          "ZA.ZZA.ZZTZT",
+          "FTAAFATZAATZ",
+          "AAT.AZFATZFT",
+          "ZAAFA.TZFZTA",
+          "FATZAFFATZFA",
+          "AFAAFATZFATZ",
+          "FZA.AFZFA.ZT",
+          "TA.ZZ.ZZAFZT",
+          "FATAZZAFZZAF",
+          "FT.ATZFATZFT",
+          "T.FTAZ.ZAZAF",
+          "Z.AA.TA.ZFTT"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "orrery-display",
+      "seed": 4001,
+      "total_families": 5,
+      "replaced": 0,
+      "baseline_transitions": 48,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "advance-resets-clock",
+          "clock-flip-resets-direction",
+          "direction-flip-ignored",
+          "origin-reset-resets-direction",
+          "reverse-wrap-skip"
+        ],
+        "deck": [
+          "A..TTTZATTZT",
+          "..FA.FTF.FZA",
+          "AATFAA......",
+          "FATTATZFATZA",
+          "FTAAFATZAATZ",
+          "FFATF.T.ZAZZ",
+          "FFATZTTA.FAT",
+          "AAT.AFATFZZF",
+          "AFFFA.......",
+          "FAZ.FZAA.AZA",
+          "AAZFZF.TZAAT",
+          "ATFAAFTFAAFA",
+          "T.FTTZAZFF.A",
+          "AFFAZFATZFAT"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "advance-resets-clock",
+          "clock-flip-resets-direction",
+          "direction-flip-ignored",
+          "origin-reset-resets-direction",
+          "reverse-wrap-skip"
+        ],
+        "deck": [
+          "A..TTTZATTZT",
+          "..FA.FTF.FZA",
+          "AATFAA......",
+          "FATTATZFATZA",
+          "FTAAFATZAATZ",
+          "FFATF.T.ZAZZ",
+          "FFATZTTA.FAT",
+          "AAT.AFATFZZF",
+          "AFFFA.......",
+          "FAZ.FZAA.AZA",
+          "AAZFZF.TZAAT",
+          "ATFAAFTFAAFA",
+          "T.FTTZAZFF.A",
+          "AFFAZFATZFAT"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "orrery-display",
+      "seed": 4219,
+      "total_families": 5,
+      "replaced": 0,
+      "baseline_transitions": 48,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "advance-resets-clock",
+          "clock-flip-resets-direction",
+          "direction-flip-ignored",
+          "origin-reset-resets-direction",
+          "reverse-wrap-skip"
+        ],
+        "deck": [
+          "AATFAFATZFAT",
+          "TAFATZFATZFA",
+          "FAATZFATZAAT",
+          "AFFAZFATZFAT",
+          "AFZAZZFTAAZA",
+          "TTFAF.FATTZ.",
+          "TFZA.F.AZFA.",
+          "T.T.A.T.ZTFT",
+          "ZZFFTFA.TFAZ",
+          "TAF.FFTAFZF.",
+          "A.AATZFATZFZ",
+          "ZZF..ZZZA.AT",
+          "AF.ATZFATZFA",
+          "FZAZT.FA.AZZ"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "advance-resets-clock",
+          "clock-flip-resets-direction",
+          "direction-flip-ignored",
+          "origin-reset-resets-direction",
+          "reverse-wrap-skip"
+        ],
+        "deck": [
+          "AATFAFATZFAT",
+          "TAFATZFATZFA",
+          "FAATZFATZAAT",
+          "AFFAZFATZFAT",
+          "AFZAZZFTAAZA",
+          "TTFAF.FATTZ.",
+          "TFZA.F.AZFA.",
+          "T.T.A.T.ZTFT",
+          "ZZFFTFA.TFAZ",
+          "TAF.FFTAFZF.",
+          "A.AATZFATZFZ",
+          "ZZF..ZZZA.AT",
+          "AF.ATZFATZFA",
+          "FZAZT.FA.AZZ"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "scale-bridge-kit",
+      "seed": 3739,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 68,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "addition-keeps-stale-inspection",
+          "discard-drops-panel",
+          "max-panels-discard-spare"
+        ],
+        "deck": [
+          "LALALALIADA.",
+          "LLRR.IAIIDIL",
+          "LALAIDALAIRD",
+          "LALALAIDIL..",
+          "LALALALARADA",
+          "LALILALAIRDA",
+          "LALALALDRAIR",
+          "LALALIDAIRRD",
+          "LALALRLIIRDA",
+          "LALALALALIIR",
+          "ILALALLDRIAI",
+          ".R..LADL.LLR",
+          "IILAALIDDRR.",
+          "LALAILIRDAII"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "addition-keeps-stale-inspection",
+          "discard-drops-panel",
+          "max-panels-discard-spare",
+          "removal-consumes-spare"
+        ],
+        "deck": [
+          "LALALALIADA.",
+          "LLRR.IAIIDIL",
+          "LALAIDALAIRA",
+          "LALALAIDIL..",
+          "LALALALARADA",
+          "LALILALAIRDA",
+          "LALALALDRAIR",
+          "LALALIDAIRRD",
+          "LALALRLIIRDA",
+          "LALALALALIIR",
+          "ILALALLDRIAI",
+          "ILADALLDRIAI",
+          "IILAALIDDRRA",
+          "LALAILIRRAII"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "scale-bridge-kit",
+      "seed": 4001,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 67,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "addition-keeps-stale-inspection",
+          "discard-drops-panel",
+          "max-panels-discard-spare"
+        ],
+        "deck": [
+          "LALALALIADA.",
+          "LALALDAIAIRD",
+          "LALALAIDIL..",
+          "RLLLRILIRIAI",
+          "LALALALARADA",
+          "LAIRLALRARIA",
+          "LALILALAIRDA",
+          "DLAIA.DDALDA",
+          "LALAIDALAIRD",
+          "LALALLIRDAII",
+          "LALALAARARDA",
+          "LALALRLIIRDA",
+          "LALALALALIIR",
+          "LALALIILAIRD"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "addition-keeps-stale-inspection",
+          "discard-drops-panel",
+          "max-panels-discard-spare",
+          "removal-consumes-spare"
+        ],
+        "deck": [
+          "LALALALIADA.",
+          "LALALDAIAIRA",
+          "LALALAIDIL..",
+          "RLLLRILIRIAI",
+          "LALALALARADA",
+          "LAIRLALDARIA",
+          "LALILALAIRDA",
+          "DLAIA.DDALDA",
+          "LALAIDALAIRA",
+          "LALALLIRRAII",
+          "LALALAARARDA",
+          "LALALRLIIRDA",
+          "LALALALALIIR",
+          "LALALIILAIRD"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "scale-bridge-kit",
+      "seed": 4219,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 67,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "addition-keeps-stale-inspection",
+          "discard-drops-panel"
+        ],
+        "deck": [
+          "LALALAIDIL..",
+          "ILRAIAAIDIIR",
+          "LALIDADLAIRD",
+          "LALALIIADLAI",
+          "LALALLIRDAII",
+          "LALALAILAIRD",
+          "LALALALLRARD",
+          "LALALRLIIRDA",
+          "LALALIDAIRRD",
+          "RLLIIAAL.LRA",
+          "LALALAARARDA",
+          "LALAIDALAIRD",
+          "LALALALIADA.",
+          "LALILALAIRDA"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "addition-keeps-stale-inspection",
+          "discard-drops-panel"
+        ],
+        "deck": [
+          "LALALDLAIDIL",
+          "ILRAIAAIDIIR",
+          "LALAIDALAIRA",
+          "LALALIIADLAI",
+          "LALALLIRDAII",
+          "LALALAILAIRA",
+          "LALALALLRARD",
+          "LALALRLIIRDA",
+          "LALALIDAIRRD",
+          "RLLIIAAL.LRA",
+          "LALALAARARDA",
+          "LALIDADLAIRA",
+          "LALALALIADA.",
+          "LALILALAIRDA"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 33,
+    "furcas": 35,
+    "total": 45
+  },
+  "new_families": [
+    [
+      "scale-bridge-kit",
+      "removal-consumes-spare"
+    ]
+  ],
+  "lost": [],
+  "new_hits": [
+    [
+      "scale-bridge-kit",
+      "removal-consumes-spare",
+      3739
+    ],
+    [
+      "scale-bridge-kit",
+      "removal-consumes-spare",
+      4001
+    ]
+  ],
+  "false_controls": 0,
+  "promotion": true
+}

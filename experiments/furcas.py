@@ -129,9 +129,10 @@ def _public_contrasts(model):
     for group in groups.values():
         for state in group:
             by_target[state] = tuple(other for other in group if other != state)
+    idle = all(row.get(".") == state for state, row in model["edges"].items())
     return {(state, event): by_target[nxt]
             for state, row in model["edges"].items()
-            for event, nxt in row.items() if by_target.get(nxt)}
+            for event, nxt in row.items() if (event != "." or not idle) and by_target.get(nxt)}
 
 
 def _delayed_hits(model, alternatives, word):
@@ -188,12 +189,13 @@ def plan_task(task, seed):
     incumbent = bathin.plan_task(task, seed, engine="python")
     model = task["model"]
     start, edges, observe = model["start"], model["edges"], model["observe"]
-    events = list(dict.fromkeys(e for e in task["alphabet"] if e != "."))
+    idle = "." in task["alphabet"] and all(row.get(".") == state for state, row in edges.items())
+    events = list(dict.fromkeys(e for e in task["alphabet"] if e != "." or not idle))
     if not events:
         return incumbent
     Random(seed).shuffle(events)
     width = bathin.WIDTH
-    padding = "." if "." in task["alphabet"] else events[0]
+    padding = "." if idle else events[0]
     reachable = _shortest(edges, start, events, width)
     obligations = _obligations(edges, observe, events, reachable)
     boundaries = _boundaries(edges, observe, events, reachable)
@@ -256,6 +258,8 @@ def plan_task(task, seed):
         return atoms[key]
 
     def masks(word):
+        if idle:
+            word = word.replace(".", "")
         pairs = score = stable = changed = 0
         later = set()
         for pair in reversed(list(_pairs(edges, start, word))):
@@ -277,7 +281,7 @@ def plan_task(task, seed):
             score |= weight
         for contrast in sorted(_delayed_hits(model, alternatives, word), key=repr):
             pairs |= hard("contrast", contrast)
-            score |= atom(("contrast", contrast), 8)
+            score |= atom(("contrast", contrast), 32)
         return pairs, score, stable, changed
 
     def combine(rows):
@@ -335,8 +339,45 @@ def plan_task(task, seed):
                 # Keep a suffix witness and spend its spare steps.
                 add(fill(prefix + tail))
 
+    def add_loops(compressed):
+        """Insert a short walk that returns to its starting state and keeps the suffix."""
+        spare = width - len(compressed)
+        if spare <= 0:
+            return
+        state = start
+        for i in range(len(compressed) + 1):
+            for event in events:
+                target = edges[state][event]
+                paths = _shortest(edges, target, events, min(3, spare - 1))
+                if state in paths:
+                    loop = event + paths[state]
+                    joined = compressed[:i] + loop + compressed[i:]
+                    add(joined.ljust(width, padding))
+                    add(fill(joined))
+            if i < len(compressed):
+                state = edges[state][compressed[i]]
+
+    def add_diagnostics(prefix, state, event):
+        room = width - len(prefix)
+        pair = state, event
+        if room:
+            for alternate in alternatives.get(pair, ()):
+                suffix = _distinguish(model, pair, alternate, events, room)
+                if suffix:
+                    add((prefix + suffix).ljust(width, padding))
+                    add(fill(prefix + suffix))
+
     for word in incumbent:
         add(word)
+        if idle and "." in word:
+            compressed = word.replace(".", "")
+            add(fill(compressed))
+            add_loops(compressed)
+            state = start
+            for i, event in enumerate(compressed, 1):
+                add_diagnostics(compressed[:i], state, event)
+                append_witness(compressed[:i], state, event)
+                state = edges[state][event]
         state = start
         for i in range(width):
             for event in events:
@@ -353,13 +394,7 @@ def plan_task(task, seed):
         for event in events:
             pair = state, event
             word = prefix + event
-            room = width - len(word)
-            if room:
-                for alternate in alternatives.get(pair, ()):
-                    suffix = _distinguish(model, pair, alternate, events, room)
-                    if suffix:
-                        add((word + suffix).ljust(width, padding))
-                        add(fill(word + suffix))
+            add_diagnostics(word, state, event)
             if scores[state, event] <= 1 and pair not in boundaries:
                 continue
             add(word.ljust(width, padding))

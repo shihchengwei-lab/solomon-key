@@ -1,0 +1,580 @@
+{
+  "baseline": "30b60b78f5da2549c506456007a50803cb6de85b",
+  "engine": "bathin-v1-python",
+  "budget": {
+    "slots": 14,
+    "steps": 12,
+    "seconds": 120
+  },
+  "seeds": [
+    2473,
+    2683,
+    2903
+  ],
+  "trials": [
+    {
+      "task": "gift-counter",
+      "seed": 2473,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 88,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "cancel-retains-pending",
+          "empty-sale-changes-stock",
+          "printing-double-increments",
+          "sale-loses-pending-receipt",
+          "stock-load-discards-pending"
+        ],
+        "deck": [
+          "SSPSPLLPCSLP",
+          "CLPLLCSLLLLC",
+          "SC.PCSSLPCSL",
+          "SLPSSPLPCSLP",
+          "SSCPPCSLLPCL",
+          "SPSLPLPCSLPL",
+          "LSSLPLS.SCPC",
+          "SLLPSLPSLCLP",
+          "SLPSPSPPCSLP",
+          "SLLPSLCCLPPC",
+          "PCPS.PSSCCCS",
+          "SLLLSC......",
+          "SLLPSLLPSLPC",
+          "SLLPSPSSSSSS"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cancel-retains-pending",
+          "empty-sale-changes-stock",
+          "printing-double-increments",
+          "sale-loses-pending-receipt",
+          "stock-load-discards-pending"
+        ],
+        "deck": [
+          "SSPSPLLPCSLP",
+          "LSSLPLPSSCPC",
+          "SC.PCSSLPCSL",
+          "SLPSSPLPCSLP",
+          "SSCPPCSLLPCL",
+          "SPSLPLPCSLPL",
+          "PLLPSLCCLPPC",
+          "SLLPSLPSLCLP",
+          "SLPSPSPPCSLP",
+          "SLLPSLCCLPPC",
+          "PCPSPSSCCPCS",
+          "SLLLSCLSLPSC",
+          "SLLPSLLPSLPC",
+          "SLLPSPSSSSSS"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "gift-counter",
+      "seed": 2683,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 88,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "cancel-retains-pending",
+          "empty-sale-changes-stock",
+          "printing-double-increments",
+          "sale-loses-pending-receipt",
+          "stock-load-discards-pending"
+        ],
+        "deck": [
+          "SSPSPLLPCSLP",
+          "LLPCSLPCSLPC",
+          "SC.PCSSLPCSL",
+          "SLPSSPLPCSLP",
+          "SSCPPCSLLPCL",
+          "SPSLPLPCSLPL",
+          "SLSLPLLSSCCC",
+          "SLLPSLPSLCLP",
+          "SPP.SSC.CP.S",
+          "SLPSPSPPCSLP",
+          "CSLLLCCCPPSC",
+          "SLLPSLLCP...",
+          "LPSLSPPLSPSS",
+          "SLLPSLPSSLLL"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cancel-retains-pending",
+          "empty-sale-changes-stock",
+          "printing-double-increments",
+          "sale-loses-pending-receipt",
+          "stock-load-discards-pending"
+        ],
+        "deck": [
+          "SSPSPLLPCSLP",
+          "LLPCSLPCSLPC",
+          "SSCPPCSLLPPL",
+          "SLPSSPLPCSLP",
+          "SCPPCSSLPCSL",
+          "SPSLPLPCSLPL",
+          "SLSLPLLSSCCP",
+          "SLLPSLPSLCLP",
+          "SPP.SSC.CP.S",
+          "SLPSPSPPCSLP",
+          "CSLLLCCCPPSC",
+          "SLLPSLLSLCLP",
+          "LPSLSPPLSPSS",
+          "SLLPSLPSSLLL"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "gift-counter",
+      "seed": 2903,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 88,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "cancel-retains-pending",
+          "empty-sale-changes-stock",
+          "printing-double-increments",
+          "sale-loses-pending-receipt",
+          "stock-load-discards-pending"
+        ],
+        "deck": [
+          "SLPSCLPCLLPC",
+          "SLLPSLPSLCCL",
+          "SSCPPCSLLPCL",
+          "SLPSPSPPCSLP",
+          "SLLPSLLSS...",
+          "LSLLC.SCLLCL",
+          "SLLPSPSSSSSS",
+          "SPSLPLPCSLPL",
+          "CSSPPPPPCLPP",
+          "LPS..PSLC.C.",
+          "CPSLSPSCSSLP",
+          "SPSSPSLPCSLP",
+          "SLLPSLPSLLPP",
+          "SC.PCSSLPCSL"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cancel-retains-pending",
+          "empty-sale-changes-stock",
+          "printing-double-increments",
+          "sale-loses-pending-receipt",
+          "stock-load-discards-pending"
+        ],
+        "deck": [
+          "SLPSCLPCLLPC",
+          "SLLPSLPSLCCL",
+          "SSCPPCSLLPPL",
+          "SLPSPSPPCSLP",
+          "SLLPSLLSS...",
+          "LSLLCSCLLPCL",
+          "SLLPSPSSSSSS",
+          "SPSLPLPCSLPL",
+          "CSSPPPPPCLPP",
+          "LPS..PSLCPSP",
+          "CPSLSPSCSSLP",
+          "SPSSPSLPCSLP",
+          "SLLPSLPSLLPP",
+          "SCCPCSSLPCSL"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "marble-maze",
+      "seed": 2473,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 72,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "gate-toggle-clears-score",
+          "loading-also-toggles-gate",
+          "score-clear-discards-marble"
+        ],
+        "deck": [
+          "LTPLTLTPTPCE",
+          "LTPTETPELTPC",
+          "LTPLPLPLTEEC",
+          "LTPLPLPTLTPC",
+          "ETLCPTL.TCPL",
+          "LTPLPLTLELTP",
+          "LTPLLPLTPCET",
+          "LTPLPLLCELTP",
+          "LTPCPCELLTPC",
+          "LTPLPTETPCPC",
+          "LTPLTETPTPCC",
+          "CPETTTC.PTLL",
+          "LTPLPLPLETTP",
+          "LTPLPLPLLCPE"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "gate-toggle-clears-score",
+          "loading-also-toggles-gate",
+          "score-clear-discards-marble"
+        ],
+        "deck": [
+          "LTPLTLTPTPCE",
+          "LTPTETPPLTPC",
+          "LTPLPLPLTEEC",
+          "LTPLPLPTLTPC",
+          "LTPCPPELLTPC",
+          "LTPLPLTLELTP",
+          "LTPLLPLTPCET",
+          "LTELPLPLLCPE",
+          "ETLLCPTLTCPL",
+          "LTPLPTETPCPC",
+          "LTPLTETPTPCC",
+          "CPETTTC.PTLL",
+          "LTPLPLPLETTP",
+          "LTPLPLPLLCPE"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "marble-maze",
+      "seed": 2683,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 72,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "gate-toggle-clears-score",
+          "loading-also-toggles-gate",
+          "release-retains-marble"
+        ],
+        "deck": [
+          "CCPEELLTPTLC",
+          "LTPLPLPLTEEC",
+          "LTPLPLPTLLC.",
+          "LTPLPLTLELTP",
+          "LTPLPLPLTPTC",
+          "LTPLTLPT....",
+          "T.CLELPLCL.C",
+          "LTPLPLPTPTCP",
+          "LTPLPTPTPELT",
+          "LTPLLPLTPCET",
+          "LTPLPTEPCETT",
+          "LCPTPETEPLEP",
+          "LTPLPLCPTTPC",
+          "LTPLPLEPCELT"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "closed-release-discards-marble",
+          "gate-toggle-clears-score",
+          "loading-also-toggles-gate",
+          "release-retains-marble",
+          "score-clear-discards-marble"
+        ],
+        "deck": [
+          "CCPEELLTPTLC",
+          "LTPLPLPLTEEC",
+          "LTPLPLPTLPLC",
+          "LTPLPLTLELTP",
+          "LTPLPLPTLTCP",
+          "LTPLTLPTCPLE",
+          "TCPLELPLCLC.",
+          "LTPLPLPTPTCP",
+          "LTPLPTPTPELT",
+          "LTPLLPLTPCET",
+          "LTPLPTEPCETT",
+          "LCPTPETEPLEP",
+          "LTPLPLCPTTPC",
+          "LTPLPLEPCELT"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "marble-maze",
+      "seed": 2903,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 75,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "gate-toggle-clears-score",
+          "loading-also-toggles-gate",
+          "score-clear-discards-marble"
+        ],
+        "deck": [
+          "LTPLPLPLEETT",
+          "LTPLPLPLTPCE",
+          "LTPTLTPLTPCE",
+          "LTPLPTETPCPC",
+          "LTPTETPELTPC",
+          "LTPLCPCELTPC",
+          "LTPLPLPLTEEC",
+          "LTPLPLTLELTP",
+          "LTPLPLPTLLTP",
+          "LTCPTPCETTPC",
+          "LTPLTLTPTPCE",
+          "LTPLPLPLLCPE",
+          "LTPLPLLPPCEL",
+          "LLLTEELLPLLE"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "gate-toggle-clears-score",
+          "loading-also-toggles-gate",
+          "score-clear-discards-marble"
+        ],
+        "deck": [
+          "LTPLPLPLEETT",
+          "LTPLPLPLTPCE",
+          "LTPTLTPELTPC",
+          "LTPLPTETPCPC",
+          "LTPTETPPLTPC",
+          "LTPLCPCPLTPC",
+          "LTPLPLPLTEEC",
+          "LTPLPLTLELTP",
+          "LTPLPLPTLLTP",
+          "LTCPTPCETTPC",
+          "LTPLTLTPTPCE",
+          "LTPLPLPLLCPE",
+          "LTPLPLLPPCPL",
+          "LLLTEELLPLLE"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "weather-display",
+      "seed": 2473,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 98,
+      "added_transitions": 2,
+      "bathin": {
+        "hits": [
+          "pause-toggle-discards-buffered-reading",
+          "paused-refresh-corrupts-buffer",
+          "refresh-does-not-show-reading",
+          "sample-updates-display-early"
+        ],
+        "deck": [
+          "HRLTRTRTRDLM",
+          "MRHHMTTRDLHH",
+          "MRHLDLHHTRDL",
+          "HRLTHHTRDLMH",
+          "MRLTRDLMMHTR",
+          "HRMTRTRTRDLM",
+          "LHHRTMLDL.HR",
+          "DRDRHDTHMDHL",
+          "M..DRLLM.T.D",
+          "MHMTMMDLRTMR",
+          "MRLTDTRRDLHH",
+          "HRLMLHHTRDLM",
+          "MTRTRMHTRDLM",
+          "DTHTRMHMTMDH"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "pause-toggle-discards-buffered-reading",
+          "paused-refresh-corrupts-buffer",
+          "refresh-does-not-show-reading",
+          "reset-also-clears-pending",
+          "sample-updates-display-early"
+        ],
+        "deck": [
+          "HRLTRTRTRDLM",
+          "MRHHMTTRDLHH",
+          "MHMTMMDLRTRR",
+          "HRLTHHTRDLMH",
+          "MRLTRDLMMHTR",
+          "HRMTRTRTRDLM",
+          "LHHRTMLDL.HR",
+          "LRDRHDTHMDHL",
+          "MDRLLMRHDRLD",
+          "MRHLDRHHTRDL",
+          "MRLTDTRRDLHH",
+          "HRLMLHHTRDLM",
+          "MTRTRMHTRDLM",
+          "DTHTRMHMTMDH"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "weather-display",
+      "seed": 2683,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 98,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "pause-toggle-discards-buffered-reading",
+          "paused-refresh-corrupts-buffer",
+          "refresh-does-not-show-reading",
+          "sample-updates-display-early"
+        ],
+        "deck": [
+          "HRMMLMHTRDLM",
+          "MRLTDTRRDLHH",
+          "MRLDRTRDLMHT",
+          "HRRTDMLLTDRR",
+          "H.R.HDDRDTLT",
+          "MDRMHTRDLMHT",
+          "HRLLRRDLMHTR",
+          "MRLTRDLMMHTR",
+          "HRLTRDLMMHTR",
+          "MRHMLMTTRDLH",
+          "RDHMRHHLLHRL",
+          "HRMTRTRTRDLM",
+          ".DMTHD.DMMTR",
+          "TMRDLHHTRDLM"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "pause-toggle-discards-buffered-reading",
+          "paused-refresh-corrupts-buffer",
+          "refresh-does-not-show-reading",
+          "sample-updates-display-early"
+        ],
+        "deck": [
+          "HRMMLMHTRDLM",
+          "MDRMHTRDLRTR",
+          "MRLDRTRDLMHT",
+          "HRRTDMLLTDRR",
+          "HRHDDRDTLTR.",
+          "MRLTDTRRDRHH",
+          "HRLLRRDLMHTR",
+          "MRLTRDLMMHTR",
+          "HRLTRDLMMHTR",
+          "MRHMLMTTRDLH",
+          "RDHMRHHLLHRL",
+          "HRMTRTRTRDLM",
+          "DMTHDDMMTRDR",
+          "TMRDLHHTRDLM"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "weather-display",
+      "seed": 2903,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 96,
+      "added_transitions": 3,
+      "bathin": {
+        "hits": [
+          "pause-toggle-discards-buffered-reading",
+          "refresh-does-not-show-reading",
+          "sample-updates-display-early"
+        ],
+        "deck": [
+          "RHDRMLMTRR.T",
+          "HRLHRMMHTRDL",
+          "MMDRRLDTRHHL",
+          "HTDTRHTRDLMH",
+          "MRLTRTRTRDLM",
+          "MRHLMTTRDLHH",
+          "HRLTTRTTRDLM",
+          "H..MMRD.RLHH",
+          "MTRTRMHTRDLM",
+          "TMHRMLMMDHRL",
+          "HRLTRDLMMHTR",
+          "HRLTHHTRDLMH",
+          "HRMRTRDLMHTR",
+          "MD.RRTHMLDMM"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "pause-toggle-discards-buffered-reading",
+          "paused-refresh-corrupts-buffer",
+          "refresh-does-not-show-reading",
+          "sample-updates-display-early"
+        ],
+        "deck": [
+          "RHDRMLMTRTR.",
+          "HRLHRMMHTRDL",
+          "MMDRRLDTRHHL",
+          "HTDTRHRDRTMD",
+          "MRLTRTRTRDLM",
+          "MRHLMTTRDLHH",
+          "HRLTTRTTRDLM",
+          "HMMRDRLHHRMD",
+          "MTRTRMHTRDLM",
+          "TMHRMLMMDTRL",
+          "HRLTRDLMMHTR",
+          "HRLTHHTRDLMH",
+          "HRMRTRDLMHTR",
+          "MD.RRTHMLDMM"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 35,
+    "furcas": 39,
+    "total": 45
+  },
+  "new_families": [
+    [
+      "marble-maze",
+      "closed-release-discards-marble"
+    ],
+    [
+      "weather-display",
+      "reset-also-clears-pending"
+    ]
+  ],
+  "lost": [],
+  "new_hits": [
+    [
+      "marble-maze",
+      "closed-release-discards-marble",
+      2683
+    ],
+    [
+      "marble-maze",
+      "score-clear-discards-marble",
+      2683
+    ],
+    [
+      "weather-display",
+      "paused-refresh-corrupts-buffer",
+      2903
+    ],
+    [
+      "weather-display",
+      "reset-also-clears-pending",
+      2473
+    ]
+  ],
+  "false_controls": 0,
+  "promotion": true
+}

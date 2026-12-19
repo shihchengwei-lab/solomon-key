@@ -49,17 +49,17 @@ class FurcasTests(unittest.TestCase):
 
 
 
-    def test_never_removes_an_incumbent_state_event(self):
+    def test_never_removes_an_incumbent_real_state_event(self):
         # The one unique trace exercises B *after* A; all others overlap.
         # Spending a redundant slot on a new B probe must preserve that edge,
-        # including the identity padding at the newly reached state.
+        # excluding identity padding, which is never a behavioral obligation.
         baseline = ["AB.........."] + ["A..........."] * 13
         m = TASK["model"]
 
         def coverage(deck):
             from experiments.furcas import _pairs
 
-            return set().union(*(set(_pairs(m["edges"], m["start"], word)) for word in deck))
+            return set().union(*(set(_pairs(m["edges"], m["start"], word.replace(".", ""))) for word in deck))
 
         with patch("experiments.furcas.bathin.plan_task", return_value=baseline):
             for seed in (0, 2, 19):
@@ -112,6 +112,9 @@ class FurcasTests(unittest.TestCase):
         }
         m = task["model"]
         alternatives = _public_contrasts(m)
+        self.assertFalse(any(event == "." for _, event in alternatives))
+        self.assertEqual(_delayed_hits(m, alternatives, "X..Y"),
+                         _delayed_hits(m, alternatives, "XY"))
         key = ("start", "X", "empty")
         self.assertNotIn(key, _delayed_hits(m, alternatives, "X"))
         self.assertNotIn(key, _delayed_hits(m, alternatives, "XRY"))
