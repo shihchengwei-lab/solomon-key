@@ -193,6 +193,17 @@ class BathinTests(unittest.TestCase):
                 s = m["edges"][s][e]
         self.assertEqual(seen, {("a", "O"), ("a", "C"), ("b", "O"), ("b", "C")})
 
+    def test_both_generations_give_legal_repeatable_decks(self):
+        from goetia import bathin, malphas
+        m = self.TOGGLE
+        engines = ["python"] + (["rust"] if malphas.available() else [])
+        for engine in engines:
+            a = bathin.plan(m["start"], ".OC", lambda s, e: m["edges"][s][e], 4, engine=engine)
+            b = bathin.plan(m["start"], ".OC", lambda s, e: m["edges"][s][e], 4, engine=engine)
+            self.assertEqual(a, b)
+            self.assertEqual(len(a), bathin.SLOTS)
+            self.assertTrue(all(len(t) == bathin.WIDTH and set(t) <= set(".OC") for t in a))
+
 
 def _rust_ready():
     from goetia import malphas

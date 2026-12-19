@@ -46,3 +46,11 @@ def shrink(code: str, timeout=30) -> str:
     if proc.returncode != 0 or size(proc.stdout) >= size(code):
         return code
     return proc.stdout
+
+
+def rust_size(code: str) -> int:
+    """Rust 版的大小：去掉註解後的詞數（字串和字元算一個詞，識別字、數字、符號各算一個）。"""
+    import re
+    body = re.sub(r"/\*.*?\*/", " ", re.sub(r"//[^\n]*", " ", code), flags=re.S)
+    token = re.compile(r'r#*"(?:.|\n)*?"#*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])\'|[A-Za-z_][A-Za-z0-9_]*|\d[\w.]*|\S')
+    return len(token.findall(body))

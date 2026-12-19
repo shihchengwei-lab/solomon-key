@@ -43,8 +43,15 @@ python3 solomon.py summon <契約.py> --medium inbox --inbox <資料夾> --lang 
 
 編譯後：讀過的檔只能是 `lib.rs` 和 `solution.rs`、沒有讀環境變數、模組沒有外部匯入。
 
-## 還沒做的
+## 精煉與改良模式
 
-- 扎岡的精煉器只懂 Python，Rust 版通過後先不精煉。
-- 工具自己的魔神（巴欽、瓦沙克等）還是 Python 模組；Rust 工匠寫的版本目前只用來評分，沒有換進工具裡用。
-- 需要的工具：`rustc` 加上 `wasm32-unknown-unknown` 目標（`rustup target add wasm32-unknown-unknown`），以及 Python 的 `wasmtime`。沒有的話 `--lang rust` 會直接說蓋不了，Python 模式不受影響，相關測試會跳過。
+- 扎岡不用 AI 的精煉器只懂 Python，Rust 版直接請工匠精煉；大小用「去掉註解後的詞數」算，重審全過而且真的變短才採用。
+- 改良模式（`--base`）會先用同一份契約量底稿，報告裡並列底稿和每次嘗試的題庫分數。改良版過了門檻、但比底稿差時，一眼看得出來，不要換上。
+
+## 工具自己用 Rust 版的魔神
+
+巴欽第 2 代（`goetia/hunters/bathin_v2.rs`）是 AI 用 Rust 寫的。有 Rust 工具的機器上，巴欽第一次用時由馬爾法斯編成 WebAssembly，存在 `goetia/hunters/build/`，安德雷斐斯驗過才在三角陣裡跑；沒有 Rust 工具時退回 Python 第 1 代。兩代排出的題單不一樣，`solomon.py plan` 會印出這次用的是哪一代。
+
+## 需要的工具
+
+`rustc` 加上 `wasm32-unknown-unknown` 目標（`rustup target add wasm32-unknown-unknown`），以及 Python 的 `wasmtime`。沒有的話 `--lang rust` 會直接說蓋不了，巴欽退回 Python 版，Python 模式不受影響，相關測試會跳過。

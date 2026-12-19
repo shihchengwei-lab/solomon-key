@@ -69,7 +69,7 @@ def main():
         task = json.loads(open(args.table, encoding="utf-8").read())
         model = task["model"]
         deck = bathin.plan(model["start"], task["alphabet"], lambda s, e: model["edges"][s][e], args.seed)
-        print(f"{tag('bathin')} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步）：")
+        print(f"{tag('bathin')} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
         print(json.dumps(deck, ensure_ascii=False, indent=1))
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox)

@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .hypothesis/
 *.wasm
+goetia/hunters/build/

@@ -85,6 +85,15 @@ def extract_rust(text: str) -> str:
     return (m.group(1) if m else text).strip() + "\n"
 
 
+def build_refine_prompt_rust(public_view, code):
+    return "\n\n".join([
+        "你是扎岡。下面這段 Rust 實作已經通過所有檢查。請在不改變行為的前提下，把它改得更短、更好讀。",
+        public_view, RUST_API,
+        "目前的實作：\n```rust\n" + code.rstrip() + "\n```",
+        "只回傳一個 ```rust 程式碼區塊。",
+    ])
+
+
 def build_refine_prompt(public_view, code):
     return "\n\n".join([
         "你是扎岡。下面這段實作已經通過所有檢查。請在不改變行為的前提下，把它改得更短、更好讀。",
@@ -111,7 +120,7 @@ class ScriptedMedium:
 
     def write(self, prompt):
         if "你是扎岡" in prompt:
-            f = self.folder / "refine.py"
+            f = self.folder / ("refine.rs" if "```rust" in prompt else "refine.py")
             return f.read_text(encoding="utf-8") if f.exists() else ""
         f = self.attempts[min(self.i, len(self.attempts) - 1)]
         self.i += 1

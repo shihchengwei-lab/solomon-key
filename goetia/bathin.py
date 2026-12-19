@@ -9,19 +9,75 @@
 第 0 代是從出題器比賽的勝方收服來的（經過見 docs/HISTORY.md 第十二輪），
 留在 goetia/hunters/archive/bathin_v0.py。現在用的是 AI 在封印契約
 examples/bathin/contract.py 底下改寫的第 1 代（第十三輪）。
+第 2 代是 AI 在同一份契約底下用 Rust 寫的（第十四輪，比賽題 108/114、保留題 60/60），
+放在 goetia/hunters/bathin_v2.rs。機器上有 Rust 工具時，巴欽用第 2 代：
+第一次用時由馬爾法斯編成 WebAssembly（存在 goetia/hunters/build/），安德雷斐斯驗過才在三角陣裡跑。
+沒有 Rust 工具時退回第 1 代（Python）。兩代排出的題單不一樣，used_engine() 會說這次用的是哪一代。
 """
+import hashlib
+from pathlib import Path
+
 from goetia.hunters import bathin_v1
 
 WIDTH = bathin_v1.WIDTH   # 每條題目的步數
 SLOTS = bathin_v1.SLOTS   # 一份題單的題目數
+RUST_SOURCE = Path(__file__).with_name("hunters") / "bathin_v2.rs"
+BUILD_DIR = Path(__file__).with_name("hunters") / "build"
+
+_rust = {"tried": False, "fn": None, "why": None}
+_last = {"engine": None}
 
 
-def plan_task(task, seed):
-    """task 是契約格式的狀態表：{"alphabet", "model": {"start", "edges", "observe"}}。"""
+def _rust_planner():
+    """第一次用時編譯並驗過第 2 代；做不到就記下原因、回傳 None。"""
+    if _rust["tried"]:
+        return _rust["fn"]
+    _rust["tried"] = True
+    from goetia import andromalius, malphas, triangle
+    if not RUST_SOURCE.exists() or not malphas.available():
+        _rust["why"] = "這台機器沒有 Rust 工具"
+        return None
+    source = RUST_SOURCE.read_text(encoding="utf-8")
+    problems = andromalius.scan_rust(source)
+    if problems:
+        _rust["why"] = "第 2 代沒過安德雷斐斯：" + problems[0]
+        return None
+    key = hashlib.sha256(source.encode() + malphas.SHELL.read_bytes()).hexdigest()[:16]
+    wasm = BUILD_DIR / f"bathin_v2-{key}.wasm"
+    if not wasm.exists():
+        built = malphas.build(source, wasm)
+        if not built["ok"]:
+            _rust["why"] = "第 2 代編譯失敗"
+            return None
+        problems = andromalius.check_build(built)
+        if problems:
+            wasm.unlink(missing_ok=True)
+            _rust["why"] = "第 2 代沒過安德雷斐斯：" + problems[0]
+            return None
+    _rust["fn"] = triangle.summon(wasm, ["task", "seed"])
+    return _rust["fn"]
+
+
+def used_engine():
+    """最近一次排題單用的是哪一代。"""
+    return _last["engine"]
+
+
+def plan_task(task, seed, engine="auto"):
+    """task 是契約格式的狀態表：{"alphabet", "model": {"start", "edges", "observe"}}。
+    engine："auto"（有 Rust 工具就用第 2 代）、"rust"（只用第 2 代，做不到就出錯）、"python"（只用第 1 代）。"""
+    if engine in ("auto", "rust"):
+        fn = _rust_planner()
+        if fn is not None:
+            _last["engine"] = "第 2 代（Rust，三角陣）"
+            return list(fn(task, seed))
+        if engine == "rust":
+            raise RuntimeError(_rust["why"] or "第 2 代用不了")
+    _last["engine"] = "第 1 代（Python）"
     return list(bathin_v1.plan_deck(task, seed))
 
 
-def plan(start, alphabet, step, seed, observe=None):
+def plan(start, alphabet, step, seed, observe=None, engine="auto"):
     """從起始狀態和轉移函式攤開整張狀態表，再交給 plan_task。沒給 observe 時，狀態本身就是看得到的樣子。"""
     observe = observe or (lambda s: s)
     names, order, edges = {start: "s0"}, [start], {}
@@ -34,4 +90,4 @@ def plan(start, alphabet, step, seed, observe=None):
                 order.append(nxt)
             row[event] = names[nxt]
     shown = {names[s]: str(observe(s)) for s in order}
-    return plan_task({"alphabet": alphabet, "model": {"start": "s0", "edges": edges, "observe": shown}}, seed)
+    return plan_task({"alphabet": alphabet, "model": {"start": "s0", "edges": edges, "observe": shown}}, seed, engine)

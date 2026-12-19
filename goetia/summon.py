@@ -140,6 +140,18 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     print(f"\n召喚開始。AI 來源：{medium.label}")
     print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
 
+    log["base"] = None
+    if base:
+        # 改良模式：先用同一份契約量底稿，報告裡並列，改良版比底稿差一眼看得出來
+        base_src = Path(base).read_text(encoding="utf-8")
+        print(f"\n底稿｜{_rel(base)}")
+        ext = ".rs" if rust else ".py"
+        examine = _examine_rust if rust else _examine
+        b_seal, b_scan, b_trial, b_verdict = examine(contract_path, mod, base_src, run_dir / f"base{ext}", trials)
+        _say_verdict(b_seal, b_scan, b_trial, b_verdict)
+        log["base"] = {"file": _rel(base), "verdict": b_verdict,
+                       "benchmark": ((b_trial or {}).get("benchmark") or {}).get("summary")}
+
     feedback, final_code, history = None, None, []
     failed = _load_past(past_run) if past_run else []
     if failed:
@@ -174,9 +186,22 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     if final_code is None:
         print(f"\n{tag('orobas')} 試了 {max_attempts} 次都沒通過。魔神留在陣裡，沒有東西放出來。")
     elif rust:
-        # 扎岡的精煉器只懂 Python，Rust 版先不精煉
+        # 扎岡不用 AI 的精煉器只懂 Python；Rust 版直接請工匠精煉，重審全過又真的變短才採用
+        final_wasm = run_dir / f"attempt_{len(log['attempts'])}.wasm"
+        print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
+        refined = marbas.extract_rust(medium.write(marbas.build_refine_prompt_rust(view, final_code)))
+        before, after = zagan.rust_size(final_code), zagan.rust_size(refined)
+        r_path = run_dir / "refined.rs"
+        r_seal, r_scan, r_trial, r_verdict = _examine_rust(contract_path, mod, refined, r_path, trials)
+        accepted = r_verdict["passed"] and after < before
+        _say_verdict(r_seal, r_scan, r_trial, r_verdict)
+        print(f"  程式碼大小 {before} → {after} 個詞，{'採用精煉版' if accepted else '保留原版'}")
+        log["refine"] = {"file": "refined.rs", "before": before, "after": after, "accepted": accepted,
+                         "verdict": r_verdict, "trial": r_trial, "unit": "詞"}
+        if accepted:
+            final_code, final_wasm = refined, r_path.with_suffix(".wasm")
         (run_dir / "final.rs").write_text(final_code, encoding="utf-8")
-        shutil.copyfile(run_dir / f"attempt_{len(log['attempts'])}.wasm", run_dir / "final.wasm")
+        shutil.copyfile(final_wasm, run_dir / "final.wasm")
     else:
         shrunk = zagan.shrink(final_code)
         if shrunk != final_code:
@@ -217,9 +242,16 @@ def _report(mod, log, final_code, fence="python"):
          f"- 嘗試次數：{len(log['attempts'])}",
          f"- 結果：{'通過' if final_code else '未通過'}", "", "## 契約規則", ""]
     L += [f"- {r['id']} {r['text']}" for r in mod.RULES]
+    if log.get("base"):
+        bs = log["base"]
+        L += ["", "## 底稿（改良模式）", "", f"- {bs['file']}：{'通過' if bs['verdict']['passed'] else '不通過'}"
+              + (f"；{bs['benchmark']}" if bs.get("benchmark") else "")]
     L += ["", "## 每次嘗試", ""]
     for a in log["attempts"]:
         L.append(f"### 第 {a['n']} 次：{'通過' if a['verdict']['passed'] else '不通過'}")
+        bsum = ((a.get("trial") or {}).get("benchmark") or {}).get("summary")
+        if bsum:
+            L.append(f"- 題庫：{bsum}")
         L += [f"- {r}" for r in a["verdict"]["reasons"]] or ["- 全部通過"]
         L.append("")
     L += ["## 邊界漏洞報告", "", "工匠一路上踩到的反例。這些是這個問題最容易出錯的地方：", ""]
@@ -242,7 +274,7 @@ def _report(mod, log, final_code, fence="python"):
         L += [f"  - {r}" for r in sh["verdict"]["reasons"]]
     if log["refine"]:
         rf = log["refine"]
-        L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}，"
+        L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}{rf.get('unit', '')}，"
               f"{'採用精煉版' if rf['accepted'] else '保留原版'}"]
     if final_code:
         L += ["", "## 最終程式碼", "", f"```{fence}", final_code.rstrip(), "```"]
