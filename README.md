@@ -143,3 +143,5 @@ MIT
 第二場出戰的是凱姆：`python ragnarok_caim.py`。
 
 第三場重放扎岡的精煉稿，和 Beck 的局部重構同場：`python ragnarok_beck.py`。
+
+第四場：`python ragnarok_lamport.py trial` 重放擲筊草稿，並列出兩個規格選擇的最短差異。

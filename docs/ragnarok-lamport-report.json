@@ -1,0 +1,65 @@
+{
+  "format": "ragnarok-lamport-1",
+  "scenario": "擲筊判定",
+  "semantic_choices": {
+    "window": {
+      "question": "笑筊會打斷連續聖筊。它也占九次上限的一次嗎？",
+      "witness": {
+        "tosses": [
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "笑筊",
+          "陰筊"
+        ],
+        "left": "未決定",
+        "right": "不同意"
+      },
+      "options": [
+        "all-tosses",
+        "exclude-laughs"
+      ],
+      "same_other_policy": {
+        "after_agree": "stop"
+      }
+    },
+    "after_agree": {
+      "question": "湊滿三個聖筊後，九次內如果再出現陰筊，能推翻同意嗎？",
+      "witness": {
+        "tosses": [
+          "聖筊",
+          "聖筊",
+          "聖筊",
+          "陰筊"
+        ],
+        "left": "同意",
+        "right": "不同意"
+      },
+      "options": [
+        "stop",
+        "veto-in-window"
+      ],
+      "same_other_policy": {
+        "window": "all-tosses"
+      }
+    }
+  },
+  "provisional": true,
+  "dantalion": {
+    "archive": "examples/poe/contract.py",
+    "questions": 7,
+    "policy_in_draft": {
+      "window": "all-tosses",
+      "after_agree": "stop"
+    },
+    "cases": 88573,
+    "matched": true,
+    "sample_mismatches": []
+  },
+  "disposition": "complementary"
+}
