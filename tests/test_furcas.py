@@ -69,6 +69,18 @@ class FurcasTests(unittest.TestCase):
                 self.assertLessEqual(sum(a != b for a, b in zip(baseline, candidate)), 4)
 
 
+
+    def test_boundary_compares_the_same_action_in_adjacent_contexts(self):
+        from experiments.furcas import _boundaries
+
+        m = TASK["model"]
+        paths = _shortest(m["edges"], m["start"], "AB", 12)
+        marks = _boundaries(m["edges"], m["observe"], "AB", paths)
+        self.assertIn(("B", "done", "ready", "stays", "changes"), marks["empty", "B"])
+        self.assertIn(("B", "done", "ready", "changes", "stays"), marks["ready", "B"])
+        self.assertFalse(any(mark[1] == "ready" for pair, marks_ in marks.items()
+                             if pair[1] == "B" for mark in marks_))
+
 if __name__ == "__main__":
     unittest.main()
 

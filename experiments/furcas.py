@@ -72,6 +72,53 @@ def _obligations(edges, observe, events, paths):
 
 
 
+
+def _boundaries(edges, observe, events, paths):
+    """For an action, find neighboring contexts that differ in its field effect."""
+    from itertools import pairwise
+
+    fields = {state: _fields(observe[state]) for state in observe}
+    groups = defaultdict(list)
+    for state, prefix in paths.items():
+        if len(prefix) >= bathin.WIDTH:
+            continue
+        before = fields[state]
+        for guard in before:
+            fingerprint = tuple(sorted((repr(k), repr(v)) for k, v in before.items() if k != guard))
+            groups[guard, fingerprint].append((before[guard], state))
+
+    def effect(before, after):
+        if type(before) is type(after) and after == before:
+            return ("stays",)
+        if type(before) in (int, float) and type(after) in (int, float):
+            return ("delta", after - before)
+        return ("changes", type(after).__name__, repr(after))
+
+    marks = defaultdict(set)
+    for (guard, _), items in groups.items():
+        if len(items) < 2:
+            continue
+        if all(type(value) in (int, float) for value, _ in items):
+            pairs = pairwise(sorted(items, key=lambda item: item[0]))
+        else:
+            pairs = combinations(items, 2)
+        for (left_value, left), (right_value, right) in pairs:
+            if type(left_value) is type(right_value) and left_value == right_value:
+                continue
+            for event in events:
+                a, b = fields[edges[left][event]], fields[edges[right][event]]
+                for field in fields[left].keys() & fields[right].keys() & a.keys() & b.keys():
+                    left_effect = effect(fields[left][field], a[field])
+                    right_effect = effect(fields[right][field], b[field])
+                    if left_effect == right_effect:
+                        continue
+                    # Credit each direction once, even if many unrelated facts
+                    # differ. Preserve the actual reference edge separately.
+                    marks[left, event].add((event, field, guard, left_effect[0], right_effect[0]))
+                    marks[right, event].add((event, field, guard, right_effect[0], left_effect[0]))
+    return marks
+
+
 def plan_task(task, seed):
     """Losslessly repack up to four traces, individually or in pairs."""
     incumbent = bathin.plan_task(task, seed, engine="python")
@@ -85,10 +132,13 @@ def plan_task(task, seed):
     padding = "." if "." in task["alphabet"] else events[0]
     reachable = _shortest(edges, start, events, width)
     obligations = _obligations(edges, observe, events, reachable)
+    boundaries = _boundaries(edges, observe, events, reachable)
 
     # A bit per reference edge and extra bits for distinct test obligations.
     edge_ids = {}
     scores = defaultdict(lambda: 1)
+    atoms = {}
+    score_offset = 0
     for (state, event, _), weight in obligations.items():
         scores[state, event] += weight
     for state, prefix in reachable.items():
@@ -96,14 +146,22 @@ def plan_task(task, seed):
             for event in events:
                 scores[state, event] += min(4, len(prefix) // 2)
 
+    def atom(key, size):
+        nonlocal score_offset
+        if key not in atoms:
+            atoms[key] = ((1 << size) - 1) << score_offset
+            score_offset += size
+        return atoms[key]
+
     def masks(word):
         pairs = score = 0
         for pair in _pairs(edges, start, word):
             if pair not in edge_ids:
-                offset = sum(item[2] for item in edge_ids.values())
-                size = scores[pair]
-                edge_ids[pair] = (1 << len(edge_ids), ((1 << size) - 1) << offset, size)
-            edge, weight, _ = edge_ids[pair]
+                value = atom(("edge", pair), scores[pair])
+                for mark in sorted(boundaries.get(pair, ()), key=repr):
+                    value |= atom(("boundary", mark), 12)
+                edge_ids[pair] = (1 << len(edge_ids), value)
+            edge, weight = edge_ids[pair]
             pairs |= edge
             score |= weight
         return pairs, score
@@ -131,7 +189,7 @@ def plan_task(task, seed):
                     pair = state, event
                     if pair in seen or (pair in edge_ids and base & edge_ids[pair][0]):
                         continue
-                    rank = scores[pair] / (len(route) + 1)
+                    rank = (scores[pair] + 4 * len(boundaries.get(pair, ()))) / (len(route) + 1)
                     if rank > best:
                         pick, best = (route, state, event), rank
             if pick is None:
@@ -160,7 +218,7 @@ def plan_task(task, seed):
         if len(prefix) >= width:
             continue
         for event in events:
-            if scores[state, event] <= 1:
+            if scores[state, event] <= 1 and (state, event) not in boundaries:
                 continue
             word = prefix + event
             add(word.ljust(width, padding))
@@ -178,9 +236,10 @@ def plan_task(task, seed):
             for slots in combinations(sorted(remaining), n):
                 other, other_value = combine(row for i, row in enumerate(current) if i not in slots)
                 required = base & ~other
+                old_words = {result[i] for i in slots}
                 step_pool = [(word, edges_ & required, value & ~other_value)
                              for word, (edges_, value) in pool.items()
-                             if word not in result or word in {result[i] for i in slots}]
+                             if word not in result or word in old_words]
                 step_pool.sort(key=lambda row: (row[1].bit_count(), row[2].bit_count()), reverse=True)
                 if n == 1:
                     options = ((a[0:1], a[1], a[2]) for a in step_pool if a[1] == required)
