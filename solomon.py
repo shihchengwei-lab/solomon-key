@@ -42,6 +42,8 @@ def main():
     b = sub.add_parser("plan", help="巴欽：照狀態表規劃題單")
     b.add_argument("table", help="JSON：{\"alphabet\": 事件字母, \"model\": {\"start\", \"edges\", \"observe\"}}")
     b.add_argument("--seed", type=int, default=0)
+    b.add_argument("--strategy", choices=("bathin", "furcas"), default="bathin",
+                   help="furcas：用 Python 巴欽題單保留原轉移，再補測依情境不應改動的欄位")
     args = ap.parse_args()
     if args.cmd in ("audit", "seal", "interview", "choose"):
         try:
@@ -72,9 +74,27 @@ def main():
         import json
         from goetia import bathin
         task = json.loads(open(args.table, encoding="utf-8").read())
-        model = task["model"]
-        deck = bathin.plan(model["start"], task["alphabet"], lambda s, e: model["edges"][s][e], args.seed)
-        print(f"{tag('bathin')} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
+        if args.strategy == "furcas":
+            from goetia import furcas
+            model = task["model"]
+            if "." not in task["alphabet"]:
+                task = {
+                    **task,
+                    "alphabet": "." + "".join(task["alphabet"]),
+                    "model": {**model, "edges": {
+                        state: {**row, ".": state} for state, row in model["edges"].items()
+                    }},
+                }
+            elif any(row.get(".") != state for state, row in model["edges"].items()):
+                b.error("弗卡斯的填充事件 '.' 必須在每個狀態保持原狀")
+            deck = furcas.plan_task(task, args.seed)
+            label = tag("furcas")
+        else:
+            model = task["model"]
+            deck = bathin.plan(model["start"], task["alphabet"],
+                               lambda s, e: model["edges"][s][e], args.seed)
+            label = tag("bathin")
+        print(f"{label} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
         print(json.dumps(deck, ensure_ascii=False, indent=1))
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox)

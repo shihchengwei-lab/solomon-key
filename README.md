@@ -51,6 +51,7 @@ bash run_demo.sh
 | #3 瓦沙克 Vassago | 找出隱藏之物 | 在獨立程序裡用大量隨機輸入測試實作，找出最小反例。 |
 | #55 歐若博司 Orobas | 只說真話，不受其他靈誘惑 | 最終裁決，不用 AI。沒過就把原因寫成白話回給工匠。 |
 | #18 巴欽 Bathin | 能把人瞬間從一個國度帶到另一個國度 | 讀狀態表規劃題單：模擬「某個轉移寫錯」的版本，挑能讓最多錯誤版本露出馬腳的題目。現在用的是 AI 寫的 Rust 版，在三角陣裡跑。不用 AI。 |
+| #50 弗卡斯 Furcas | 傳授邏輯 | 替 Python 巴欽補測「這個動作在這個狀態不該改什麼」，保住原題單走到的狀態轉移。用 `plan --strategy furcas` 選用。 |
 | #39 馬爾法斯 Malphas | 建造房屋與高塔 | 工匠改用 Rust 時，把它編成封閉的 WebAssembly 模組，交出編譯紀錄給安德雷斐斯驗。不用 AI。 |
 | #61 扎岡 Zagan | 點銅成金 | 通過後先用不用 AI 的精煉器刪掉保證安全的部分，再請工匠精煉；精煉版要重新全綠而且真的變短才採用。 |
 
@@ -101,10 +102,13 @@ python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --base
 python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --past <runs/時間>
                                                   # 帶入上一次沒通過的版本，讓工匠比對各自的錯
 python3 solomon.py plan    <狀態表.json> --seed 7                        # 巴欽：照狀態表規劃題單
+python3 solomon.py plan    <狀態表.json> --seed 7 --strategy furcas  # 弗卡斯：補測不該變動的欄位（Python 巴欽）
 python3 solomon.py summon  <契約.py> --medium claude-cli                   # 用本機的 claude -p（未實測）
 ```
 
 每次召喚的紀錄放在契約旁的 `runs/<時間>/`：每一版實作、`log.json`、`report.md`（含邊界漏洞報告與最終程式碼）。
+
+**弗卡斯試煉：** 專測當下看起來正常、下一步才露餡的改動。它只重排 Python 巴欽的題單，不增加 14 條 × 12 步的預算，也不改巴欽預設路徑。第七輪盲測 33/45 → 35/45，新增一個錯誤家族，零舊命中遺失。[戰報與重跑方式](https://github.com/shihchengwei-lab/solomon-key/blob/18b1e021ef473d79286ab2de7adbb335f646b0f3/experiments/furcas_trial/REPORT-R7.md)。
 
 ### 接上真的 AI：信箱模式
 
