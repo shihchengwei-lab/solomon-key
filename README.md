@@ -29,7 +29,7 @@ AI 只能在契約圍出的結界裡寫；裁判不用 AI，用上千組隨機�
 ```
 pip install -r requirements.txt      # 只有 hypothesis，版本釘死，讓每次結果一樣
 bash run_demo.sh
-python3 -m unittest discover tests   # 工具自己的測試（20 個），在暫存複本上跑，不動封好的契約
+python3 -m unittest discover tests   # 工具自己的測試（22 個），在暫存複本上跑，不動封好的契約
 ```
 
 示範會依序做三件事：
@@ -45,7 +45,7 @@ python3 -m unittest discover tests   # 工具自己的測試（20 個），在�
 | 角色 | 《所羅門的小鑰匙》裡的能力 | 在這個工具裡做什麼 |
 |---|---|---|
 | 所羅門王（你） | 以印戒號令魔神 | 讀規則和範例，封印契約。 |
-| #71 但他林 Dantalion | 知曉人心 | 把一句口語需求寫成契約草稿，並列出它自己先假設的地方。 |
+| #71 但他林 Dantalion | 知曉人心 | 把一句口語需求寫成契約草稿，並列出它自己先假設的地方。草稿載入前先過安全檢查。 |
 | #53 凱姆 Caim | 最會辯論 | 封印前挑毛病：把範例答案改一點點，看規則會不會擋。規則全放行的，就是漏寫的規則。 |
 | #5 馬巴斯 Marbas | 精通機械技藝 | 寫實作的工匠（AI）。 |
 | #72 安德雷斐斯 Andromalius | 揪出竊賊與不正行為 | 防作弊：檢查封印有沒有被動過、實作有沒有碰系統或偷改東西。 |
@@ -148,6 +148,9 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 **第九輪：說出誤判的檢查**（使用者選的做法）：新契約 `examples/andromalius5` 用同一份第四版題庫，只多一件事：正常程式被誤擋時，裁判把工匠自己的檢查訊息（最多兩句）回報給它，不給題目程式。使用者本人同意後封印。AI 第 1 次 19/19、25/27，拿到訊息後第 2 次過關：作弊 19/19、正常 27/27、保留手法 11/11。前四份題庫回歸全過，已換上第四代。
 - 掃過去的成品：第一代扎岡精煉器還是被擋，它是在執行中把模組逐一放進字典再只讀，題庫只涵蓋了寫死的字典。它已退役，現行的扎岡第二代放行。
 
+**第十輪：但他林第一份契約**（`examples/dantalion`，使用者本人同意後封印）：但他林請 AI 寫的契約草稿會被載入執行，所以載入前的安全檢查要夠嚴。題庫是 16 份危險草稿（引入 os、偷改 hypothesis、改 decimal 全域設定、改 math.pi、最外層無窮迴圈、把規則藏在 if 裡等）、13 份正常草稿（10 份是專案在用的契約）、5 份保留手法。舊檢查 7/16、12/13、1/5。AI 以安德雷斐斯第四代為底改寫，第 2 次過關：16/16、13/13、5/5。已接進但他林，和舊檢查一起跑。
+- 舊檢查會誤擋「帶型別標註的欄位」，一起跑時新檢查救不回來，所以我直接在舊檢查裡補上這種寫法（只放寬這一點）。
+
 瓦沙克新舊版一起跑，舊版的隨機測試補上新版漏的那 1 個保留題。安德雷斐斯也是新舊檢查一起跑。
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 
@@ -167,7 +170,7 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 
 每份契約旁的 `contract.seal.json` 記錄指紋、封印時間和由誰封印。
 `examples/vassago`、`caim`、`caim3`、`andromalius` 四份契約最初由 Claude 依使用者授權代為封印；
-2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4`、`vassago2`、`caim5`、`andromalius2`、`zagan`、`andromalius3`、`andromalius4`、`andromalius5` 由使用者本人同意後封印。
+2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4`、`vassago2`、`caim5`、`andromalius2`、`zagan`、`andromalius3`、`andromalius4`、`andromalius5`、`dantalion` 由使用者本人同意後封印。
 
 ## 目前的限制
 

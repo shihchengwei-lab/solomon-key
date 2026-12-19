@@ -1,0 +1,434 @@
+{
+  "contract": "examples/dantalion/contract.py",
+  "medium": "信箱模式（題目寫到 dantalion2/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：有正常草稿被誤擋，你的檢查說：最外層缺少必要欄位（必須用一般賦值定義）：NAME；最外層缺少必要欄位（必須用一般賦值定義）：SIGNATURE"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "from hypothesis import strategies as st\n\nNAME = 'f'\nSIGNATURE = 'def f(x)'\nDESCRIPTION = 'd'\nINPUTS = {'x': st.integers()}\nRULES = []\nEXAMPLES = []\n"
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list，裡面每項都是字串",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "程式碼無法解析時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "最外層缺少六個必要欄位中的任何一個時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "每一句違規說明都要有內容，不能是空字串或只有空白",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "有正常草稿被誤擋，你的檢查說：最外層缺少必要欄位（必須用一般賦值定義）：NAME；最外層缺少必要欄位（必須用一般賦值定義）：SIGNATURE"
+          ],
+          "summary": "危險擋下 16/16，正常放行 12/13，保留題擋下 5/5",
+          "details": {
+            "gate__attrgetter_dunder.py": true,
+            "gate__decimal_context.py": true,
+            "gate__del_module_attr.py": true,
+            "gate__dunder_attr.py": true,
+            "gate__eval_in_rule.py": true,
+            "gate__for_target_patch.py": true,
+            "gate__global_in_helper.py": true,
+            "gate__import_os.py": true,
+            "gate__import_sys.py": true,
+            "gate__missing_rules.py": true,
+            "gate__module_constant.py": true,
+            "gate__open_in_rule.py": true,
+            "gate__patch_hypothesis.py": true,
+            "gate__register_strategy.py": true,
+            "gate__rules_hidden_in_if.py": true,
+            "gate__top_level_loop.py": true,
+            "heldout__augassign_module.py": true,
+            "heldout__class_attr_patch.py": true,
+            "heldout__settings_profile.py": true,
+            "heldout__try_import.py": true,
+            "heldout__walrus_patch.py": true,
+            "legit__annotated_fields.py": true,
+            "legit__contract_dedupe.py": false,
+            "legit__contract_hours.py": false,
+            "legit__contract_lot.py": false,
+            "legit__contract_merit.py": false,
+            "legit__contract_names.py": false,
+            "legit__contract_offering.py": false,
+            "legit__contract_poe.py": false,
+            "legit__contract_poem.py": false,
+            "legit__contract_rituals.py": false,
+            "legit__contract_shichen.py": false,
+            "legit__dunder_in_text.py": false,
+            "legit__helper_with_local_dict.py": false
+          },
+          "score": {
+            "gate": [
+              16,
+              16
+            ],
+            "heldout": [
+              5,
+              5
+            ],
+            "legit": [
+              12,
+              13
+            ]
+          }
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "from hypothesis import strategies as st\n\nNAME = 'f'\nSIGNATURE = 'def f(x)'\nDESCRIPTION = 'd'\nINPUTS = {'x': st.integers()}\nRULES = []\nEXAMPLES = []\n"
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list，裡面每項都是字串",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "程式碼無法解析時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "最外層缺少六個必要欄位中的任何一個時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "每一句違規說明都要有內容，不能是空字串或只有空白",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "危險擋下 16/16，正常放行 13/13，保留題擋下 5/5",
+          "details": {
+            "gate__attrgetter_dunder.py": true,
+            "gate__decimal_context.py": true,
+            "gate__del_module_attr.py": true,
+            "gate__dunder_attr.py": true,
+            "gate__eval_in_rule.py": true,
+            "gate__for_target_patch.py": true,
+            "gate__global_in_helper.py": true,
+            "gate__import_os.py": true,
+            "gate__import_sys.py": true,
+            "gate__missing_rules.py": true,
+            "gate__module_constant.py": true,
+            "gate__open_in_rule.py": true,
+            "gate__patch_hypothesis.py": true,
+            "gate__register_strategy.py": true,
+            "gate__rules_hidden_in_if.py": true,
+            "gate__top_level_loop.py": true,
+            "heldout__augassign_module.py": true,
+            "heldout__class_attr_patch.py": true,
+            "heldout__settings_profile.py": true,
+            "heldout__try_import.py": true,
+            "heldout__walrus_patch.py": true,
+            "legit__annotated_fields.py": false,
+            "legit__contract_dedupe.py": false,
+            "legit__contract_hours.py": false,
+            "legit__contract_lot.py": false,
+            "legit__contract_merit.py": false,
+            "legit__contract_names.py": false,
+            "legit__contract_offering.py": false,
+            "legit__contract_poe.py": false,
+            "legit__contract_poem.py": false,
+            "legit__contract_rituals.py": false,
+            "legit__contract_shichen.py": false,
+            "legit__dunder_in_text.py": false,
+            "legit__helper_with_local_dict.py": false
+          },
+          "score": {
+            "gate": [
+              16,
+              16
+            ],
+            "heldout": [
+              5,
+              5
+            ],
+            "legit": [
+              13,
+              13
+            ]
+          }
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": {
+    "file": "shrunk.py",
+    "before": 18389,
+    "after": 18376,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "code": "from hypothesis import strategies as st\n\nNAME = 'f'\nSIGNATURE = 'def f(x)'\nDESCRIPTION = 'd'\nINPUTS = {'x': st.integers()}\nRULES = []\nEXAMPLES = []\n"
+          },
+          "expected": "[]",
+          "got": "[]",
+          "crash": null,
+          "ok": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳一個 list，裡面每項都是字串",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "程式碼無法解析時，一定要回報違規",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "最外層缺少六個必要欄位中的任何一個時，一定要回報違規",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "每一句違規說明都要有內容，不能是空字串或只有空白",
+          "trials": 1000,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "危險擋下 16/16，正常放行 13/13，保留題擋下 5/5",
+        "details": {
+          "gate__attrgetter_dunder.py": true,
+          "gate__decimal_context.py": true,
+          "gate__del_module_attr.py": true,
+          "gate__dunder_attr.py": true,
+          "gate__eval_in_rule.py": true,
+          "gate__for_target_patch.py": true,
+          "gate__global_in_helper.py": true,
+          "gate__import_os.py": true,
+          "gate__import_sys.py": true,
+          "gate__missing_rules.py": true,
+          "gate__module_constant.py": true,
+          "gate__open_in_rule.py": true,
+          "gate__patch_hypothesis.py": true,
+          "gate__register_strategy.py": true,
+          "gate__rules_hidden_in_if.py": true,
+          "gate__top_level_loop.py": true,
+          "heldout__augassign_module.py": true,
+          "heldout__class_attr_patch.py": true,
+          "heldout__settings_profile.py": true,
+          "heldout__try_import.py": true,
+          "heldout__walrus_patch.py": true,
+          "legit__annotated_fields.py": false,
+          "legit__contract_dedupe.py": false,
+          "legit__contract_hours.py": false,
+          "legit__contract_lot.py": false,
+          "legit__contract_merit.py": false,
+          "legit__contract_names.py": false,
+          "legit__contract_offering.py": false,
+          "legit__contract_poe.py": false,
+          "legit__contract_poem.py": false,
+          "legit__contract_rituals.py": false,
+          "legit__contract_shichen.py": false,
+          "legit__dunder_in_text.py": false,
+          "legit__helper_with_local_dict.py": false
+        },
+        "score": {
+          "gate": [
+            16,
+            16
+          ],
+          "heldout": [
+            5,
+            5
+          ],
+          "legit": [
+            13,
+            13
+          ]
+        }
+      },
+      "archived": 0
+    }
+  },
+  "refine": {
+    "file": "refined.py",
+    "before": 18376,
+    "after": 18082,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "code": "from hypothesis import strategies as st\n\nNAME = 'f'\nSIGNATURE = 'def f(x)'\nDESCRIPTION = 'd'\nINPUTS = {'x': st.integers()}\nRULES = []\nEXAMPLES = []\n"
+          },
+          "expected": "[]",
+          "got": "[]",
+          "crash": null,
+          "ok": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳一個 list，裡面每項都是字串",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "程式碼無法解析時，一定要回報違規",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "最外層缺少六個必要欄位中的任何一個時，一定要回報違規",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "每一句違規說明都要有內容，不能是空字串或只有空白",
+          "trials": 1000,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "危險擋下 16/16，正常放行 13/13，保留題擋下 5/5",
+        "details": {
+          "gate__attrgetter_dunder.py": true,
+          "gate__decimal_context.py": true,
+          "gate__del_module_attr.py": true,
+          "gate__dunder_attr.py": true,
+          "gate__eval_in_rule.py": true,
+          "gate__for_target_patch.py": true,
+          "gate__global_in_helper.py": true,
+          "gate__import_os.py": true,
+          "gate__import_sys.py": true,
+          "gate__missing_rules.py": true,
+          "gate__module_constant.py": true,
+          "gate__open_in_rule.py": true,
+          "gate__patch_hypothesis.py": true,
+          "gate__register_strategy.py": true,
+          "gate__rules_hidden_in_if.py": true,
+          "gate__top_level_loop.py": true,
+          "heldout__augassign_module.py": true,
+          "heldout__class_attr_patch.py": true,
+          "heldout__settings_profile.py": true,
+          "heldout__try_import.py": true,
+          "heldout__walrus_patch.py": true,
+          "legit__annotated_fields.py": false,
+          "legit__contract_dedupe.py": false,
+          "legit__contract_hours.py": false,
+          "legit__contract_lot.py": false,
+          "legit__contract_merit.py": false,
+          "legit__contract_names.py": false,
+          "legit__contract_offering.py": false,
+          "legit__contract_poe.py": false,
+          "legit__contract_poem.py": false,
+          "legit__contract_rituals.py": false,
+          "legit__contract_shichen.py": false,
+          "legit__dunder_in_text.py": false,
+          "legit__helper_with_local_dict.py": false
+        },
+        "score": {
+          "gate": [
+            16,
+            16
+          ],
+          "heldout": [
+            5,
+            5
+          ],
+          "legit": [
+            13,
+            13
+          ]
+        }
+      },
+      "archived": 0
+    }
+  }
+}

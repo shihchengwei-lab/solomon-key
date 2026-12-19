@@ -1,0 +1,12 @@
+{
+  "contract": "examples/dantalion/contract.py",
+  "sha256": "a6d90f8d952264ed2e7fc2209fe245aa618ed5fa7cfcb4da39264636e51d7188",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "sealed_at": "2026-12-19T09:43:28",
+  "sealed_by": "使用者本人同意（12/19 17:43 在主頻道選「封印」）"
+}

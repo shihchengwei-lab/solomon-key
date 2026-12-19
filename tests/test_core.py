@@ -150,5 +150,20 @@ class ZaganTests(unittest.TestCase):
         self.assertEqual(zagan.shrink(code), code)
 
 
+class DantalionTests(unittest.TestCase):
+    def test_real_contracts_pass_draft_scan(self):
+        from goetia import dantalion
+        for name in ("offering", "merit", "poe"):
+            code = (ROOT / "examples" / name / "contract.py").read_text(encoding="utf-8")
+            self.assertEqual(dantalion.scan_draft(code), [], name)
+
+    def test_draft_that_patches_hypothesis_is_blocked(self):
+        from goetia import dantalion
+        code = (ROOT / "examples" / "offering" / "contract.py").read_text(encoding="utf-8")
+        code = code.replace("from hypothesis import strategies as st",
+                            "from hypothesis import strategies as st\nst.integers = lambda *a, **k: st.just(0)", 1)
+        self.assertTrue(dantalion.scan_draft(code))
+
+
 if __name__ == "__main__":
     unittest.main()

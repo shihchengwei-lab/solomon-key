@@ -57,10 +57,28 @@ def scan_draft(code: str):
         elif isinstance(node, ast.Attribute) and "__" in node.attr:
             problems.append(f"第 {node.lineno} 行碰了內部機關 .{node.attr}")
     names = {t.id for n in tree.body if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)}
+    names |= {n.target.id for n in tree.body if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name)}
     missing = {"NAME", "SIGNATURE", "DESCRIPTION", "INPUTS", "RULES", "EXAMPLES"} - names
     if missing:
         problems.append(f"草稿缺少欄位：{', '.join(sorted(missing))}")
-    return problems
+    return problems + _v1_problems(code, problems)
+
+
+def _v1_problems(code, already):
+    """新但他林檢查（hunters/dantalion_v1.py，由 AI 依封印契約 examples/dantalion 寫成）。
+    和舊檢查一起用，兩邊任一擋下就擋下；舊檢查已經擋下時就不再重複。"""
+    import importlib.util
+    f = Path(__file__).with_name("hunters") / "dantalion_v1.py"
+    if already or not f.exists():
+        return []
+    spec = importlib.util.spec_from_file_location("dantalion_current", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    try:
+        found = m.scan_draft(code)
+    except Exception as e:
+        return [f"（新檢查）檢查時出錯 {type(e).__name__}，保守起見擋下"]
+    return [f"（新檢查）{p}" for p in found]
 
 
 def interview(request: str, medium, out_path) -> bool:
