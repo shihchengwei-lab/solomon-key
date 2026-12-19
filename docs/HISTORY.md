@@ -225,3 +225,4 @@ python3 solomon.py summon <契約> --medium claude-cli
 2. **扎岡第二版題庫**（`examples/zagan2`，bench2）：第一版全保留，加 8 段可縮短（無窮迴圈後的死碼、assert True、if 裡的 not not、常數三元、沒用到的 from import、continue 後的死碼、else return None、兩個沒用到的區域變數）、4 個陷阱（會失敗的 assert、回傳值的 not not、有 break 的 while True、預設參數用到的 import）、4 段保留。門檻 12 → 22/24。代封前：第二代 20/24、第一代 17/24、我的參考版 18/24；Caim 找不到漏洞。第二代漏的 4 段（if 回傳 True/False、自我賦值、if 名稱 pass、bool 包比較）我的參考版都做得到，所以 22 是做得到的。
    - AI 改寫 3 次：20、21、21/24，弄壞都是 0，保留 8 → 9/12。沒到門檻，留第二代。
 3. 環境這段時間每幾分鐘就重啟一次，召喚都用逐字相同的題目重跑、沿用同一份 AI 答案。
+4. 使用者回來後審過兩份代封契約（含 22/24 門檻），回覆「沒問題，都留」。封印紀錄改成已確認，代封權到此結束。
