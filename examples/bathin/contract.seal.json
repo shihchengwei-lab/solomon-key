@@ -1,0 +1,11 @@
+{
+  "contract": "examples/bathin/contract.py",
+  "sha256": "a8df9cbc16554fd6c400071dae103f8e624ce04ed6d81c2ad4f0ca34ea3312e5",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-19T13:11:10",
+  "sealed_by": "使用者本人同意（12/19 21:10 在主頻道選「封印」）"
+}

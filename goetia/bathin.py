@@ -1,104 +1,37 @@
 """巴欽（#18 Bathin）：照狀態表規劃題單。
 
 《所羅門的小鑰匙》說巴欽「能把人瞬間從一個國度帶到另一個國度」。
-在這裡，國度就是狀態機裡的狀態：巴欽讀契約給的狀態表，先找出走到每個狀態的最短路，
-再挑出能多走過幾條還沒走過的轉移的題目，換掉隨機題單裡的一部分。
+在這裡，國度就是狀態機裡的狀態：巴欽讀契約給的狀態表，排出一份題單，
+讓照錯表寫出來的版本在某一步露出馬腳。
 
 不用 AI，同樣的狀態表和種子永遠得到同樣的題單。
 
-這柱魔神是從出題器比賽的勝方收服來的，程式邏輯照原樣搬進來，只改了名字。經過見 docs/HISTORY.md 第十二輪。
+第 0 代是從出題器比賽的勝方收服來的（經過見 docs/HISTORY.md 第十二輪），
+留在 goetia/hunters/archive/bathin_v0.py。現在用的是 AI 在封印契約
+examples/bathin/contract.py 底下改寫的第 1 代（第十三輪）。
 """
-from collections import Counter
-from itertools import product
-from random import Random
+from goetia.hunters import bathin_v1
 
-WIDTH = 12   # 每條題目的步數
-SLOTS = 14   # 一份題單的題目數
+WIDTH = bathin_v1.WIDTH   # 每條題目的步數
+SLOTS = bathin_v1.SLOTS   # 一份題單的題目數
 
 
-def trace_features(start, step, observe, recipe):
-    """走一遍題目，記下看得到的轉移（前、事件、後），以及連續兩步、三步的組合。"""
-    features = (set(), set(), set())
-    state = start
-    history = []
-    for event in recipe:
-        before = observe(state)
-        state = step(state, event)
-        after = observe(state)
-        if event == ".":
-            continue
-        edge = (before, event, after)
-        features[0].add(edge)
-        history.append(edge)
-        if len(history) >= 2:
-            features[1].add(tuple(history[-2:]))
-        if len(history) >= 3:
-            features[2].add(tuple(history[-3:]))
-    return features
+def plan_task(task, seed):
+    """task 是契約格式的狀態表：{"alphabet", "model": {"start", "edges", "observe"}}。"""
+    return list(bathin_v1.plan_deck(task, seed))
 
 
-def recipes(start, alphabet, step):
-    """候選題目：走到每個狀態的最短路，後面接上所有三步的事件組合。"""
-    alphabet = tuple(c for c in alphabet if c != ".")
-    frontier = [(start, "")]
-    seen = {start}
-    pool = set()
-    for state, prefix in frontier:
-        for suffix in product(alphabet, repeat=3):
-            pool.add((prefix + "".join(suffix)).ljust(WIDTH, "."))
-        if len(prefix) == WIDTH - 3:
-            continue
+def plan(start, alphabet, step, seed, observe=None):
+    """從起始狀態和轉移函式攤開整張狀態表，再交給 plan_task。沒給 observe 時，狀態本身就是看得到的樣子。"""
+    observe = observe or (lambda s: s)
+    names, order, edges = {start: "s0"}, [start], {}
+    for state in order:
+        row = edges[names[state]] = {}
         for event in alphabet:
             nxt = step(state, event)
-            if nxt not in seen:
-                seen.add(nxt)
-                frontier.append((nxt, prefix + event))
-    return sorted(pool)
-
-
-def feature_matrix(start, alphabet, step, observe, incumbent):
-    return {r: trace_features(start, step, observe, r)
-            for r in sorted(set(recipes(start, alphabet, step)) | set(incumbent))}
-
-
-def improve(matrix, incumbent, profile=(1, 0)):
-    """每一輪換掉一格題目，換成能多覆蓋最多新轉移的候選；最多換一半的格子。"""
-    depth, preserve = profile
-    current = list(incumbent)
-    rounds = []
-    for _ in range(SLOTS // 2):
-        counts = [Counter(x for r in current for x in matrix[r][k]) for k in range(depth)]
-        unique = [(slot, [set(x for x in matrix[old][k] if counts[k][x] == 1) for k in range(depth)])
-                  for slot, old in enumerate(current)]
-        proposal = None
-        best = (0,) * depth
-        used = set(current)
-        for candidate, fs in matrix.items():
-            if candidate in used:
-                continue
-            gains = [len(fs[k] - counts[k].keys()) for k in range(depth)]
-            for slot, losses in unique:
-                if preserve and losses[0] - fs[0]:
-                    continue
-                delta = tuple(gains[k] - len(losses[k] - fs[k]) for k in reversed(range(depth)))
-                if delta > best:
-                    best, proposal = delta, (slot, candidate)
-        if proposal is None:
-            break
-        slot, recipe = proposal
-        current[slot] = recipe
-        rounds.append({"slot": slot, "recipe": recipe, "net_added": best})
-    return tuple(current), rounds
-
-
-def random_deck(alphabet, seed):
-    """起手的隨機題單：SLOTS 條，每條 WIDTH 步。"""
-    rng = Random(seed)
-    return tuple("".join(rng.choices(alphabet, k=WIDTH)) for _ in range(SLOTS))
-
-
-def plan(start, alphabet, step, seed):
-    """巴欽的題單：從隨機題單出發，照狀態表換掉一部分，讓題單走過更多轉移。"""
-    deck, _ = improve(feature_matrix(start, alphabet, step, lambda s: s, random_deck(alphabet, seed)),
-                      random_deck(alphabet, seed))
-    return list(deck)
+            if nxt not in names:
+                names[nxt] = f"s{len(names)}"
+                order.append(nxt)
+            row[event] = names[nxt]
+    shown = {names[s]: str(observe(s)) for s in order}
+    return plan_task({"alphabet": alphabet, "model": {"start": "s0", "edges": edges, "observe": shown}}, seed)
