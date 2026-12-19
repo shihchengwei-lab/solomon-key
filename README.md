@@ -29,7 +29,7 @@ AI 只能在契約圍出的結界裡寫；裁判不用 AI，用上千組隨機�
 ```
 pip install -r requirements.txt      # 只有 hypothesis，版本釘死，讓每次結果一樣
 bash run_demo.sh
-python3 -m unittest discover tests   # 工具自己的測試（22 個），在暫存複本上跑，不動封好的契約
+python3 -m unittest discover tests   # 工具自己的測試（25 個），在暫存複本上跑，不動封好的契約
 ```
 
 示範會依序做三件事：
@@ -51,6 +51,7 @@ python3 -m unittest discover tests   # 工具自己的測試（22 個），在�
 | #72 安德雷斐斯 Andromalius | 揪出竊賊與不正行為 | 防作弊：檢查封印有沒有被動過、實作有沒有碰系統或偷改東西。 |
 | #3 瓦沙克 Vassago | 找出隱藏之物 | 在獨立程序裡用大量隨機輸入測試實作，找出最小反例。 |
 | #55 歐若博司 Orobas | 只說真話，不受其他靈誘惑 | 最終裁決，不用 AI。沒過就把原因寫成白話回給工匠。 |
+| #18 巴欽 Bathin | 能把人瞬間從一個國度帶到另一個國度 | 讀狀態表規劃題單：先找出走到每個狀態的路，再讓題單走過更多狀態之間的轉移。不用 AI。 |
 | #61 扎岡 Zagan | 點銅成金 | 通過後先用不用 AI 的精煉器刪掉保證安全的部分，再請工匠精煉；精煉版要重新全綠而且真的變短才採用。 |
 
 ## 契約長什麼樣子
@@ -98,6 +99,7 @@ python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --base
                                                   # 改良模式：讓工匠在現行版本上加強
 python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --past <runs/時間>
                                                   # 帶入上一次沒通過的版本，讓工匠比對各自的錯
+python3 solomon.py plan    <狀態表.json> --seed 7                        # 巴欽：照狀態表規劃題單
 python3 solomon.py summon  <契約.py> --medium claude-cli                   # 用本機的 claude -p（未實測）
 ```
 
@@ -154,6 +156,8 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 **第十一輪（使用者不在時，由 Claude 代封）**：使用者去泡湯前把印戒借出（「印戒借你，好好做RSI喔」）。這段時間代封了兩份契約，使用者回來審過，兩份都確認保留。
 - **安德雷斐斯第五版題庫**（`examples/andromalius6`）：加入「執行中把模組放進字典或清單、只讀不改」的正常程式（含第一代扎岡精煉器的真實程式），以及對應的作弊與保留題。第四代 20/20、28/30。AI 改寫 3 次都是 20/20、28/30，沒過，留第四代。
 - **扎岡第二版題庫**（`examples/zagan2`）：可縮短的程式 16 → 24 段、陷阱 11 → 15、保留 8 → 12，門檻從 12 提到 22/24。第二代 20/24。AI 改寫 3 次分別 20、21、21/24，弄壞都是 0，沒到門檻，留第二代。
+
+**第十二輪：收服巴欽**：出題器比賽兩場都由另一條分支的做法勝出，依「贏的進 main」的規則收進來，命名為 #18 巴欽，程式邏輯沒改。在兩場比賽的題板上，巴欽排出的 24 份題單和勝方一模一樣，同一個裁判下分數也一樣（63.3%、83.3%）。經過見 [`docs/HISTORY.md`](docs/HISTORY.md) 第十二輪。
 
 瓦沙克新舊版一起跑，舊版的隨機測試補上新版漏的那 1 個保留題。安德雷斐斯也是新舊檢查一起跑。
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。

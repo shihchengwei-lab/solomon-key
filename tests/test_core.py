@@ -165,5 +165,34 @@ class DantalionTests(unittest.TestCase):
         self.assertTrue(dantalion.scan_draft(code))
 
 
+class BathinTests(unittest.TestCase):
+    TOGGLE = {"start": "a", "edges": {"a": {"O": "b", "C": "a", ".": "a"}, "b": {"O": "b", "C": "a", ".": "b"}}}
+
+    def _plan(self, seed):
+        from goetia import bathin
+        m = self.TOGGLE
+        return bathin.plan(m["start"], ".OC", lambda s, e: m["edges"][s][e], seed)
+
+    def test_deck_shape_and_alphabet(self):
+        from goetia import bathin
+        deck = self._plan(3)
+        self.assertEqual(len(deck), bathin.SLOTS)
+        self.assertTrue(all(len(t) == bathin.WIDTH and set(t) <= set(".OC") for t in deck))
+
+    def test_same_seed_same_deck(self):
+        self.assertEqual(self._plan(5), self._plan(5))
+
+    def test_covers_every_transition(self):
+        m = self.TOGGLE
+        seen = set()
+        for trace in self._plan(7):
+            s = m["start"]
+            for e in trace:
+                if e != ".":
+                    seen.add((s, e))
+                s = m["edges"][s][e]
+        self.assertEqual(seen, {("a", "O"), ("a", "C"), ("b", "O"), ("b", "C")})
+
+
 if __name__ == "__main__":
     unittest.main()

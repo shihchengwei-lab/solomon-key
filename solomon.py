@@ -35,6 +35,9 @@ def main():
     m.add_argument("--trials", type=int, default=1000)
     m.add_argument("--base", help="改良模式：給工匠看目前在用的版本，請它在上面加強")
     m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
+    b = sub.add_parser("plan", help="巴欽：照狀態表規劃題單")
+    b.add_argument("table", help="JSON：{\"alphabet\": 事件字母, \"model\": {\"start\", \"edges\", \"observe\"}}")
+    b.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     if args.cmd in ("audit", "seal", "interview"):
         try:
@@ -58,6 +61,14 @@ def main():
         from goetia import dantalion
         medium = marbas.make_medium(args.medium, args.script, args.inbox)
         sys.exit(0 if dantalion.interview(args.request, medium, args.out) else 1)
+    elif args.cmd == "plan":
+        import json
+        from goetia import bathin
+        task = json.loads(open(args.table, encoding="utf-8").read())
+        model = task["model"]
+        deck = bathin.plan(model["start"], task["alphabet"], lambda s, e: model["edges"][s][e], args.seed)
+        print(f"{tag('bathin')} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步）：")
+        print(json.dumps(deck, ensure_ascii=False, indent=1))
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox)
         code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
