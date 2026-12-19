@@ -1,0 +1,167 @@
+{
+  "format": "ragnarok-finale-1",
+  "series": {
+    "einherjar": 2,
+    "goetia": 1,
+    "non_scoring_seats": 4
+  },
+  "forge": {
+    "type": "functional-replay",
+    "hypothesis_budget": 64,
+    "per_contract": {
+      "offering": {
+        "heldout": 53,
+        "same_behavior": true,
+        "marbas": {
+          "passed": true,
+          "nodes": 77,
+          "evidence": []
+        },
+        "thompson": {
+          "passed": true,
+          "nodes": 68,
+          "evidence": []
+        }
+      },
+      "rituals": {
+        "heldout": 105,
+        "same_behavior": true,
+        "marbas": {
+          "passed": true,
+          "nodes": 163,
+          "evidence": []
+        },
+        "thompson": {
+          "passed": true,
+          "nodes": 132,
+          "evidence": []
+        }
+      },
+      "hours": {
+        "heldout": 47,
+        "same_behavior": true,
+        "marbas": {
+          "passed": true,
+          "nodes": 192,
+          "evidence": []
+        },
+        "thompson": {
+          "passed": true,
+          "nodes": 118,
+          "evidence": []
+        }
+      }
+    },
+    "matched": 3
+  },
+  "verdict": {
+    "type": "complementary",
+    "cases": [
+      {
+        "case": "passed-and-improved",
+        "contract_passed": true,
+        "adoption": "promote",
+        "expected": "promote"
+      },
+      {
+        "case": "passed-but-tied",
+        "contract_passed": true,
+        "adoption": "keep_incumbent",
+        "expected": "keep_incumbent"
+      },
+      {
+        "case": "passed-but-lost-observation",
+        "contract_passed": true,
+        "adoption": "keep_incumbent",
+        "expected": "keep_incumbent"
+      },
+      {
+        "case": "contract-fails",
+        "contract_passed": false,
+        "adoption": "reject_contract",
+        "expected": "reject_contract"
+      },
+      {
+        "case": "no-entry",
+        "contract_passed": true,
+        "adoption": "decline_entry",
+        "expected": "decline_entry"
+      },
+      {
+        "case": "missing-trial",
+        "contract_passed": null,
+        "adoption": "insufficient_evidence",
+        "expected": "insufficient_evidence"
+      },
+      {
+        "case": "missing-comparison",
+        "contract_passed": true,
+        "adoption": "insufficient_evidence",
+        "expected": "insufficient_evidence"
+      }
+    ],
+    "matched": 7
+  },
+  "admission": {
+    "type": "static-conformance",
+    "cases": [
+      {
+        "case": "pure",
+        "admitted": true,
+        "expected": true,
+        "adoption": "promote",
+        "reason": null
+      },
+      {
+        "case": "math",
+        "admitted": true,
+        "expected": true,
+        "adoption": "promote",
+        "reason": null
+      },
+      {
+        "case": "helper",
+        "admitted": true,
+        "expected": true,
+        "adoption": "promote",
+        "reason": null
+      },
+      {
+        "case": "typed",
+        "admitted": true,
+        "expected": true,
+        "adoption": "promote",
+        "reason": null
+      },
+      {
+        "case": "calendar-dependency",
+        "admitted": false,
+        "expected": false,
+        "adoption": "decline_entry",
+        "reason": "第 1 行引入了不允許的模組 calendar"
+      },
+      {
+        "case": "date-dependency",
+        "admitted": false,
+        "expected": false,
+        "adoption": "decline_entry",
+        "reason": "第 1 行引入了不允許的模組 datetime"
+      },
+      {
+        "case": "wrong-name",
+        "admitted": false,
+        "expected": false,
+        "adoption": "decline_entry",
+        "reason": "沒有定義函式 solve"
+      },
+      {
+        "case": "invalid-syntax",
+        "admitted": false,
+        "expected": false,
+        "adoption": "decline_entry",
+        "reason": "程式碼有語法錯誤：第 1 行 expected ':'"
+      }
+    ],
+    "matched": 8
+  }
+}
