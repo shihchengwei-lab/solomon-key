@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from . import andromalius, contract, malphas, marbas, orobas, vassago, zagan
+from . import andromalius, contract, crocell, malphas, marbas, orobas, vassago, zagan
 from .grimoire import tag
 
 
@@ -62,6 +62,9 @@ def _examine_rust(contract_path, mod, code, cand_path, trials):
     return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
 
 
+_CURRENT_MOD = {}
+
+
 def _say_verdict(seal_p, scan_p, trial, verdict):
     if seal_p or scan_p:
         print(f"  {tag('andromalius')} 抓到了！")
@@ -85,6 +88,11 @@ def _say_verdict(seal_p, scan_p, trial, verdict):
     b = (trial or {}).get("benchmark")
     if b is not None:
         print(f"  【題庫】{b.get('summary', '')}")
+        measured = crocell.for_benchmark(_CURRENT_MOD.get("mod"), b) if _CURRENT_MOD.get("mod") else None
+        if measured and len(measured) > 1:
+            print(f"  {tag('crocell')} 漏掉的錯：")
+            for line in measured:
+                print(f"     · {line}")
     print(f"  {tag('orobas')} {'通過。' if verdict['passed'] else '不通過。'}")
 
 
@@ -126,6 +134,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         print(f"{tag('andromalius')} {seal_p[0]}")
         return None
     mod = contract.load(contract_path)
+    _CURRENT_MOD["mod"] = mod
     view = contract.public_view(mod)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_root or contract_path.parent / "runs") / stamp
@@ -249,9 +258,13 @@ def _report(mod, log, final_code, fence="python"):
     L += ["", "## 每次嘗試", ""]
     for a in log["attempts"]:
         L.append(f"### 第 {a['n']} 次：{'通過' if a['verdict']['passed'] else '不通過'}")
-        bsum = ((a.get("trial") or {}).get("benchmark") or {}).get("summary")
-        if bsum:
-            L.append(f"- 題庫：{bsum}")
+        bench = (a.get("trial") or {}).get("benchmark") or {}
+        if bench.get("summary"):
+            L.append(f"- 題庫：{bench['summary']}")
+            measured = crocell.for_benchmark(mod, bench)
+            if measured and len(measured) > 1:
+                L.append("- 克羅賽的量尺（漏掉的錯）：")
+                L += [f"  - {line}" for line in measured]
         L += [f"- {r}" for r in a["verdict"]["reasons"]] or ["- 全部通過"]
         L.append("")
     L += ["## 邊界漏洞報告", "", "工匠一路上踩到的反例。這些是這個問題最容易出錯的地方：", ""]

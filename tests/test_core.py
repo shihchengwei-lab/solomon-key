@@ -311,5 +311,41 @@ class DantalionAskTests(unittest.TestCase):
                 self.assertIn(clause, failed, clause)
 
 
+class CrocellTests(unittest.TestCase):
+    REF = {"start": "a", "observe": {"a": "closed", "b": "open"},
+           "edges": {"a": {".": "a", "O": "b", "C": "a"}, "b": {".": "b", "O": "b", "C": "a"}}}
+
+    def test_exposing_length(self):
+        from goetia import crocell
+        renamed = {"start": "x", "observe": {"x": "closed", "y": "open"},
+                   "edges": {"x": {".": "x", "O": "y", "C": "x"}, "y": {".": "y", "O": "y", "C": "x"}}}
+        stuck = {"start": "a", "observe": self.REF["observe"],
+                 "edges": {"a": {".": "a", "O": "b", "C": "a"}, "b": {".": "b", "O": "b", "C": "b"}}}
+        self.assertIsNone(crocell.exposing_length(self.REF, renamed, ".OC"))
+        self.assertEqual(crocell.exposing_length(self.REF, stuck, ".OC"), 2)
+
+    def test_labels(self):
+        from goetia import crocell
+        data = {"g": {"seeds": [1, 2], "tasks": {"t": {"alphabet": ".OC", "model": self.REF}},
+                      "cases": {"t": [{"id": "deep", "family": "deep", "model": self.REF},
+                                      {"id": "x", "family": "x", "model": self.REF}]}}}
+        lengths = {("g", "t", "deep"): 12, ("g", "t", "x"): 2}
+        from unittest import mock
+        with mock.patch.object(crocell, "family_lengths", return_value=lengths):
+            rows = crocell.label(data, {"g/t/1": ["x"], "g/t/2": []}, 12)
+        kinds = {r["family"]: r["kind"] for r in rows}
+        self.assertEqual(kinds, {"deep": "太深", "x": "不穩"})
+        with mock.patch.object(crocell, "family_lengths", return_value=lengths):
+            rows = crocell.label(data, {"g/t/1": [], "g/t/2": []}, 12)
+        self.assertEqual({r["family"]: r["kind"] for r in rows}["x"], "全漏但不深")
+
+    def test_bathin_bench_has_one_bug_at_full_depth(self):
+        import json
+        from goetia import crocell
+        data = json.loads((ROOT / "examples" / "bathin" / "bench" / "tasks.json").read_text(encoding="utf-8"))
+        deep = [k for k, n in crocell.family_lengths(data).items() if n >= 12]
+        self.assertEqual(deep, [("match2", "vending", "sold-out")])
+
+
 if __name__ == "__main__":
     unittest.main()

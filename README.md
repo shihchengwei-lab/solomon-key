@@ -53,6 +53,7 @@ bash run_demo.sh
 | #18 巴欽 Bathin | 能把人瞬間從一個國度帶到另一個國度 | 讀狀態表規劃題單：模擬「某個轉移寫錯」的版本，挑能讓最多錯誤版本露出馬腳的題目。現在用的是 AI 寫的 Rust 版，在三角陣裡跑。不用 AI。 |
 | #50 弗卡斯 Furcas | 傳授邏輯 | 替 Python 巴欽補測「這個動作在這個狀態不該改什麼」，保住原題單走到的狀態轉移。用 `plan --strategy furcas` 選用。 |
 | #39 馬爾法斯 Malphas | 建造房屋與高塔 | 工匠改用 Rust 時，把它編成封閉的 WebAssembly 模組，交出編譯紀錄給安德雷斐斯驗。不用 AI。 |
+| #49 克羅賽 Crocell | 教授幾何學 | 量出題庫裡每個錯最短要幾步才看得出來，把出題器漏掉的錯標成「太深」「不穩」或「全漏但不深」。不用 AI。 |
 | #61 扎岡 Zagan | 點銅成金 | 通過後先用不用 AI 的精煉器刪掉保證安全的部分，再請工匠精煉；精煉版要重新全綠而且真的變短才採用。 |
 
 ## 契約長什麼樣子
@@ -92,6 +93,7 @@ python3 solomon.py grimoire                       # 列出魔神分工
 python3 solomon.py interview "<口語需求>" --out examples/x/contract.py --medium inbox --inbox inbox/x
                                                   # 但他林：寫契約草稿（不封印），最多問一題
 python3 solomon.py choose examples/x/contract.py A                # 回答那一題（A 或 B）
+python3 solomon.py measure <契約.py> --current      # 克羅賽：量每個錯要幾步才看得出來，標出巴欽漏掉的錯
 python3 solomon.py audit   <契約.py>               # 凱姆：只挑毛病
 python3 solomon.py seal    <契約.py>               # 封印（會問 y/N）
 python3 solomon.py unseal  <契約.py>               # 解封以修改
@@ -172,6 +174,8 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 **第十五輪：Rust 這條路補齊**：扎岡也會精煉 Rust；改良模式先量底稿，比底稿差的改良版一眼看得出來；巴欽改用 Rust 版（108/114、60/60，比 Python 版快約 3 倍），沒有 Rust 工具時退回 Python 版。
 
 **第十六輪：但他林減輕封印負擔**：照《小鑰匙》召喚文的做法，標準條款（合法輸入不出錯、同樣輸入答案一樣、不改動輸入、回傳型別對）變成「固定咒文」，契約寫 `CONJURATION = True` 就由工具自動加上，你只看這次的差事。但他林擬兩種讀法，最多問一題 A 或 B，再用幾組具體的輸入和答案讓你確認。
+
+**第十七輪：克羅賽的量尺**：量出每個錯最短要幾步才看得出來。巴欽題庫 58 種錯裡，只有販賣機「售完還收錢」要 12 步，剛好等於題單長度（標「太深」）；閱覽室漏掉的三種錯只在某個種子漏（標「不穩」）。見 `solomon.py measure`。
 
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 

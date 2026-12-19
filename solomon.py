@@ -39,6 +39,9 @@ def main():
     m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
     m.add_argument("--lang", default="python", choices=["python", "rust"],
                    help="工匠用的語言；rust 會編成 WebAssembly，在沒有外部能力的三角陣裡測")
+    me = sub.add_parser("measure", help="克羅賽：量出題庫裡每個錯最短要幾步才看得出來，標出漏掉的錯")
+    me.add_argument("contract"); me.add_argument("--log", help="召喚紀錄 runs/<時間>/log.json，標出每次嘗試漏掉的錯")
+    me.add_argument("--current", action="store_true", help="用工具現在的巴欽排題單再標")
     b = sub.add_parser("plan", help="巴欽：照狀態表規劃題單")
     b.add_argument("table", help="JSON：{\"alphabet\": 事件字母, \"model\": {\"start\", \"edges\", \"observe\"}}")
     b.add_argument("--seed", type=int, default=0)
@@ -63,6 +66,39 @@ def main():
         sys.exit(0 if seal_mod.seal(args.contract, args.yes, args.sealed_by) else 1)
     elif args.cmd == "unseal":
         seal_mod.unseal(args.contract)
+    elif args.cmd == "measure":
+        import json
+        from goetia import crocell
+        mod = contract.load(args.contract)
+        bench = getattr(mod, "BENCH", None)
+        if bench is None or not (bench / "tasks.json").exists():
+            print("這份契約的題庫不是狀態機題庫，克羅賽量不了。")
+            sys.exit(1)
+        data = json.loads((bench / "tasks.json").read_text(encoding="utf-8"))
+        lengths = crocell.family_lengths(data)
+        print(f"{tag('crocell')} 題庫裡 {len(lengths)} 種錯的最短揭露長度（題單每條 {mod.WIDTH} 步）：")
+        hist = {}
+        for n in lengths.values():
+            hist[n] = hist.get(n, 0) + 1
+        print("  " + "、".join(f"{n} 步 {c} 種" for n, c in sorted(hist.items())))
+        for (g, k, f), n in sorted(lengths.items()):
+            if n >= mod.WIDTH - 1:
+                print(f"  最深：{g}/{k} 的「{f}」要 {n} 步")
+        runs = []
+        if args.current:
+            from goetia import bathin
+            runs.append((f"現在的巴欽（{'Rust' if bathin._rust_planner() else 'Python'}）",
+                         mod.BENCHMARK(lambda task, seed: bathin.plan_task(task, seed))))
+        if args.log:
+            log = json.loads(open(args.log, encoding="utf-8").read())
+            for a in log["attempts"]:
+                b = (a.get("trial") or {}).get("benchmark")
+                if b:
+                    runs.append((f"第 {a['n']} 次嘗試", b))
+        for name, b in runs:
+            print(f"\n{name}：{b.get('summary', '')}")
+            for line in crocell.lines(crocell.label(data, b.get("details", {}), mod.WIDTH), mod.WIDTH):
+                print(f"  {line}")
     elif args.cmd == "choose":
         from goetia import dantalion
         sys.exit(0 if dantalion.choose(args.out, args.pick) else 1)
