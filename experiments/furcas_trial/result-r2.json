@@ -1,0 +1,334 @@
+{
+  "baseline": "30b60b78f5da2549c506456007a50803cb6de85b",
+  "engine": "bathin-v1-python",
+  "budget": {
+    "slots": 14,
+    "steps": 12,
+    "seconds": 120
+  },
+  "seeds": [
+    947,
+    1091,
+    1223
+  ],
+  "trials": [
+    {
+      "task": "photo-contact-sheet",
+      "seed": 947,
+      "total_families": 5,
+      "replaced": 1,
+      "baseline_transitions": 113,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "delete-current-last"
+        ],
+        "deck": [
+          "AAAESESESADD",
+          "AESEANEDSAND",
+          "AAESESESEAAD",
+          "AANEAANEDSAN",
+          "AAANESESEADA",
+          "AADSNEEDSNED",
+          "AANESSANEDNA",
+          "AESESEAEDSAN",
+          "AESESD.NEDSA",
+          "AESEDSANDDNE",
+          "AESESESNEDSA",
+          "AAN.DEA.ASNS",
+          "AAANNESESADD",
+          "AANESESESAAD"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "delete-current-last"
+        ],
+        "deck": [
+          "AAAESESESADD",
+          "AESEANEDSAND",
+          "AAESESESEAAD",
+          "AANEAANEDSAA",
+          "AAANESESEADA",
+          "AADSNEEDSNED",
+          "AANESSANEDNA",
+          "AESESEAEDSAN",
+          "AESESD.NEDSA",
+          "AESEDSANDDNE",
+          "AESESESNEDSA",
+          "AAN.DEA.ASNS",
+          "AAANNESESADD",
+          "AANESESESAAD"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "photo-contact-sheet",
+      "seed": 1091,
+      "total_families": 5,
+      "replaced": 1,
+      "baseline_transitions": 116,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "delete-current-last"
+        ],
+        "deck": [
+          "AAANESESEADA",
+          "AESEANEDSAND",
+          "AAESESESEAAD",
+          "AANEAANEDSAN",
+          "AAAESESESADA",
+          "AAENNDDSNEDD",
+          "AESASANEDSAN",
+          "AESESEAEDSAN",
+          "AESESD.NEDSA",
+          "AESEDSANDDNE",
+          "AESESESNEDSA",
+          "ANSEAANEDAAS",
+          "AANESESESAAD",
+          "AAANNESESADD"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "delete-current-last"
+        ],
+        "deck": [
+          "AAANESESEADA",
+          "AESEANEDSAND",
+          "AAESESESEAAD",
+          "AANEAANEDSNS",
+          "AAAESESESADA",
+          "AAENNDDSNEDD",
+          "AESASANEDSAN",
+          "AESESEAEDSAN",
+          "AESESD.NEDSA",
+          "AESEDSANDDNE",
+          "AESESESNEDSA",
+          "ANSEAANEDAAS",
+          "AANESESESAAD",
+          "AAANNESESADD"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "photo-contact-sheet",
+      "seed": 1223,
+      "total_families": 5,
+      "replaced": 1,
+      "baseline_transitions": 115,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "delete-current-last"
+        ],
+        "deck": [
+          "AANESESESAAD",
+          "AESEDSANDDNE",
+          "AAAESESESADA",
+          "AAESESESEAAD",
+          "AANEAANEDSAN",
+          "AAANESESEADA",
+          "AESASANEDSAN",
+          "AESESD.NEDSA",
+          "AADSNEEDSNED",
+          "AAANNESESADD",
+          "AESESEAEDSAN",
+          "AESESESNEDSA",
+          "AESEANEDSAND",
+          "SAEAAANASAN."
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "delete-current-last"
+        ],
+        "deck": [
+          "AANESESESAAD",
+          "AESEDSANDDNE",
+          "AAAESESESADA",
+          "AAESESESEAAD",
+          "AANEAANEDSAD",
+          "AAANESESEADA",
+          "AESASANEDSAN",
+          "AESESD.NEDSA",
+          "AADSNEEDSNED",
+          "AAANNESESADD",
+          "AESESEAEDSAN",
+          "AESESESNEDSA",
+          "AESEANEDSAND",
+          "SAEAAANASAN."
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "recipe-card",
+      "seed": 947,
+      "total_families": 5,
+      "replaced": 0,
+      "baseline_transitions": 152,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [
+          "equal-restore-noop"
+        ],
+        "deck": [
+          "++TRTBR+-UTB",
+          "B+TBTBR+-UTB",
+          "+TTB-+-UTBR+",
+          "+B++BTBR+-UT",
+          "TBB-UTBR+-UT",
+          "+UB-R+-UTBR+",
+          "UB+++TUTBR+-",
+          "TTBRB++-UTBR",
+          "+UTTBBR++-UT",
+          "++UB+UUTBR+-",
+          "UT-URUTRTR.+",
+          "+U+TBR+-UTBR",
+          "++B+TUTBR+-U",
+          "+T+R+TTT+URU"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "equal-restore-noop"
+        ],
+        "deck": [
+          "++TRTBR+-UTB",
+          "B+TBTBR+-UTB",
+          "+TTB-+-UTBR+",
+          "+B++BTBR+-UT",
+          "TBB-UTBR+-UT",
+          "+UB-R+-UTBR+",
+          "UB+++TUTBR+-",
+          "TTBRB++-UTBR",
+          "+UTTBBR++-UT",
+          "++UB+UUTBR+-",
+          "UT-URUTRTR.+",
+          "+U+TBR+-UTBR",
+          "++B+TUTBR+-U",
+          "+T+R+TTT+URU"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "recipe-card",
+      "seed": 1091,
+      "total_families": 5,
+      "replaced": 0,
+      "baseline_transitions": 150,
+      "added_transitions": 0,
+      "bathin": {
+        "hits": [],
+        "deck": [
+          "++UB+R--UTBR",
+          "+++B---TT+++",
+          "+UTBTUTBR+-U",
+          "UTTBRB++-UTB",
+          "B+++TUTBR+-U",
+          "UB+TT++-UTBR",
+          "++BUTUB+--UB",
+          "-.TB+BUB++T-",
+          "++TBUTBR+-UT",
+          "+B-TU-UTBR+-",
+          "+++UB---T+++",
+          "+TTBRB++-UTB",
+          "+TRUTBR+-UTB",
+          "BR-UTBR+-UTB"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [],
+        "deck": [
+          "++UB+R--UTBR",
+          "+++B---TT+++",
+          "+UTBTUTBR+-U",
+          "UTTBRB++-UTB",
+          "B+++TUTBR+-U",
+          "UB+TT++-UTBR",
+          "++BUTUB+--UB",
+          "-.TB+BUB++T-",
+          "++TBUTBR+-UT",
+          "+B-TU-UTBR+-",
+          "+++UB---T+++",
+          "+TTBRB++-UTB",
+          "+TRUTBR+-UTB",
+          "BR-UTBR+-UTB"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "recipe-card",
+      "seed": 1223,
+      "total_families": 5,
+      "replaced": 1,
+      "baseline_transitions": 150,
+      "added_transitions": 1,
+      "bathin": {
+        "hits": [
+          "equal-restore-noop"
+        ],
+        "deck": [
+          "+B+++R--UTBR",
+          "+UB++R--UTBR",
+          "+++B---TT+++",
+          "UB++TUUTBR+-",
+          "++B+TUTBR+-U",
+          "TR.-URB.+TBT",
+          "+T+TBR+-UTBR",
+          "UT+TBR+-UTBR",
+          "TBB-UTBR+-UT",
+          "+++UB---T+++",
+          "B+TBTBR+-UTB",
+          "B+++BTBR+-UT",
+          "++UB+UUTBR+-",
+          "RTT-BRBTT+BR"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "equal-restore-noop"
+        ],
+        "deck": [
+          "+B+++R--UTBR",
+          "+UB++R--UTBR",
+          "+++B---TT+++",
+          "UB++TUUTBR+-",
+          "++B+TUTBR+-U",
+          "TR.-URB.+TBT",
+          "+T+TBR+-UTBR",
+          "UT+TBR+-UTBR",
+          "TBB-UTBR+-U-",
+          "+++UB---T+++",
+          "B+TBTBR+-UTB",
+          "B+++BTBR+-UT",
+          "++UB+UUTBR+-",
+          "RTT-BRBTT+BR"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 5,
+    "furcas": 5,
+    "total": 30
+  },
+  "new_families": [],
+  "lost": [],
+  "new_hits": [],
+  "false_controls": 0,
+  "promotion": false
+}

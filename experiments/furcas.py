@@ -2,7 +2,6 @@
 
 import json
 from collections import defaultdict, deque
-from itertools import combinations
 from random import Random
 
 from goetia import bathin
@@ -70,8 +69,9 @@ def _obligations(edges, observe, events, paths):
     return weights
 
 
+
 def plan_task(task, seed):
-    """Produce an equal-sized deck from a Python Bathin baseline and four probes."""
+    """Replace up to four traces without losing any incumbent reference edge."""
     incumbent = bathin.plan_task(task, seed, engine="python")
     model = task["model"]
     start, edges, observe = model["start"], model["edges"], model["observe"]
@@ -80,71 +80,86 @@ def plan_task(task, seed):
         return incumbent
     Random(seed).shuffle(events)
     width = bathin.WIDTH
+    padding = "." if "." in task["alphabet"] else events[0]
     reachable = _shortest(edges, start, events, width)
     obligations = _obligations(edges, observe, events, reachable)
     if not obligations:
         return incumbent
+    weights = defaultdict(int)
+    for (state, event, _), weight in obligations.items():
+        weights[state, event] += weight
 
-    by_pair = defaultdict(set)
-    for obligation in obligations:
-        by_pair[obligation[:2]].add(obligation)
+    def cover(word):
+        return frozenset(_pairs(edges, start, word))
 
-    def covered(word):
-        return set().union(*(by_pair[p] for p in _pairs(edges, start, word)))
+    def value(pairs):
+        return sum(weights.get(pair, 0) for pair in pairs)
 
-    features = [covered(word) for word in incumbent]
-    all_features = set().union(*features)
-    def retained_score(removed):
-        retained = set().union(*(f for i, f in enumerate(features) if i not in removed))
-        return sum(obligations[k] for k in retained), retained
-
-    # Preserve the ten incumbent traces covering the most existing obligations.
-    drop, lost = max(((drop, retained_score(drop)) for drop in
-                      combinations(range(len(incumbent)), PROBES)),
-                     key=lambda item: item[1][0])
-    known = lost[1]
-    targets = set(by_pair)
-    result = list(incumbent)
-    used = set(result)
-
-    def route(missing):
-        word, current = "", start
-        while len(word) < width and missing:
-            room = width - len(word)
-            paths = _shortest(edges, current, events, room - 1)
-            choices = ((state, event, prefix) for state, prefix in paths.items()
-                       for event in events if (state, event) in targets)
-            best, choice = 0, None
-            for state, event, prefix in choices:
-                focus = by_pair[state, event] & missing
-                score = sum(obligations[k] for k in focus) / (len(prefix) + 1)
-                if score > best:
-                    best, choice = score, (state, event, prefix)
-            if choice is None:
+    def fill(prefix, known):
+        word = prefix
+        current = start
+        for event in word:
+            current = edges[current][event]
+        seen = set(known) | cover(word)
+        while len(word) < width:
+            paths = _shortest(edges, current, events, width - len(word) - 1)
+            pick, best = None, 0
+            for state, route in paths.items():
+                for event in events:
+                    pair = (state, event)
+                    rank = weights.get(pair, 0) / (len(route) + 1)
+                    if pair not in seen and rank > best:
+                        pick, best = (route, state, event), rank
+            if pick is None:
                 break
-            state, event, prefix = choice
-            word += prefix + event
+            route, state, event = pick
+            word += route + event
             current = edges[state][event]
-            missing -= covered(word)
-        # The board's '.' is intentionally idle; use a real event if absent.
-        return word.ljust(width, "." if "." in task["alphabet"] else events[0])
+            seen.update(cover(word))
+        return word.ljust(width, padding)
 
-    for slot in drop:
-        # First restore incumbent facts that would otherwise be dropped, then
-        # explore fresh facts where the event's behavior depends on history.
-        pool = [route(set(obligations) - known), route(all_features - known)]
-        for state, prefix in reachable.items():
-            if len(prefix) == width:
-                continue
-            for event in events:
-                if by_pair[state, event] - known:
-                    pool.append((prefix + event).ljust(width, "." if "." in task["alphabet"] else events[0]))
-        own = incumbent[slot]
-        pick, hit = max(((w, covered(w)) for w in [own, *pool] if w == own or w not in used),
-                        key=lambda item: (len((item[1] & all_features) - known),
-                                          sum(obligations[k] for k in item[1] - known)))
-        result[slot] = pick
-        used.add(pick)
-        known.update(hit)
+    result = list(incumbent)
+    base_edges = set().union(*(cover(word) for word in incumbent))
+    remaining = set(range(len(incumbent)))
+    pool = {}
+    for state, prefix in reachable.items():
+        if len(prefix) >= width:
+            continue
+        for event in events:
+            if (state, event) in weights:
+                word = prefix + event
+                candidate = word.ljust(width, padding)
+                pool[candidate] = cover(candidate)
+                extended = fill(word, base_edges)
+                pool[extended] = cover(extended)
+
+    for _ in range(PROBES):
+        covered = [cover(word) for word in result]
+        all_edges = set().union(*covered)
+        best_rank, best = (0, 0, 0), None
+        for slot in sorted(remaining):
+            other = set().union(*(v for i, v in enumerate(covered) if i != slot))
+            required = base_edges - other
+            # Alter a tail, not a unique prefix. Trying every prefix allows an
+            # idle stretch or a no-progress suffix to make room for a probe.
+            source = result[slot]
+            extensions = dict(pool)
+            for offset in range(width - 1, -1, -1):
+                candidate = fill(source[:offset], other | required)
+                extensions[candidate] = cover(candidate)
+            for candidate, candidate_edges in extensions.items():
+                if candidate in result or not required <= candidate_edges:
+                    continue
+                gained = candidate_edges - all_edges
+                lost = all_edges - (other | candidate_edges)
+                rank = (value(gained) - value(lost), len(gained) - len(lost),
+                        sum(a == b for a, b in zip(source, candidate)))
+                if rank[0] > 0 and rank > best_rank:
+                    best_rank, best = rank, (slot, candidate)
+        if best is None:
+            break
+        slot, candidate = best
+        result[slot] = candidate
+        remaining.remove(slot)
     return result
 
