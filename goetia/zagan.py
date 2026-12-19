@@ -1,7 +1,7 @@
 """扎岡：精煉。
 
 兩段：
-1. 不用 AI 的精煉器（hunters/zagan_v2.py，由 AI 依封印契約 examples/zagan 寫成）：
+1. 不用 AI 的精煉器（hunters/zagan_v3.py，由 AI 依封印契約 examples/zagan2 改良而成）：
    只做保證安全的刪減。在獨立程序裡跑，有時間和記憶體限制。
 2. 再請 AI 精煉。
 
@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-HUNTER = Path(__file__).with_name("hunters") / "zagan_v2.py"
+HUNTER = Path(__file__).with_name("hunters") / "zagan_v3.py"
 
 _RUNNER = """
 import importlib.util, sys

@@ -69,7 +69,11 @@ _CURRENT_MOD = {}
 def _gate_score(trial):
     """題庫分數裡公開那部分的總和（不算保留題），用來比改良版有沒有贏過底稿。
     題庫的分數不是 {名稱: [得分, 總分]} 這種形狀時回傳 None，就不比。"""
-    score = ((trial or {}).get("benchmark") or {}).get("score")
+    bench = (trial or {}).get("benchmark") or {}
+    gate = bench.get("gate")
+    if isinstance(gate, (list, tuple)) and len(gate) == 2 and isinstance(gate[0], int):
+        return gate[0]   # 題庫直接給「公開題 [得分, 總分]」時用這個
+    score = bench.get("score")
     if not isinstance(score, dict) or not score:
         return None
     if not all(isinstance(v, (list, tuple)) and len(v) == 2 for v in score.values()):
@@ -78,8 +82,19 @@ def _gate_score(trial):
 
 
 def _public_misses(mod, trial):
-    """克羅賽量出的漏掉的錯，只留公開題（保留題不透露給工匠）。"""
+    """公開題上漏掉了哪些（保留題不透露給工匠）。狀態機題庫用克羅賽量；
+    其他題庫若在 details 裡標了 group 和 found，就列出公開組裡 found 為 False 的題目名稱。"""
     b = (trial or {}).get("benchmark") or {}
+    details = b.get("details")
+    if isinstance(details, dict) and details and all(
+            isinstance(v, dict) and "group" in v and "found" in v for v in details.values()):
+        return [f"沒揭穿：{name}" for name, v in sorted(details.items())
+                if v["group"] == "gate" and not v["found"]]
+    if isinstance(details, dict) and details and all(
+            isinstance(v, dict) and "kind" in v and "smaller" in v for v in details.values()):
+        # 扎岡那種題庫：公開的「可縮短」題裡，哪幾段沒縮短
+        return [f"沒縮短：{name}" for name, v in sorted(details.items())
+                if v["kind"] == "shrink" and not v["smaller"]]
     bench, width = getattr(mod, "BENCH", None), getattr(mod, "WIDTH", None)
     if bench is None or width is None or not b.get("details") or not (bench / "tasks.json").exists():
         return []
@@ -188,11 +203,10 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             base_score = _gate_score(b_trial)
             if base_score is not None:
                 print(f"  （改良版的公開題分數要高過 {base_score} 才算數）")
-                misses = _public_misses(mod, b_trial)
-                if misses:
-                    # 現行版本在公開題上漏掉哪些錯，第一次就讓工匠知道
-                    first_note = ("現行版本在公開題上漏掉的錯（克羅賽量的）：\n"
-                                  + "\n".join(f"- {m}" for m in misses))
+        misses = _public_misses(mod, b_trial)
+        if misses:
+            # 現行版本在公開題上漏掉哪些，第一次就讓工匠知道（保留題不透露）
+            first_note = ("現行版本在公開題上沒做到的地方：\n" + "\n".join(f"- {m}" for m in misses))
 
     feedback, final_code, history = None, None, []
     if first_note:
