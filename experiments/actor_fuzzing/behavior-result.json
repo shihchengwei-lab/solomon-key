@@ -1,0 +1,1417 @@
+{
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 15,
+    "actors": 15,
+    "suffix_deck": 24,
+    "behavior": 20,
+    "total": 36
+  },
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat",
+          16811
+        ],
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat",
+          16921
+        ],
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat",
+          17027
+        ],
+        [
+          "bakery-rise-timers",
+          "oat-finishes-without-shared-chime",
+          16811
+        ],
+        [
+          "mini-exhibit-figures",
+          "tagging-cat-also-tags-dog",
+          16921
+        ]
+      ],
+      "lost": [],
+      "novel_families": [
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat",
+          16811
+        ],
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat",
+          16921
+        ],
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat",
+          17027
+        ],
+        [
+          "bakery-rise-timers",
+          "oat-finishes-without-shared-chime",
+          16811
+        ],
+        [
+          "mini-exhibit-figures",
+          "tagging-cat-also-tags-dog",
+          16921
+        ]
+      ],
+      "lost": [],
+      "novel_families": [
+        [
+          "bakery-rise-timers",
+          "discarding-ripe-rye-advances-oat"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "bakery-rise-timers",
+          "kneading-oat-forgets-ripe-rye",
+          16811
+        ],
+        [
+          "bakery-rise-timers",
+          "kneading-oat-forgets-ripe-rye",
+          16921
+        ],
+        [
+          "bakery-rise-timers",
+          "kneading-oat-forgets-ripe-rye",
+          17027
+        ],
+        [
+          "mini-exhibit-figures",
+          "tagging-cat-also-tags-dog",
+          16811
+        ]
+      ],
+      "lost": [
+        [
+          "bakery-rise-timers",
+          "adding-time-to-oat-adds-time-to-rye",
+          16921
+        ],
+        [
+          "bakery-rise-timers",
+          "oat-finishes-without-shared-chime",
+          17027
+        ],
+        [
+          "bakery-rise-timers",
+          "ticking-rye-also-advances-oat",
+          16811
+        ],
+        [
+          "bakery-rise-timers",
+          "ticking-rye-also-advances-oat",
+          16921
+        ],
+        [
+          "mini-exhibit-figures",
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          16811
+        ],
+        [
+          "mini-exhibit-figures",
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          16921
+        ],
+        [
+          "mini-exhibit-figures",
+          "placing-dog-removes-cat-tag",
+          16921
+        ],
+        [
+          "mini-exhibit-figures",
+          "tagging-cat-also-tags-dog",
+          17027
+        ]
+      ],
+      "novel_families": [
+        [
+          "bakery-rise-timers",
+          "kneading-oat-forgets-ripe-rye"
+        ]
+      ]
+    }
+  },
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "trials": [
+    {
+      "workflow": "bakery-rise-timers",
+      "seed": 16811,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "behavior": 5,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "behavior": {
+          "required": 132,
+          "retained": 97
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 50
+        }
+      },
+      "bathin": {
+        "deck": [
+          "KkTTTttktmdK",
+          "ktttKTTtmdKT",
+          "KTTTKtmdTMDD",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "MDkmKmdmTtKm",
+          "KktttdtmdKTT",
+          "KTTktTKTMDkt",
+          "ktDMKKDmTDkk",
+          "ktttkTMDtmdd",
+          "KTTTkTKMDDkt",
+          "TKMtKkkDtdmD",
+          "KTTTDKTTmdKT",
+          "ktttdkttMDkt"
+        ],
+        "hits": [
+          "kneading-oat-forgets-ripe-rye"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          }
+        }
+      },
+      "behavior": {
+        "deck": [
+          "KkTTTttktmdK",
+          "ktttKTTtmdKT",
+          "kKtttdktTTtt",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "kKdmTkkMkMmT",
+          "KktttdtmdKTT",
+          "KTTktTKTMDkt",
+          "kKTtttdkttTT",
+          "kKTTTDKTTttT",
+          "KTTTkTKMDDkt",
+          "kKkDttkMmkMm",
+          "KTTTDKTTmdKT",
+          "ktttdkttMDkt"
+        ],
+        "hits": [
+          "discarding-ripe-rye-advances-oat",
+          "kneading-oat-forgets-ripe-rye",
+          "oat-finishes-without-shared-chime"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "discarding-ripe-rye-advances-oat": {
+            "trace": "kKTTTDKTTtt",
+            "step": 11,
+            "expected": "[\"rising\",\"rising\",1]",
+            "actual": "[\"rising\",\"ready\",2]"
+          },
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "kKTttt",
+            "step": 6,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "KkTTTttktmdK",
+          "ktttKTTtmdKT",
+          "KTTTKtmdTMDD",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "MDkmKmdmTtKm",
+          "KktttdtmdKTT",
+          "KTTktTKTMDkt",
+          "ktDMKKDmTkDM",
+          "ktttkTMDtmdd",
+          "KTTTkTKMDDkt",
+          "TKMtKkkDtdmd",
+          "KTTTDKTTmdKT",
+          "ktttdkttMDkt"
+        ],
+        "hits": [
+          "kneading-oat-forgets-ripe-rye"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "kKTTttMmTTtt",
+          "kKtttdktTTtt",
+          "KTTTDKktTTtt",
+          "kKTtttdkttTT",
+          "kKTTTDKTttTT",
+          "ktttdkKkTTtt",
+          "ktKkTTttkMkM",
+          "kKttkTTTkMmk",
+          "KTTkMTkmTkMm",
+          "KkMtkMmkmTkM",
+          "ktttdktKkttT",
+          "kKTttkKtTTkM",
+          "KTTTDKTkkTTt",
+          "kKTTTDttKmtt"
+        ],
+        "hits": [
+          "discarding-ripe-rye-advances-oat",
+          "oat-finishes-without-shared-chime",
+          "ticking-rye-also-advances-oat"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ticking-rye-also-advances-oat": {
+            "trace": "KTTTDKktTTt",
+            "step": 11,
+            "expected": "[\"rising\",\"rising\",1]",
+            "actual": "[\"rising\",\"ready\",2]"
+          },
+          "discarding-ripe-rye-advances-oat": {
+            "trace": "kKTTTDtt",
+            "step": 8,
+            "expected": "[\"empty\",\"rising\",1]",
+            "actual": "[\"empty\",\"ready\",2]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "kKTttt",
+            "step": 6,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "bakery-rise-timers",
+      "seed": 16921,
+      "replaced": 4,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "behavior": 4,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "behavior": {
+          "required": 129,
+          "retained": 100
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 52
+        }
+      },
+      "bathin": {
+        "deck": [
+          "KkTTTttktmdK",
+          "ktttKTTtmdKT",
+          "KTTTKtmdTMDD",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "kkDmMKTdMdtD",
+          "KktttdtmdKTT",
+          "mDmTMKMTtDdt",
+          "KTTktTKTMDkt",
+          "ktttkTMDtmdd",
+          "KTTTkTKMDDkt",
+          "KTTTDKTTmdKT",
+          "ktttdkttMDkt",
+          "KTktttdkttTT"
+        ],
+        "hits": [
+          "kneading-oat-forgets-ripe-rye",
+          "oat-finishes-without-shared-chime"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "KTkttt",
+            "step": 6,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      },
+      "behavior": {
+        "deck": [
+          "KkTTTttktmdK",
+          "ktttKTTtmdKT",
+          "kKTTTDKTTttT",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "ktKTTTDKTTdT",
+          "KktttdtmdKTT",
+          "KMkttTTDDtDt",
+          "KTTktTKTMDkt",
+          "ktttdkKTTttT",
+          "KTTTkTKMDDkt",
+          "KTTTDKTTmdKT",
+          "ktttdkttMDkt",
+          "KTktttdkttTT"
+        ],
+        "hits": [
+          "discarding-ripe-rye-advances-oat",
+          "kneading-oat-forgets-ripe-rye",
+          "oat-finishes-without-shared-chime"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "discarding-ripe-rye-advances-oat": {
+            "trace": "kKTTTDKTTtt",
+            "step": 11,
+            "expected": "[\"rising\",\"rising\",1]",
+            "actual": "[\"rising\",\"ready\",2]"
+          },
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "KTkttt",
+            "step": 6,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "KkTTTttktmdK",
+          "ktttKTTtmdKT",
+          "KTTTKtmdTMDD",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "kkDmMKTdMdtD",
+          "KktttdtmdKTT",
+          "mDmTMKMTtDdt",
+          "KTTktTKTMDkt",
+          "ktttkTMDtmdd",
+          "KTTTkTKMDDkt",
+          "KTTTDKTTmdKT",
+          "ktttdkttMDkt",
+          "KTktttdkttTT"
+        ],
+        "hits": [
+          "kneading-oat-forgets-ripe-rye",
+          "oat-finishes-without-shared-chime"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "KTkttt",
+            "step": 6,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "kKTTMttTTDDt",
+          "ktKTTTDKTtTt",
+          "kttKTMmttTTD",
+          "ktttdkKTTttT",
+          "kKTTTDKTTttT",
+          "KTTTDKkkttTT",
+          "ktttdKkkttTT",
+          "KTTkkttDDtDt",
+          "ktttdktKkTtt",
+          "ktttdKTktTTt",
+          "ktKTkKttTTDD",
+          "KTTTDKTktTTt",
+          "KkktDDtDtDtm",
+          "kttKTTmkTttD"
+        ],
+        "hits": [
+          "adding-time-to-oat-adds-time-to-rye",
+          "discarding-ripe-rye-advances-oat",
+          "oat-finishes-without-shared-chime",
+          "ticking-rye-also-advances-oat"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ticking-rye-also-advances-oat": {
+            "trace": "KTTTDKTktTTt",
+            "step": 12,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"ready\",\"ready\",2]"
+          },
+          "adding-time-to-oat-adds-time-to-rye": {
+            "trace": "kttKTTmkT",
+            "step": 9,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"rising\",\"rising\",0]"
+          },
+          "discarding-ripe-rye-advances-oat": {
+            "trace": "kKTTTDKTTtt",
+            "step": 11,
+            "expected": "[\"rising\",\"rising\",1]",
+            "actual": "[\"rising\",\"ready\",2]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "ktKTkKtt",
+            "step": 8,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "bakery-rise-timers",
+      "seed": 17027,
+      "replaced": 4,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "behavior": 4,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "behavior": {
+          "required": 129,
+          "retained": 102
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 50
+        }
+      },
+      "bathin": {
+        "deck": [
+          "KTTktTKTMDkt",
+          "kKdTmDmMkkdT",
+          "KktttdtmdKTT",
+          "ktttkTMDtmdd",
+          "KkTTTttktmdK",
+          "KMtmdKTMDktm",
+          "KTTTKtmdTMDD",
+          "ktttKTTtmdKT",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "tdkTDKMkDmMd",
+          "KTTTkTKMDDkt",
+          "ktttdkttMDkt",
+          "KTTTDKTTmdKT"
+        ],
+        "hits": [
+          "kneading-oat-forgets-ripe-rye"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          }
+        }
+      },
+      "behavior": {
+        "deck": [
+          "KTTktTKTMDkt",
+          "kKTMmdTTTTdM",
+          "KktttdtmdKTT",
+          "kttKtdkTTttT",
+          "KkTTTttktmdK",
+          "KMtmdKTMDktm",
+          "kKTTTDKTTttT",
+          "ktttKTTtmdKT",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "ktKTTTDKTtDt",
+          "KTTTkTKMDDkt",
+          "ktttdkttMDkt",
+          "KTTTDKTTmdKT"
+        ],
+        "hits": [
+          "discarding-ripe-rye-advances-oat",
+          "kneading-oat-forgets-ripe-rye"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "discarding-ripe-rye-advances-oat": {
+            "trace": "kKTTTDKTTtt",
+            "step": 11,
+            "expected": "[\"rising\",\"rising\",1]",
+            "actual": "[\"rising\",\"ready\",2]"
+          },
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "KTTktTKTMDkt",
+          "kKdTmDmMkkdT",
+          "KktttdtmdKTT",
+          "ktttkTMDtmdd",
+          "KkTTTttktmdK",
+          "KMtmdKTMDktm",
+          "KTTTKtmdTMDD",
+          "ktttKTTtmdKT",
+          "KktTTttKTMDk",
+          "KTkttTKTMDkt",
+          "tdkTDKMkDmmM",
+          "KTTTkTKMDDkt",
+          "ktttdkttMDkt",
+          "KTTTDKTTmdKT"
+        ],
+        "hits": [
+          "kneading-oat-forgets-ripe-rye"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "kneading-oat-forgets-ripe-rye": {
+            "trace": "KTTTk",
+            "step": 5,
+            "expected": "[\"ready\",\"rising\",1]",
+            "actual": "[\"empty\",\"rising\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "kKTTMMttTTTT",
+          "ktKkKTTttTTd",
+          "KTTTDKkTTttT",
+          "ktttKdkTTttT",
+          "kKTTTDKkttTT",
+          "kttKTTMmttTT",
+          "ktttdkKktTTT",
+          "ktKTTTDKkTtt",
+          "ktttKTdkttTT",
+          "KTTTDKTkktTT",
+          "ktttdktKMktt",
+          "KTktTTttTdTd",
+          "KkkTTtTTdTdM",
+          "ktttdKTTkkTt"
+        ],
+        "hits": [
+          "discarding-ripe-rye-advances-oat",
+          "oat-finishes-without-shared-chime"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "discarding-ripe-rye-advances-oat": {
+            "trace": "kKTTTDKktt",
+            "step": 10,
+            "expected": "[\"rising\",\"rising\",1]",
+            "actual": "[\"rising\",\"ready\",2]"
+          },
+          "oat-finishes-without-shared-chime": {
+            "trace": "kttKTTMmtt",
+            "step": 10,
+            "expected": "[\"rising\",\"ready\",2]",
+            "actual": "[\"rising\",\"ready\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "mini-exhibit-figures",
+      "seed": 16811,
+      "replaced": 6,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "behavior": 6,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "behavior": {
+          "required": 132,
+          "retained": 102
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 61
+        }
+      },
+      "bathin": {
+        "deck": [
+          "tpP.UPuUTupR",
+          "uTtRptuUpPuU",
+          "UTPRUPtprUTP",
+          "UTutptuprrUT",
+          "UTPutUpprUTP",
+          "utpRUTPRutpr",
+          "UutpruTPpUTP",
+          "utuUTPRutprU",
+          "utprUPtprUTP",
+          "uttTPRuprrUT",
+          "UTPTtprUPRRu",
+          "utprupTPRutp",
+          "UTurtprUTPRR",
+          "UuttPpTPRutp"
+        ],
+        "hits": [
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator",
+          "tagging-cat-also-tags-dog"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tagging-cat-also-tags-dog": {
+            "trace": "UutpruTPp",
+            "step": 9,
+            "expected": "[\"displayed\",\"preparing\",1]",
+            "actual": "[\"displayed\",\"displayed\",2]"
+          },
+          "repacking-cat-revives-dog-tag": {
+            "trace": "UuttPpTPRutp",
+            "step": 12,
+            "expected": "[\"packed\",\"displayed\",2]",
+            "actual": "[\"packed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UTPutUppr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UTPutUp",
+            "step": 7,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "behavior": {
+        "deck": [
+          "tpPUPuUTupUR",
+          "utRUPpuPpTuP",
+          "UTPRUPtprUTP",
+          "UTutprTPuuPp",
+          "UTPutUpprUTP",
+          "utpRUTPRutpr",
+          "uUtpruttTPpu",
+          "utuUTPRutpPr",
+          "utprUPtprUTP",
+          "uttRuPpTUuPp",
+          "uUTPRUTpTuPp",
+          "utprupTPRutp",
+          "uUTPRUtTruuP",
+          "UuttPpTPRutp"
+        ],
+        "hits": [
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator",
+          "tagging-cat-also-tags-dog"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tagging-cat-also-tags-dog": {
+            "trace": "uUtpruttTPp",
+            "step": 11,
+            "expected": "[\"displayed\",\"preparing\",1]",
+            "actual": "[\"displayed\",\"displayed\",2]"
+          },
+          "repacking-cat-revives-dog-tag": {
+            "trace": "uUTPRUTp",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",1]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UTPutUppr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UTPutUp",
+            "step": 7,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "tpPUPuUTupUR",
+          "uTtRptuUpPuU",
+          "UTPRUPtprUTP",
+          "UTutptuprrUT",
+          "UTPutUpprUTP",
+          "utpRUTPRutpr",
+          "UutpruTPpUTP",
+          "utuUTPRutpPr",
+          "utprUPtprUTP",
+          "uttTPRuprrUU",
+          "UTPTtprUPRRu",
+          "utprupTPRutp",
+          "UTurtprUTRRT",
+          "UuttPpTPRutp"
+        ],
+        "hits": [
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator",
+          "tagging-cat-also-tags-dog"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tagging-cat-also-tags-dog": {
+            "trace": "UutpruTPp",
+            "step": 9,
+            "expected": "[\"displayed\",\"preparing\",1]",
+            "actual": "[\"displayed\",\"displayed\",2]"
+          },
+          "repacking-cat-revives-dog-tag": {
+            "trace": "UuttPpTPRutp",
+            "step": 12,
+            "expected": "[\"packed\",\"displayed\",2]",
+            "actual": "[\"packed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UTPutUppr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UTPutUp",
+            "step": 7,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "uUUuPpTuPuPp",
+          "UutuPpuPpTuP",
+          "utpUruuPpTuP",
+          "UTPRUuuPpTuP",
+          "uUTtprutTuPp",
+          "utUTuPuPpuPp",
+          "uUTPRUtTTuPp",
+          "uUTPtprututp",
+          "utprutUTpuPu",
+          "uUTtpPRUTTuP",
+          "uUttRuPpTrPp",
+          "uUTPRUTtuUPp",
+          "UTuUpuPuPpTU",
+          "uUtpruttRuPp"
+        ],
+        "hits": [
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "repacking-cat-revives-dog-tag": {
+            "trace": "uUTPRUTtuUPp",
+            "step": 12,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "placing-cat-without-own-tag-borrows-dog-tag": {
+            "trace": "uUTtprutTuP",
+            "step": 11,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "uUTPtpr",
+            "step": 7,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "uUTPtp",
+            "step": 6,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "mini-exhibit-figures",
+      "seed": 16921,
+      "replaced": 3,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "behavior": 3,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "behavior": {
+          "required": 132,
+          "retained": 111
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 61
+        }
+      },
+      "bathin": {
+        "deck": [
+          "UTPuPUTRRutp",
+          "UTPRUPtprUTP",
+          "UutpruttPprp",
+          "UTPTtprUPRRu",
+          "utprupTPRutp",
+          "UTutRTPRutpr",
+          "UutPpUTPRutp",
+          "UutRUTPRutpr",
+          "UuTPputprUTP",
+          "UTutputprUTP",
+          "utpUPutprUTP",
+          "utptTPRuprrU",
+          "UTurtprUTPRR",
+          "rrtP.uuRUpRT"
+        ],
+        "hits": [
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "repacking-cat-revives-dog-tag": {
+            "trace": "UTPuPUTRRutp",
+            "step": 12,
+            "expected": "[\"packed\",\"displayed\",2]",
+            "actual": "[\"packed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UuTPputpr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UuTPputp",
+            "step": 8,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "behavior": {
+        "deck": [
+          "UTPuPUTRRutp",
+          "UTPRUPtprUTP",
+          "UutpruttPprp",
+          "uUTPRUTtTpPR",
+          "utprupTPRutp",
+          "UTutRTPRutpr",
+          "UutPpUTPRutp",
+          "UutRUTPRutpr",
+          "UuTPputprUTP",
+          "UTutputprUTP",
+          "utpUPutprUTP",
+          "utpruUTttpP.",
+          "UTurtprUTPRR",
+          "uuUpPRRtRtpr"
+        ],
+        "hits": [
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator",
+          "tagging-cat-also-tags-dog"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tagging-cat-also-tags-dog": {
+            "trace": "utpruUTttp",
+            "step": 10,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "repacking-cat-revives-dog-tag": {
+            "trace": "uUTPRUTtTp",
+            "step": 10,
+            "expected": "[\"preparing\",\"displayed\",2]",
+            "actual": "[\"preparing\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UuTPputpr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UuTPputp",
+            "step": 8,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "UTPuPUTRRutp",
+          "UTPRUPtprUTP",
+          "UutpruttPprp",
+          "UTPTtprUPRRu",
+          "utprupTPRutp",
+          "UTutRTPRutpr",
+          "UutPpUTPRutp",
+          "UutRUTPRutpr",
+          "UuTPputprUTP",
+          "UTutputprUTP",
+          "utpUPutprUTP",
+          "utptTPRuprrU",
+          "UTurtprUTPRR",
+          "rrtPuuRUpRTP"
+        ],
+        "hits": [
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "repacking-cat-revives-dog-tag": {
+            "trace": "UTPuPUTRRutp",
+            "step": 12,
+            "expected": "[\"packed\",\"displayed\",2]",
+            "actual": "[\"packed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UuTPputpr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UuTPputp",
+            "step": 8,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "uUTPRUTpTpPR",
+          "utUTPRUTttpP",
+          "utpruUTpTpPR",
+          "UTuTpPRRtRtp",
+          "utprutUTTupP",
+          "utpUTPRUTtTP",
+          "UTPRUutpPRRt",
+          "utUTPpruttTp",
+          "uUTttpPRRtRt",
+          "utprUutPRRtR",
+          "uUtrPRRtprTU",
+          "utUTuUpPRRtp",
+          "utUprPRRtprT",
+          "utUuUPRRtRpr"
+        ],
+        "hits": [
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          "placing-dog-removes-cat-tag",
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator",
+          "tagging-cat-also-tags-dog"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tagging-cat-also-tags-dog": {
+            "trace": "utpruUTp",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "placing-dog-removes-cat-tag": {
+            "trace": "utUTPRUTttpP",
+            "step": 12,
+            "expected": "[\"displayed\",\"displayed\",1]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "repacking-cat-revives-dog-tag": {
+            "trace": "uUTPRUTp",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",1]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "placing-cat-without-own-tag-borrows-dog-tag": {
+            "trace": "utprUutP",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "utUTPpr",
+            "step": 7,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "utUTPp",
+            "step": 6,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "mini-exhibit-figures",
+      "seed": 17027,
+      "replaced": 4,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "behavior": 4,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "behavior": {
+          "required": 130,
+          "retained": 103
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "uUrTpRpPuurT",
+          "utptTPRuprrU",
+          "UTPuPUTRRutp",
+          "UutprutUPpUT",
+          "UTPTtprUPRRu",
+          "rtuPUUPpTUuU",
+          "UutTPptprUTP",
+          "utprupTPRutp",
+          "utpUPutprUTP",
+          "UutrtprUTTPR",
+          "RuTttptRUPUu",
+          "UTPRUPtprUTP",
+          "UTutpPRUTPPT",
+          "UTPutPTRRutp"
+        ],
+        "hits": [
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "repacking-cat-revives-dog-tag": {
+            "trace": "UTPuPUTRRutp",
+            "step": 12,
+            "expected": "[\"packed\",\"displayed\",2]",
+            "actual": "[\"packed\",\"preparing\",1]"
+          },
+          "placing-cat-without-own-tag-borrows-dog-tag": {
+            "trace": "UutprutUP",
+            "step": 9,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UutTPptpr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UutTPp",
+            "step": 6,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "behavior": {
+        "deck": [
+          "uUTPRUTpTPpr",
+          "utprutUTTtPp",
+          "UTPuPUTRRutp",
+          "UutprutUPpUT",
+          "utUTPRUTTuPp",
+          "rtuPUUPpTUUu",
+          "UutTuPpTrTrP",
+          "utprupTPRutp",
+          "utpUPutprUTP",
+          "UutrtprUTTPR",
+          "RuTttptRUPUu",
+          "UTPRUPtprUTP",
+          "UTutpPRUTPPT",
+          "UTPutPTRRutp"
+        ],
+        "hits": [
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "repacking-cat-revives-dog-tag": {
+            "trace": "uUTPRUTp",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",1]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "placing-cat-without-own-tag-borrows-dog-tag": {
+            "trace": "UutprutUP",
+            "step": 9,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UutTuPpTr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UutTuPp",
+            "step": 7,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "uUrTpRpPuurT",
+          "utptTPRuprrU",
+          "UTPuPUTRRutp",
+          "UutprutUPpUT",
+          "UTPTtprUPRRu",
+          "rtuPUUPpTUUu",
+          "UutTPptprUTP",
+          "utprupTPRutp",
+          "utpUPutprUTP",
+          "UutrtprUTTPR",
+          "RuTttptRUPUu",
+          "UTPRUPtprUTP",
+          "UTutpPRUTPPT",
+          "UTPutPTRRutp"
+        ],
+        "hits": [
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "repacking-cat-revives-dog-tag": {
+            "trace": "UTPuPUTRRutp",
+            "step": 12,
+            "expected": "[\"packed\",\"displayed\",2]",
+            "actual": "[\"packed\",\"preparing\",1]"
+          },
+          "placing-cat-without-own-tag-borrows-dog-tag": {
+            "trace": "UutprutUP",
+            "step": 9,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "UutTPptpr",
+            "step": 9,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "UutTPp",
+            "step": 6,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "uUTPRUTpTPpr",
+          "utUTPRUTTuPp",
+          "UutPpTTrTTrP",
+          "utpruUTpTPpr",
+          "uUTTuPprTTrP",
+          "UTPRUTutPpTr",
+          "utprutUTTuPp",
+          "utpUTPRUTTpP",
+          "uUTttPpTrTrP",
+          "uUURpTrTrPRp",
+          "utUTPprutTtp",
+          "utprUTutPTrT",
+          "utUuRpTrTrPR",
+          "UTuupTTrTrPR"
+        ],
+        "hits": [
+          "placing-cat-without-own-tag-borrows-dog-tag",
+          "placing-dog-with-cat-already-displayed-skips-indicator",
+          "repacking-cat-revives-dog-tag",
+          "repacking-dog-clears-last-placed-indicator",
+          "tagging-cat-also-tags-dog"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tagging-cat-also-tags-dog": {
+            "trace": "utpruUTp",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "repacking-cat-revives-dog-tag": {
+            "trace": "uUTPRUTp",
+            "step": 8,
+            "expected": "[\"preparing\",\"preparing\",1]",
+            "actual": "[\"preparing\",\"displayed\",2]"
+          },
+          "placing-cat-without-own-tag-borrows-dog-tag": {
+            "trace": "utprutUTTuP",
+            "step": 11,
+            "expected": "[\"preparing\",\"preparing\",2]",
+            "actual": "[\"displayed\",\"preparing\",1]"
+          },
+          "repacking-dog-clears-last-placed-indicator": {
+            "trace": "utUTPpr",
+            "step": 7,
+            "expected": "[\"displayed\",\"packed\",2]",
+            "actual": "[\"displayed\",\"packed\",0]"
+          },
+          "placing-dog-with-cat-already-displayed-skips-indicator": {
+            "trace": "utUTPp",
+            "step": 6,
+            "expected": "[\"displayed\",\"displayed\",2]",
+            "actual": "[\"displayed\",\"displayed\",1]"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1322 @@
+{
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 9,
+    "actors": 9,
+    "suffix_deck": 22,
+    "interaction": 10,
+    "total": 36
+  },
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely",
+          18311
+        ],
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "refolding-bear-reverts-rabbit-to-upright",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "rehearsing-rabbit-starts-bear-moving",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two",
+          18617
+        ]
+      ],
+      "lost": [
+        [
+          "paper-mosaic-frames",
+          "adjusting-fish-aligns-loose-leaf",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "refolding-bear-reverts-rabbit-to-upright",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-rabbit-refolds-ready-bear",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-rabbit-refolds-ready-bear",
+          18617
+        ]
+      ],
+      "novel_families": [
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely"
+        ],
+        [
+          "shadow-puppet-scenes",
+          "rehearsing-rabbit-starts-bear-moving"
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely",
+          18311
+        ],
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "refolding-bear-reverts-rabbit-to-upright",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "rehearsing-rabbit-starts-bear-moving",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two",
+          18617
+        ]
+      ],
+      "lost": [
+        [
+          "paper-mosaic-frames",
+          "adjusting-fish-aligns-loose-leaf",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "refolding-bear-reverts-rabbit-to-upright",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-rabbit-refolds-ready-bear",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-rabbit-refolds-ready-bear",
+          18617
+        ]
+      ],
+      "novel_families": [
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely"
+        ],
+        [
+          "shadow-puppet-scenes",
+          "rehearsing-rabbit-starts-bear-moving"
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two",
+          18617
+        ]
+      ],
+      "lost": [
+        [
+          "paper-mosaic-frames",
+          "adjusting-fish-aligns-loose-leaf",
+          18311
+        ],
+        [
+          "paper-mosaic-frames",
+          "adjusting-fish-aligns-loose-leaf",
+          18617
+        ],
+        [
+          "paper-mosaic-frames",
+          "busy-table-frames-fish-prematurely",
+          18617
+        ],
+        [
+          "paper-mosaic-frames",
+          "clearing-leaf-loosens-aligned-fish",
+          18457
+        ],
+        [
+          "paper-mosaic-frames",
+          "framing-leaf-disturbs-aligned-fish-while-table-busy",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "rehearsing-rabbit-starts-bear-moving",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "rehearsing-rabbit-starts-bear-moving",
+          18617
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-posed-bear-advances-lantern-by-two",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-rabbit-refolds-ready-bear",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "showing-rabbit-refolds-ready-bear",
+          18617
+        ],
+        [
+          "shadow-puppet-scenes",
+          "trying-blocked-bear-show-changes-lantern",
+          18311
+        ],
+        [
+          "shadow-puppet-scenes",
+          "trying-blocked-bear-show-changes-lantern",
+          18457
+        ],
+        [
+          "shadow-puppet-scenes",
+          "trying-blocked-rabbit-show-stops-bears-motion",
+          18617
+        ]
+      ],
+      "novel_families": []
+    }
+  },
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "trials": [
+    {
+      "workflow": "paper-mosaic-frames",
+      "seed": 18311,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "interaction": 14,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "interaction": {
+          "required": 132,
+          "retained": 47
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LlAFlafcLAFC",
+          "LAFlaFACClaf",
+          "lafLFlafcLAF",
+          "LAFCLFafcLAF",
+          "lafclfAFClaf",
+          "LlafLAFClafc",
+          "LAFAafcLFCCl",
+          "lafaAFClfccL",
+          "LlaAFfAFafcL",
+          "LAlaCAFClafc",
+          "LAlcafcLAFCC",
+          "LAFClLFfAFfc",
+          "LAllFLAFClaf",
+          "clFCCALlFCcf"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LAFClLFfAF",
+            "step": 10,
+            "expected": "[\"framed\",\"laid\",1]",
+            "actual": "[\"laid\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFlaf",
+            "step": 7,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "interaction": {
+        "deck": [
+          "lLAFafcllLfF",
+          "laLfAFCLlLaF",
+          "laLfAclfCAlF",
+          "laLfAclaFcaf",
+          "LAFCLAcA....",
+          "lafclaCl....",
+          "laLAcFaA....",
+          "lLCafAl.....",
+          "lLAcFfL.....",
+          "laLACfFa....",
+          "lLAFaCLfFlAa",
+          "lafCf.......",
+          "LAFcF.......",
+          "laaLcaL....."
+        ],
+        "hits": [
+          "busy-table-frames-fish-prematurely",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "busy-table-frames-fish-prematurely": {
+            "trace": "laLfAclaF",
+            "step": 9,
+            "expected": "[\"laid\",\"laid\",2]",
+            "actual": "[\"framed\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "lLAFaf",
+            "step": 6,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LlAFlafcLAFC",
+          "LAFlaFACClaf",
+          "lafLFlafcLAF",
+          "LAFCLFafcLAF",
+          "lafclfAFClaf",
+          "LlafLAFClafc",
+          "LAFAafcLFCCa",
+          "lafaAFClfccL",
+          "LlaAFfAFafcL",
+          "LAlaCAFClafl",
+          "LAlcafcLAFCC",
+          "LAFClLFfAFfc",
+          "LAllFLAFClaf",
+          "clFCCALlFCcf"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LAFClLFfAF",
+            "step": 10,
+            "expected": "[\"framed\",\"laid\",1]",
+            "actual": "[\"laid\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFlaf",
+            "step": 7,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "lLAFaCLAFlaF",
+          "laLfAclaflaF",
+          "LAlfafFlalAl",
+          "laLAAaaFlLfl",
+          "laLfclalFafF",
+          "lLAFCLAAfafl",
+          "LlAFlalaALfc",
+          "LAFCLAlfafFl",
+          "lafclaLACfla",
+          "lLLFCflalaAc",
+          "laLfAFCLAlAF",
+          "lLAFafclalaf",
+          "lafLlFaAlaAL",
+          "laLfclAAcFaA"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "lLAFCLAAf",
+            "step": 9,
+            "expected": "[\"laid\",\"laid\",1]",
+            "actual": "[\"laid\",\"framed\",2]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "lLAFaf",
+            "step": 6,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paper-mosaic-frames",
+      "seed": 18457,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "interaction": 14,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "interaction": {
+          "required": 129,
+          "retained": 52
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 68
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LlAFlafcLAFC",
+          "laLfClafcLAF",
+          "lafCLAFClafc",
+          "LAFCLFafcLAF",
+          "LlafclaaFfAF",
+          "LAlaCAFClafc",
+          "LAFlaFACClaf",
+          "cfFaLAClCFfF",
+          "LAllFLAFClaf",
+          "lafclfAFClaf",
+          "LAFAafcLFCCl",
+          "LlaAFfAFafcL",
+          "LAlcafcLAFCC",
+          "LAFClLFfAFfc"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LAFClLFfAF",
+            "step": 10,
+            "expected": "[\"framed\",\"laid\",1]",
+            "actual": "[\"laid\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFlaf",
+            "step": 7,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "interaction": {
+        "deck": [
+          "LlafAFCLFfLc",
+          "LlAFafclFfLl",
+          "LlAFCLalCFCc",
+          "LlAFafcaFcfL",
+          "LlAFCLacFcfL",
+          "LlafAFCCfFLc",
+          "lafclaAc....",
+          "LAFCLAaF....",
+          "LlafAFCAcFcf",
+          "LlafclAFlFcc",
+          "LlafclaALFfC",
+          "LlAFCLAfaFcc",
+          "LlafclLFfCFc",
+          "LlAFCaLafFc."
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "busy-table-frames-fish-prematurely",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LlAFCLAfaF",
+            "step": 10,
+            "expected": "[\"laid\",\"laid\",1]",
+            "actual": "[\"framed\",\"laid\",1]"
+          },
+          "busy-table-frames-fish-prematurely": {
+            "trace": "LlafclaALF",
+            "step": 10,
+            "expected": "[\"laid\",\"laid\",2]",
+            "actual": "[\"framed\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFaf",
+            "step": 6,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LlAFlafcLAFC",
+          "laLfClafcLAF",
+          "lafCLAFClafc",
+          "LAFCLFafcLAF",
+          "LlafclaaFfAF",
+          "LAlaCAFClafc",
+          "LAFlaFACClaf",
+          "cfFaLAClCFaF",
+          "LAllFLAFClaf",
+          "lafclfAFClaf",
+          "LAFAafcLFCCF",
+          "LlaAFfAFafcL",
+          "LAlcafcLAFCC",
+          "LAFClLFfAFfc"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LAFClLFfAF",
+            "step": 10,
+            "expected": "[\"framed\",\"laid\",1]",
+            "actual": "[\"laid\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFlaf",
+            "step": 7,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LlafclaAfafF",
+          "LlAFCLaAFafF",
+          "laLFafFcFcfL",
+          "LlaAafafFcFF",
+          "LAFCLAlAFfcF",
+          "lafclaLaFfcF",
+          "LlafclALaFcF",
+          "LlafAFCLAfAF",
+          "LlAFafclaFaf",
+          "LAFCLlAafFcF",
+          "LlLlCfFcFcfC",
+          "LlafcAlAafFf",
+          "LlALlFFcFcfL",
+          "LlAFCaLaCfFc"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "busy-table-frames-fish-prematurely",
+          "clearing-leaf-loosens-aligned-fish",
+          "framing-leaf-disturbs-aligned-fish-while-table-busy",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LAFCLlAafF",
+            "step": 10,
+            "expected": "[\"laid\",\"laid\",1]",
+            "actual": "[\"framed\",\"laid\",1]"
+          },
+          "clearing-leaf-loosens-aligned-fish": {
+            "trace": "LlafclALaFcF",
+            "step": 12,
+            "expected": "[\"framed\",\"empty\",1]",
+            "actual": "[\"laid\",\"empty\",2]"
+          },
+          "framing-leaf-disturbs-aligned-fish-while-table-busy": {
+            "trace": "LAFCLlAafFcF",
+            "step": 12,
+            "expected": "[\"framed\",\"empty\",1]",
+            "actual": "[\"laid\",\"empty\",1]"
+          },
+          "busy-table-frames-fish-prematurely": {
+            "trace": "LlafclALaF",
+            "step": 10,
+            "expected": "[\"laid\",\"laid\",2]",
+            "actual": "[\"framed\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFaf",
+            "step": 6,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paper-mosaic-frames",
+      "seed": 18617,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "interaction": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "interaction": {
+          "required": 130,
+          "retained": 50
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "lafcLFafcLAF",
+          "laflLAFClafc",
+          "LlAFlafcLAFC",
+          "LlafclLFfAFc",
+          "LAlaCAFClafc",
+          "LlaAFfAFafcL",
+          "LAlcafcLAFCC",
+          "LAFCLFafcLAF",
+          "lafclfAFClaf",
+          "LAFAafcLFCCl",
+          "LAFlaFACClaf",
+          "LlafAclaAfFC",
+          "LAFlfLAFClaf",
+          "AfFAfallFLFa"
+        ],
+        "hits": [
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFlaf",
+            "step": 7,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "interaction": {
+        "deck": [
+          "LlafAFCLFfLc",
+          "LAFlaCLAFlLf",
+          "LlafAclFcfFa",
+          "LAFlafclfFlL",
+          "LlafAcfAacFL",
+          "LlafAFCfAFa.",
+          "lafclaFf....",
+          "LAlaCAa.....",
+          "LlafAFCCcFLf",
+          "LAAlCCf.....",
+          "LAFlaccL....",
+          "LlafclaFAfLl",
+          "LAFlCLAfAFaL",
+          "LAFlafcaF..."
+        ],
+        "hits": [
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LAFlaf",
+            "step": 6,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "lafcLFafcLAF",
+          "laflLAFClafc",
+          "LlAFlafcLAFC",
+          "LlafclLFfAFc",
+          "LAlaCAFClafc",
+          "LlaAFfAFafcL",
+          "LAlcafcLAFCC",
+          "LAFCLFafcLAF",
+          "lafclfAFClaf",
+          "LAFAafcLFCCl",
+          "LAFlaFACClaf",
+          "LlafAclaAfFC",
+          "LAFlfLAFClaf",
+          "AfFAfallFLFL"
+        ],
+        "hits": [
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LlAFlaf",
+            "step": 7,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LlAfAFfLaFLf",
+          "LAlaAAfFLaFF",
+          "lafclLlFLfAF",
+          "LAFlCLlfFLAF",
+          "LlafclaAfAfF",
+          "LAFlaCLAFLAf",
+          "LlafAclaFafF",
+          "LAFCLlaFLfFL",
+          "lLAFFLfAaFLf",
+          "laLlfFLfAFFL",
+          "lafclaLlFLfF",
+          "LAlLlcFFLfAa",
+          "LlaalcFLfAFF",
+          "LAFlafclaFaf"
+        ],
+        "hits": [
+          "adjusting-fish-aligns-loose-leaf",
+          "busy-table-frames-fish-prematurely",
+          "framing-leaf-retains-fish-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "adjusting-fish-aligns-loose-leaf": {
+            "trace": "LAFlCLlfFLAF",
+            "step": 12,
+            "expected": "[\"framed\",\"laid\",1]",
+            "actual": "[\"laid\",\"laid\",1]"
+          },
+          "busy-table-frames-fish-prematurely": {
+            "trace": "LlafAclaF",
+            "step": 9,
+            "expected": "[\"laid\",\"laid\",2]",
+            "actual": "[\"framed\",\"laid\",1]"
+          },
+          "framing-leaf-retains-fish-ribbon": {
+            "trace": "LAFlaf",
+            "step": 6,
+            "expected": "[\"framed\",\"framed\",2]",
+            "actual": "[\"framed\",\"framed\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "shadow-puppet-scenes",
+      "seed": 18311,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "interaction": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 140,
+          "retained": 140
+        },
+        "interaction": {
+          "required": 140,
+          "retained": 43
+        },
+        "actors": {
+          "required": 140,
+          "retained": 140
+        },
+        "suffix_deck": {
+          "required": 140,
+          "retained": 45
+        }
+      },
+      "bathin": {
+        "deck": [
+          "UutTSstsrUTS",
+          "UTSRUuttTsSS",
+          "uttsUTSRutsr",
+          "uUSsTSSRutsr",
+          "utUutsrUTSRt",
+          "UTTSRRTSuuts",
+          "UTuttsTuSuts",
+          "UTuTSstsrUTS",
+          "UTSutSTRRuts",
+          "UTTutSTSRuts",
+          "uttRUTSRutsr",
+          "utsUSutsrUTS",
+          "UutsRTSRutsr",
+          "UTTTStsrURSR"
+        ],
+        "hits": [
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "interaction": {
+        "deck": [
+          "utUTsTrutuSs",
+          "uttUTsSRUUsT",
+          "utUTStRUUsSu",
+          "utUTsruUSsSu",
+          "utUTsrutSruU",
+          "uttsrutTUTS.",
+          "UTSRuSu.....",
+          "utttUrtuts..",
+          "uttUsrsuts..",
+          "uUTTrStT....",
+          "utUsrruts...",
+          "utsruRt.....",
+          "uttUTsrSsT..",
+          "UTTSrU......"
+        ],
+        "hits": [
+          "refolding-bear-reverts-rabbit-to-upright"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "refolding-bear-reverts-rabbit-to-upright": {
+            "trace": "utUTsruUS",
+            "step": 9,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"rehearsing\",\"rehearsing\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "UutTSstsrUTS",
+          "UTSRUuttTsSS",
+          "uttsUTSRutsr",
+          "uUSsTSSRutsr",
+          "utUutsrUTSRt",
+          "UTTSRRTSuuts",
+          "UTuttsTuSuts",
+          "UTuTSstsrUTS",
+          "UTSutSTRRuts",
+          "UTTutSTSRuts",
+          "uttRUTSRutsr",
+          "utsUSutsrUTS",
+          "UutsRTSRutsr",
+          "UTTTStsrURSR"
+        ],
+        "hits": [
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "utUTsrutTsTs",
+          "uUTTTStsSutT",
+          "uttUTTsStSsu",
+          "uttUsrutuSTs",
+          "utUTStRUtsTS",
+          "UTTutSsutTUs",
+          "utUsruuStsSu",
+          "uttUTsrutTsS",
+          "utUTSRUuSTsu",
+          "utUTsTrutttS",
+          "uUTtttSututu",
+          "utUTTstTsutT",
+          "uttsruUsTSut",
+          "UuustSututTu"
+        ],
+        "hits": [
+          "refolding-bear-reverts-rabbit-to-upright",
+          "rehearsing-rabbit-starts-bear-moving",
+          "showing-posed-bear-advances-lantern-by-two",
+          "showing-rabbit-refolds-ready-bear",
+          "trying-blocked-bear-show-changes-lantern"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rehearsing-rabbit-starts-bear-moving": {
+            "trace": "utUTTstTs",
+            "step": 9,
+            "expected": "[\"rehearsing\",\"shown\",2]",
+            "actual": "[\"rehearsing\",\"rehearsing\",0]"
+          },
+          "refolding-bear-reverts-rabbit-to-upright": {
+            "trace": "utUTsrutTs",
+            "step": 10,
+            "expected": "[\"rehearsing\",\"rehearsing\",1]",
+            "actual": "[\"rehearsing\",\"shown\",2]"
+          },
+          "trying-blocked-bear-show-changes-lantern": {
+            "trace": "utUTsrutTs",
+            "step": 10,
+            "expected": "[\"rehearsing\",\"rehearsing\",1]",
+            "actual": "[\"rehearsing\",\"rehearsing\",2]"
+          },
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          },
+          "showing-posed-bear-advances-lantern-by-two": {
+            "trace": "uttUsrutuSTs",
+            "step": 12,
+            "expected": "[\"rehearsing\",\"shown\",0]",
+            "actual": "[\"rehearsing\",\"shown\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "shadow-puppet-scenes",
+      "seed": 18457,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "interaction": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 139,
+          "retained": 139
+        },
+        "interaction": {
+          "required": 139,
+          "retained": 42
+        },
+        "actors": {
+          "required": 139,
+          "retained": 139
+        },
+        "suffix_deck": {
+          "required": 139,
+          "retained": 43
+        }
+      },
+      "bathin": {
+        "deck": [
+          "uUSsTSSRutsr",
+          "UutTSRutsrTS",
+          "UutsSUTSRuts",
+          "utUutsrUTSRt",
+          "uttusUTSRuts",
+          "utttsTSRursr",
+          "UTuTSstsrUTS",
+          "UTTSRRTSuuts",
+          "UTSTtsrUSRRu",
+          "UTTutSTSRuts",
+          "utssRutrrUTS",
+          "UTutsutsrUTS",
+          "UTuttsTSUTSR",
+          "UTSuUstsrUTS"
+        ],
+        "hits": [
+          "refolding-bear-reverts-rabbit-to-upright",
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "refolding-bear-reverts-rabbit-to-upright": {
+            "trace": "UTutsutsrUTS",
+            "step": 12,
+            "expected": "[\"shown\",\"folded\",0]",
+            "actual": "[\"shown\",\"folded\",2]"
+          },
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "interaction": {
+        "deck": [
+          "UutTSRUsSrrS",
+          "UutsTTSRUsSr",
+          "UutsruTUSsSr",
+          "UuttsTTSUrrS",
+          "UutTTStus...",
+          "UutsrutTuRSr",
+          "UutsTTSRsRSr",
+          "UuTTSRRUTS..",
+          "urURUTsuts..",
+          "UutTTSRTUTSr",
+          "uttsTr......",
+          "UutsrTtuts..",
+          "UTTSsS......",
+          "UutsrTTSuS.."
+        ],
+        "hits": [
+          "rehearsing-rabbit-starts-bear-moving",
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rehearsing-rabbit-starts-bear-moving": {
+            "trace": "UutTTS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"rehearsing\",\"rehearsing\",0]"
+          },
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UutTTS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "uUSsTSSRutsr",
+          "UutTSRutsrTS",
+          "UutsSUTSRuts",
+          "utUutsrUTSRt",
+          "uttusUTSRuts",
+          "utttsTSRursr",
+          "UTuTSstsrUTS",
+          "UTTSRRTSuuts",
+          "UTSTtsrUSRRu",
+          "UTTutSTSRuts",
+          "utssRutrrUTS",
+          "UTutsutsrUTS",
+          "UTuttsTSUTSR",
+          "UTSuUstsrUTS"
+        ],
+        "hits": [
+          "refolding-bear-reverts-rabbit-to-upright",
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "refolding-bear-reverts-rabbit-to-upright": {
+            "trace": "UTutsutsrUTS",
+            "step": 12,
+            "expected": "[\"shown\",\"folded\",0]",
+            "actual": "[\"shown\",\"folded\",2]"
+          },
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "UuTTSRUsSTsS",
+          "UuttTUSTsSrS",
+          "UutsrusUSTsS",
+          "UutTTttTsSrS",
+          "UuttsrutUSTs",
+          "UutTSRUTtSrS",
+          "UTTustsSSrSr",
+          "UuTtttsSSrSr",
+          "UutsruttTTtS",
+          "UutsTTrutsSS",
+          "uttUSTsSSrSr",
+          "UutTTSRUtTsS",
+          "UuttsTTrutsS",
+          "UutsrTuUTsSS"
+        ],
+        "hits": [
+          "rehearsing-rabbit-starts-bear-moving",
+          "showing-posed-bear-advances-lantern-by-two",
+          "showing-rabbit-refolds-ready-bear",
+          "trying-blocked-bear-show-changes-lantern"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rehearsing-rabbit-starts-bear-moving": {
+            "trace": "UutTTS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"rehearsing\",\"rehearsing\",0]"
+          },
+          "trying-blocked-bear-show-changes-lantern": {
+            "trace": "UutsTTruts",
+            "step": 10,
+            "expected": "[\"rehearsing\",\"rehearsing\",1]",
+            "actual": "[\"rehearsing\",\"rehearsing\",2]"
+          },
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UutTTS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          },
+          "showing-posed-bear-advances-lantern-by-two": {
+            "trace": "UuttsrutUSTs",
+            "step": 12,
+            "expected": "[\"rehearsing\",\"shown\",0]",
+            "actual": "[\"rehearsing\",\"shown\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "shadow-puppet-scenes",
+      "seed": 18617,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "interaction": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 139,
+          "retained": 139
+        },
+        "interaction": {
+          "required": 139,
+          "retained": 46
+        },
+        "actors": {
+          "required": 139,
+          "retained": 139
+        },
+        "suffix_deck": {
+          "required": 139,
+          "retained": 56
+        }
+      },
+      "bathin": {
+        "deck": [
+          "UutsTSsrUTSR",
+          "utttsTSRursr",
+          "utsUSutsrUTS",
+          "UTSRuUSsTSsr",
+          "uttusUTSRuts",
+          "UTTSutsrUTSR",
+          "UTuUTSRutsrT",
+          "uUSsTSSRutsr",
+          "UTTTStsrURSR",
+          "UTTutSTSRuts",
+          "utstTSRusrrU",
+          "UTSutSTRRuts",
+          "UuttsUSsrUTS",
+          "UTuttsTSUTSR"
+        ],
+        "hits": [
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "interaction": {
+        "deck": [
+          "UutRSUTSsSsU",
+          "UutsRUSuUsTS",
+          "UTSutRUTUrsS",
+          "UTSuttsrutSu",
+          "utsrUTtuts..",
+          "UTTSutRTUTSs",
+          "UTTSRUTruts.",
+          "UTuRRUTS....",
+          "UuttRUUTSsSs",
+          "UTutsRSs....",
+          "uttsTs......",
+          "UuttsRRt....",
+          "UTSutRUTSrsS",
+          "UTSurtS....."
+        ],
+        "hits": [
+          "showing-posed-bear-advances-lantern-by-two"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "showing-posed-bear-advances-lantern-by-two": {
+            "trace": "UTTSRUTruts",
+            "step": 11,
+            "expected": "[\"rehearsing\",\"shown\",0]",
+            "actual": "[\"rehearsing\",\"shown\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "UutsTSsrUTSR",
+          "utttsTSRursr",
+          "utsUSutsrUTS",
+          "UTSRuUSsTSsr",
+          "uttusUTSRuts",
+          "UTTSutsrUTSR",
+          "UTuUTSRutsrT",
+          "uUSsTSSRutsr",
+          "UTTTStsrURSR",
+          "UTTutSTSRuts",
+          "utstTSRusrrU",
+          "UTSutSTRRuts",
+          "UuttsUSsrUTS",
+          "UTuttsTSUTSR"
+        ],
+        "hits": [
+          "showing-rabbit-refolds-ready-bear"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "UTTutS",
+            "step": 6,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "UuTTTSUstSUs",
+          "UTTuttsSTSUs",
+          "UTuttStsSSUs",
+          "UTSuRUUsSTsS",
+          "UuttsruSUsTS",
+          "utUTTsSSUsSU",
+          "UTSRUuutSUsS",
+          "UTSutRUTtStS",
+          "UTTSuRUutSUs",
+          "UTuUuTsSSUsT",
+          "uttUuTSUsSSU",
+          "uUutsSUsTSSU",
+          "UTTSutRUTtSs",
+          "UTTSRUTutTsS"
+        ],
+        "hits": [
+          "rehearsing-rabbit-starts-bear-moving",
+          "showing-rabbit-refolds-ready-bear",
+          "trying-blocked-rabbit-show-stops-bears-motion"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rehearsing-rabbit-starts-bear-moving": {
+            "trace": "utUTTsS",
+            "step": 7,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"rehearsing\",\"rehearsing\",0]"
+          },
+          "trying-blocked-rabbit-show-stops-bears-motion": {
+            "trace": "UTTSutRUTtSs",
+            "step": 12,
+            "expected": "[\"rehearsing\",\"shown\",1]",
+            "actual": "[\"rehearsing\",\"shown\",0]"
+          },
+          "showing-rabbit-refolds-ready-bear": {
+            "trace": "utUTTsS",
+            "step": 7,
+            "expected": "[\"shown\",\"rehearsing\",2]",
+            "actual": "[\"shown\",\"folded\",2]"
+          }
+        }
+      }
+    }
+  ]
+}

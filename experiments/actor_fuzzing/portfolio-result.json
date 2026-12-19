@@ -1,0 +1,1562 @@
+{
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 21,
+    "actors": 20,
+    "suffix_deck": 29,
+    "portfolio": 20,
+    "total": 36
+  },
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "drawing-tile-pair",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          19543
+        ],
+        [
+          "drawing-tile-pair",
+          "lining-fern-converts-shell-mark-to-wax",
+          19211
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-snow-seals-readying-sun",
+          19211
+        ]
+      ],
+      "lost": [
+        [
+          "drawing-tile-pair",
+          "cleaning-shell-removes-wax-from-fern",
+          19543
+        ],
+        [
+          "folded-envelope-display",
+          "displaying-sun-leaves-bell-stale",
+          19543
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-sun-clears-displayed-snow",
+          19211
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-sun-clears-displayed-snow",
+          19543
+        ]
+      ],
+      "novel_families": [
+        [
+          "drawing-tile-pair",
+          "burnishing-shell-with-charcoal-uses-ferns-wax"
+        ],
+        [
+          "drawing-tile-pair",
+          "lining-fern-converts-shell-mark-to-wax"
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-snow-seals-readying-sun"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "drawing-tile-pair",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          19543
+        ],
+        [
+          "drawing-tile-pair",
+          "lining-fern-converts-shell-mark-to-wax",
+          19211
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-snow-seals-readying-sun",
+          19211
+        ]
+      ],
+      "lost": [
+        [
+          "folded-envelope-display",
+          "displaying-sun-leaves-bell-stale",
+          19543
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-sun-clears-displayed-snow",
+          19211
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-sun-clears-displayed-snow",
+          19543
+        ]
+      ],
+      "novel_families": [
+        [
+          "drawing-tile-pair",
+          "burnishing-shell-with-charcoal-uses-ferns-wax"
+        ],
+        [
+          "drawing-tile-pair",
+          "lining-fern-converts-shell-mark-to-wax"
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-snow-seals-readying-sun"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "drawing-tile-pair",
+          "cleaning-fern-also-clears-last-burnished-tray",
+          19373
+        ],
+        [
+          "folded-envelope-display",
+          "displaying-sun-unseals-snow",
+          19543
+        ]
+      ],
+      "lost": [
+        [
+          "drawing-tile-pair",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          19211
+        ],
+        [
+          "drawing-tile-pair",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          19373
+        ],
+        [
+          "drawing-tile-pair",
+          "lining-fern-converts-shell-mark-to-wax",
+          19373
+        ],
+        [
+          "drawing-tile-pair",
+          "lining-fern-converts-shell-mark-to-wax",
+          19543
+        ],
+        [
+          "drawing-tile-pair",
+          "softening-fern-converts-shell-mark-to-charcoal",
+          19211
+        ],
+        [
+          "drawing-tile-pair",
+          "softening-fern-converts-shell-mark-to-charcoal",
+          19373
+        ],
+        [
+          "drawing-tile-pair",
+          "softening-fern-converts-shell-mark-to-charcoal",
+          19543
+        ],
+        [
+          "folded-envelope-display",
+          "displaying-sun-leaves-bell-stale",
+          19543
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-snow-seals-readying-sun",
+          19373
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-sun-clears-displayed-snow",
+          19211
+        ],
+        [
+          "folded-envelope-display",
+          "retrieving-sun-clears-displayed-snow",
+          19543
+        ]
+      ],
+      "novel_families": []
+    }
+  },
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "trials": [
+    {
+      "workflow": "drawing-tile-pair",
+      "seed": 19211,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "portfolio": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 134,
+          "retained": 134
+        },
+        "portfolio": {
+          "required": 135,
+          "retained": 109
+        },
+        "actors": {
+          "required": 134,
+          "retained": 134
+        },
+        "suffix_deck": {
+          "required": 135,
+          "retained": 69
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LLBllbllblbc",
+          "BlLLbbLbTcbB",
+          "LLBLLlltBbtL",
+          "LLBlBtLBCTlb",
+          "LLltBbTlbctL",
+          "LllTLBCTlbct",
+          "LLBCLBbctLBT",
+          "TttlltbLbLTl",
+          "llLBbTlbctLB",
+          "LLllbBLLBLBC",
+          "lllbtLBCTcbc",
+          "llbTtLBCTlbc",
+          "LLlcTbctLBCC",
+          "llBblbctLBCT"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LllTLBC",
+            "step": 7,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "portfolio": {
+        "deck": [
+          "LLltBbTlbctL",
+          "llLLbBCLtLBl",
+          "LllTLBCTlbct",
+          "LLBCLBbctLBT",
+          "llLBbTlbctLB",
+          "lLLBLTbCCBTl",
+          "BlLLbbLbTcbT",
+          "llbTtLBCTlbc",
+          "LLBLLlltBbtL",
+          "LLBlBtLBCTlb",
+          "LLBllbllblbc",
+          "LLllbBLLBLBC",
+          "lllbtLBCTcbc",
+          "llLbllLLBbCC"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray",
+          "lining-fern-converts-shell-mark-to-wax"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lining-fern-converts-shell-mark-to-wax": {
+            "trace": "llLbllLLBb",
+            "step": 10,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LllTLBC",
+            "step": 7,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LLBllbllblbc",
+          "BlLLbbLbTcbT",
+          "LLBLLlltBbtL",
+          "LLBlBtLBCTlb",
+          "LLltBbTlbctL",
+          "LllTLBCTlbct",
+          "LLBCLBbctLBT",
+          "TttlltbLbLTl",
+          "llLBbTlbctLB",
+          "LLllbBLLBLBC",
+          "lllbtLBCTcbc",
+          "llbTtLBCTlbc",
+          "LLlcTbctLBCC",
+          "llBblbctLBCT"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LllTLBC",
+            "step": 7,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "llLLblllLBbC",
+          "lLLBCLbLBbBT",
+          "llLbllLLBbCC",
+          "LLBTllBbCCBT",
+          "llLLBTlLBbCC",
+          "lLllBbCCBTlC",
+          "llLLBCLllBbC",
+          "llblllCBTLCb",
+          "llLLBbllTTbC",
+          "llLLbBTLLBCC",
+          "lLLlLBCCBTlC",
+          "lLTcBCCBTLTl",
+          "lLLBLTbCCBTl",
+          "LLBCLlcBCCBT"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          "cleaning-fern-also-clears-last-burnished-tray",
+          "lining-fern-converts-shell-mark-to-wax",
+          "softening-fern-converts-shell-mark-to-charcoal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lining-fern-converts-shell-mark-to-wax": {
+            "trace": "llLbllLLBb",
+            "step": 10,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "softening-fern-converts-shell-mark-to-charcoal": {
+            "trace": "llLLBTlLBb",
+            "step": 10,
+            "expected": "[\"marked\",\"marked\",1]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "llLLBC",
+            "step": 6,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-shell-with-charcoal-uses-ferns-wax": {
+            "trace": "llLLBbllTTb",
+            "step": 11,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "llLLbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "drawing-tile-pair",
+      "seed": 19373,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "portfolio": 13,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "portfolio": {
+          "required": 134,
+          "retained": 109
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 134,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LLBLllTlbcct",
+          "LLllbBLLBLBC",
+          "llbctLBCTlbc",
+          "LLlBbtLBCTlb",
+          "LLBllbllblbc",
+          "lllLBCTbcctL",
+          "LLBLLlltBbtL",
+          "LllTLBCTlbct",
+          "BbclBCCtLLct",
+          "CT.LbBLcBBbt",
+          "LLBCLBbctLBT",
+          "llbllBLBCTlb",
+          "llLBbTlbctLB",
+          "llCTtBbtTCTB"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LllTLBC",
+            "step": 7,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "portfolio": {
+        "deck": [
+          "LLlBTLtbBlTc",
+          "llLBbTlbctLB",
+          "LLlBbtLBCTlb",
+          "LLllbBLLBLBC",
+          "LLBCLBbctLBT",
+          "LllTLBCTlbct",
+          "LllbLlBTTCTC",
+          "LLBllbllblbc",
+          "LLBLLlltBbtL",
+          "lllLBCTbcCtT",
+          "llbllBLBCTlb",
+          "CTLbBLcBBbtc",
+          "LLllBbtlTlbT",
+          "llCTtBbtTBCL"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LllTLBC",
+            "step": 7,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LLBLllTlbcct",
+          "LLllbBLLBLBC",
+          "llbctLBCTlbc",
+          "LLlBbtLBCTlb",
+          "LLBllbllblbc",
+          "lllLBCTbcCtT",
+          "LLBLLlltBbtL",
+          "LllTLBCTlbct",
+          "BbclBCCtLLct",
+          "CTLbBLcBBbtc",
+          "LLBCLBbctLBT",
+          "llbllBLBCTlb",
+          "llLBbTlbctLB",
+          "llCTtBbtTBCL"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LllTLBC",
+            "step": 7,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LllbtlBLbBTT",
+          "LLllBTLTlbBT",
+          "LLllbtlLlbBT",
+          "llLlbBTCTCLL",
+          "LLlBTLLlbBTT",
+          "llbtlLtbBTCT",
+          "LLllBbtlTlbT",
+          "LLBTltbBTTCT",
+          "LllLLBTCTCLt",
+          "llbLlBTCTCLL",
+          "LLlBCLlbBTCT",
+          "LllbLlBTTCTC",
+          "LLllbBTLTLBC",
+          "LllbclcBTCTC"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          "lining-fern-converts-shell-mark-to-wax",
+          "softening-fern-converts-shell-mark-to-charcoal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lining-fern-converts-shell-mark-to-wax": {
+            "trace": "LllbtlBLb",
+            "step": 9,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "softening-fern-converts-shell-mark-to-charcoal": {
+            "trace": "LLllBTLTlb",
+            "step": 10,
+            "expected": "[\"marked\",\"marked\",1]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "burnishing-shell-with-charcoal-uses-ferns-wax": {
+            "trace": "LllbtlBLb",
+            "step": 9,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LLllbB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "drawing-tile-pair",
+      "seed": 19543,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "portfolio": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 133,
+          "retained": 133
+        },
+        "portfolio": {
+          "required": 134,
+          "retained": 112
+        },
+        "actors": {
+          "required": 133,
+          "retained": 133
+        },
+        "suffix_deck": {
+          "required": 134,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "llbcBctLBCTl",
+          "LLBLLltLLBCT",
+          "LLBllBLBCTlb",
+          "LLlcTbctLBCC",
+          "LLBCLBbctLBT",
+          "LllLBblbctLB",
+          "LllbTBLBCTlb",
+          "LLllbllLBbLB",
+          "llbllTbBClbb",
+          "LllbltBbbctL",
+          "llTtLBClbcct",
+          "LlLBbTlbctLB",
+          "lTtTTTLbtCCB",
+          "LLBCllLBbtLB"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray",
+          "cleaning-shell-removes-wax-from-fern"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-shell-removes-wax-from-fern": {
+            "trace": "LlLBbTlbctLB",
+            "step": 12,
+            "expected": "[\"marked\",\"clear\",2]",
+            "actual": "[\"finished\",\"clear\",1]"
+          },
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LLBllBLBC",
+            "step": 9,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LllbTBLB",
+            "step": 8,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "portfolio": {
+        "deck": [
+          "LlLBbTlbctLc",
+          "LllbTBLBCTlb",
+          "llbllTbBClbb",
+          "LLllbllLBbLB",
+          "LLBCllLBbtLB",
+          "llLLBbtTlbBc",
+          "LLlcTbctLBCC",
+          "lLLBTCCbTBcc",
+          "LLBllBLBCTlb",
+          "llTtLBClbcct",
+          "LLBLLltLLBCT",
+          "llbLLBCLttBc",
+          "LLBCLBbctLBT",
+          "LllbltBbbctL"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LLBllBLBC",
+            "step": 9,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-shell-with-charcoal-uses-ferns-wax": {
+            "trace": "llLLBbtTlb",
+            "step": 10,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "llbLLB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "llbcBctLBCTl",
+          "LLBLLltLLBCT",
+          "LLBllBLBCTlb",
+          "LLlcTbctLBCC",
+          "LLBCLBbctLBT",
+          "LllLBblbctLB",
+          "LllbTBLBCTlb",
+          "LLllbllLBbLB",
+          "llbllTbBClbb",
+          "LllbltBbbctL",
+          "llTtLBClbcct",
+          "LlLBbTlbctLc",
+          "lTtTTTLbtCCB",
+          "LLBCllLBbtLB"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "cleaning-fern-also-clears-last-burnished-tray"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "LLBllBLBC",
+            "step": 9,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "LllbTBLB",
+            "step": 8,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "llLLBbtTlbBc",
+          "lLLBTbLbBccb",
+          "llbtLLLlbBcc",
+          "llbclLLLlbBc",
+          "LLlLbBccbtCc",
+          "lLLBCLlLbBcc",
+          "llbLLBCLttBc",
+          "lLLblbccbtCc",
+          "LLBTllBccbtC",
+          "llLLBCLlLbBc",
+          "LllbBccbtCcb",
+          "llLLBTtlbccb",
+          "llLLBbclTlbB",
+          "llLLtlbccbtC"
+        ],
+        "hits": [
+          "burnishing-fern-fails-to-mark-tray",
+          "burnishing-shell-with-charcoal-uses-ferns-wax",
+          "cleaning-fern-also-clears-last-burnished-tray",
+          "lining-fern-converts-shell-mark-to-wax",
+          "softening-fern-converts-shell-mark-to-charcoal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lining-fern-converts-shell-mark-to-wax": {
+            "trace": "llbclLLLlb",
+            "step": 10,
+            "expected": "[\"marked\",\"finished\",2]",
+            "actual": "[\"marked\",\"marked\",2]"
+          },
+          "softening-fern-converts-shell-mark-to-charcoal": {
+            "trace": "llLLBTtlb",
+            "step": 9,
+            "expected": "[\"marked\",\"marked\",1]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "cleaning-fern-also-clears-last-burnished-tray": {
+            "trace": "llLLBC",
+            "step": 6,
+            "expected": "[\"clear\",\"marked\",1]",
+            "actual": "[\"clear\",\"marked\",0]"
+          },
+          "burnishing-shell-with-charcoal-uses-ferns-wax": {
+            "trace": "llLLBbtTlb",
+            "step": 10,
+            "expected": "[\"marked\",\"marked\",2]",
+            "actual": "[\"marked\",\"finished\",2]"
+          },
+          "burnishing-fern-fails-to-mark-tray": {
+            "trace": "llbLLB",
+            "step": 6,
+            "expected": "[\"finished\",\"finished\",1]",
+            "actual": "[\"finished\",\"finished\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "folded-envelope-display",
+      "seed": 19211,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "portfolio": 14,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 124,
+          "retained": 124
+        },
+        "portfolio": {
+          "required": 126,
+          "retained": 91
+        },
+        "actors": {
+          "required": 124,
+          "retained": 124
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 64
+        }
+      },
+      "bathin": {
+        "deck": [
+          "FSfsddDfsdrF",
+          "dFFffrfFdrdf",
+          "FSDRSFDdrFSD",
+          "fsdsSDRfdrrF",
+          "DRFRsSrFs.SR",
+          "fsdrsRdSDRfs",
+          "FSDfsdRFDSSD",
+          "FSDSsdrFDRRf",
+          "FrfsddRDfRDF",
+          "fFSSSRrfSDDd",
+          "fsdFFDsdrFSD",
+          "FfsfDSDFSDRf",
+          "FSDRSffssdrF",
+          "FSDRfsdDSDsd"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFFDsdrFSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFFDsdrFSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FSDfsd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FSfsddDfsdr",
+            "step": 11,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "portfolio": {
+        "deck": [
+          "fFSsdrFDfSdR",
+          "FSDRfsdDSDsd",
+          "fFdrDSDDSRDS",
+          "FfsfDSDFSDRf",
+          "fFSrfsFdDfDs",
+          "FSDfsdRFDSSD",
+          "fFSSSRrfSDDd",
+          "fsdFFDsdrFSD",
+          "FSDSsdrFDRRf",
+          "FrfsddRDfRFF",
+          "fFSsDRSdrSD.",
+          "fFfFDSDSRDSR",
+          "FSDfDfdSRDSD",
+          "fsdrsRdSDRfs"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "retrieving-snow-seals-readying-sun",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "FSDfDfdSRDSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "retrieving-snow-seals-readying-sun": {
+            "trace": "FSDfDfdSRDSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fFSsdrFD",
+            "step": 8,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FSDfsd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "FSfsddDfsdrF",
+          "dFFffrfFdrFd",
+          "FSDRSFDdrFSD",
+          "fsdsSDRfdrrF",
+          "DRFRsSrFsSFR",
+          "fsdrsRdSDRfs",
+          "FSDfsdRFDSSD",
+          "FSDSsdrFDRRf",
+          "FrfsddRDfRFF",
+          "fFSSSRrfSDDd",
+          "fsdFFDsdrFSD",
+          "FfsfDSDFSDRf",
+          "FSDRSffssdrF",
+          "FSDRfsdDSDsd"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFFDsdrFSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFFDsdrFSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FSDfsd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FSfsddDfsdr",
+            "step": 11,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "FfsDSDDSRDSD",
+          "fFSsdrfFDsDD",
+          "FSDfDfdSRDSD",
+          "fsdFfDSDDSRD",
+          "fFfFDSDSRDSR",
+          "FSDRSDffdDSR",
+          "fsdrsdFSDDSR",
+          "fsdFrfRdDSRf",
+          "fFSsDdrFsDSR",
+          "fsFRDSRfsdDS",
+          "fFdrDSDDSRDS",
+          "fsdFrFdsDSDD",
+          "fFsfFsDSDDSR",
+          "fFSsSfsDDSRD"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "retrieving-snow-seals-readying-sun",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "FSDfDfdSRDSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "retrieving-snow-seals-readying-sun": {
+            "trace": "FSDfDfdSRDSD",
+            "step": 12,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fFSsdrfFD",
+            "step": 9,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "fFSsDd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "fFSsDdr",
+            "step": 7,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "folded-envelope-display",
+      "seed": 19373,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "portfolio": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "portfolio": {
+          "required": 126,
+          "retained": 100
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "FSfsdsfdrrFS",
+          "fsdrsRdSDRfs",
+          "FfsFDSDfsdrF",
+          "fsdsSDRfdrrF",
+          "rFfDSDRDRrDd",
+          "FSDfsrsdrFSD",
+          "fsdFfDSDRfsd",
+          "FSDRfsFDSDrF",
+          "SFRRfFDffrsF",
+          "fsdFsdrFSDRf",
+          "FSDRSfsdFDSD",
+          "fsfFSDRfsdrF",
+          "FSDRSDffdssd",
+          "FSDRRSDRfsdr"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "displaying-sun-unseals-snow",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FSDRSfsdFD",
+            "step": 10,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FfsFDSDfsd",
+            "step": 10,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FfsFDSDfsdr",
+            "step": 11,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "portfolio": {
+        "deck": [
+          "FfsFDSDfsdrF",
+          "FffdRdRDFDFr",
+          "FSDRfsFDSDrF",
+          "fsdrsRdSDRfs",
+          "FfsSdrdrDrfR",
+          "fsfFSDRfsdrF",
+          "rFfDSDRDRrDd",
+          "FSDfsrsdrFSD",
+          "fsdFfDSDRfsd",
+          "FSDRSfsdFDSD",
+          "FfsSDdrfSdRD",
+          "fsdFsdrFSDRf",
+          "FfSFfDrDRRRD",
+          "FSDRfDFRdRDF"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "displaying-sun-unseals-snow",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FSDRSfsdFD",
+            "step": 10,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FfsSDd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FfsSDdr",
+            "step": 7,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "FSfsdsfdrrFS",
+          "fsdrsRdSDRfs",
+          "FfsFDSDfsdrF",
+          "fsdsSDRfdrrF",
+          "rFfDSDRDRrDd",
+          "FSDfsrsdrFSD",
+          "fsdFfDSDRfsd",
+          "FSDRfsFDSDrF",
+          "SFRRfFDffrsF",
+          "fsdFsdrFSDRf",
+          "FSDRSfsdFDSD",
+          "fsfFSDRfsdrF",
+          "FSDRSDffdssd",
+          "FSDRRSDRfsdr"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "displaying-sun-unseals-snow",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FSDRSfsdFD",
+            "step": 10,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FfsFDSDfsd",
+            "step": 10,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FfsFDSDfsdr",
+            "step": 11,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "FfsSDRSFfDRR",
+          "FfSFfDrDRRRD",
+          "fsdFrsDRdRDF",
+          "FSDfRSDrDRRR",
+          "FffdRdRDFDFr",
+          "FfsSdrsdDRRR",
+          "FfsfsDRRDFFr",
+          "FSDRfDFRdRDF",
+          "FfsSDdRFfDRR",
+          "FSfsDRRRDFDF",
+          "FfsSDdrDFdRR",
+          "FSDRffdrDRRD",
+          "FfSdSRdRDFRr",
+          "FfsSFfRdRDFR"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "displaying-sun-unseals-snow",
+          "retrieving-snow-seals-readying-sun",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "FSDfRSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FfsSdrsdD",
+            "step": 9,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "retrieving-snow-seals-readying-sun": {
+            "trace": "FSDfRSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "FSDfRSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FfsSDd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FfsSDdr",
+            "step": 7,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "folded-envelope-display",
+      "seed": 19543,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "portfolio": 14,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "portfolio": {
+          "required": 130,
+          "retained": 96
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 80
+        }
+      },
+      "bathin": {
+        "deck": [
+          "fsdsSDRfdrrF",
+          "FSfsdsfdrrFS",
+          "FsrdDfFSDddF",
+          "fsdFsdrFSDRf",
+          "FSDRSDffdssd",
+          "FSDfsdfsdrFS",
+          "FSDRSfsdfDsd",
+          "drDRfRdSr.RS",
+          "FSDSsdrFDRRf",
+          "fsdFfDSDRfsd",
+          "fsdrsRdSDRfs",
+          "FSDRfsFDSDrF",
+          "FRFfsFsRDSss",
+          "fsfFSDRfsdrF"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "displaying-sun-unseals-snow",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FSDRSfsdfD",
+            "step": 10,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FSDfsd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FSDfsdfsdr",
+            "step": 10,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "portfolio": {
+        "deck": [
+          "FsrdDfFSDFdr",
+          "fsfFSDRfsdrF",
+          "FSDRSfsdfDsd",
+          "fsdrsRdSDRfs",
+          "FSDRfsFDSDrF",
+          "fsFrfsdsDfRd",
+          "fFSDdsdDdDsR",
+          "fsdrFSDssdds",
+          "frfFSfRdDRsS",
+          "FSDRSDffdssd",
+          "fsFSDRrdDsrR",
+          "fsdFfFDdsrds",
+          "drDRfRdSrSFF",
+          "FSDSsdrFDRRf"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-unseals-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdrFSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FSDRSfsdfD",
+            "step": 10,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdrFSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "fsdsSDRfdrrF",
+          "FSfsdsfdrrFS",
+          "FsrdDfFSDFdr",
+          "fsdFsdrFSDRf",
+          "FSDRSDffdssd",
+          "FSDfsdfsdrFS",
+          "FSDRSfsdfDsd",
+          "drDRfRdSrSFF",
+          "FSDSsdrFDRRf",
+          "fsdFfDSDRfsd",
+          "fsdrsRdSDRfs",
+          "FSDRfsFDSDrF",
+          "FRFfsFsRDSSs",
+          "fsfFSDRfsdrF"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "displaying-sun-unseals-snow",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "displaying-sun-unseals-snow": {
+            "trace": "FSDRSfsdfD",
+            "step": 10,
+            "expected": "[\"display\",\"display\",true]",
+            "actual": "[\"readying\",\"display\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdFsdrFSD",
+            "step": 10,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "FSDfsd",
+            "step": 6,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "FSDfsdfsdr",
+            "step": 10,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "fFSdsddsrdsd",
+          "fsFrfsdsDfRd",
+          "FSDfRDdsdsrd",
+          "fsFSfDddsrds",
+          "fsdrsFSfDdds",
+          "fsdFSDRdDsrd",
+          "fsdrFSDssdds",
+          "FSDfsRRddsrd",
+          "FfrdsrDRdsrD",
+          "FSfrdsrDdsrD",
+          "FSDRSfrdsrDd",
+          "fsdFfFDdsrds",
+          "fsdrsdFSDrDd",
+          "fFDfRdsddsrd"
+        ],
+        "hits": [
+          "display-snow-rings-bell-while-folded-sun-blocks",
+          "displaying-sun-leaves-bell-stale",
+          "retrieving-sun-clears-displayed-snow",
+          "sealing-snow-also-seals-folded-sun"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "sealing-snow-also-seals-folded-sun": {
+            "trace": "fsdrFSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"display\",\"readying\",false]"
+          },
+          "display-snow-rings-bell-while-folded-sun-blocks": {
+            "trace": "fsdrFSD",
+            "step": 7,
+            "expected": "[\"readying\",\"readying\",true]",
+            "actual": "[\"readying\",\"readying\",false]"
+          },
+          "displaying-sun-leaves-bell-stale": {
+            "trace": "fsFSfDd",
+            "step": 7,
+            "expected": "[\"display\",\"display\",false]",
+            "actual": "[\"display\",\"display\",true]"
+          },
+          "retrieving-sun-clears-displayed-snow": {
+            "trace": "fsFSfDddsr",
+            "step": 10,
+            "expected": "[\"display\",\"readying\",false]",
+            "actual": "[\"empty\",\"readying\",false]"
+          }
+        }
+      }
+    }
+  ]
+}
