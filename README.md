@@ -155,3 +155,5 @@ MIT
 覆蓋守門：`python ragnarok_spar_v2.py` 並排比較有無保護舊狀態轉移的兩組互砍。
 
 Forge：`python ragnarok_forge.py` 在兩個新任務上驗收能不能換掉改進方法。
+
+外圈自動接棒：`python ragnarok_meta.py`，診斷會提出下一代方法，到預算或候選用盡才停。

@@ -95,7 +95,7 @@ def candidate_decks(task, deck, known, witnesses):
     return itertools.islice(itertools.chain(decks, itertools.repeat(deck)), TRIALS)
 
 
-def evolve(task, deck, protected, faults, witnesses):
+def evolve(task, deck, protected, faults, witnesses, *, planner=None):
     known = score(task, deck, faults)
     used = 1
     history = []
@@ -103,7 +103,8 @@ def evolve(task, deck, protected, faults, witnesses):
         coverage_before = edges(task, deck)
         best, best_hits = deck, known
         vetoed = 0
-        for proposal in candidate_decks(task, deck, known, witnesses):
+        propose = candidate_decks if planner is None else planner
+        for proposal in propose(task, deck, known, witnesses):
             candidate_hits = score(task, proposal, faults)
             used += 1
             # Compute coverage in both arms so the budget counts the same
