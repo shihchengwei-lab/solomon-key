@@ -64,12 +64,13 @@ def edges_seen(model, deck):
     return seen
 
 
-def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False):
+def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False):
     tasks, panels = module.fixtures()
     if action_metadata is not None and set(action_metadata) != set(tasks):
         raise ValueError("action metadata must match the published workflows")
     rows, all_hits = [], {"bathin": set(), "actors": set()}
-    latest = "frame" if frame_trial else "lineage" if earlier else "actors"
+    diagnostic_trial = frame_trial or suffix_trial
+    latest = "suffix" if suffix_trial else "frame" if frame_trial else "lineage" if earlier else "actors"
     if earlier is not None:
         all_hits[latest] = set()
     for key, original in sorted(tasks.items()):
@@ -93,7 +94,7 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
             old_edges = edges_seen(task["model"], a)
             replacements = {}
             for arm, deck in decks.items():
-                incumbent = decks["actors"] if frame_trial and arm == latest else a
+                incumbent = decks["actors"] if diagnostic_trial and arm == latest else a
                 required = edges_seen(task["model"], incumbent) if incumbent is not a else old_edges
                 replacements[arm] = sum(left != right for left, right in zip(incumbent, deck))
                 if replacements[arm] > 4:
@@ -114,7 +115,7 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
                 families = sorted(set(hits))
                 all_hits[arm].update((key, family, seed) for family in families)
                 row[arm] = {"deck": deck, "hits": families, "false_control": False}
-                if frame_trial:
+                if diagnostic_trial:
                     first = {}
                     for family, variant in variants:
                         if family is None or family not in families:
@@ -144,13 +145,13 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
     if earlier is not None:
         actor_hits = all_hits["actors"]
         result["vs_previous"] = {"gained": sorted(b - actor_hits), "lost": sorted(actor_hits - b)}
-    if frame_trial:
+    if diagnostic_trial:
         result["vs_previous"]["novel_families"] = sorted({x[:2] for x in b} - {x[:2] for x in actor_hits})
         result["correct_controls"] = sum(
             sum(panel["family"] is None for panel in panels[row["workflow"]]) * len(all_hits)
             for row in rows
         )
-        result["replacement_reference"] = {"bathin": "bathin", "actors": "bathin", "frame": "actors"}
+        result["replacement_reference"] = {"bathin": "bathin", "actors": "bathin", latest: "actors"}
     return result
 
 
@@ -160,6 +161,7 @@ def main():
     cli.add_argument("--witness", action="store_true", help="show the fixed same-count seat counterexample")
     cli.add_argument("--actions", type=Path, help="read separately frozen action labels")
     mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--suffix", action="store_true", help="compare the distinguishing-suffix planner with Bathin and the actor-only incumbent")
     mode.add_argument("--frame", action="store_true", help="compare the cross-object planner with Bathin and the actor-only incumbent")
     mode.add_argument("--lineage", action="store_true", help="compare the lineage planner with both previous arms")
     cli.add_argument("--out", type=Path)
@@ -170,7 +172,10 @@ def main():
         from .planner import plan_task
         metadata = json.loads(args.actions.read_text(encoding="utf-8")) if args.actions else None
         fixtures = import_module(args.fixtures)
-        if args.frame:
+        if args.suffix:
+            from .suffix import plan_task as suffix_plan
+            result = compare(fixtures, suffix_plan, metadata, earlier=plan_task, suffix_trial=True)
+        elif args.frame:
             from .frame import plan_task as frame_plan
             result = compare(fixtures, frame_plan, metadata, earlier=plan_task, frame_trial=True)
         elif args.lineage:
