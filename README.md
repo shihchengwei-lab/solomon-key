@@ -195,6 +195,8 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 
 **第十七輪：克羅賽的量尺**：量出每個錯最短要幾步才看得出來。巴欽題庫 58 種錯裡，只有販賣機「售完還收錢」要 12 步，剛好等於題單長度（標「太深」）；閱覽室漏掉的三種錯只在某個種子漏（標「不穩」）。見 `solomon.py measure`。
 
+**第十九輪：巴欽第二份契約**：使用者選了「多加種子」，每題種子從 3 個加到 6 個（228 個錯要抓），門檻 216。AI 改良的第 3 代第 1 次就過：216/228、保留題 120/120，已換上。
+
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 
 過程中失敗與修正的細節（包括第一次真正觸發「失敗 → 帶反例重寫」的經過）都在 [`docs/HISTORY.md`](docs/HISTORY.md)。

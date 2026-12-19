@@ -50,7 +50,7 @@ python3 solomon.py summon <契約.py> --medium inbox --inbox <資料夾> --lang 
 
 ## 工具自己用 Rust 版的魔神
 
-巴欽第 2 代（`goetia/hunters/bathin_v2.rs`）是 AI 用 Rust 寫的。有 Rust 工具的機器上，巴欽第一次用時由馬爾法斯編成 WebAssembly，存在 `goetia/hunters/build/`，安德雷斐斯驗過才在三角陣裡跑；沒有 Rust 工具時退回 Python 第 1 代。兩代排出的題單不一樣，`solomon.py plan` 會印出這次用的是哪一代。
+巴欽現在用第 3 代（`goetia/hunters/bathin_v3.rs`），是 AI 用 Rust 寫的（第 2 代留在 `goetia/hunters/archive/`）。有 Rust 工具的機器上，巴欽第一次用時由馬爾法斯編成 WebAssembly，存在 `goetia/hunters/build/`，安德雷斐斯驗過才在三角陣裡跑；沒有 Rust 工具時退回 Python 第 1 代。兩代排出的題單不一樣，`solomon.py plan` 會印出這次用的是哪一代。
 
 ## 需要的工具
 
