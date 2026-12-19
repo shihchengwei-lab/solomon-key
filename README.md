@@ -131,3 +131,9 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 ## 授權
 
 MIT
+
+## 瓦爾哈拉英靈殿
+
+`python valhalla.py trial` 讓工具改進自己的瓦沙克出題器：
+挑戰者先在訓練題較量，再以保留題與原題庫決定是否留下。
+見[競技規則與實測](docs/VALHALLA.md)。
