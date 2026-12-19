@@ -145,3 +145,5 @@ MIT
 第三場重放扎岡的精煉稿，和 Beck 的局部重構同場：`python ragnarok_beck.py`。
 
 第四場：`python ragnarok_lamport.py trial` 重放擲筊草稿，並列出兩個規格選擇的最短差異。
+
+合作賽：`python ragnarok_coop.py demo` 將但他林草稿與 Lamport 的選項接上原版瓦沙克。

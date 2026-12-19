@@ -1,0 +1,862 @@
+{
+  "format": "ragnarok-coop-demo-1",
+  "scope": "policy sandbox, no actual policy chosen",
+  "verified": true,
+  "policies": [
+    {
+      "format": "ragnarok-coop-1",
+      "policy": "all-tosses/stop",
+      "draft_examples": 10,
+      "changed_examples": [],
+      "added_examples": 0,
+      "short_witnesses": [
+        {
+          "tosses": [
+            "聖筊",
+            "聖筊",
+            "聖筊",
+            "陰筊"
+          ],
+          "expected": "同意",
+          "rejects": [
+            "all-tosses/veto-in-window",
+            "exclude-laughs/veto-in-window"
+          ]
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "陰筊"
+          ],
+          "expected": "未決定",
+          "rejects": [
+            "exclude-laughs/stop",
+            "exclude-laughs/veto-in-window"
+          ]
+        }
+      ],
+      "targeted_examples": 2,
+      "wrong_policies": 3,
+      "example_only_missed_before": [],
+      "targeted_example_only_missed": [],
+      "hypothesis_budget_per_candidate": 32,
+      "vassago": [
+        {
+          "candidate": "all-tosses/stop",
+          "passed": true,
+          "property_passed": true,
+          "failed_examples": [],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "all-tosses/veto-in-window",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/stop",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/veto-in-window",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        }
+      ],
+      "passed_candidates": [
+        "all-tosses/stop"
+      ],
+      "verified": true
+    },
+    {
+      "format": "ragnarok-coop-1",
+      "policy": "all-tosses/veto-in-window",
+      "draft_examples": 10,
+      "changed_examples": [
+        {
+          "tosses": [
+            "聖筊",
+            "聖筊",
+            "聖筊",
+            "陰筊"
+          ],
+          "draft": "同意",
+          "explicit_policy": "不同意"
+        }
+      ],
+      "added_examples": 0,
+      "short_witnesses": [
+        {
+          "tosses": [
+            "聖筊",
+            "聖筊",
+            "聖筊",
+            "陰筊"
+          ],
+          "expected": "不同意",
+          "rejects": [
+            "all-tosses/stop",
+            "exclude-laughs/stop"
+          ]
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "陰筊"
+          ],
+          "expected": "未決定",
+          "rejects": [
+            "exclude-laughs/stop",
+            "exclude-laughs/veto-in-window"
+          ]
+        }
+      ],
+      "targeted_examples": 2,
+      "wrong_policies": 3,
+      "example_only_missed_before": [],
+      "targeted_example_only_missed": [],
+      "hypothesis_budget_per_candidate": 32,
+      "vassago": [
+        {
+          "candidate": "all-tosses/stop",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "all-tosses/veto-in-window",
+          "passed": true,
+          "property_passed": true,
+          "failed_examples": [],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/stop",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/veto-in-window",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'未決定'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        }
+      ],
+      "passed_candidates": [
+        "all-tosses/veto-in-window"
+      ],
+      "verified": true
+    },
+    {
+      "format": "ragnarok-coop-1",
+      "policy": "exclude-laughs/stop",
+      "draft_examples": 10,
+      "changed_examples": [
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "聖筊",
+            "聖筊",
+            "聖筊"
+          ],
+          "draft": "未決定",
+          "explicit_policy": "同意"
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "陰筊"
+          ],
+          "draft": "未決定",
+          "explicit_policy": "不同意"
+        }
+      ],
+      "added_examples": 0,
+      "short_witnesses": [
+        {
+          "tosses": [
+            "聖筊",
+            "聖筊",
+            "聖筊",
+            "陰筊"
+          ],
+          "expected": "同意",
+          "rejects": [
+            "all-tosses/veto-in-window",
+            "exclude-laughs/veto-in-window"
+          ]
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "陰筊"
+          ],
+          "expected": "不同意",
+          "rejects": [
+            "all-tosses/stop",
+            "all-tosses/veto-in-window"
+          ]
+        }
+      ],
+      "targeted_examples": 2,
+      "wrong_policies": 3,
+      "example_only_missed_before": [],
+      "targeted_example_only_missed": [],
+      "hypothesis_budget_per_candidate": 32,
+      "vassago": [
+        {
+          "candidate": "all-tosses/stop",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "all-tosses/veto-in-window",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/stop",
+          "passed": true,
+          "property_passed": true,
+          "failed_examples": [],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/veto-in-window",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'不同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        }
+      ],
+      "passed_candidates": [
+        "exclude-laughs/stop"
+      ],
+      "verified": true
+    },
+    {
+      "format": "ragnarok-coop-1",
+      "policy": "exclude-laughs/veto-in-window",
+      "draft_examples": 10,
+      "changed_examples": [
+        {
+          "tosses": [
+            "聖筊",
+            "聖筊",
+            "聖筊",
+            "陰筊"
+          ],
+          "draft": "同意",
+          "explicit_policy": "不同意"
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "聖筊",
+            "聖筊",
+            "聖筊"
+          ],
+          "draft": "未決定",
+          "explicit_policy": "同意"
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "陰筊"
+          ],
+          "draft": "未決定",
+          "explicit_policy": "不同意"
+        }
+      ],
+      "added_examples": 0,
+      "short_witnesses": [
+        {
+          "tosses": [
+            "聖筊",
+            "聖筊",
+            "聖筊",
+            "陰筊"
+          ],
+          "expected": "不同意",
+          "rejects": [
+            "all-tosses/stop",
+            "exclude-laughs/stop"
+          ]
+        },
+        {
+          "tosses": [
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "笑筊",
+            "陰筊"
+          ],
+          "expected": "不同意",
+          "rejects": [
+            "all-tosses/stop",
+            "all-tosses/veto-in-window"
+          ]
+        }
+      ],
+      "targeted_examples": 2,
+      "wrong_policies": 3,
+      "example_only_missed_before": [],
+      "targeted_example_only_missed": [],
+      "hypothesis_budget_per_candidate": 32,
+      "vassago": [
+        {
+          "candidate": "all-tosses/stop",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "all-tosses/veto-in-window",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "聖筊",
+                  "聖筊",
+                  "聖筊"
+                ]
+              },
+              "expected": "'同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            },
+            {
+              "input": {
+                "tosses": [
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "笑筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'未決定'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/stop",
+          "passed": false,
+          "property_passed": true,
+          "failed_examples": [
+            {
+              "input": {
+                "tosses": [
+                  "聖筊",
+                  "聖筊",
+                  "聖筊",
+                  "陰筊"
+                ]
+              },
+              "expected": "'不同意'",
+              "got": "'同意'",
+              "crash": null,
+              "ok": false
+            }
+          ],
+          "property_counterexample": null
+        },
+        {
+          "candidate": "exclude-laughs/veto-in-window",
+          "passed": true,
+          "property_passed": true,
+          "failed_examples": [],
+          "property_counterexample": null
+        }
+      ],
+      "passed_candidates": [
+        "exclude-laughs/veto-in-window"
+      ],
+      "verified": true
+    }
+  ],
+  "total_wrong_policy_implementations": 12,
+  "total_missed_by_examples_before": 0,
+  "total_missed_by_targeted_examples": 0,
+  "total_missed_by_hypothesis_only": 12
+}
