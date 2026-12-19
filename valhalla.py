@@ -146,6 +146,7 @@ def main():
     trial.add_argument("--out", type=Path)
     commands.add_parser("hall", help="列出英靈的工作流程")
     commands.add_parser("forge", help="讓出題策略換代，驗收跨工作流能力")
+    commands.add_parser("deep-trial", help="驗收長序列候選能否取代現任")
     draw = commands.add_parser("draw", help="把驗收後的出題器轉成可供工匠使用的事件")
     draw.add_argument("report", type=Path)
     draw.add_argument("--delay", type=int, choices=range(1, 17), required=True)
@@ -160,6 +161,10 @@ def main():
             parser.error("報告版本不符")
         deck = report["selected"] if report["promoted"] else report["initial"]
         print(json.dumps(materialize(deck, Spec(args.delay, args.attempts)), ensure_ascii=False))
+        return
+    if args.command == "deep-trial":
+        from einherjar.deep_rehearsal import campaign as deep_campaign
+        print(json.dumps(deep_campaign(), ensure_ascii=False, indent=2))
         return
     if args.command == "forge":
         from einherjar.forge import campaign as forge_campaign

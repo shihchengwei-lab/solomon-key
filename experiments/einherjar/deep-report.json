@@ -1,0 +1,3124 @@
+{
+  "status": "keep-profile-one",
+  "profile": [
+    0,
+    true
+  ],
+  "training": [
+    {
+      "profile": [
+        0,
+        false
+      ],
+      "accepted": true,
+      "before": 62,
+      "after": 64,
+      "lost": [],
+      "added": [
+        [
+          1,
+          "inventory-batch",
+          109,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          2,
+          "inventory-batch",
+          149,
+          "save-unopened-full-erases-one"
+        ]
+      ],
+      "cases": [
+        {
+          "task": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "cancel-at-capacity-forgets-stock"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 5
+            },
+            {
+              "slot": 10,
+              "added": 6,
+              "deepest_added": 6
+            },
+            {
+              "slot": 11,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 149,
+          "total": 5,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "save-unopened-full-erases-one"
+          ],
+          "rounds": [
+            {
+              "slot": 11,
+              "added": 6,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 173,
+          "total": 5,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 197,
+          "total": 5,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 7,
+              "added": 4,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 149,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 4
+            },
+            {
+              "slot": 13,
+              "added": 1,
+              "deepest_added": 12
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 173,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 13,
+              "added": 2,
+              "deepest_added": 11
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 197,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": [
+        1,
+        false
+      ],
+      "accepted": false,
+      "before": 62,
+      "after": 65,
+      "lost": [],
+      "added": [
+        [
+          0,
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          0,
+          "inventory-batch",
+          19,
+          "underflow-closes-draft"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "overflow-closes-draft"
+        ]
+      ],
+      "cases": [
+        {
+          "task": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 2,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "duplicate-begin-drops-negative",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 3,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "overflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 10,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 11,
+              "added": 5,
+              "deepest_added": 7
+            },
+            {
+              "slot": 12,
+              "added": 5,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 149,
+          "total": 5,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 11,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 173,
+          "total": 5,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 197,
+          "total": 5,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "calibration",
+          "seed": 149,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 12
+            },
+            {
+              "slot": 13,
+              "added": 1,
+              "deepest_added": 12
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 173,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 13,
+              "added": 2,
+              "deepest_added": 10
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 197,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": [
+        2,
+        false
+      ],
+      "accepted": false,
+      "before": 62,
+      "after": 65,
+      "lost": [],
+      "added": [
+        [
+          0,
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          0,
+          "inventory-batch",
+          19,
+          "underflow-closes-draft"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "overflow-closes-draft"
+        ]
+      ],
+      "cases": [
+        {
+          "task": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 2,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "duplicate-begin-drops-negative",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 3,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "overflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 5,
+              "deepest_added": 8
+            }
+          ]
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 10,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 11,
+              "added": 5,
+              "deepest_added": 7
+            },
+            {
+              "slot": 12,
+              "added": 6,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 5,
+              "deepest_added": 8
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 149,
+          "total": 5,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 11,
+              "added": 5,
+              "deepest_added": 8
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 173,
+          "total": 5,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 5,
+              "deepest_added": 8
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 197,
+          "total": 5,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "calibration",
+          "seed": 149,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 12
+            },
+            {
+              "slot": 13,
+              "added": 1,
+              "deepest_added": 12
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 173,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 13,
+              "added": 2,
+              "deepest_added": 10
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 197,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": [
+        0,
+        true
+      ],
+      "accepted": true,
+      "before": 62,
+      "after": 72,
+      "lost": [],
+      "added": [
+        [
+          0,
+          "inventory-batch",
+          7,
+          "cancel-positive-commits"
+        ],
+        [
+          0,
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          0,
+          "inventory-batch",
+          19,
+          "underflow-closes-draft"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "cancel-positive-commits"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "underflow-closes-draft"
+        ],
+        [
+          1,
+          "inventory-batch",
+          83,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          1,
+          "inventory-batch",
+          83,
+          "closed-batch-adjustment-applied"
+        ],
+        [
+          1,
+          "inventory-batch",
+          109,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          1,
+          "inventory-batch",
+          127,
+          "closed-batch-adjustment-applied"
+        ],
+        [
+          2,
+          "inventory-batch",
+          149,
+          "save-unopened-full-erases-one"
+        ]
+      ],
+      "cases": [
+        {
+          "task": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 5,
+          "lost": [],
+          "added": [
+            "cancel-positive-commits"
+          ],
+          "rounds": [
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 1,
+              "added": 2,
+              "deepest_added": 5
+            },
+            {
+              "slot": 4,
+              "added": 2,
+              "deepest_added": 3
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 5
+            },
+            {
+              "slot": 8,
+              "added": 2,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 2,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "duplicate-begin-drops-negative",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 5
+            },
+            {
+              "slot": 5,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 0,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 7,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 8,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 3,
+          "after": 5,
+          "lost": [],
+          "added": [
+            "cancel-positive-commits",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 5
+            },
+            {
+              "slot": 12,
+              "added": 5,
+              "deepest_added": 6
+            },
+            {
+              "slot": 4,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 8,
+              "added": 2,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 1,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "cancel-at-capacity-forgets-stock",
+            "closed-batch-adjustment-applied"
+          ],
+          "rounds": [
+            {
+              "slot": 0,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 9,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 4
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 1,
+              "added": 1,
+              "deepest_added": 3
+            },
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "cancel-at-capacity-forgets-stock"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 5
+            },
+            {
+              "slot": 10,
+              "added": 6,
+              "deepest_added": 6
+            },
+            {
+              "slot": 11,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 4,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 1,
+          "after": 2,
+          "lost": [],
+          "added": [
+            "closed-batch-adjustment-applied"
+          ],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 5
+            },
+            {
+              "slot": 7,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 11,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 5
+            },
+            {
+              "slot": 1,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 149,
+          "total": 5,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "save-unopened-full-erases-one"
+          ],
+          "rounds": [
+            {
+              "slot": 11,
+              "added": 6,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 1,
+              "deepest_added": 7
+            },
+            {
+              "slot": 1,
+              "added": 1,
+              "deepest_added": 7
+            },
+            {
+              "slot": 5,
+              "added": 1,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 173,
+          "total": 5,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 5
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 197,
+          "total": 5,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 7,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 1,
+              "added": 4,
+              "deepest_added": 5
+            },
+            {
+              "slot": 13,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 4,
+              "added": 2,
+              "deepest_added": 3
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 149,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 4
+            },
+            {
+              "slot": 13,
+              "added": 1,
+              "deepest_added": 12
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 173,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 13,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 3,
+              "added": 1,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 197,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 3,
+              "added": 1,
+              "deepest_added": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": [
+        1,
+        true
+      ],
+      "accepted": false,
+      "before": 62,
+      "after": 71,
+      "lost": [],
+      "added": [
+        [
+          0,
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          0,
+          "inventory-batch",
+          19,
+          "underflow-closes-draft"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "cancel-positive-commits"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "overflow-closes-draft"
+        ],
+        [
+          1,
+          "inventory-batch",
+          83,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          1,
+          "inventory-batch",
+          83,
+          "closed-batch-adjustment-applied"
+        ],
+        [
+          1,
+          "inventory-batch",
+          127,
+          "closed-batch-adjustment-applied"
+        ],
+        [
+          2,
+          "inventory-batch",
+          149,
+          "save-unopened-full-erases-one"
+        ],
+        [
+          2,
+          "inventory-batch",
+          173,
+          "save-unopened-full-erases-one"
+        ]
+      ],
+      "cases": [
+        {
+          "task": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 2,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "duplicate-begin-drops-negative",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 8,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 0,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 3,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 6,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 3,
+          "after": 5,
+          "lost": [],
+          "added": [
+            "cancel-positive-commits",
+            "overflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 0,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 4,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 7,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 8,
+              "added": 2,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 1,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "cancel-at-capacity-forgets-stock",
+            "closed-batch-adjustment-applied"
+          ],
+          "rounds": [
+            {
+              "slot": 0,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 9,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 4
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 6
+            },
+            {
+              "slot": 11,
+              "added": 1,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 10,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 11,
+              "added": 5,
+              "deepest_added": 7
+            },
+            {
+              "slot": 12,
+              "added": 5,
+              "deepest_added": 7
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 4,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 1,
+          "after": 2,
+          "lost": [],
+          "added": [
+            "closed-batch-adjustment-applied"
+          ],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 7,
+              "added": 5,
+              "deepest_added": 5
+            },
+            {
+              "slot": 11,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 1,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 149,
+          "total": 5,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "save-unopened-full-erases-one"
+          ],
+          "rounds": [
+            {
+              "slot": 11,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 1,
+              "added": 1,
+              "deepest_added": 7
+            },
+            {
+              "slot": 5,
+              "added": 1,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 173,
+          "total": 5,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "save-unopened-full-erases-one"
+          ],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 4
+            },
+            {
+              "slot": 6,
+              "added": 3,
+              "deepest_added": 5
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 11,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 197,
+          "total": 5,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 1,
+              "added": 4,
+              "deepest_added": 6
+            },
+            {
+              "slot": 12,
+              "added": 4,
+              "deepest_added": 5
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 1,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 149,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 12
+            },
+            {
+              "slot": 13,
+              "added": 1,
+              "deepest_added": 12
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 173,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 13,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 3,
+              "added": 1,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 197,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 3,
+              "added": 1,
+              "deepest_added": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": [
+        2,
+        true
+      ],
+      "accepted": false,
+      "before": 62,
+      "after": 70,
+      "lost": [],
+      "added": [
+        [
+          0,
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          0,
+          "inventory-batch",
+          19,
+          "underflow-closes-draft"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "overflow-closes-draft"
+        ],
+        [
+          0,
+          "inventory-batch",
+          41,
+          "underflow-closes-draft"
+        ],
+        [
+          1,
+          "inventory-batch",
+          83,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          1,
+          "inventory-batch",
+          127,
+          "closed-batch-adjustment-applied"
+        ],
+        [
+          2,
+          "inventory-batch",
+          149,
+          "save-unopened-full-erases-one"
+        ],
+        [
+          2,
+          "inventory-batch",
+          173,
+          "save-unopened-full-erases-one"
+        ]
+      ],
+      "cases": [
+        {
+          "task": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 5
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 2,
+          "after": 4,
+          "lost": [],
+          "added": [
+            "duplicate-begin-drops-negative",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 8,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 4,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 3,
+          "after": 5,
+          "lost": [],
+          "added": [
+            "overflow-closes-draft",
+            "underflow-closes-draft"
+          ],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 12,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 4,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 1,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": []
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 1,
+          "after": 2,
+          "lost": [],
+          "added": [
+            "cancel-at-capacity-forgets-stock"
+          ],
+          "rounds": [
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 4
+            },
+            {
+              "slot": 11,
+              "added": 1,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 2,
+          "after": 2,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 10,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 11,
+              "added": 5,
+              "deepest_added": 7
+            },
+            {
+              "slot": 12,
+              "added": 6,
+              "deepest_added": 7
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 4,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 1,
+          "after": 2,
+          "lost": [],
+          "added": [
+            "closed-batch-adjustment-applied"
+          ],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 7,
+              "added": 5,
+              "deepest_added": 5
+            },
+            {
+              "slot": 1,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 8,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 11,
+              "added": 4,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 149,
+          "total": 5,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "save-unopened-full-erases-one"
+          ],
+          "rounds": [
+            {
+              "slot": 11,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 2,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 1,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 5,
+              "added": 1,
+              "deepest_added": 6
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 173,
+          "total": 5,
+          "before": 2,
+          "after": 3,
+          "lost": [],
+          "added": [
+            "save-unopened-full-erases-one"
+          ],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 5,
+              "deepest_added": 8
+            },
+            {
+              "slot": 12,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 3,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 11,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 0,
+              "added": 1,
+              "deepest_added": 7
+            }
+          ]
+        },
+        {
+          "task": "inventory-batch",
+          "seed": 197,
+          "total": 5,
+          "before": 3,
+          "after": 3,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 13,
+              "added": 3,
+              "deepest_added": 6
+            },
+            {
+              "slot": 1,
+              "added": 4,
+              "deepest_added": 5
+            },
+            {
+              "slot": 5,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 6,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 6
+            },
+            {
+              "slot": 7,
+              "added": 4,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 149,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 10,
+              "added": 1,
+              "deepest_added": 12
+            },
+            {
+              "slot": 13,
+              "added": 1,
+              "deepest_added": 12
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 173,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 12,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 13,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 3,
+              "added": 1,
+              "deepest_added": 4
+            }
+          ]
+        },
+        {
+          "task": "calibration",
+          "seed": 197,
+          "total": 5,
+          "before": 4,
+          "after": 4,
+          "lost": [],
+          "added": [],
+          "rounds": [
+            {
+              "slot": 9,
+              "added": 2,
+              "deepest_added": 11
+            },
+            {
+              "slot": 10,
+              "added": 2,
+              "deepest_added": 10
+            },
+            {
+              "slot": 3,
+              "added": 1,
+              "deepest_added": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "task": "print-queue",
+      "seed": 211,
+      "total": 5,
+      "before": 0,
+      "after": 4,
+      "lost": [],
+      "added": [
+        "ack-at-capacity-clears-all",
+        "ack-during-draft-decrements-sent",
+        "duplicate-begin-discards-pages",
+        "reject-second-three-page-job"
+      ],
+      "rounds": [
+        {
+          "slot": 8,
+          "added": 4,
+          "deepest_added": 7
+        },
+        {
+          "slot": 9,
+          "added": 5,
+          "deepest_added": 8
+        },
+        {
+          "slot": 10,
+          "added": 4,
+          "deepest_added": 9
+        },
+        {
+          "slot": 11,
+          "added": 3,
+          "deepest_added": 10
+        },
+        {
+          "slot": 12,
+          "added": 2,
+          "deepest_added": 11
+        },
+        {
+          "slot": 1,
+          "added": 1,
+          "deepest_added": 5
+        },
+        {
+          "slot": 1,
+          "added": 1,
+          "deepest_added": 3
+        }
+      ]
+    },
+    {
+      "task": "print-queue",
+      "seed": 227,
+      "total": 5,
+      "before": 2,
+      "after": 5,
+      "lost": [],
+      "added": [
+        "ack-at-capacity-clears-all",
+        "cancel-third-page-clears-sent",
+        "reject-second-three-page-job"
+      ],
+      "rounds": [
+        {
+          "slot": 8,
+          "added": 5,
+          "deepest_added": 7
+        },
+        {
+          "slot": 9,
+          "added": 4,
+          "deepest_added": 9
+        },
+        {
+          "slot": 10,
+          "added": 3,
+          "deepest_added": 10
+        },
+        {
+          "slot": 1,
+          "added": 1,
+          "deepest_added": 9
+        },
+        {
+          "slot": 2,
+          "added": 1,
+          "deepest_added": 3
+        },
+        {
+          "slot": 2,
+          "added": 1,
+          "deepest_added": 5
+        }
+      ]
+    },
+    {
+      "task": "print-queue",
+      "seed": 251,
+      "total": 5,
+      "before": 1,
+      "after": 5,
+      "lost": [],
+      "added": [
+        "ack-at-capacity-clears-all",
+        "cancel-third-page-clears-sent",
+        "duplicate-begin-discards-pages",
+        "reject-second-three-page-job"
+      ],
+      "rounds": [
+        {
+          "slot": 8,
+          "added": 4,
+          "deepest_added": 8
+        },
+        {
+          "slot": 9,
+          "added": 4,
+          "deepest_added": 9
+        },
+        {
+          "slot": 12,
+          "added": 3,
+          "deepest_added": 10
+        },
+        {
+          "slot": 1,
+          "added": 1,
+          "deepest_added": 5
+        },
+        {
+          "slot": 2,
+          "added": 1,
+          "deepest_added": 9
+        },
+        {
+          "slot": 3,
+          "added": 1,
+          "deepest_added": 7
+        }
+      ]
+    },
+    {
+      "task": "audio-edit",
+      "seed": 211,
+      "total": 5,
+      "before": 3,
+      "after": 4,
+      "lost": [],
+      "added": [
+        "save-rejects-rendered-full-edit"
+      ],
+      "rounds": [
+        {
+          "slot": 11,
+          "added": 7,
+          "deepest_added": 7
+        },
+        {
+          "slot": 12,
+          "added": 6,
+          "deepest_added": 7
+        },
+        {
+          "slot": 13,
+          "added": 5,
+          "deepest_added": 4
+        },
+        {
+          "slot": 4,
+          "added": 3,
+          "deepest_added": 3
+        },
+        {
+          "slot": 1,
+          "added": 2,
+          "deepest_added": 8
+        },
+        {
+          "slot": 2,
+          "added": 2,
+          "deepest_added": 6
+        },
+        {
+          "slot": 6,
+          "added": 2,
+          "deepest_added": 8
+        }
+      ]
+    },
+    {
+      "task": "audio-edit",
+      "seed": 227,
+      "total": 5,
+      "before": 3,
+      "after": 4,
+      "lost": [],
+      "added": [
+        "save-rejects-rendered-full-edit"
+      ],
+      "rounds": [
+        {
+          "slot": 1,
+          "added": 2,
+          "deepest_added": 8
+        },
+        {
+          "slot": 2,
+          "added": 2,
+          "deepest_added": 7
+        },
+        {
+          "slot": 6,
+          "added": 2,
+          "deepest_added": 3
+        },
+        {
+          "slot": 7,
+          "added": 2,
+          "deepest_added": 8
+        },
+        {
+          "slot": 8,
+          "added": 2,
+          "deepest_added": 4
+        },
+        {
+          "slot": 9,
+          "added": 2,
+          "deepest_added": 8
+        },
+        {
+          "slot": 5,
+          "added": 1,
+          "deepest_added": 9
+        }
+      ]
+    },
+    {
+      "task": "audio-edit",
+      "seed": 251,
+      "total": 5,
+      "before": 3,
+      "after": 4,
+      "lost": [],
+      "added": [
+        "save-rejects-rendered-full-edit"
+      ],
+      "rounds": [
+        {
+          "slot": 9,
+          "added": 8,
+          "deepest_added": 5
+        },
+        {
+          "slot": 12,
+          "added": 7,
+          "deepest_added": 3
+        },
+        {
+          "slot": 4,
+          "added": 4,
+          "deepest_added": 4
+        },
+        {
+          "slot": 1,
+          "added": 2,
+          "deepest_added": 8
+        },
+        {
+          "slot": 2,
+          "added": 2,
+          "deepest_added": 7
+        },
+        {
+          "slot": 6,
+          "added": 2,
+          "deepest_added": 8
+        },
+        {
+          "slot": 8,
+          "added": 2,
+          "deepest_added": 8
+        }
+      ]
+    }
+  ],
+  "budget": [
+    14,
+    12
+  ]
+}

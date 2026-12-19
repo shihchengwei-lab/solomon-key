@@ -22,3 +22,5 @@ python -m unittest discover -s tests -q
 - [`main`：所羅門主線與共用工具說明](../../tree/main)
 - [`valhalla`：封存的早期實驗](../../tree/valhalla)
 - [馬巴斯與 Ken Thompson：第一輪角色名 A/B](experiments/role_ab/README.md)
+
+加練紀錄：[長序列與取消分支](experiments/einherjar/DEEP-TRIAL.md)。重跑：`python valhalla.py deep-trial`。
