@@ -34,6 +34,7 @@ def main():
     m.add_argument("--script"); m.add_argument("--inbox"); m.add_argument("--max-attempts", type=int, default=5)
     m.add_argument("--trials", type=int, default=1000)
     m.add_argument("--base", help="改良模式：給工匠看目前在用的版本，請它在上面加強")
+    m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
     args = ap.parse_args()
     if args.cmd in ("audit", "seal", "interview"):
         try:
@@ -59,7 +60,8 @@ def main():
         sys.exit(0 if dantalion.interview(args.request, medium, args.out) else 1)
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox)
-        code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base)
+        code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
+                                  past_run=args.past)
         sys.exit(0 if code else 1)
 
 

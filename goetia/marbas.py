@@ -14,7 +14,7 @@ from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
 CODE_RE = re.compile(r"```(?:python)?\n(.*?)```", re.S)
 
 
-def build_prompt(public_view, feedback=None, base_code=None):
+def build_prompt(public_view, feedback=None, base_code=None, past=None):
     p = [
         "你是工匠馬巴斯。請用 Python 寫出下面這個函式的實作。",
         public_view,
@@ -27,6 +27,13 @@ def build_prompt(public_view, feedback=None, base_code=None):
         p.append("改良模式：下面是目前已經在用、通過過檢查的版本。請在它的基礎上加強，"
                  "保留它原本做得到的事，再補上它做不到的；不要整個重寫成別的東西。\n"
                  "```python\n" + base_code.rstrip() + "\n```")
+    if past:
+        p.append("以前交過、沒通過的版本，各自的失敗原因寫在上面。"
+                 "它們犯的錯不一樣：請比對它們跟現行版本的差異，留下每一版做對的地方，"
+                 "避開每一版做錯的地方，不要只修好一邊又弄壞另一邊。")
+        for i, item in enumerate(past, 1):
+            p.append(f"沒通過的版本 {i}，失敗原因：\n" + "\n".join(f"- {r}" for r in item["reasons"])
+                     + "\n```python\n" + item["code"].rstrip() + "\n```")
     if feedback:
         p.append(feedback)
     return "\n\n".join(p)

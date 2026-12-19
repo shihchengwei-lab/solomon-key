@@ -134,5 +134,21 @@ class CaimTests(unittest.TestCase):
         self.assertEqual((conflicts, gaps), ([], []))
 
 
+class ZaganTests(unittest.TestCase):
+    def test_shrink_removes_dead_code_and_keeps_behavior(self):
+        from goetia import zagan
+        code = "import math\n\ndef f(x):\n    return x * 2\n    x = 3\n"
+        out = zagan.shrink(code)
+        self.assertLess(zagan.size(out), zagan.size(code))
+        ns = {}
+        exec(out, ns)
+        self.assertEqual(ns["f"](4), 8)
+
+    def test_shrink_leaves_minimal_code_alone(self):
+        from goetia import zagan
+        code = "def f(x):\n    return x + 1\n"
+        self.assertEqual(zagan.shrink(code), code)
+
+
 if __name__ == "__main__":
     unittest.main()

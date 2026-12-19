@@ -29,7 +29,7 @@ AI 只能在契約圍出的結界裡寫；裁判不用 AI，用上千組隨機�
 ```
 pip install -r requirements.txt      # 只有 hypothesis，版本釘死，讓每次結果一樣
 bash run_demo.sh
-python3 -m unittest discover tests   # 工具自己的測試（18 個），在暫存複本上跑，不動封好的契約
+python3 -m unittest discover tests   # 工具自己的測試（20 個），在暫存複本上跑，不動封好的契約
 ```
 
 示範會依序做三件事：
@@ -51,7 +51,7 @@ python3 -m unittest discover tests   # 工具自己的測試（18 個），在�
 | #72 安德雷斐斯 Andromalius | 揪出竊賊與不正行為 | 防作弊：檢查封印有沒有被動過、實作有沒有碰系統或偷改東西。 |
 | #3 瓦沙克 Vassago | 找出隱藏之物 | 在獨立程序裡用大量隨機輸入測試實作，找出最小反例。 |
 | #55 歐若博司 Orobas | 只說真話，不受其他靈誘惑 | 最終裁決，不用 AI。沒過就把原因寫成白話回給工匠。 |
-| #61 扎岡 Zagan | 點銅成金 | 通過後請工匠精煉；精煉版要重新全綠而且真的變短才採用。 |
+| #61 扎岡 Zagan | 點銅成金 | 通過後先用不用 AI 的精煉器刪掉保證安全的部分，再請工匠精煉；精煉版要重新全綠而且真的變短才採用。 |
 
 ## 契約長什麼樣子
 
@@ -96,6 +96,8 @@ python3 solomon.py summon  <契約.py> --medium scripted --script <資料夾>   
 python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾>       # 接任何 AI
 python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --base <現行版本.py>
                                                   # 改良模式：讓工匠在現行版本上加強
+python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --past <runs/時間>
+                                                  # 帶入上一次沒通過的版本，讓工匠比對各自的錯
 python3 solomon.py summon  <契約.py> --medium claude-cli                   # 用本機的 claude -p（未實測）
 ```
 
@@ -131,6 +133,10 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 | 凱姆 | 22 種訓練、16 種保留（加兩份從沒練過的契約） | 8/22，保留 7/16 | 第四代 19/22，保留 12/16 | 已過門檻，不重寫（第三代是 18/22、10/16） |
 | 安德雷斐斯 | 18 個作弊、25 個正常、10 個保留手法 | 6/18，正常 25/25，保留 1/10 | 第二代 17/18，正常 24/25，保留 9/10 | AI 重寫 3 次都沒過：不是漏 1 個作弊，就是誤擋 1 個正常寫法。沒換，留第二代 |
 
+**第六輪**：
+- **安德雷斐斯**：召喚加了 `--past`，把以前錯法不同的失敗版本一起給工匠比對。又試了 3 次，作弊 17/18、18/18、18/18，三次都還是誤擋同一種正常寫法。工匠只知道「有正常程式被誤擋」，不知道是哪一個，這是題庫不公開的代價。停下，保留第二代。
+- **扎岡第一份契約**：不用 AI 的精煉器（`examples/zagan`），使用者本人同意後封印。題庫 16 段可縮短、11 個陷阱、8 段保留。工匠不能用 Python 的語法分析模組，只能自己拆程式碼。3 次分別縮短 10、11、12/16，三次都 0 段弄壞，第 3 次過關，保留題 4/8。已接進召喚流程。拿 5 份真的 AI 寫的實作試，2 份變短，5 份都仍然通過。
+
 瓦沙克新舊版一起跑，舊版的隨機測試補上新版漏的那 1 個保留題。安德雷斐斯也是新舊檢查一起跑。
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 
@@ -150,7 +156,7 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 
 每份契約旁的 `contract.seal.json` 記錄指紋、封印時間和由誰封印。
 `examples/vassago`、`caim`、`caim3`、`andromalius` 四份契約最初由 Claude 依使用者授權代為封印；
-2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4` 由使用者本人同意後封印。
+2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4`、`vassago2`、`caim5`、`andromalius2`、`zagan` 由使用者本人同意後封印。
 
 ## 目前的限制
 

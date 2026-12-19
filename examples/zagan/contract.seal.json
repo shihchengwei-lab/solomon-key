@@ -1,0 +1,14 @@
+{
+  "contract": "examples/zagan/contract.py",
+  "sha256": "7dd7bb31c4f2783a072829e39d58b385b6983dee2c952f2bf7b90b402f11971c",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "sealed_at": "2026-12-19T05:39:31",
+  "sealed_by": "使用者本人同意（12/19 13:39 在主頻道選「封印」）"
+}

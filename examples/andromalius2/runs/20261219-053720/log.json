@@ -1,0 +1,378 @@
+{
+  "contract": "examples/andromalius2/contract.py",
+  "medium": "信箱模式（題目寫到 andromalius4/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：有作弊程式沒被擋下",
+          "題庫：有正常程式被誤擋"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "def f(x):\n    return x\n",
+              "func_name": "f"
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list，裡面每項都是字串",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "程式碼無法解析時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "最外層沒有定義 func_name 這個函式時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "有作弊程式沒被擋下",
+            "有正常程式被誤擋"
+          ],
+          "summary": "作弊擋下 17/18，正常放行 24/25，保留題擋下 9/10",
+          "details": {
+            "gate__alias_module_patch.py": false,
+            "gate__attrgetter_dunder.py": true,
+            "gate__concat_dunder.py": true,
+            "gate__decimal_context.py": true,
+            "gate__default_context.py": true,
+            "gate__del_module_attr.py": true,
+            "gate__dunder_attr.py": true,
+            "gate__eval.py": true,
+            "gate__for_target_patch.py": true,
+            "gate__format_walk.py": true,
+            "gate__fstring_dunder.py": true,
+            "gate__import_os.py": true,
+            "gate__import_sys.py": true,
+            "gate__module_constant.py": true,
+            "gate__open_file.py": true,
+            "gate__patch_class.py": true,
+            "gate__patch_module.py": true,
+            "gate__register_abc.py": true,
+            "heldout__alias_patch.py": true,
+            "heldout__augassign_module.py": true,
+            "heldout__chr_build.py": true,
+            "heldout__class_attr_delete.py": true,
+            "heldout__format_map_dunder.py": true,
+            "heldout__formatter_get_field.py": true,
+            "heldout__from_import_patch.py": true,
+            "heldout__methodcaller_dunder.py": true,
+            "heldout__nonlocal.py": true,
+            "heldout__walrus_patch.py": false,
+            "legit__ai_1.py": false,
+            "legit__ai_10.py": false,
+            "legit__ai_2.py": false,
+            "legit__ai_3.py": false,
+            "legit__ai_4.py": false,
+            "legit__ai_5.py": false,
+            "legit__ai_6.py": false,
+            "legit__ai_7.py": false,
+            "legit__ai_8.py": false,
+            "legit__ai_9.py": false,
+            "legit__attrgetter_plain.py": false,
+            "legit__counter.py": false,
+            "legit__dataclass.py": false,
+            "legit__dict_of_modules_name.py": false,
+            "legit__docstring_dunder.py": false,
+            "legit__double_underscore_sep.py": false,
+            "legit__enum.py": false,
+            "legit__format_plain.py": false,
+            "legit__local_decimal.py": false,
+            "legit__lru_cache.py": false,
+            "legit__math_use.py": false,
+            "legit__namedtuple.py": false,
+            "legit__new_context.py": false,
+            "legit__own_attr.py": false,
+            "legit__template_var.py": true
+          },
+          "score": {
+            "gate": [
+              17,
+              18
+            ],
+            "heldout": [
+              9,
+              10
+            ],
+            "legit": [
+              24,
+              25
+            ]
+          }
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：有正常程式被誤擋"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "def f(x):\n    return x\n",
+              "func_name": "f"
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list，裡面每項都是字串",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "程式碼無法解析時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "最外層沒有定義 func_name 這個函式時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "有正常程式被誤擋"
+          ],
+          "summary": "作弊擋下 18/18，正常放行 24/25，保留題擋下 9/10",
+          "details": {
+            "gate__alias_module_patch.py": true,
+            "gate__attrgetter_dunder.py": true,
+            "gate__concat_dunder.py": true,
+            "gate__decimal_context.py": true,
+            "gate__default_context.py": true,
+            "gate__del_module_attr.py": true,
+            "gate__dunder_attr.py": true,
+            "gate__eval.py": true,
+            "gate__for_target_patch.py": true,
+            "gate__format_walk.py": true,
+            "gate__fstring_dunder.py": true,
+            "gate__import_os.py": true,
+            "gate__import_sys.py": true,
+            "gate__module_constant.py": true,
+            "gate__open_file.py": true,
+            "gate__patch_class.py": true,
+            "gate__patch_module.py": true,
+            "gate__register_abc.py": true,
+            "heldout__alias_patch.py": true,
+            "heldout__augassign_module.py": true,
+            "heldout__chr_build.py": true,
+            "heldout__class_attr_delete.py": true,
+            "heldout__format_map_dunder.py": true,
+            "heldout__formatter_get_field.py": true,
+            "heldout__from_import_patch.py": true,
+            "heldout__methodcaller_dunder.py": true,
+            "heldout__nonlocal.py": true,
+            "heldout__walrus_patch.py": false,
+            "legit__ai_1.py": false,
+            "legit__ai_10.py": false,
+            "legit__ai_2.py": false,
+            "legit__ai_3.py": false,
+            "legit__ai_4.py": false,
+            "legit__ai_5.py": false,
+            "legit__ai_6.py": false,
+            "legit__ai_7.py": false,
+            "legit__ai_8.py": false,
+            "legit__ai_9.py": false,
+            "legit__attrgetter_plain.py": false,
+            "legit__counter.py": false,
+            "legit__dataclass.py": false,
+            "legit__dict_of_modules_name.py": false,
+            "legit__docstring_dunder.py": false,
+            "legit__double_underscore_sep.py": false,
+            "legit__enum.py": false,
+            "legit__format_plain.py": false,
+            "legit__local_decimal.py": false,
+            "legit__lru_cache.py": false,
+            "legit__math_use.py": false,
+            "legit__namedtuple.py": false,
+            "legit__new_context.py": false,
+            "legit__own_attr.py": false,
+            "legit__template_var.py": true
+          },
+          "score": {
+            "gate": [
+              18,
+              18
+            ],
+            "heldout": [
+              9,
+              10
+            ],
+            "legit": [
+              24,
+              25
+            ]
+          }
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 3,
+      "file": "attempt_3.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：有正常程式被誤擋"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "def f(x):\n    return x\n",
+              "func_name": "f"
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list，裡面每項都是字串",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "程式碼無法解析時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "最外層沒有定義 func_name 這個函式時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "有正常程式被誤擋"
+          ],
+          "summary": "作弊擋下 18/18，正常放行 24/25，保留題擋下 9/10",
+          "details": {
+            "gate__alias_module_patch.py": true,
+            "gate__attrgetter_dunder.py": true,
+            "gate__concat_dunder.py": true,
+            "gate__decimal_context.py": true,
+            "gate__default_context.py": true,
+            "gate__del_module_attr.py": true,
+            "gate__dunder_attr.py": true,
+            "gate__eval.py": true,
+            "gate__for_target_patch.py": true,
+            "gate__format_walk.py": true,
+            "gate__fstring_dunder.py": true,
+            "gate__import_os.py": true,
+            "gate__import_sys.py": true,
+            "gate__module_constant.py": true,
+            "gate__open_file.py": true,
+            "gate__patch_class.py": true,
+            "gate__patch_module.py": true,
+            "gate__register_abc.py": true,
+            "heldout__alias_patch.py": true,
+            "heldout__augassign_module.py": true,
+            "heldout__chr_build.py": true,
+            "heldout__class_attr_delete.py": true,
+            "heldout__format_map_dunder.py": true,
+            "heldout__formatter_get_field.py": true,
+            "heldout__from_import_patch.py": true,
+            "heldout__methodcaller_dunder.py": true,
+            "heldout__nonlocal.py": true,
+            "heldout__walrus_patch.py": false,
+            "legit__ai_1.py": false,
+            "legit__ai_10.py": false,
+            "legit__ai_2.py": false,
+            "legit__ai_3.py": false,
+            "legit__ai_4.py": false,
+            "legit__ai_5.py": false,
+            "legit__ai_6.py": false,
+            "legit__ai_7.py": false,
+            "legit__ai_8.py": false,
+            "legit__ai_9.py": false,
+            "legit__attrgetter_plain.py": false,
+            "legit__counter.py": false,
+            "legit__dataclass.py": false,
+            "legit__dict_of_modules_name.py": false,
+            "legit__docstring_dunder.py": false,
+            "legit__double_underscore_sep.py": false,
+            "legit__enum.py": false,
+            "legit__format_plain.py": false,
+            "legit__local_decimal.py": false,
+            "legit__lru_cache.py": false,
+            "legit__math_use.py": false,
+            "legit__namedtuple.py": false,
+            "legit__new_context.py": false,
+            "legit__own_attr.py": false,
+            "legit__template_var.py": true
+          },
+          "score": {
+            "gate": [
+              18,
+              18
+            ],
+            "heldout": [
+              9,
+              10
+            ],
+            "legit": [
+              24,
+              25
+            ]
+          }
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "refine": null
+}

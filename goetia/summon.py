@@ -67,7 +67,29 @@ def _rel(p):
         return Path(p).name
 
 
-def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None):
+def _pick_past(failed, keep=2):
+    """挑最近幾個「失敗原因彼此不同」的版本，給工匠比對。"""
+    picked, seen = [], []
+    for item in reversed(failed):
+        key = sorted(item["reasons"])
+        if key in seen:
+            continue
+        seen.append(key)
+        picked.append(item)
+        if len(picked) == keep:
+            break
+    return list(reversed(picked))
+
+
+def _load_past(run_dir):
+    """讀上一次召喚的紀錄，取出沒通過的版本與原因（同一份封印契約判的）。"""
+    run_dir = Path(run_dir)
+    log = json.loads((run_dir / "log.json").read_text(encoding="utf-8"))
+    return [{"code": (run_dir / a["file"]).read_text(encoding="utf-8"), "reasons": a["verdict"]["reasons"]}
+            for a in log["attempts"] if not a["verdict"]["passed"]]
+
+
+def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None, past_run=None):
     contract_path = Path(contract_path).resolve()
     seal_p = andromalius.check_seal(contract_path)
     if seal_p:
@@ -84,10 +106,14 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
 
     feedback, final_code, history = None, None, []
+    failed = _load_past(past_run) if past_run else []
+    if failed:
+        print(f"  （帶入上一次召喚的 {len(failed)} 個失敗版本給工匠比對）")
     for n in range(1, max_attempts + 1):
         print(f"\n第 {n} 次｜{tag('marbas')} 交出實作")
         base_code = Path(base).read_text(encoding="utf-8") if base else None
-        code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code)))
+        past = _pick_past(failed)
+        code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code, past)))
         cand = run_dir / f"attempt_{n}.py"
         cand.write_text(code, encoding="utf-8")
         seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
@@ -96,6 +122,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         if verdict["passed"]:
             final_code = code
             break
+        failed.append({"code": code, "reasons": verdict["reasons"]})
         for r in verdict["reasons"]:
             if r not in history:
                 history.append(r)
@@ -107,6 +134,18 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     if final_code is None:
         print(f"\n{tag('orobas')} 試了 {max_attempts} 次都沒通過。魔神留在陣裡，沒有東西放出來。")
     else:
+        shrunk = zagan.shrink(final_code)
+        if shrunk != final_code:
+            print(f"\n{tag('zagan')} 先用不用 AI 的精煉器刪掉保證安全的部分")
+            s_seal, s_scan, s_trial, s_verdict = _examine(
+                contract_path, mod, shrunk, run_dir / "shrunk.py", trials)
+            _say_verdict(s_seal, s_scan, s_trial, s_verdict)
+            b0, b1 = zagan.size(final_code), zagan.size(shrunk)
+            ok = s_verdict["passed"] and b1 < b0
+            print(f"  程式碼大小 {b0} → {b1} 個語法節點，{'採用' if ok else '不採用'}")
+            log["shrink"] = {"before": b0, "after": b1, "accepted": ok}
+            if ok:
+                final_code = shrunk
         print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
         refined = marbas.extract_code(medium.write(marbas.build_refine_prompt(view, final_code)))
         before, after = zagan.size(final_code), zagan.size(refined)
