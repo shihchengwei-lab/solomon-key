@@ -21,7 +21,7 @@ class Method:
     suffix: int = 1
 
 
-def planner(method, counts):
+def planner(method, counts, *, offset=0):
     """Pair slots atomically; keep reference-transition coverage, not known final cases."""
     def plan(task, deck, known, witnesses):
         wanted = {path for key, path in witnesses.items() if key not in known}
@@ -61,8 +61,10 @@ def planner(method, counts):
             obvious = sum(p in candidate for p in (w.ljust(forge.WIDTH, "N") for w in wanted))
             eligible.append((len(edits), obvious, len(coverage - baseline), candidate))
         ranked = sorted(eligible, key=lambda x: (-x[1], -x[2], x[0], x[3]))
-        unique = dict.fromkeys(row[3] for row in ranked)
-        return itertools.islice(itertools.chain(unique, itertools.repeat(deck)), forge.TRIALS)
+        unique = tuple(dict.fromkeys(row[3] for row in ranked))
+        start = offset % len(unique) if unique else 0
+        ordered = unique[start:] + unique[:start]
+        return itertools.islice(itertools.chain(ordered, itertools.repeat(deck)), forge.TRIALS)
 
     return plan
 

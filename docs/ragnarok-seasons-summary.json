@@ -1,0 +1,12 @@
+{
+  "format": "ragnarok-seasons-1",
+  "seasons": 50,
+  "incumbent": "incumbent",
+  "promotions": [],
+  "screened": 100,
+  "tasks": 100,
+  "queued": 1,
+  "scoring_event_pairs_per_arm": 15884800,
+  "rejected_for_regression": 50,
+  "rejected_without_new_mechanism": 0
+}
