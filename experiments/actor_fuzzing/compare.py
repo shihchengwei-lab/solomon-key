@@ -64,13 +64,14 @@ def edges_seen(model, deck):
     return seen
 
 
-def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False, suffix_edge_trial=False):
+def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False, suffix_edge_trial=False, suffix_deck_trial=False, suffix_hybrid_trial=False):
     tasks, panels = module.fixtures()
     if action_metadata is not None and set(action_metadata) != set(tasks):
         raise ValueError("action metadata must match the published workflows")
     rows, all_hits = [], {"bathin": set(), "actors": set()}
-    diagnostic_trial = frame_trial or suffix_trial or suffix_edge_trial
-    latest = "suffix_edge" if suffix_edge_trial else "suffix" if suffix_trial else "frame" if frame_trial else "lineage" if earlier else "actors"
+    rebuild = suffix_deck_trial or suffix_hybrid_trial
+    diagnostic_trial = frame_trial or suffix_trial or suffix_edge_trial or rebuild
+    latest = "suffix_hybrid" if suffix_hybrid_trial else "suffix_deck" if suffix_deck_trial else "suffix_edge" if suffix_edge_trial else "suffix" if suffix_trial else "frame" if frame_trial else "lineage" if earlier else "actors"
     if earlier is not None:
         all_hits[latest] = set()
     for key, original in sorted(tasks.items()):
@@ -92,19 +93,25 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
             if earlier is not None:
                 decks["actors"] = submit(earlier, task, seed)
             old_edges = edges_seen(task["model"], a)
-            replacements = {}
+            replacements, retained = {}, {}
             for arm, deck in decks.items():
                 incumbent = decks["actors"] if diagnostic_trial and arm == latest else a
                 required = edges_seen(task["model"], incumbent) if incumbent is not a else old_edges
                 replacements[arm] = sum(left != right for left, right in zip(incumbent, deck))
+                walked = edges_seen(task["model"], deck)
+                retained[arm] = {"required": len(required), "retained": len(required & walked)}
+                if rebuild and arm == latest:
+                    continue
                 if replacements[arm] > 4:
                     raise ValueError(f"{key}/{seed}/{arm}: replaced more than four routes")
-                if required - edges_seen(task["model"], deck):
+                if required - walked:
                     raise ValueError(f"{key}/{seed}/{arm}: dropped reference transitions")
             row = {"workflow": key, "seed": seed, "replaced": replacements[latest],
                    "families": len({family for family, _ in variants if family is not None})}
             if earlier is not None:
                 row["replacements_by_arm"] = replacements
+            if rebuild:
+                row["reference_edges_by_arm"] = retained
             for arm, deck in decks.items():
                 expected = [observe(task["model"], trace) for trace in deck]
                 hits = [family for family, variant in variants if any(
@@ -152,6 +159,8 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
             for row in rows
         )
         result["replacement_reference"] = {"bathin": "bathin", "actors": "bathin", latest: "actors"}
+    if rebuild:
+        result["free_rebuild"] = True
     return result
 
 
@@ -161,6 +170,8 @@ def main():
     cli.add_argument("--witness", action="store_true", help="show the fixed same-count seat counterexample")
     cli.add_argument("--actions", type=Path, help="read separately frozen action labels")
     mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--suffix-hybrid", action="store_true", help="compare a hybrid suffix deck that protects some actor routes")
+    mode.add_argument("--suffix-deck", action="store_true", help="compare a freshly constructed suffix deck at the same route budget")
     mode.add_argument("--suffix-edge", action="store_true", help="compare the transition-specific suffix planner")
     mode.add_argument("--suffix", action="store_true", help="compare the distinguishing-suffix planner with Bathin and the actor-only incumbent")
     mode.add_argument("--frame", action="store_true", help="compare the cross-object planner with Bathin and the actor-only incumbent")
@@ -173,7 +184,13 @@ def main():
         from .planner import plan_task
         metadata = json.loads(args.actions.read_text(encoding="utf-8")) if args.actions else None
         fixtures = import_module(args.fixtures)
-        if args.suffix_edge:
+        if args.suffix_hybrid:
+            from .suffix_hybrid import plan_task as suffix_hybrid_plan
+            result = compare(fixtures, suffix_hybrid_plan, metadata, earlier=plan_task, suffix_hybrid_trial=True)
+        elif args.suffix_deck:
+            from .suffix_deck import plan_task as suffix_deck_plan
+            result = compare(fixtures, suffix_deck_plan, metadata, earlier=plan_task, suffix_deck_trial=True)
+        elif args.suffix_edge:
             from .suffix_edge import plan_task as suffix_edge_plan
             result = compare(fixtures, suffix_edge_plan, metadata, earlier=plan_task, suffix_edge_trial=True)
         elif args.suffix:
