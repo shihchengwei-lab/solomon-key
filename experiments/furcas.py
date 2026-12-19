@@ -2,6 +2,7 @@
 
 import json
 from collections import defaultdict, deque
+from itertools import combinations
 from random import Random
 
 from goetia import bathin
@@ -70,8 +71,9 @@ def _obligations(edges, observe, events, paths):
 
 
 
+
 def plan_task(task, seed):
-    """Replace up to four traces without losing any incumbent reference edge."""
+    """Losslessly repack up to four traces, individually or in pairs."""
     incumbent = bathin.plan_task(task, seed, engine="python")
     model = task["model"]
     start, edges, observe = model["start"], model["edges"], model["observe"]
@@ -83,83 +85,127 @@ def plan_task(task, seed):
     padding = "." if "." in task["alphabet"] else events[0]
     reachable = _shortest(edges, start, events, width)
     obligations = _obligations(edges, observe, events, reachable)
-    if not obligations:
-        return incumbent
-    weights = defaultdict(int)
+
+    # A bit per reference edge and extra bits for distinct test obligations.
+    edge_ids = {}
+    scores = defaultdict(lambda: 1)
     for (state, event, _), weight in obligations.items():
-        weights[state, event] += weight
+        scores[state, event] += weight
+    for state, prefix in reachable.items():
+        if len(prefix) < width:
+            for event in events:
+                scores[state, event] += min(4, len(prefix) // 2)
 
-    def cover(word):
-        return frozenset(_pairs(edges, start, word))
+    def masks(word):
+        pairs = score = 0
+        for pair in _pairs(edges, start, word):
+            if pair not in edge_ids:
+                offset = sum(item[2] for item in edge_ids.values())
+                size = scores[pair]
+                edge_ids[pair] = (1 << len(edge_ids), ((1 << size) - 1) << offset, size)
+            edge, weight, _ = edge_ids[pair]
+            pairs |= edge
+            score |= weight
+        return pairs, score
 
-    def value(pairs):
-        return sum(weights.get(pair, 0) for pair in pairs)
+    def combine(rows):
+        cover = value = 0
+        for mask, weight in rows:
+            cover |= mask
+            value |= weight
+        return cover, value
 
-    def fill(prefix, known):
-        word = prefix
-        current = start
-        for event in word:
+    raw = [masks(word) for word in incumbent]
+    base, _ = combine(raw)
+    def fill(prefix, offset=0):
+        word, current = prefix, start
+        for event in prefix:
             current = edges[current][event]
-        seen = set(known) | cover(word)
+        seen = set(_pairs(edges, start, word))
+        ordered = events[offset:] + events[:offset]
         while len(word) < width:
-            paths = _shortest(edges, current, events, width - len(word) - 1)
+            paths = _shortest(edges, current, ordered, width - len(word) - 1)
             pick, best = None, 0
             for state, route in paths.items():
-                for event in events:
-                    pair = (state, event)
-                    rank = weights.get(pair, 0) / (len(route) + 1)
-                    if pair not in seen and rank > best:
+                for event in ordered:
+                    pair = state, event
+                    if pair in seen or (pair in edge_ids and base & edge_ids[pair][0]):
+                        continue
+                    rank = scores[pair] / (len(route) + 1)
+                    if rank > best:
                         pick, best = (route, state, event), rank
             if pick is None:
                 break
             route, state, event = pick
             word += route + event
             current = edges[state][event]
-            seen.update(cover(word))
+            seen.update(_pairs(edges, start, word))
         return word.ljust(width, padding)
 
-    result = list(incumbent)
-    base_edges = set().union(*(cover(word) for word in incumbent))
-    remaining = set(range(len(incumbent)))
     pool = {}
+    def add(word):
+        if word not in pool:
+            pool[word] = masks(word)
+
+    for word in incumbent:
+        add(word)
+        for i in range(width):
+            for event in events:
+                # Preserve everything through the common prefix, then branch.
+                branch = word[:i] + event
+                add(branch + word[i + 1:])
+                add(fill(branch))
+
     for state, prefix in reachable.items():
         if len(prefix) >= width:
             continue
         for event in events:
-            if (state, event) in weights:
-                word = prefix + event
-                candidate = word.ljust(width, padding)
-                pool[candidate] = cover(candidate)
-                extended = fill(word, base_edges)
-                pool[extended] = cover(extended)
+            if scores[state, event] <= 1:
+                continue
+            word = prefix + event
+            add(word.ljust(width, padding))
+            add(fill(word))
 
-    for _ in range(PROBES):
-        covered = [cover(word) for word in result]
-        all_edges = set().union(*covered)
-        best_rank, best = (0, 0, 0), None
-        for slot in sorted(remaining):
-            other = set().union(*(v for i, v in enumerate(covered) if i != slot))
-            required = base_edges - other
-            # Alter a tail, not a unique prefix. Trying every prefix allows an
-            # idle stretch or a no-progress suffix to make room for a probe.
-            source = result[slot]
-            extensions = dict(pool)
-            for offset in range(width - 1, -1, -1):
-                candidate = fill(source[:offset], other | required)
-                extensions[candidate] = cover(candidate)
-            for candidate, candidate_edges in extensions.items():
-                if candidate in result or not required <= candidate_edges:
-                    continue
-                gained = candidate_edges - all_edges
-                lost = all_edges - (other | candidate_edges)
-                rank = (value(gained) - value(lost), len(gained) - len(lost),
-                        sum(a == b for a, b in zip(source, candidate)))
-                if rank[0] > 0 and rank > best_rank:
-                    best_rank, best = rank, (slot, candidate)
+    result = list(incumbent)
+    remaining = set(range(len(incumbent)))
+    left = PROBES
+    while left:
+        current = [pool[word] for word in result]
+        _, old_value = combine(current)
+        best = None
+        rank = (0, 0)
+        for n in range(1, min(2, left) + 1):
+            for slots in combinations(sorted(remaining), n):
+                other, other_value = combine(row for i, row in enumerate(current) if i not in slots)
+                required = base & ~other
+                step_pool = [(word, edges_ & required, value & ~other_value)
+                             for word, (edges_, value) in pool.items()
+                             if word not in result or word in {result[i] for i in slots}]
+                step_pool.sort(key=lambda row: (row[1].bit_count(), row[2].bit_count()), reverse=True)
+                if n == 1:
+                    options = ((a[0:1], a[1], a[2]) for a in step_pool if a[1] == required)
+                else:
+                    # Bound search while retaining choices that can carry more
+                    # unique baseline edges and complementary novel coverage.
+                    pool2 = step_pool[:36]
+                    for i in slots:
+                        word = result[i]
+                        candidate = (word, pool[word][0] & required, pool[word][1] & ~other_value)
+                        if candidate not in pool2:
+                            pool2.append(candidate)
+                    options = (((a[0], b[0]), a[1] | b[1], a[2] | b[2])
+                               for a, b in combinations(pool2, 2) if a[1] | b[1] == required)
+                for words, _, coverage in options:
+                    potential = other_value | coverage
+                    net = potential.bit_count() - old_value.bit_count()
+                    if (net, -n) > rank:
+                        rank, best = (net, -n), (slots, words)
         if best is None:
             break
-        slot, candidate = best
-        result[slot] = candidate
-        remaining.remove(slot)
+        slots, words = best
+        for slot, word in zip(slots, words):
+            result[slot] = word
+            remaining.remove(slot)
+        left -= len(slots)
     return result
 

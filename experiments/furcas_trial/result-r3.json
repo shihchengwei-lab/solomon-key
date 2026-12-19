@@ -1,0 +1,385 @@
+{
+  "baseline": "30b60b78f5da2549c506456007a50803cb6de85b",
+  "engine": "bathin-v1-python",
+  "budget": {
+    "slots": 14,
+    "steps": 12,
+    "seconds": 120
+  },
+  "seeds": [
+    1291,
+    1481,
+    1693
+  ],
+  "trials": [
+    {
+      "task": "arcade-bike",
+      "seed": 1291,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 116,
+      "added_transitions": 2,
+      "bathin": {
+        "hits": [
+          "coast-gear-retention",
+          "paused-pedaling",
+          "resume-speed-retention",
+          "upper-gear-clamp"
+        ],
+        "deck": [
+          "AUUUPUDACPDD",
+          "AUUAPUDACPUD",
+          "AAAADCCPUDAC",
+          "AUAUPUDACPUD",
+          "P.UDACPUDACC",
+          "AADPUDACPUDA",
+          "AUCUPUDACPDD",
+          "AUUCPUDACPUD",
+          "AUCAACPUDACP",
+          ".CAAUUACUUC.",
+          "AAAPUDACPUDA",
+          "AP.DACPUDACD",
+          "AUAAPUDACPUD",
+          "AUAAACPUDACP"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "coast-gear-retention",
+          "paused-pedaling",
+          "resume-speed-retention",
+          "upper-gear-clamp"
+        ],
+        "deck": [
+          "AUUUPUDACPD.",
+          "AUUAPUDACPUA",
+          "AAAADCCPUDAC",
+          "AUAUPUDACPD.",
+          "P.UDACPUDACC",
+          "AADPUDACPUDA",
+          "AUCUPUDACPCD",
+          "AUUCPUDACPUD",
+          "AUCAACPUDACP",
+          ".CAAUUACUUC.",
+          "AAAPUDACPUDA",
+          "AP.DACPUDACD",
+          "AUAAPUDACPUD",
+          "AUAAACPUDACP"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "arcade-bike",
+      "seed": 1481,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 116,
+      "added_transitions": 3,
+      "bathin": {
+        "hits": [
+          "coast-gear-retention",
+          "paused-pedaling",
+          "resume-speed-retention",
+          "top-gear-acceleration",
+          "upper-gear-clamp"
+        ],
+        "deck": [
+          "AUAUP.PUDACP",
+          "AUUAPUDACPUD",
+          "AAADACPUDACP",
+          "AUCUPUDACPDD",
+          "AUUCPUDACPUD",
+          "AUAAACPUDACP",
+          "AAAPUDACPUDA",
+          "AAAUPUDACPUD",
+          "AUUCACPUDACP",
+          "CAAUDDU.A.PP",
+          "AU.DACPUDACP",
+          "AUPADCPUUDAC",
+          "AUAUAACPUDAC",
+          "ADCPUDACPUDC"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "coast-gear-retention",
+          "paused-pedaling",
+          "resume-speed-retention",
+          "top-gear-acceleration",
+          "upper-gear-clamp"
+        ],
+        "deck": [
+          "AUAUP.PUDA..",
+          "AUUAPUDACPU.",
+          "AAADACPUDACP",
+          "AUCUPUDACPDD",
+          "AUUCPUDACPUD",
+          "AUAAACPUDACP",
+          "AAAPUDACPUDA",
+          "AAAUPUDACPUD",
+          "AUUCACPUDACP",
+          "CAAUDDU.CCCA",
+          "AU.DACPUDACP",
+          "AUPADCPUUDPU",
+          "AUAUAACPUDAC",
+          "ADCPUDACPUDC"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "arcade-bike",
+      "seed": 1693,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 115,
+      "added_transitions": 2,
+      "bathin": {
+        "hits": [
+          "coast-gear-retention",
+          "paused-pedaling",
+          "resume-speed-retention",
+          "upper-gear-clamp"
+        ],
+        "deck": [
+          ".PUDACPUDACC",
+          "AUCAACPUDACP",
+          "AAPUDACPUDAC",
+          "AUCPUDACPUDC",
+          "AUUCPUDACPUD",
+          "AUA.ACPUDACP",
+          "AAAUPUDACPUD",
+          "AUUAACCPUDAC",
+          "AAAPUDACPUDA",
+          "AP.DACPUDACD",
+          "AUAUPUDACPUD",
+          "AUUAPUDACPUD",
+          "DAADUPPA.AUC",
+          "AUUPPUDDACPU"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "coast-gear-retention",
+          "paused-pedaling",
+          "resume-speed-retention",
+          "upper-gear-clamp"
+        ],
+        "deck": [
+          ".PUDACPUDACC",
+          "AUCAACPUDACP",
+          "AAPUDACPUDAC",
+          "AUCCPUDACPUD",
+          "AUUCPUDACPUD",
+          "AUA.ACPUDAC.",
+          "AAAUPUDACPUD",
+          "AUUAACCPUDAC",
+          "AAAPUDACPUDA",
+          "AP.DACPDAAD.",
+          "AUAUPUDACPUD",
+          "AUUAPUDACPU.",
+          "DAADUPPA.AUC",
+          "AUUPPUDDACPU"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "paint-cup",
+      "seed": 1291,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 83,
+      "added_transitions": 5,
+      "bathin": {
+        "hits": [
+          "overfill-keeps-mix",
+          "pigment-withdrawal-balance",
+          "sampling-single-pigment-noop",
+          "unmixed-sample-noop"
+        ],
+        "deck": [
+          "REBESRRETRBE",
+          "TRTRTRRSBTER",
+          "RBSSBE......",
+          "RRBBS.RBSTEB",
+          "RRBSRBB.....",
+          "BTT.BER.RSSR",
+          "RRSTSEEBBSTE",
+          "B..R.B.BSSRE",
+          "RBBSBSTTEBBS",
+          "RBSTSTERSSTE",
+          "B.SSB.EBBRTR",
+          "RSBTRTRSRTRE",
+          "BBSBSE......",
+          "BBBTRRTRTSRE"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "overfill-keeps-mix",
+          "pigment-withdrawal-balance",
+          "sampling-single-pigment-noop",
+          "unmixed-sample-noop"
+        ],
+        "deck": [
+          "BTT.RER.RSSR",
+          "TRTRTRRSBTER",
+          "RBSSBE......",
+          "RRBBS.RBSTEB",
+          "RRBSSBB.....",
+          "REBESBRRSSE.",
+          "RRSTSEEBBSTE",
+          "B..R.B.BSSRE",
+          "RBBSBSTTEBBS",
+          "RBSTSTERSSTE",
+          "B.SSB.EBBRTR",
+          "RSBTRTRSRTRE",
+          "BBSBSRSEBSR.",
+          "BBBTRRTRTSRE"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "paint-cup",
+      "seed": 1481,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 82,
+      "added_transitions": 4,
+      "bathin": {
+        "hits": [
+          "add-after-sampling-breaks-mix",
+          "overfill-keeps-mix",
+          "pigment-withdrawal-balance",
+          "sampling-single-pigment-noop",
+          "unmixed-sample-noop"
+        ],
+        "deck": [
+          "RRBBS.RBSTEB",
+          "RRBBSTRSSTEB",
+          "RSTBSTERBTEE",
+          "BBRTRBTE.RTS",
+          "TSRRBRSRBRTE",
+          "EBBTERTETBRB",
+          "TTBEBTSSRETE",
+          "RBBSBSTTEBBS",
+          "BS..B.SSBRBE",
+          "SRSRTETRRRBS",
+          "EESRBRRT.ERS",
+          "RRSTSEEBBSTE",
+          "ER.B.S..SBBB",
+          "RT.BSTETTSEB"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "add-after-sampling-breaks-mix",
+          "overfill-keeps-mix",
+          "pigment-withdrawal-balance",
+          "sampling-single-pigment-noop",
+          "unmixed-sample-noop"
+        ],
+        "deck": [
+          "RRBBS.RBSTEB",
+          "RRBBSTRSSTEB",
+          "RSTBSTERBTEE",
+          "RRSTSREBBSTE",
+          "TTBEBTSSRBSE",
+          "EBBTERTETBRB",
+          "TSRRBRSRBRSE",
+          "RBBSBSTTEBBS",
+          "BS..B.SSBRBE",
+          "SRSRTETRRRBS",
+          "EESRBRRT.ERS",
+          "BBRTRBTE.BBB",
+          "ER.B.S..SBBB",
+          "RT.BSTETTSEB"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "paint-cup",
+      "seed": 1693,
+      "total_families": 5,
+      "replaced": 4,
+      "baseline_transitions": 83,
+      "added_transitions": 5,
+      "bathin": {
+        "hits": [
+          "overfill-keeps-mix",
+          "pigment-withdrawal-balance",
+          "sampling-single-pigment-noop",
+          "unmixed-sample-noop"
+        ],
+        "deck": [
+          "RRSRBSTEBBST",
+          "BTSSTRSBBTSB",
+          "RRSTSEEBBSTE",
+          "RBSRBTRSBRBE",
+          "RRBSRBBSTEBB",
+          "BBSBRBSTERBS",
+          "TBESRSRRTEBT",
+          "RBBSSRT.....",
+          "TB.RBTSEBSBE",
+          "ER.EERRTBERE",
+          "STERTTTSBTEE",
+          "..EBBTRRERSE",
+          "RBSTSTERSSTE",
+          "EBTRRTRBSSE."
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "add-after-sampling-breaks-mix",
+          "overfill-keeps-mix",
+          "pigment-withdrawal-balance",
+          "sampling-single-pigment-noop",
+          "unmixed-sample-noop"
+        ],
+        "deck": [
+          "BBSBRBSTEBBB",
+          "BTSSTRSBBTSB",
+          "RRSTSEEBBSTE",
+          "RBSRBTRSBRTE",
+          "RRBSRBBSTSTB",
+          "RRSRBSTRBSSE",
+          "TBESRSRRTEBT",
+          "RBBSSRT.....",
+          "TB.RBTSEBSBE",
+          "ER.EERRTBERE",
+          "STERTTTSBTEE",
+          "..EBBTRRERSE",
+          "RBSTSTERSSTE",
+          "EBTRRTRBSSE."
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 26,
+    "furcas": 27,
+    "total": 30
+  },
+  "new_families": [],
+  "lost": [],
+  "new_hits": [
+    [
+      "paint-cup",
+      "add-after-sampling-breaks-mix",
+      1693
+    ]
+  ],
+  "false_controls": 0,
+  "promotion": false
+}
