@@ -1,0 +1,12 @@
+{
+  "contract": "examples/merit/contract.py",
+  "sha256": "5d9362d5a381a285d0dd810209c23bafbeefac58ed5df50db16e5b06367d1890",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "sealed_at": "2026-12-18T22:05:34"
+}

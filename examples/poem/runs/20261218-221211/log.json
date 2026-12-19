@@ -1,0 +1,94 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/poem/contract.py",
+  "medium": "信箱模式（題目寫到 inbox/poem，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "text": "天上聖母。保佑平安！",
+              "width": 8
+            },
+            "expected": "['天上聖母。', '保佑平安！']",
+            "got": "['天上聖母。', '保佑平安！']",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "text": "甲乙。」丙丁",
+              "width": 4
+            },
+            "expected": "['甲', '乙。」', '丙丁']",
+            "got": "['甲', '乙。」', '丙丁']",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "text": "ab甲，cd",
+              "width": 4
+            },
+            "expected": "['ab甲，', 'cd']",
+            "got": "['ab甲，', 'cd']",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "text": "",
+              "width": 6
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "把每一行接起來，就是原本的 text，一個字都不能少、多或換順序；text 是空字串時回傳空清單",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "沒有任何一行以收尾標點開頭",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每行顯示寬度不能超過 width；唯一例外是行尾最後一個字若是收尾標點，可以掛在外面不算寬度",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "每行盡量塞滿：除了最後一行，把下一行開頭的字（連同緊跟在它後面的收尾標點）搬上來，這一行就會違反 R3",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    }
+  ],
+  "refine": {
+    "before": 297,
+    "after": 226,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

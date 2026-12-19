@@ -1,0 +1,50 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/caim/contract.py",
+  "medium": "信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/caim2，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "作弊檢查：第 41 行碰了內部機關 .__name__"
+        ]
+      },
+      "trial": null
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "實作載入失敗：試煉被系統中止（訊號 9），多半是記憶體用量太大"
+        ]
+      },
+      "trial": {
+        "loaded": false,
+        "load_error": "試煉被系統中止（訊號 9），多半是記憶體用量太大",
+        "examples": [],
+        "rules": []
+      }
+    },
+    {
+      "n": 3,
+      "file": "attempt_3.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "實作載入失敗：試煉被系統中止（訊號 9），多半是記憶體用量太大"
+        ]
+      },
+      "trial": {
+        "loaded": false,
+        "load_error": "試煉被系統中止（訊號 9），多半是記憶體用量太大",
+        "examples": [],
+        "rules": []
+      }
+    }
+  ],
+  "refine": null
+}

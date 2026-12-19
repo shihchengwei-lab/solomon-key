@@ -1,0 +1,117 @@
+"""馬巴斯：寫實作的工匠，以及他背後可以替換的「靈媒」（AI 來源）。
+
+- ScriptedMedium：劇本模式。照順序交出事先寫好的版本，用來示範整個迴圈。
+- ClaudeCLIMedium：呼叫本機的 `claude -p`。需要已登入的 Claude Code。（原型中尚未實測）
+
+要接別的 AI，只要寫一個有 write(prompt) 方法、回傳文字的類別。
+"""
+import re
+import subprocess
+from pathlib import Path
+
+from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
+
+CODE_RE = re.compile(r"```(?:python)?\n(.*?)```", re.S)
+
+
+def build_prompt(public_view, feedback=None):
+    p = [
+        "你是工匠馬巴斯。請用 Python 寫出下面這個函式的實作。",
+        public_view,
+        f"只准引入這些模組：{', '.join(sorted(ALLOWED_IMPORTS))}。"
+        f"不准用這些內建功能：{', '.join(sorted(FORBIDDEN_NAMES))}。"
+        "任何名稱或屬性都不准含有連續兩個底線（例如 __name__、__class__），也不准用 global / nonlocal。",
+        "只回傳一個 ```python 程式碼區塊，不要解釋。",
+    ]
+    if feedback:
+        p.append(feedback)
+    return "\n\n".join(p)
+
+
+def build_refine_prompt(public_view, code):
+    return "\n\n".join([
+        "你是扎岡。下面這段實作已經通過所有檢查。請在不改變行為的前提下，把它改得更短、更好讀。",
+        public_view,
+        "目前的實作：\n```python\n" + code + "```",
+        "只回傳一個 ```python 程式碼區塊。",
+    ])
+
+
+def extract_code(text: str) -> str:
+    m = CODE_RE.search(text)
+    return (m.group(1) if m else text).strip() + "\n"
+
+
+class ScriptedMedium:
+    """劇本模式：從資料夾讀 attempt_1.py、attempt_2.py……與 refine.py。"""
+    label = "劇本模式（預先寫好的版本，沒有呼叫 AI）"
+
+    def __init__(self, folder):
+        self.folder = Path(folder)
+        self.attempts = sorted(self.folder.glob("attempt_*.py"),
+                               key=lambda p: int(p.stem.split("_")[1]))
+        self.i = 0
+
+    def write(self, prompt):
+        if "你是扎岡" in prompt:
+            f = self.folder / "refine.py"
+            return f.read_text(encoding="utf-8") if f.exists() else ""
+        f = self.attempts[min(self.i, len(self.attempts) - 1)]
+        self.i += 1
+        return f.read_text(encoding="utf-8")
+
+
+class ClaudeCLIMedium:
+    label = "Claude Code CLI（claude -p）"
+
+    def write(self, prompt):
+        proc = subprocess.run(["claude", "-p", prompt, "--tools", ""],
+                              capture_output=True, text=True, timeout=600)
+        if proc.returncode != 0:
+            raise RuntimeError(proc.stderr.strip() or "claude -p 失敗")
+        return proc.stdout
+
+
+class InboxMedium:
+    """信箱模式：把每次的題目寫成 prompt_N.md，等外面的 AI 把答案寫成 answer_N.md。
+
+    工匠拿到的只有題目檔的文字，看不到契約原始碼、檢查程式和封印。
+    誰來回答都可以：另一個 Claude、別家 AI、或你自己。
+    """
+
+    def __init__(self, inbox, timeout=1800):
+        self.inbox = Path(inbox)
+        self.inbox.mkdir(parents=True, exist_ok=True)
+        self.timeout = timeout
+        self.n = 0
+        self.label = f"信箱模式（題目寫到 {self.inbox}，由外部 AI 回答）"
+
+    def write(self, prompt):
+        import time
+        self.n += 1
+        q = self.inbox / f"prompt_{self.n}.md"
+        a = self.inbox / f"answer_{self.n}.md"
+        q.write_text(prompt, encoding="utf-8")
+        print(f"     （題目已放進 {q.name}，等待 {a.name}……）", flush=True)
+        waited = 0
+        while not a.exists():
+            time.sleep(1)
+            waited += 1
+            if waited > self.timeout:
+                raise TimeoutError(f"等了 {self.timeout} 秒沒有收到 {a.name}")
+        time.sleep(0.5)
+        return a.read_text(encoding="utf-8")
+
+
+def make_medium(kind, script_dir=None, inbox=None):
+    if kind == "scripted":
+        if not script_dir:
+            raise ValueError("劇本模式需要 --script 資料夾")
+        return ScriptedMedium(script_dir)
+    if kind == "inbox":
+        if not inbox:
+            raise ValueError("信箱模式需要 --inbox 資料夾")
+        return InboxMedium(inbox)
+    if kind == "claude-cli":
+        return ClaudeCLIMedium()
+    raise ValueError(f"不認得的 AI 來源：{kind}")

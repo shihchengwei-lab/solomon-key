@@ -1,0 +1,114 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/merit/contract.py",
+  "medium": "信箱模式（題目寫到 inbox/merit，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "total": 100,
+              "weights": [
+                1,
+                1,
+                1
+              ]
+            },
+            "expected": "[34, 33, 33]",
+            "got": "[34, 33, 33]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 10,
+              "weights": [
+                3,
+                1
+              ]
+            },
+            "expected": "[8, 2]",
+            "got": "[8, 2]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 7,
+              "weights": [
+                0,
+                2,
+                5
+              ]
+            },
+            "expected": "[0, 2, 5]",
+            "got": "[0, 2, 5]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 5,
+              "weights": [
+                1,
+                2
+              ]
+            },
+            "expected": "[2, 3]",
+            "got": "[2, 3]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "每個分壇都有一份，而且都是不小於 0 的整數",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "加起來剛好等於 total，一元都不能少也不能多",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每個分壇拿到的，是按比例應得金額的「無條件捨去」或「無條件進位」，不能差更多",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "功德權重是 0 的分壇一元都不分",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "零頭先給按比例算出來小數部分最大的分壇；小數部分一樣大時，排前面的先拿",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    }
+  ],
+  "refine": {
+    "before": 200,
+    "after": 180,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

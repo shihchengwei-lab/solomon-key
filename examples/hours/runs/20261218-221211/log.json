@@ -1,0 +1,206 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/hours/contract.py",
+  "medium": "信箱模式（題目寫到 inbox/hours，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "hours": [
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ]
+              ],
+              "day": 2,
+              "minute": 600
+            },
+            "expected": "True",
+            "got": "True",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "hours": [
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ],
+                [
+                  360,
+                  1320
+                ]
+              ],
+              "day": 2,
+              "minute": 1320
+            },
+            "expected": "False",
+            "got": "False",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "hours": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                [
+                  1320,
+                  120
+                ]
+              ],
+              "day": 0,
+              "minute": 60
+            },
+            "expected": "True",
+            "got": "True",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "hours": [
+                [
+                  0,
+                  0
+                ],
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "day": 1,
+              "minute": 30
+            },
+            "expected": "False",
+            "got": "False",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "hours": [
+                null,
+                [
+                  1200,
+                  0
+                ],
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "day": 2,
+              "minute": 0
+            },
+            "expected": "False",
+            "got": "False",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳 True 或 False",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "開門早於關門時：當天從開門那一分鐘起有開，到關門那一分鐘就沒開了",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "開門晚於關門代表跨夜：當天從開門開到午夜，隔天凌晨開到關門那一分鐘前；星期日跨夜會延伸到星期一",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "開門等於關門代表當天 24 小時都開，但不延伸到隔天",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "不在 R2、R3、R4 所說的時段內，就是沒開（公休那天也可能因為前一天跨夜而凌晨有開）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    }
+  ],
+  "refine": {
+    "before": 192,
+    "after": 178,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

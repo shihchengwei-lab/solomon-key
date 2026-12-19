@@ -1,0 +1,11 @@
+{
+  "contract": "/mnt/project-files/solomon-key/examples/vassago/contract.py",
+  "sha256": "737b558d6b4147ac0fd6cdfa6f50edae8e34571d43e788e6eb84db62c4bdb663",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-18T22:23:23",
+  "sealed_by": "Claude 代使用者封印（使用者 12/18 22:20 在主頻道授權）"
+}

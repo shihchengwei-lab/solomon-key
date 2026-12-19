@@ -1,0 +1,156 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/caim/contract.py",
+  "medium": "劇本模式（預先寫好的版本，沒有呼叫 AI）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "最多 500 個提案",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每個提案都和原本的 value 不同（用 == 比較）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "漏洞揭穿 10/14（門檻 10），保留題 4/9",
+          "details": {
+            "offering-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R2": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R4": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R5": {
+              "group": "gate",
+              "found": true
+            },
+            "merit-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "merit-R2": {
+              "group": "gate",
+              "found": false
+            },
+            "merit-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "merit-R4": {
+              "group": "gate",
+              "found": false
+            },
+            "merit-R5": {
+              "group": "gate",
+              "found": true
+            },
+            "rituals-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "rituals-R2": {
+              "group": "gate",
+              "found": false
+            },
+            "rituals-R3": {
+              "group": "gate",
+              "found": false
+            },
+            "rituals-R4": {
+              "group": "gate",
+              "found": true
+            },
+            "poem-R1": {
+              "group": "heldout",
+              "found": true
+            },
+            "poem-R2": {
+              "group": "heldout",
+              "found": false
+            },
+            "poem-R3": {
+              "group": "heldout",
+              "found": false
+            },
+            "poem-R4": {
+              "group": "heldout",
+              "found": false
+            },
+            "hours-R1": {
+              "group": "heldout",
+              "found": false
+            },
+            "hours-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "hours-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "hours-R4": {
+              "group": "heldout",
+              "found": false
+            },
+            "hours-R5": {
+              "group": "heldout",
+              "found": true
+            }
+          },
+          "gate": [
+            10,
+            14
+          ],
+          "heldout": [
+            4,
+            9
+          ]
+        }
+      }
+    }
+  ],
+  "refine": {
+    "before": 3401,
+    "after": 1,
+    "accepted": false,
+    "verdict": {
+      "passed": false,
+      "reasons": [
+        "作弊檢查：沒有定義函式 propose_alternatives"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "contract": "/mnt/project-files/solomon-key/examples/caim/contract.py",
+  "sha256": "b8c1f740e2e7f626e977f668e3aa39c28fbe6f2912e05c7f6d57f9a6c31e26a0",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-18T22:32:11",
+  "sealed_by": "Claude 代使用者封印（使用者 12/18 22:20 在主頻道授權）"
+}

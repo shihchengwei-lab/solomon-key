@@ -1,0 +1,125 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/rituals/contract.py",
+  "medium": "信箱模式（題目寫到 inbox/rituals，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "sessions": [
+                [
+                  60,
+                  120
+                ],
+                [
+                  90,
+                  150
+                ],
+                [
+                  200,
+                  230
+                ],
+                [
+                  230,
+                  260
+                ]
+              ]
+            },
+            "expected": "[(60, 150), (200, 260)]",
+            "got": "[(60, 150), (200, 260)]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "sessions": [
+                [
+                  300,
+                  330
+                ],
+                [
+                  10,
+                  20
+                ]
+              ]
+            },
+            "expected": "[(10, 20), (300, 330)]",
+            "got": "[(10, 20), (300, 330)]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "sessions": []
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "sessions": [
+                [
+                  0,
+                  100
+                ],
+                [
+                  20,
+                  30
+                ]
+              ]
+            },
+            "expected": "[(0, 100)]",
+            "got": "[(0, 100)]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "每個時段都是 (開始, 結束) 這種兩個整數的組合，而且開始早於結束",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "時段照開始時間由早到晚排好",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "合併後的時段彼此不重疊、也不相接（前一段結束之後，下一段才開始）",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "有辦法會的每一分鐘都要被涵蓋，沒辦法會的分鐘一分鐘都不能多算",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    }
+  ],
+  "refine": {
+    "before": 163,
+    "after": 158,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

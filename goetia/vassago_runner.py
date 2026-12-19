@@ -1,0 +1,124 @@
+"""瓦沙克的實地試煉。這支檔案在獨立的子程序裡跑，結果用 JSON 印到標準輸出。
+
+用法：python3 -I vassago_runner.py <契約.py> <實作.py> <每條規則的轟炸次數>
+"""
+import copy
+import importlib.util
+import json
+import sys
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class Broken(Exception):
+    def __init__(self, inp, out, crash=None):
+        super().__init__("broken")
+        self.inp, self.out, self.crash = inp, out, crash
+
+
+def main():
+    contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    c = load(contract_path, "sealed_contract")
+    result = {"examples": [], "rules": [], "loaded": True}
+    try:
+        cand = load(cand_path, "candidate")
+        fn = getattr(cand, c.NAME)
+    except Exception as e:
+        result["loaded"] = False
+        import traceback
+        result["load_error"] = f"{type(e).__name__}: {e}"
+        result["traceback"] = traceback.format_exc()[-1500:]
+        print(json.dumps(result, ensure_ascii=False))
+        return
+
+    def call(inp):
+        try:
+            return fn(**copy.deepcopy(inp)), None
+        except Exception as e:
+            return None, f"{type(e).__name__}: {e}"
+
+    for inp, expected in c.EXAMPLES:
+        out, crash = call(inp)
+        result["examples"].append({
+            "input": inp, "expected": repr(expected), "got": repr(out),
+            "crash": crash, "ok": crash is None and out == expected,
+        })
+
+    from hypothesis import HealthCheck, given, settings, strategies as st
+
+    for rule in c.RULES:
+        @settings(max_examples=n, derandomize=True, database=None, deadline=None,
+                  suppress_health_check=list(HealthCheck))
+        @given(st.fixed_dictionaries(c.INPUTS))
+        def trial(inp):
+            out, crash = call(inp)
+            if crash is not None:
+                raise Broken(inp, None, crash)
+            try:
+                ok = rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+            except Exception as e:
+                raise Broken(inp, out, f"規則檢查時出錯 {type(e).__name__}: {e}")
+            if not ok:
+                raise Broken(inp, out)
+
+        entry = {"id": rule["id"], "text": rule["text"], "trials": n, "ok": True}
+        try:
+            trial()
+        except BaseException as e:
+            err = e
+            if isinstance(err, BaseExceptionGroup):
+                err = err.exceptions[0]
+            entry["ok"] = False
+            if isinstance(err, Broken):
+                entry["counterexample"] = {"input": err.inp, "got": repr(err.out), "crash": err.crash}
+            else:
+                entry["counterexample"] = {"input": None, "got": None,
+                                           "crash": f"{type(err).__name__}: {err}"}
+        result["rules"].append(entry)
+
+    # 新瓦沙克（第二代出題器）：舊的轟炸之後，再用邊界導向的題目補試一輪
+    hunters = sys.argv[4] if len(sys.argv) > 4 else None
+    schema = getattr(c, "INPUT_SCHEMA", None)
+    valid = getattr(c, "INPUT_VALID", lambda i: True)
+    if hunters and schema is None:
+        try:
+            schema, v2 = load(f"{hunters}/schemas.py", "hunter_schemas").lookup(c.NAME)
+            valid = v2 or valid
+        except Exception:
+            schema = None
+    if hunters and schema is not None:
+        gen = load(f"{hunters}/vassago_v2.py", "vassago_v2").generate_inputs
+        extra = [i for i in gen(copy.deepcopy(schema), n * len(c.RULES), 0) if valid(i)]
+        result["v2_inputs"] = len(extra)
+        for entry, rule in zip(result["rules"], c.RULES):
+            if not entry["ok"]:
+                continue
+            for inp in extra:
+                out, crash = call(inp)
+                bad = crash is not None
+                if not bad:
+                    try:
+                        bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+                    except Exception as e:
+                        crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+                if bad:
+                    entry["ok"] = False
+                    entry["found_by"] = "v2"
+                    entry["counterexample"] = {"input": inp, "got": repr(out), "crash": crash}
+                    break
+    bench = getattr(c, "BENCHMARK", None)
+    if bench is not None:
+        try:
+            result["benchmark"] = bench(fn)
+        except Exception as e:
+            result["benchmark"] = {"passed": False, "reasons": [f"題庫評分時出錯 {type(e).__name__}: {e}"]}
+    print(json.dumps(result, ensure_ascii=False, default=repr))
+
+
+if __name__ == "__main__":
+    main()

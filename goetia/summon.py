@@ -1,0 +1,142 @@
+"""召喚儀式：工匠寫 → 防作弊 → 轟炸 → 裁決 → 失敗就帶著反例重寫 → 通過後精煉。"""
+import datetime
+import json
+import shutil
+import tempfile
+from pathlib import Path
+
+from . import andromalius, contract, marbas, orobas, vassago, zagan
+from .grimoire import tag
+
+
+def _examine(contract_path, mod, code, cand_path, trials):
+    seal_p = andromalius.check_seal(contract_path)
+    scan_p = andromalius.scan_code(code, mod.NAME)
+    trial = None
+    if not seal_p and not scan_p:
+        cand_path.write_text(code, encoding="utf-8")
+        # 試煉在本機暫存資料夾裡跑：契約複本＋實作複本。
+        # 共用資料夾剛寫入的檔案可能要幾秒才看得到，而且複本跑完就丟，實作碰不到正本。
+        with tempfile.TemporaryDirectory(prefix="vassago-") as tmp:
+            c_copy = Path(tmp) / "sealed_contract.py"
+            shutil.copyfile(contract_path, c_copy)
+            if contract.fingerprint(c_copy) != contract.read_seal(contract_path)["sha256"]:
+                seal_p = ["契約複本和封印指紋不符"]
+            else:
+                k_copy = Path(tmp) / "candidate.py"
+                k_copy.write_text(code, encoding="utf-8")
+                trial = vassago.trial(c_copy, k_copy, trials, timeout=getattr(mod, 'TRIAL_TIMEOUT', 120))
+        seal_p = seal_p or andromalius.check_seal(contract_path)  # 跑完再驗一次封印
+    return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
+
+
+def _say_verdict(seal_p, scan_p, trial, verdict):
+    if seal_p or scan_p:
+        print(f"  {tag('andromalius')} 抓到了！")
+        for p in seal_p + scan_p:
+            print(f"     · {p}")
+        print("     這一版不准進入試煉。")
+    elif trial is not None and trial.get("loaded"):
+        ex_ok = sum(e["ok"] for e in trial["examples"])
+        print(f"  {tag('vassago')} 範例 {ex_ok}/{len(trial['examples'])} 通過；"
+              f"每條規則各轟炸 {trial['rules'][0]['trials'] if trial['rules'] else 0} 組隨機輸入")
+        for r in trial["rules"]:
+            if r["ok"]:
+                print(f"     ✓ {r['id']} {r['text']}")
+            else:
+                ce = r["counterexample"]
+                what = f"出錯 {ce['crash']}" if ce["crash"] else f"回傳 {ce['got']}"
+                print(f"     ✗ {r['id']} {r['text']}　最小反例：{ce['input']} → {what}")
+    b = (trial or {}).get("benchmark")
+    if b is not None:
+        print(f"  【題庫】{b.get('summary', '')}")
+    print(f"  {tag('orobas')} {'通過。' if verdict['passed'] else '不通過。'}")
+
+
+def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None):
+    contract_path = Path(contract_path).resolve()
+    seal_p = andromalius.check_seal(contract_path)
+    if seal_p:
+        print(f"{tag('andromalius')} {seal_p[0]}")
+        return None
+    mod = contract.load(contract_path)
+    view = contract.public_view(mod)
+    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir = Path(out_root or contract_path.parent / "runs") / stamp
+    run_dir.mkdir(parents=True, exist_ok=True)
+    log = {"contract": str(contract_path), "medium": medium.label, "attempts": [], "refine": None}
+
+    print(f"\n召喚開始。AI 來源：{medium.label}")
+    print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
+
+    feedback, final_code, history = None, None, []
+    for n in range(1, max_attempts + 1):
+        print(f"\n第 {n} 次｜{tag('marbas')} 交出實作")
+        code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback)))
+        cand = run_dir / f"attempt_{n}.py"
+        cand.write_text(code, encoding="utf-8")
+        seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
+        _say_verdict(seal_p, scan_p, trial, verdict)
+        log["attempts"].append({"n": n, "file": cand.name, "verdict": verdict, "trial": trial})
+        if verdict["passed"]:
+            final_code = code
+            break
+        for r in verdict["reasons"]:
+            if r not in history:
+                history.append(r)
+        feedback = orobas.feedback_text(verdict)
+        older = [r for r in history if r not in verdict["reasons"]]
+        if older:
+            feedback += "\n\n更早幾次也被擋過的原因（別再犯）：\n" + "\n".join(f"- {r}" for r in older)
+
+    if final_code is None:
+        print(f"\n{tag('orobas')} 試了 {max_attempts} 次都沒通過。魔神留在陣裡，沒有東西放出來。")
+    else:
+        print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
+        refined = marbas.extract_code(medium.write(marbas.build_refine_prompt(view, final_code)))
+        before, after = zagan.size(final_code), zagan.size(refined)
+        r_seal, r_scan, r_trial, r_verdict = _examine(
+            contract_path, mod, refined, run_dir / "refined.py", trials)
+        accepted = r_verdict["passed"] and after < before
+        _say_verdict(r_seal, r_scan, r_trial, r_verdict)
+        print(f"  程式碼大小 {before} → {after} 個語法節點，"
+              f"{'採用精煉版' if accepted else '保留原版'}")
+        log["refine"] = {"before": before, "after": after, "accepted": accepted, "verdict": r_verdict}
+        if accepted:
+            final_code = refined
+        (run_dir / "final.py").write_text(final_code, encoding="utf-8")
+
+    (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "report.md").write_text(_report(mod, log, final_code), encoding="utf-8")
+    print(f"\n報告：{run_dir / 'report.md'}")
+    return final_code
+
+
+def _report(mod, log, final_code):
+    L = [f"# 召喚報告：{mod.NAME}", "", f"- AI 來源：{log['medium']}",
+         f"- 嘗試次數：{len(log['attempts'])}",
+         f"- 結果：{'通過' if final_code else '未通過'}", "", "## 契約規則", ""]
+    L += [f"- {r['id']} {r['text']}" for r in mod.RULES]
+    L += ["", "## 每次嘗試", ""]
+    for a in log["attempts"]:
+        L.append(f"### 第 {a['n']} 次：{'通過' if a['verdict']['passed'] else '不通過'}")
+        L += [f"- {r}" for r in a["verdict"]["reasons"]] or ["- 全部通過"]
+        L.append("")
+    L += ["## 邊界漏洞報告", "", "工匠一路上踩到的反例。這些是這個問題最容易出錯的地方：", ""]
+    seen = set()
+    for a in log["attempts"]:
+        for r in (a["trial"] or {}).get("rules", []):
+            if not r["ok"] and r["counterexample"]["input"] is not None:
+                key = (r["id"], json.dumps(r["counterexample"]["input"], sort_keys=True))
+                if key not in seen:
+                    seen.add(key)
+                    L.append(f"- {r['id']}：輸入 {r['counterexample']['input']}")
+    if not seen:
+        L.append("- 沒有")
+    if log["refine"]:
+        rf = log["refine"]
+        L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}，"
+              f"{'採用精煉版' if rf['accepted'] else '保留原版'}"]
+    if final_code:
+        L += ["", "## 最終程式碼", "", "```python", final_code.rstrip(), "```"]
+    return "\n".join(L) + "\n"

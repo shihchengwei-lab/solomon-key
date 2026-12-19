@@ -1,0 +1,11 @@
+{
+  "contract": "examples/poem/contract.py",
+  "sha256": "47e9b330b81f37ba87ede016089e2cc6884c95d8703ebda3ebc4ad67f2a839ea",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "sealed_at": "2026-12-18T22:11:58"
+}

@@ -1,0 +1,11 @@
+{
+  "contract": "examples/rituals/contract.py",
+  "sha256": "726834decd130c70f664fc2f16472bebb8d50fdbcc505d9ce7eed6f44cb4c7cd",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "sealed_at": "2026-12-18T22:03:46"
+}

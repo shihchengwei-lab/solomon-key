@@ -1,0 +1,13 @@
+{
+  "contract": "examples/offering/contract.py",
+  "sha256": "9096a06553fc9a4023267b77d678ecdebc39141f4c85c8b4b7369cadc1c818a3",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "sealed_at": "2026-12-18T23:55:43",
+  "sealed_by": "使用者本人"
+}

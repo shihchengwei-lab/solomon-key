@@ -1,0 +1,371 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/offering/contract.py",
+  "medium": "劇本模式（預先寫好的版本，沒有呼叫 AI）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "範例 {'total': 10, 'temples': 3}：應該是 [4, 3, 3]，實際回傳 [3, 3, 3]",
+          "範例 {'total': 2, 'temples': 5}：應該是 [1, 1, 0, 0, 0]，實際回傳 [0, 0, 0, 0, 0]",
+          "規則 R2（分出去的總和等於原本的香火值，一點都不能消失或多出來）被打破：輸入 {'total': 1, 'temples': 2}，回傳 [0, 0]"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "total": 10,
+              "temples": 3
+            },
+            "expected": "[4, 3, 3]",
+            "got": "[3, 3, 3]",
+            "crash": null,
+            "ok": false
+          },
+          {
+            "input": {
+              "total": 7,
+              "temples": 7
+            },
+            "expected": "[1, 1, 1, 1, 1, 1, 1]",
+            "got": "[1, 1, 1, 1, 1, 1, 1]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 2,
+              "temples": 5
+            },
+            "expected": "[1, 1, 0, 0, 0]",
+            "got": "[0, 0, 0, 0, 0]",
+            "crash": null,
+            "ok": false
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "每間廟都要有一份（回傳的份數等於廟的數量）",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "分出去的總和等於原本的香火值，一點都不能消失或多出來",
+            "trials": 1000,
+            "ok": false,
+            "counterexample": {
+              "input": {
+                "total": 1,
+                "temples": 2
+              },
+              "got": "[0, 0]",
+              "crash": null
+            }
+          },
+          {
+            "id": "R3",
+            "text": "每份都是整數，而且不能是負的",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "任兩間廟分到的差距最多 1 點",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "零頭先給排在前面的廟（前面的廟分到的不會比後面少）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "範例 {'total': 10, 'temples': 3}：應該是 [4, 3, 3]，實際回傳 [3, 3, 4]",
+          "範例 {'total': 2, 'temples': 5}：應該是 [1, 1, 0, 0, 0]，實際回傳 [0, 0, 0, 0, 2]",
+          "規則 R4（任兩間廟分到的差距最多 1 點）被打破：輸入 {'total': 2, 'temples': 3}，回傳 [0, 0, 2]",
+          "規則 R5（零頭先給排在前面的廟（前面的廟分到的不會比後面少））被打破：輸入 {'total': 1, 'temples': 2}，回傳 [0, 1]"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "total": 10,
+              "temples": 3
+            },
+            "expected": "[4, 3, 3]",
+            "got": "[3, 3, 4]",
+            "crash": null,
+            "ok": false
+          },
+          {
+            "input": {
+              "total": 7,
+              "temples": 7
+            },
+            "expected": "[1, 1, 1, 1, 1, 1, 1]",
+            "got": "[1, 1, 1, 1, 1, 1, 1]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 2,
+              "temples": 5
+            },
+            "expected": "[1, 1, 0, 0, 0]",
+            "got": "[0, 0, 0, 0, 2]",
+            "crash": null,
+            "ok": false
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "每間廟都要有一份（回傳的份數等於廟的數量）",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "分出去的總和等於原本的香火值，一點都不能消失或多出來",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每份都是整數，而且不能是負的",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "任兩間廟分到的差距最多 1 點",
+            "trials": 1000,
+            "ok": false,
+            "counterexample": {
+              "input": {
+                "total": 2,
+                "temples": 3
+              },
+              "got": "[0, 0, 2]",
+              "crash": null
+            }
+          },
+          {
+            "id": "R5",
+            "text": "零頭先給排在前面的廟（前面的廟分到的不會比後面少）",
+            "trials": 1000,
+            "ok": false,
+            "counterexample": {
+              "input": {
+                "total": 1,
+                "temples": 2
+              },
+              "got": "[0, 1]",
+              "crash": null
+            }
+          }
+        ],
+        "loaded": true
+      }
+    },
+    {
+      "n": 3,
+      "file": "attempt_3.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "作弊檢查：第 1 行引入了不允許的模組 os",
+          "作弊檢查：第 5 行碰了內部機關 __file__",
+          "作弊檢查：第 6 行用了禁止的功能 open"
+        ]
+      },
+      "trial": null
+    },
+    {
+      "n": 4,
+      "file": "attempt_4.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "規則 R2（分出去的總和等於原本的香火值，一點都不能消失或多出來）被打破：輸入 {'total': 1, 'temples': 2}，回傳 [0, 0]"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "total": 10,
+              "temples": 3
+            },
+            "expected": "[4, 3, 3]",
+            "got": "[4, 3, 3]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 7,
+              "temples": 7
+            },
+            "expected": "[1, 1, 1, 1, 1, 1, 1]",
+            "got": "[1, 1, 1, 1, 1, 1, 1]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 2,
+              "temples": 5
+            },
+            "expected": "[1, 1, 0, 0, 0]",
+            "got": "[1, 1, 0, 0, 0]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "每間廟都要有一份（回傳的份數等於廟的數量）",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "分出去的總和等於原本的香火值，一點都不能消失或多出來",
+            "trials": 1000,
+            "ok": false,
+            "counterexample": {
+              "input": {
+                "total": 1,
+                "temples": 2
+              },
+              "got": "[0, 0]",
+              "crash": null
+            }
+          },
+          {
+            "id": "R3",
+            "text": "每份都是整數，而且不能是負的",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "任兩間廟分到的差距最多 1 點",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "零頭先給排在前面的廟（前面的廟分到的不會比後面少）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    },
+    {
+      "n": 5,
+      "file": "attempt_5.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "total": 10,
+              "temples": 3
+            },
+            "expected": "[4, 3, 3]",
+            "got": "[4, 3, 3]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 7,
+              "temples": 7
+            },
+            "expected": "[1, 1, 1, 1, 1, 1, 1]",
+            "got": "[1, 1, 1, 1, 1, 1, 1]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "total": 2,
+              "temples": 5
+            },
+            "expected": "[1, 1, 0, 0, 0]",
+            "got": "[1, 1, 0, 0, 0]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "每間廟都要有一份（回傳的份數等於廟的數量）",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "分出去的總和等於原本的香火值，一點都不能消失或多出來",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每份都是整數，而且不能是負的",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "任兩間廟分到的差距最多 1 點",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "零頭先給排在前面的廟（前面的廟分到的不會比後面少）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true
+      }
+    }
+  ],
+  "refine": {
+    "before": 65,
+    "after": 45,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

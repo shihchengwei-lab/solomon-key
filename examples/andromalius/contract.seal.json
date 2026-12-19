@@ -1,0 +1,11 @@
+{
+  "contract": "/mnt/project-files/solomon-key/examples/andromalius/contract.py",
+  "sha256": "f339e702975ace22dfe76fd19a1f1c0f8e9ab227294582e8a790ebe9a116cbf6",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-18T23:13:04",
+  "sealed_by": "Claude 代使用者封印（使用者 12/18 22:20 在主頻道授權）"
+}

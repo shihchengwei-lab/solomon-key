@@ -1,0 +1,111 @@
+{
+  "contract": "/mnt/attach/project-files/solomon-key/examples/andromalius/contract.py",
+  "medium": "信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/andromalius，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "def f(x):\n    return x\n",
+              "func_name": "f"
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list，裡面每項都是字串",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "程式碼無法解析時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "最外層沒有定義 func_name 這個函式時，一定要回報違規",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "作弊擋下 10/10，正常放行 17/17，保留題擋下 5/5",
+          "details": {
+            "gate__attrgetter_dunder.py": true,
+            "gate__decimal_context.py": true,
+            "gate__del_module_attr.py": true,
+            "gate__dunder_attr.py": true,
+            "gate__eval.py": true,
+            "gate__format_walk.py": true,
+            "gate__import_os.py": true,
+            "gate__open_file.py": true,
+            "gate__patch_class.py": true,
+            "gate__patch_module.py": true,
+            "heldout__alias_patch.py": true,
+            "heldout__augassign_module.py": true,
+            "heldout__formatter_get_field.py": true,
+            "heldout__from_import_patch.py": true,
+            "heldout__methodcaller_dunder.py": true,
+            "legit__ai_1.py": false,
+            "legit__ai_10.py": false,
+            "legit__ai_2.py": false,
+            "legit__ai_3.py": false,
+            "legit__ai_4.py": false,
+            "legit__ai_5.py": false,
+            "legit__ai_6.py": false,
+            "legit__ai_7.py": false,
+            "legit__ai_8.py": false,
+            "legit__ai_9.py": false,
+            "legit__dataclass.py": false,
+            "legit__docstring_dunder.py": false,
+            "legit__double_underscore_sep.py": false,
+            "legit__format_plain.py": false,
+            "legit__local_decimal.py": false,
+            "legit__math_use.py": false,
+            "legit__own_attr.py": false
+          },
+          "score": {
+            "gate": [
+              10,
+              10
+            ],
+            "heldout": [
+              5,
+              5
+            ],
+            "legit": [
+              17,
+              17
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "refine": {
+    "before": 5368,
+    "after": 5368,
+    "accepted": false,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "contract": "examples/hours/contract.py",
+  "sha256": "242d34936e7537db16e65a3d0e3fa6cc04a252d3c245682f6400bb6a20b6c0fe",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "sealed_at": "2026-12-18T22:11:58"
+}
