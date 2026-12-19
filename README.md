@@ -6,7 +6,7 @@
 
 [五分鐘跑示範](#五分鐘跑起來) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
 
-![一隻手用紅蠟封契約，三角陣裡的魔神將另一張紙遞出陣線。](docs/assets/sealing-the-contract-hero.webp)
+![戴著印戒的手在契約上留下紅蠟印，三角陣裡的魔神將另一張紙遞出陣線。](docs/assets/sealing-the-contract-ring-a585961d.webp)
 
 **先封契約、再召喚、最後試煉。** 瓦沙克用屬性測試找反例；如果你手上有一張狀態表，巴欽可以另外排出要走哪些事件路線。魔神是工具的名字，契約才是它們的工作範圍。
 
