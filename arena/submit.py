@@ -8,7 +8,18 @@ import sys
 from arena.referee import ARMS, N, WIDTH, fingerprint, public_board, read, require, validate_deck
 
 
-def main_deck(alphabet, seed):
+def main_deck(task, seed):
+    # Since main 06c49d9 Solomon plans from the state table with #18 Bathin.
+    # Older pins have no goetia.bathin and keep the original generator, so the
+    # first two matches still reproduce byte for byte.
+    try:
+        from goetia import bathin
+    except ImportError:
+        bathin = None
+    if bathin is not None:
+        model = task["model"]
+        return bathin.plan(model["start"], task["alphabet"], lambda s, e: model["edges"][s][e], seed)
+    alphabet = task["alphabet"]
     # Solomon's two generator paths at equal shares of the same trace budget.
     from goetia.hunters.vassago_v3 import generate_inputs
     from hypothesis import given, settings, seed as hypothesis_seed, strategies as st
@@ -49,7 +60,7 @@ def worker(board, arm, root):
     for name, task in board["tasks"].items():
         decks[name] = {}
         for seed in board["seeds"]:
-            deck = main_deck(task["alphabet"], seed) if arm == "main" else valhalla_deck(task, seed)
+            deck = main_deck(task, seed) if arm == "main" else valhalla_deck(task, seed)
             decks[name][str(seed)] = validate_deck(deck, task["alphabet"])
     return {"arm": arm, "commit": board["pins"][arm], "board": fingerprint(board), "decks": decks}
 
