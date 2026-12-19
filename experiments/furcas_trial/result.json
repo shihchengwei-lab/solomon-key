@@ -1,0 +1,381 @@
+{
+  "baseline": "30b60b78f5da2549c506456007a50803cb6de85b",
+  "engine": "bathin-v1-python",
+  "budget": {
+    "slots": 14,
+    "steps": 12,
+    "seconds": 120
+  },
+  "seeds": [
+    389,
+    457,
+    509
+  ],
+  "trials": [
+    {
+      "task": "ceramic-kiln",
+      "seed": 389,
+      "total_families": 5,
+      "replaced": 4,
+      "bathin": {
+        "hits": [
+          "idle-completion",
+          "queue-during-firing"
+        ],
+        "deck": [
+          "AABAFBAFBAAB",
+          "AABFBF.BFXRB",
+          "RARBRARBFXAX",
+          "AABAFBFBFAAA",
+          "AABFBXAFXRRB",
+          "ABXAXABXFAFR",
+          "AABARABFFXRA",
+          "AABFBRABFXRB",
+          "AABAFBABRAFF",
+          "AABAFBFBRABF",
+          "AABFBFFABFXR",
+          "AABAFBAFBRXF",
+          "AABAFBFAXRAF",
+          "ABFFBXRRBFXX"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "idle-completion",
+          "queue-during-firing"
+        ],
+        "deck": [
+          "AABAFBAFBAAB",
+          "AABFBF.BFXRB",
+          "RARBRARBFXAX",
+          "ABAFFBAAFX..",
+          "ABAAFBFBFX..",
+          "ABXAXABXFAFR",
+          "AABARABFFXRA",
+          "AABFBRABFXRB",
+          "AABAFBABRAFF",
+          "AABAFBFBRABF",
+          "ABAAFBAFBAFA",
+          "AABAFBAFBRXF",
+          "ABBAFBBARFBB",
+          "ABFFBXRRBFXX"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "ceramic-kiln",
+      "seed": 457,
+      "total_families": 5,
+      "replaced": 0,
+      "bathin": {
+        "hits": [
+          "cancel-counted",
+          "queue-during-firing"
+        ],
+        "deck": [
+          "XAXXFRABARAA",
+          "AABAFBAFBAAB",
+          "AABFBFXABFXR",
+          "AABRABFXRAFX",
+          "AABFBRABFXRB",
+          "ABBRABFXRABX",
+          "ABFFBXRRBFXX",
+          "AABAFBXAFXRR",
+          "AABAFBABRAFF",
+          "AABAFBFBRABF",
+          "AABFBF.BFXRB",
+          "AABAFBFBFAAA",
+          "AABAFBAFBRXF",
+          "AABAFBFAXRAF"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cancel-counted",
+          "queue-during-firing"
+        ],
+        "deck": [
+          "XAXXFRABARAA",
+          "AABAFBAFBAAB",
+          "AABFBFXABFXR",
+          "AABRABFXRAFX",
+          "AABFBRABFXRB",
+          "ABBRABFXRABX",
+          "ABFFBXRRBFXX",
+          "AABAFBXAFXRR",
+          "AABAFBABRAFF",
+          "AABAFBFBRABF",
+          "AABFBF.BFXRB",
+          "AABAFBFBFAAA",
+          "AABAFBAFBRXF",
+          "AABAFBFAXRAF"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "ceramic-kiln",
+      "seed": 509,
+      "total_families": 5,
+      "replaced": 3,
+      "bathin": {
+        "hits": [
+          "queue-during-firing"
+        ],
+        "deck": [
+          "AABAFBAFBAAB",
+          "ABFBABFXRBFX",
+          "AA.FXRABFXRB",
+          "ABABR..B.FXA",
+          "AABAFBFBFAAA",
+          "AABXFXRBBFXR",
+          "AABFBRABFXRB",
+          "AABAFBABRAFF",
+          "AABAFBFBRABF",
+          "AABFBFFABFXR",
+          "AABARABFFXRA",
+          "AABAFBAFBRXF",
+          "AABAFBFAXRAF",
+          "RF.XXA..BRXB"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "idle-completion",
+          "queue-during-firing"
+        ],
+        "deck": [
+          "AABAFBAFBAAB",
+          "ABFBABFXRBFX",
+          "AA.FXRABFXRB",
+          "ABABR..B.FXA",
+          "RABRFAABFAX.",
+          "AABXFXRBBFXR",
+          "AABFBRABFXRB",
+          "AABAFBABRAFF",
+          "AABAFBFBRABF",
+          "AABFBFFABFXR",
+          "AABARABFFXRA",
+          "AABAFBAFBRXF",
+          "AABFABFABFAA",
+          "ABFFAFBBFB.."
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "greenhouse",
+      "seed": 389,
+      "total_families": 5,
+      "replaced": 4,
+      "bathin": {
+        "hits": [
+          "cover-evaporation",
+          "day-carryover",
+          "evaporation-ledger",
+          "watering-cover"
+        ],
+        "deck": [
+          "WWDDWWSCUDSS",
+          "CWUDCSDWSDSD",
+          "WSUWUWSUCWCD",
+          "WWCWWSCUDWSC",
+          "WWWSSSUWSCUD",
+          "WWWSCCDWSCUD",
+          "DUDWUSSCCWWS",
+          "WWWCDCDWSUUD",
+          "WCDWW.WSCUDW",
+          "W.C.SWCSDUUU",
+          "SWDDWWUS.SDU",
+          "CDSCUDWSCUDS",
+          "WWSCSCUDWSCU",
+          "WWSSC.WSCUDW"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cover-evaporation",
+          "evaporation-ledger",
+          "quota",
+          "watering-cover"
+        ],
+        "deck": [
+          "WWDWWCSCDUSD",
+          "CWUDCSDWSDSD",
+          "WSUWUWSUCWCD",
+          "WWCWWSCUDWSC",
+          "WWWSSSUWSCUD",
+          "WSWCSCWCUSCS",
+          "DUDWUSSCCWWS",
+          "WWWCDCDWSUUD",
+          "WCDWW.WSCUDW",
+          "W.C.SWCSDUUU",
+          "SWDDWWUS.SDU",
+          "CDSCUDWSCUDS",
+          "WWWWUSWUSW..",
+          "WDWWWSUSWCW."
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "greenhouse",
+      "seed": 457,
+      "total_families": 5,
+      "replaced": 4,
+      "bathin": {
+        "hits": [
+          "cover-evaporation",
+          "day-carryover",
+          "evaporation-ledger",
+          "watering-cover"
+        ],
+        "deck": [
+          "WWWSSSUWSCUD",
+          "WWSSCCDWSCUD",
+          "WWSCWWSCUDWS",
+          "WWCCS.WWWUUU",
+          "WWWSSCCWSUUD",
+          "WCDWW.WSCUDW",
+          "WSCSWSCUDWSC",
+          "WWCDDWWSCUDW",
+          "WWDWDWSCUDSS",
+          "WDWUDWSCUWWS",
+          "UCWDDDCUDCWS",
+          "WWWCDCDWSUUD",
+          "CDSCUDWSCUDS",
+          "WWUSUWUCDCSC"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cover-evaporation",
+          "day-carryover",
+          "evaporation-ledger",
+          "quota",
+          "watering-cover"
+        ],
+        "deck": [
+          "WWWSSSUWSCUD",
+          "WDWWWDSDWSU.",
+          "WWSCWWSCUDWS",
+          "WWCCS.WWWUUU",
+          "WWWSSCCWSUUD",
+          "WCDWW.WSCUDW",
+          "WCCSUSCSWCS.",
+          "WWCDDWWSCUDW",
+          "WWSSCC......",
+          "WUWWWSWSWSCW",
+          "UCWDDDCUDCWS",
+          "WWWCDCDWSUUD",
+          "CDSCUDWSCUDS",
+          "WWUSUWUCDCSC"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "task": "greenhouse",
+      "seed": 509,
+      "total_families": 5,
+      "replaced": 4,
+      "bathin": {
+        "hits": [
+          "cover-evaporation",
+          "evaporation-ledger",
+          "watering-cover"
+        ],
+        "deck": [
+          "WWWSSCCWSUUD",
+          "UCWWSCUUUWSW",
+          "WWWCWSCUUDWS",
+          "WUWDCDSSUCSC",
+          "WWSSCUWSCUDS",
+          "WSCSWSCUDWSC",
+          "WWSCWWSCUDWS",
+          "CDSCUDWSCUDS",
+          "WDCSCUDWSCUW",
+          "WDWUDWSCUWWS",
+          "WWCDW.WSCUDW",
+          "WCSSCCDW.CSW",
+          "WWWCDCDWSUUD",
+          "WSWWDDSWWCSC"
+        ],
+        "false_control": false
+      },
+      "furcas": {
+        "hits": [
+          "cover-evaporation",
+          "evaporation-ledger",
+          "quota",
+          "watering-cover"
+        ],
+        "deck": [
+          "WWWSSCCWSUUD",
+          "UCWWSCUUUWSW",
+          "WWWCWSCUUDWS",
+          "WUWDCDSSUCSC",
+          "WDWWWDSSDCCS",
+          "WDWUSSCSWCS.",
+          "WWSCWWSCUDWS",
+          "CDSCUDWSCUDS",
+          "WWWWSSWSWSU.",
+          "WWDWWUSCWWUU",
+          "WWCDW.WSCUDW",
+          "WCSSCCDW.CSW",
+          "WWWCDCDWSUUD",
+          "WSWWDDSWWCSC"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 16,
+    "furcas": 19,
+    "total": 30
+  },
+  "new_families": [
+    [
+      "greenhouse",
+      "quota"
+    ]
+  ],
+  "lost": [
+    [
+      "greenhouse",
+      "day-carryover",
+      389
+    ]
+  ],
+  "new_hits": [
+    [
+      "ceramic-kiln",
+      "idle-completion",
+      509
+    ],
+    [
+      "greenhouse",
+      "quota",
+      389
+    ],
+    [
+      "greenhouse",
+      "quota",
+      457
+    ],
+    [
+      "greenhouse",
+      "quota",
+      509
+    ]
+  ],
+  "false_controls": 0,
+  "promotion": false
+}
