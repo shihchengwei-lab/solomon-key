@@ -6,7 +6,9 @@
 
 [五分鐘跑示範](#五分鐘跑起來) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
 
-![翻開的魔法書上畫著狀態轉移路線，紅寶石印戒擱在書脊下方。](docs/assets/solomon-key-hero.webp)
+![所羅門的雙重魔法圓圈、寫著 MI、CHA、EL 的三角陣，以及封蓋的黃銅瓶。](docs/assets/ars-goetia-hero.webp)
+
+*主圖取材自 [《Ars Goetia》的魔法圓圈、三角陣與黃銅瓶](https://en.wikisource.org/wiki/The_Lesser_Key_of_Solomon#The_Magical_Circle)，重新排成一幅圖。*
 
 **先封契約、再召喚、最後試煉。** 瓦沙克用屬性測試找反例；如果你手上有一張狀態表，巴欽可以另外排出要走哪些事件路線。魔神是工具的名字，契約才是它們的工作範圍。
 
