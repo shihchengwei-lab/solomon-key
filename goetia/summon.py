@@ -2,6 +2,7 @@
 import datetime
 import json
 import shutil
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -194,56 +195,72 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
 
     if final_code is None:
         print(f"\n{tag('orobas')} 試了 {max_attempts} 次都沒通過。魔神留在陣裡，沒有東西放出來。")
-    elif rust:
-        # 扎岡不用 AI 的精煉器只懂 Python；Rust 版直接請工匠精煉，重審全過又真的變短才採用
-        final_wasm = run_dir / f"attempt_{len(log['attempts'])}.wasm"
-        print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
-        refined = marbas.extract_rust(medium.write(marbas.build_refine_prompt_rust(view, final_code)))
-        before, after = zagan.rust_size(final_code), zagan.rust_size(refined)
-        r_path = run_dir / "refined.rs"
-        r_seal, r_scan, r_trial, r_verdict = _examine_rust(contract_path, mod, refined, r_path, trials)
-        accepted = r_verdict["passed"] and after < before
-        _say_verdict(r_seal, r_scan, r_trial, r_verdict)
-        print(f"  程式碼大小 {before} → {after} 個詞，{'採用精煉版' if accepted else '保留原版'}")
-        log["refine"] = {"file": "refined.rs", "before": before, "after": after, "accepted": accepted,
-                         "verdict": r_verdict, "trial": r_trial, "unit": "詞"}
-        if accepted:
-            final_code, final_wasm = refined, r_path.with_suffix(".wasm")
-        (run_dir / "final.rs").write_text(final_code, encoding="utf-8")
-        shutil.copyfile(final_wasm, run_dir / "final.wasm")
     else:
-        shrunk = zagan.shrink(final_code)
-        if shrunk != final_code:
-            print(f"\n{tag('zagan')} 先用不用 AI 的精煉器刪掉保證安全的部分")
-            s_seal, s_scan, s_trial, s_verdict = _examine(
-                contract_path, mod, shrunk, run_dir / "shrunk.py", trials)
-            _say_verdict(s_seal, s_scan, s_trial, s_verdict)
-            b0, b1 = zagan.size(final_code), zagan.size(shrunk)
-            ok = s_verdict["passed"] and b1 < b0
-            print(f"  程式碼大小 {b0} → {b1} 個語法節點，{'採用' if ok else '不採用'}")
-            log["shrink"] = {"file": "shrunk.py", "before": b0, "after": b1, "accepted": ok,
-                             "verdict": s_verdict, "trial": s_trial}
-            if ok:
-                final_code = shrunk
-        print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
-        refined = marbas.extract_code(medium.write(marbas.build_refine_prompt(view, final_code)))
-        before, after = zagan.size(final_code), zagan.size(refined)
-        r_seal, r_scan, r_trial, r_verdict = _examine(
-            contract_path, mod, refined, run_dir / "refined.py", trials)
-        accepted = r_verdict["passed"] and after < before
-        _say_verdict(r_seal, r_scan, r_trial, r_verdict)
-        print(f"  程式碼大小 {before} → {after} 個語法節點，"
-              f"{'採用精煉版' if accepted else '保留原版'}")
-        log["refine"] = {"file": "refined.py", "before": before, "after": after, "accepted": accepted,
-                         "verdict": r_verdict, "trial": r_trial}
-        if accepted:
-            final_code = refined
-        (run_dir / "final.py").write_text(final_code, encoding="utf-8")
+        final_wasm = cand.with_suffix(".wasm") if rust else None
+        _save_final(run_dir, final_code, final_wasm)
+        _save_report(run_dir, mod, log, final_code)
+        if not rust:
+            shrunk = zagan.shrink(final_code)
+            if shrunk != final_code:
+                print(f"\n{tag('zagan')} 先用不用 AI 的精煉器刪掉保證安全的部分")
+                s_seal, s_scan, s_trial, s_verdict = _examine(
+                    contract_path, mod, shrunk, run_dir / "shrunk.py", trials)
+                _say_verdict(s_seal, s_scan, s_trial, s_verdict)
+                b0, b1 = zagan.size(final_code), zagan.size(shrunk)
+                ok = s_verdict["passed"] and b1 < b0
+                print(f"  程式碼大小 {b0} → {b1} 個語法節點，{'採用' if ok else '不採用'}")
+                log["shrink"] = {"file": "shrunk.py", "before": b0, "after": b1, "accepted": ok,
+                                 "verdict": s_verdict, "trial": s_trial}
+                if ok:
+                    final_code = shrunk
+                    _save_final(run_dir, final_code)
+                    _save_report(run_dir, mod, log, final_code)
 
-    (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
-    (run_dir / "report.md").write_text(_report(mod, log, final_code, "rust" if rust else "python"), encoding="utf-8")
+        build_prompt = marbas.build_refine_prompt_rust if rust else marbas.build_refine_prompt
+        prompt = build_prompt(view, final_code)
+        print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
+        try:
+            answer = medium.write(prompt)
+        except (RuntimeError, OSError, UnicodeError, subprocess.TimeoutExpired) as exc:
+            # 精煉只是一個可選步驟。工匠失聯時，已通過的交付物還是有效。
+            error = type(exc).__name__
+            log["refine"] = {"accepted": False, "status": "unavailable", "error": error}
+            print(f"  精煉未完成（{error}），保留已通過版本。")
+        else:
+            extract = marbas.extract_rust if rust else marbas.extract_code
+            size = zagan.rust_size if rust else zagan.size
+            examine = _examine_rust if rust else _examine
+            refined = extract(answer)
+            before, after = size(final_code), size(refined)
+            r_path = run_dir / ("refined.rs" if rust else "refined.py")
+            r_seal, r_scan, r_trial, r_verdict = examine(contract_path, mod, refined, r_path, trials)
+            accepted = r_verdict["passed"] and after < before
+            _say_verdict(r_seal, r_scan, r_trial, r_verdict)
+            unit = "詞" if rust else "個語法節點"
+            print(f"  程式碼大小 {before} → {after} {unit}，"
+                  f"{'採用精煉版' if accepted else '保留原版'}")
+            log["refine"] = {"file": r_path.name, "before": before, "after": after, "accepted": accepted,
+                             "verdict": r_verdict, "trial": r_trial}
+            if rust:
+                log["refine"]["unit"] = "詞"
+            if accepted:
+                final_code = refined
+                _save_final(run_dir, final_code, r_path.with_suffix(".wasm") if rust else None)
+
+    _save_report(run_dir, mod, log, final_code)
     print(f"\n報告：{_rel(run_dir / 'report.md')}")
     return final_code
+
+
+def _save_final(run_dir, code, wasm=None):
+    if wasm is not None:
+        shutil.copyfile(wasm, run_dir / "final.wasm")
+    (run_dir / ("final.rs" if wasm is not None else "final.py")).write_text(code, encoding="utf-8")
+
+
+def _save_report(run_dir, mod, log, final_code):
+    (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "report.md").write_text(_report(mod, log, final_code, log["lang"]), encoding="utf-8")
 
 
 def _report(mod, log, final_code, fence="python"):
@@ -287,8 +304,11 @@ def _report(mod, log, final_code, fence="python"):
         L += [f"  - {r}" for r in sh["verdict"]["reasons"]]
     if log["refine"]:
         rf = log["refine"]
-        L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}{rf.get('unit', '')}，"
-              f"{'採用精煉版' if rf['accepted'] else '保留原版'}"]
+        if rf.get("status") == "unavailable":
+            L += ["", "## 精煉", "", f"- 精煉未完成（{rf['error']}），保留已通過版本。"]
+        else:
+            L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}{rf.get('unit', '')}，"
+                  f"{'採用精煉版' if rf['accepted'] else '保留原版'}"]
     if final_code:
         L += ["", "## 最終程式碼", "", f"```{fence}", final_code.rstrip(), "```"]
     return "\n".join(L) + "\n"
