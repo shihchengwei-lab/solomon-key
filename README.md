@@ -141,3 +141,5 @@ MIT
 想看三次換代後的同場對戰，執行 `python ragnarok.py`。
 
 第二場出戰的是凱姆：`python ragnarok_caim.py`。
+
+第三場重放扎岡的精煉稿，和 Beck 的局部重構同場：`python ragnarok_beck.py`。

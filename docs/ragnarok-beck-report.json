@@ -1,0 +1,156 @@
+{
+  "format": "ragnarok-beck-1",
+  "zagan": "checked-in refinement replay",
+  "train_seeds": [
+    5,
+    29
+  ],
+  "final_seeds": [
+    131,
+    293
+  ],
+  "rows_per_seed": 96,
+  "bench": {
+    "offering": {
+      "heldout_inputs": 55,
+      "base_nodes": 77,
+      "base_failure": null,
+      "zagan": {
+        "proposal_nodes": 71,
+        "accepted": true,
+        "effective_nodes": 71,
+        "failure": null
+      },
+      "beck": {
+        "proposal_nodes": 77,
+        "accepted": false,
+        "effective_nodes": 77,
+        "failure": null
+      },
+      "beck_rounds": [
+        {
+          "tested": 0,
+          "edit": null,
+          "size": 77
+        }
+      ],
+      "winner": "zagan"
+    },
+    "rituals": {
+      "heldout_inputs": 105,
+      "base_nodes": 163,
+      "base_failure": null,
+      "zagan": {
+        "proposal_nodes": 158,
+        "accepted": true,
+        "effective_nodes": 158,
+        "failure": null
+      },
+      "beck": {
+        "proposal_nodes": 163,
+        "accepted": false,
+        "effective_nodes": 163,
+        "failure": null
+      },
+      "beck_rounds": [
+        {
+          "tested": 0,
+          "edit": null,
+          "size": 163
+        }
+      ],
+      "winner": "zagan"
+    },
+    "merit": {
+      "heldout_inputs": 50,
+      "base_nodes": 200,
+      "base_failure": null,
+      "zagan": {
+        "proposal_nodes": 180,
+        "accepted": true,
+        "effective_nodes": 180,
+        "failure": null
+      },
+      "beck": {
+        "proposal_nodes": 200,
+        "accepted": false,
+        "effective_nodes": 200,
+        "failure": null
+      },
+      "beck_rounds": [
+        {
+          "tested": 0,
+          "edit": null,
+          "size": 200
+        }
+      ],
+      "winner": "zagan"
+    },
+    "poem": {
+      "heldout_inputs": 34,
+      "base_nodes": 297,
+      "base_failure": null,
+      "zagan": {
+        "proposal_nodes": 226,
+        "accepted": true,
+        "effective_nodes": 226,
+        "failure": null
+      },
+      "beck": {
+        "proposal_nodes": 295,
+        "accepted": true,
+        "effective_nodes": 295,
+        "failure": null
+      },
+      "beck_rounds": [
+        {
+          "tested": 2,
+          "edit": "合併同結果條件",
+          "size": 296
+        },
+        {
+          "tested": 1,
+          "edit": "合併回傳分支",
+          "size": 295
+        },
+        {
+          "tested": 0,
+          "edit": null,
+          "size": 295
+        }
+      ],
+      "winner": "zagan"
+    },
+    "hours": {
+      "heldout_inputs": 47,
+      "base_nodes": 192,
+      "base_failure": null,
+      "zagan": {
+        "proposal_nodes": 178,
+        "accepted": true,
+        "effective_nodes": 178,
+        "failure": null
+      },
+      "beck": {
+        "proposal_nodes": 192,
+        "accepted": false,
+        "effective_nodes": 192,
+        "failure": null
+      },
+      "beck_rounds": [
+        {
+          "tested": 0,
+          "edit": null,
+          "size": 192
+        }
+      ],
+      "winner": "zagan"
+    }
+  },
+  "tally": {
+    "beck": 0,
+    "zagan": 5,
+    "tie": 0,
+    "ineligible": 0
+  }
+}
