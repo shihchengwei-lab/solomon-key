@@ -151,6 +151,10 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 **第十輪：但他林第一份契約**（`examples/dantalion`，使用者本人同意後封印）：但他林請 AI 寫的契約草稿會被載入執行，所以載入前的安全檢查要夠嚴。題庫是 16 份危險草稿（引入 os、偷改 hypothesis、改 decimal 全域設定、改 math.pi、最外層無窮迴圈、把規則藏在 if 裡等）、13 份正常草稿（10 份是專案在用的契約）、5 份保留手法。舊檢查 7/16、12/13、1/5。AI 以安德雷斐斯第四代為底改寫，第 2 次過關：16/16、13/13、5/5。已接進但他林，和舊檢查一起跑。
 - 舊檢查會誤擋「帶型別標註的欄位」，一起跑時新檢查救不回來，所以我直接在舊檢查裡補上這種寫法（只放寬這一點）。
 
+**第十一輪（使用者不在時，由 Claude 代封）**：使用者去泡湯前把印戒借出（「印戒借你，好好做RSI喔」）。這段時間代封了兩份契約，紀錄都寫「由 Claude 代封，待使用者回來審」。
+- **安德雷斐斯第五版題庫**（`examples/andromalius6`）：加入「執行中把模組放進字典或清單、只讀不改」的正常程式（含第一代扎岡精煉器的真實程式），以及對應的作弊與保留題。第四代 20/20、28/30。AI 改寫 3 次都是 20/20、28/30，沒過，留第四代。
+- **扎岡第二版題庫**（`examples/zagan2`）：可縮短的程式 16 → 24 段、陷阱 11 → 15、保留 8 → 12，門檻從 12 提到 22/24。第二代 20/24。AI 改寫 3 次分別 20、21、21/24，弄壞都是 0，沒到門檻，留第二代。
+
 瓦沙克新舊版一起跑，舊版的隨機測試補上新版漏的那 1 個保留題。安德雷斐斯也是新舊檢查一起跑。
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 
@@ -170,7 +174,7 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 
 每份契約旁的 `contract.seal.json` 記錄指紋、封印時間和由誰封印。
 `examples/vassago`、`caim`、`caim3`、`andromalius` 四份契約最初由 Claude 依使用者授權代為封印；
-2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4`、`vassago2`、`caim5`、`andromalius2`、`zagan`、`andromalius3`、`andromalius4`、`andromalius5`、`dantalion` 由使用者本人同意後封印。
+2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4`、`vassago2`、`caim5`、`andromalius2`、`zagan`、`andromalius3`、`andromalius4`、`andromalius5`、`dantalion` 由使用者本人同意後封印。`andromalius6`、`zagan2` 由 Claude 在使用者授權下代封，待使用者審。
 
 ## 目前的限制
 

@@ -1,0 +1,14 @@
+{
+  "contract": "examples/zagan2/contract.py",
+  "sha256": "f345dc265c2a2b7deea2472d79b10e69f76d7ef10090f867f223773929e1be93",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "sealed_at": "2026-12-19T10:58:33",
+  "sealed_by": "由 Claude 代封（使用者 12/19 18:36 去泡湯前授權「印戒借你」），待使用者回來審"
+}

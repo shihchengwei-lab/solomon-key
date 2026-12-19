@@ -1,0 +1,11 @@
+{
+  "contract": "examples/andromalius6/contract.py",
+  "sha256": "41e3adf336af3455d5baf0fc1b19e3a10a100d5852330d79905ace32df9b888b",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-19T10:36:59",
+  "sealed_by": "由 Claude 代封（使用者 12/19 18:36 去泡湯前授權「印戒借你」），待使用者回來審"
+}
