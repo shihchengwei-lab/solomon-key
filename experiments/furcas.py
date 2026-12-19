@@ -135,6 +135,35 @@ def plan_task(task, seed):
     boundaries = _boundaries(edges, observe, events, reachable)
 
     # A bit per reference edge and extra bits for distinct test obligations.
+    field_values = {state: _fields(observe[state]) for state in observe}
+    changed_cache = {}
+    guard_ids = {}
+
+    def changes(state, event):
+        pair = state, event
+        if pair not in changed_cache:
+            before, after = field_values[state], field_values[edges[state][event]]
+            missing = object()
+            changed_cache[pair] = {key for key in before.keys() | after.keys()
+                                   if before.get(key, missing) != after.get(key, missing)}
+        return changed_cache[pair]
+
+    def witness(state, field, room):
+        """Find a suffix ending at the next event that touches field."""
+        if room <= 0:
+            return ""
+        paths = _shortest(edges, state, events, room - 1)
+        for location, prefix in paths.items():
+            for event in events:
+                if field in changes(location, event):
+                    return prefix + event
+        return ""
+
+    def guard_bit(mark):
+        event, field, guard, here, there = mark
+        comparison = event, field, guard, there if here == "stays" else here
+        return guard_ids.setdefault(comparison, 1 << len(guard_ids))
+
     edge_ids = {}
     scores = defaultdict(lambda: 1)
     atoms = {}
@@ -154,8 +183,17 @@ def plan_task(task, seed):
         return atoms[key]
 
     def masks(word):
-        pairs = score = 0
-        for pair in _pairs(edges, start, word):
+        pairs = score = stable = changed = 0
+        later = set()
+        for pair in reversed(list(_pairs(edges, start, word))):
+            for mark in sorted(boundaries.get(pair, ()), key=repr):
+                _, field, _, here, there = mark
+                if here == "stays" and field in later:
+                    stable |= guard_bit(mark)
+                    score |= atom(("witness", mark[:3]), 8)
+                elif there == "stays" and here != "stays":
+                    changed |= guard_bit(mark)
+            later.update(changes(*pair))
             if pair not in edge_ids:
                 value = atom(("edge", pair), scores[pair])
                 for mark in sorted(boundaries.get(pair, ()), key=repr):
@@ -164,17 +202,22 @@ def plan_task(task, seed):
             edge, weight = edge_ids[pair]
             pairs |= edge
             score |= weight
-        return pairs, score
+        return pairs, score, stable, changed
 
     def combine(rows):
-        cover = value = 0
-        for mask, weight in rows:
+        cover = value = stable = changed = 0
+        for mask, weight, guard_stable, guard_changed in rows:
             cover |= mask
             value |= weight
-        return cover, value
+            stable |= guard_stable
+            changed |= guard_changed
+        return cover, value, stable, changed
+
+    def merit(value, stable, changed):
+        return value.bit_count() + 18 * (stable & changed).bit_count()
 
     raw = [masks(word) for word in incumbent]
-    base, _ = combine(raw)
+    base = combine(raw)[0]
     def fill(prefix, offset=0):
         word, current = prefix, start
         for event in prefix:
@@ -205,14 +248,28 @@ def plan_task(task, seed):
         if word not in pool:
             pool[word] = masks(word)
 
+    def append_witness(prefix, state, event):
+        if len(prefix) >= width:
+            return
+        for field in sorted({mark[1] for mark in boundaries.get((state, event), ())
+                             if mark[3] == "stays"}, key=repr):
+            tail = witness(edges[state][event], field, width - len(prefix))
+            if tail:
+                add((prefix + tail).ljust(width, padding))
+                # Keep a suffix witness and spend its spare steps.
+                add(fill(prefix + tail))
+
     for word in incumbent:
         add(word)
+        state = start
         for i in range(width):
             for event in events:
                 # Preserve everything through the common prefix, then branch.
                 branch = word[:i] + event
                 add(branch + word[i + 1:])
                 add(fill(branch))
+                append_witness(branch, state, event)
+            state = edges[state][word[i]]
 
     for state, prefix in reachable.items():
         if len(prefix) >= width:
@@ -223,40 +280,44 @@ def plan_task(task, seed):
             word = prefix + event
             add(word.ljust(width, padding))
             add(fill(word))
+            append_witness(word, state, event)
 
     result = list(incumbent)
     remaining = set(range(len(incumbent)))
     left = PROBES
     while left:
         current = [pool[word] for word in result]
-        _, old_value = combine(current)
+        old_merit = merit(*combine(current)[1:])
         best = None
         rank = (0, 0)
         for n in range(1, min(2, left) + 1):
             for slots in combinations(sorted(remaining), n):
-                other, other_value = combine(row for i, row in enumerate(current) if i not in slots)
+                other, other_value, other_stable, other_changed = combine(row for i, row in enumerate(current) if i not in slots)
                 required = base & ~other
                 old_words = {result[i] for i in slots}
-                step_pool = [(word, edges_ & required, value & ~other_value)
-                             for word, (edges_, value) in pool.items()
-                             if word not in result or word in old_words]
-                step_pool.sort(key=lambda row: (row[1].bit_count(), row[2].bit_count()), reverse=True)
+                def entry(word):
+                    edge, value, stable, changed = pool[word]
+                    return word, edge & required, value & ~other_value, stable, changed
+                step_pool = [entry(word) for word in pool if word not in result or word in old_words]
+                step_pool.sort(key=lambda row: (
+                    row[1].bit_count(), merit(row[2], other_stable | row[3], other_changed | row[4])
+                ), reverse=True)
                 if n == 1:
-                    options = ((a[0:1], a[1], a[2]) for a in step_pool if a[1] == required)
+                    options = ((a[0:1], a[2], a[3], a[4]) for a in step_pool if a[1] == required)
                 else:
                     # Bound search while retaining choices that can carry more
                     # unique baseline edges and complementary novel coverage.
                     pool2 = step_pool[:36]
                     for i in slots:
                         word = result[i]
-                        candidate = (word, pool[word][0] & required, pool[word][1] & ~other_value)
+                        candidate = entry(word)
                         if candidate not in pool2:
                             pool2.append(candidate)
-                    options = (((a[0], b[0]), a[1] | b[1], a[2] | b[2])
+                    options = (((a[0], b[0]), a[2] | b[2], a[3] | b[3], a[4] | b[4])
                                for a, b in combinations(pool2, 2) if a[1] | b[1] == required)
-                for words, _, coverage in options:
-                    potential = other_value | coverage
-                    net = potential.bit_count() - old_value.bit_count()
+                for words, coverage, stable, changed in options:
+                    net = merit(other_value | coverage, other_stable | stable,
+                                other_changed | changed) - old_merit
                     if (net, -n) > rank:
                         rank, best = (net, -n), (slots, words)
         if best is None:

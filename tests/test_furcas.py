@@ -81,6 +81,17 @@ class FurcasTests(unittest.TestCase):
         self.assertFalse(any(mark[1] == "ready" for pair, marks_ in marks.items()
                              if pair[1] == "B" for mark in marks_))
 
+
+    def test_planner_probes_blocked_action_then_witnesses_the_same_field(self):
+        baseline = ["AB.........."] * 14
+        with patch("experiments.furcas.bathin.plan_task", return_value=baseline):
+            candidate = plan_task(TASK, 19)
+        # B alone in empty must not set done; after A, B must set the same
+        # field. The witness requires both uses within one trace.
+        self.assertTrue(any(w.startswith("B") and "B" in w.partition("A")[2]
+                            for w in candidate))
+        self.assertIn("AB..........", candidate)
+
 if __name__ == "__main__":
     unittest.main()
 
