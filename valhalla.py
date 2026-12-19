@@ -120,9 +120,9 @@ def _fixtures():
     return bench, cases
 
 
-def evaluate(profile, phase):
+def evaluate(profile, phase, *, generator=None):
     bench, cases = _fixtures()
-    gen = make_generator(profile)
+    gen = generator if generator is not None else make_generator(profile)
     seeds, bad = (TRAIN, "wrong__") if phase == "train" else (HOLDOUT, "heldout__")
     data = {}
     for problem, (spec, contract, fixtures) in cases.items():
@@ -166,11 +166,11 @@ def wins(challenger, incumbent):
     return rank(challenger) > rank(incumbent)
 
 
-def _regression(profile):
+def _regression(profile, *, factory=make_generator, baseline=()):
     from examples.vassago import contract as bench
     results = {}
-    for name, configuration in (("baseline", ()), ("contender", profile)):
-        report = bench.BENCHMARK(make_generator(configuration))
+    for name, configuration in (("baseline", baseline), ("contender", profile)):
+        report = bench.BENCHMARK(factory(configuration))
         results[name] = report
     a, b = results["contender"], results["baseline"]
     missed = sorted(key for key, detail in b["details"].items()
