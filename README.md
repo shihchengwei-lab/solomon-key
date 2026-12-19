@@ -165,3 +165,8 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 ## 授權
 
 MIT
+
+## 英靈殿角色 A/B
+
+這個分支只做[馬巴斯與 Ken Thompson 的配對角色試跑](experiments/role_ab/README.md)，
+驗收沿用主線；不包含另一個 `valhalla` 分支的迭代實驗。

@@ -1,0 +1,78 @@
+{
+  "format": "solomon-role-ab-1",
+  "base": "f05805a40b7fd5c7b7c853e5b52c75d7f25c91dc",
+  "role_labels": {
+    "A": "馬巴斯",
+    "B": "Ken Thompson"
+  },
+  "hypothesis_max_examples": 256,
+  "first_answers_per_arm_and_task": 1,
+  "pairs": {
+    "stock_levels": {
+      "arms": {
+        "A": {
+          "status": "pass",
+          "reason": [],
+          "nodes": 179,
+          "examples_passed": 7,
+          "examples_total": 7
+        },
+        "B": {
+          "status": "pass",
+          "reason": [],
+          "nodes": 179,
+          "examples_passed": 7,
+          "examples_total": 7
+        }
+      },
+      "pair_outcome": "tie",
+      "same_ast": false
+    },
+    "bay_load": {
+      "arms": {
+        "A": {
+          "status": "pass",
+          "reason": [],
+          "nodes": 162,
+          "examples_passed": 7,
+          "examples_total": 7
+        },
+        "B": {
+          "status": "pass",
+          "reason": [],
+          "nodes": 165,
+          "examples_passed": 7,
+          "examples_total": 7
+        }
+      },
+      "pair_outcome": "tie",
+      "same_ast": false
+    },
+    "rehearsal_status": {
+      "arms": {
+        "A": {
+          "status": "pass",
+          "reason": [],
+          "nodes": 180,
+          "examples_passed": 7,
+          "examples_total": 7
+        },
+        "B": {
+          "status": "pass",
+          "reason": [],
+          "nodes": 180,
+          "examples_passed": 7,
+          "examples_total": 7
+        }
+      },
+      "pair_outcome": "tie",
+      "same_ast": true
+    }
+  },
+  "pair_outcomes": {
+    "A": 0,
+    "B": 0,
+    "tie": 3,
+    "inconclusive": 0
+  }
+}
