@@ -119,6 +119,70 @@ def _boundaries(edges, observe, events, paths):
     return marks
 
 
+def _public_contrasts(model):
+    """Construct functional alternatives indistinguishable on their first step."""
+    groups = defaultdict(list)
+    observe = model["observe"]
+    for state, value in observe.items():
+        groups[json.dumps(value, sort_keys=True)].append(state)
+    by_target = {}
+    for group in groups.values():
+        for state in group:
+            by_target[state] = tuple(other for other in group if other != state)
+    return {(state, event): by_target[nxt]
+            for state, row in model["edges"].items()
+            for event, nxt in row.items() if by_target.get(nxt)}
+
+
+def _delayed_hits(model, alternatives, word):
+    """Return contrasts revealed by the observations along one functional trace."""
+    edges, observe = model["edges"], model["observe"]
+    expected = [model["start"]]
+    for event in word:
+        expected.append(edges[expected[-1]][event])
+    hits, tried = set(), set()
+    for i, event in enumerate(word):
+        pair = expected[i], event
+        for alternate in alternatives.get(pair, ()):
+            key = (*pair, alternate)
+            if key in hits or key in tried:
+                continue
+            tried.add(key)
+            actual = alternate
+            for j in range(i + 1, len(word)):
+                e = word[j]
+                actual = alternate if (actual, e) == pair else edges[actual][e]
+                if observe[actual] != observe[expected[j + 1]]:
+                    hits.add(key)
+                    break
+                if actual == expected[j + 1]:
+                    # Future activations are not new contrasts. Evaluate those
+                    # directly if this occurrence did not distinguish.
+                    tried.remove(key)
+                    break
+    return hits
+
+
+def _distinguish(model, pair, alternate, events, room):
+    """Find a shortest word separating one public contrast from the reference."""
+    edges, observe = model["edges"], model["observe"]
+    initial = edges[pair[0]][pair[1]], alternate
+    queue = deque([(initial, "")])
+    seen = {initial}
+    while queue:
+        (expected, actual), prefix = queue.popleft()
+        if observe[expected] != observe[actual]:
+            return prefix
+        if expected == actual or len(prefix) >= room:
+            continue
+        for event in events:
+            nxt = edges[expected][event], (alternate if (actual, event) == pair else edges[actual][event])
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append((nxt, prefix + event))
+    return None
+
+
 def plan_task(task, seed):
     """Losslessly repack up to four traces, individually or in pairs."""
     incumbent = bathin.plan_task(task, seed, engine="python")
@@ -164,6 +228,15 @@ def plan_task(task, seed):
         comparison = event, field, guard, there if here == "stays" else here
         return guard_ids.setdefault(comparison, 1 << len(guard_ids))
 
+    alternatives = _public_contrasts(model)
+    hard_ids = {}
+
+    def hard(kind, key):
+        label = (kind, key)
+        if label not in hard_ids:
+            hard_ids[label] = 1 << len(hard_ids)
+        return hard_ids[label]
+
     edge_ids = {}
     scores = defaultdict(lambda: 1)
     atoms = {}
@@ -198,10 +271,13 @@ def plan_task(task, seed):
                 value = atom(("edge", pair), scores[pair])
                 for mark in sorted(boundaries.get(pair, ()), key=repr):
                     value |= atom(("boundary", mark), 12)
-                edge_ids[pair] = (1 << len(edge_ids), value)
+                edge_ids[pair] = (hard("edge", pair), value)
             edge, weight = edge_ids[pair]
             pairs |= edge
             score |= weight
+        for contrast in sorted(_delayed_hits(model, alternatives, word), key=repr):
+            pairs |= hard("contrast", contrast)
+            score |= atom(("contrast", contrast), 8)
         return pairs, score, stable, changed
 
     def combine(rows):
@@ -275,9 +351,17 @@ def plan_task(task, seed):
         if len(prefix) >= width:
             continue
         for event in events:
-            if scores[state, event] <= 1 and (state, event) not in boundaries:
-                continue
+            pair = state, event
             word = prefix + event
+            room = width - len(word)
+            if room:
+                for alternate in alternatives.get(pair, ()):
+                    suffix = _distinguish(model, pair, alternate, events, room)
+                    if suffix:
+                        add((word + suffix).ljust(width, padding))
+                        add(fill(word + suffix))
+            if scores[state, event] <= 1 and pair not in boundaries:
+                continue
             add(word.ljust(width, padding))
             add(fill(word))
             append_witness(word, state, event)

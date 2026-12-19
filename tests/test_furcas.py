@@ -92,6 +92,43 @@ class FurcasTests(unittest.TestCase):
                             for w in candidate))
         self.assertIn("AB..........", candidate)
 
+
+    def test_delayed_contrast_needs_suffix_and_is_retained(self):
+        from experiments.furcas import _delayed_hits, _distinguish, _public_contrasts
+
+        task = {
+            "alphabet": ".XYR",
+            "model": {
+                "start": "start",
+                "observe": {"start": "idle", "armed": "ready",
+                            "empty": "ready", "done": "done"},
+                "edges": {
+                    "start": {".": "start", "X": "armed", "Y": "start", "R": "empty"},
+                    "armed": {".": "armed", "X": "armed", "Y": "done", "R": "start"},
+                    "empty": {".": "empty", "X": "armed", "Y": "start", "R": "start"},
+                    "done": {".": "done", "X": "done", "Y": "done", "R": "start"},
+                },
+            },
+        }
+        m = task["model"]
+        alternatives = _public_contrasts(m)
+        key = ("start", "X", "empty")
+        self.assertNotIn(key, _delayed_hits(m, alternatives, "X"))
+        self.assertNotIn(key, _delayed_hits(m, alternatives, "XRY"))
+        self.assertIn(key, _delayed_hits(m, alternatives, "XY"))
+        self.assertEqual(_distinguish(m, key[:2], key[2], "XYR", 1), "Y")
+        self.assertIsNone(_distinguish(m, key[:2], key[2], "XYR", 0))
+
+        def hits(deck):
+            return set().union(*(_delayed_hits(m, alternatives, word) for word in deck))
+
+        original = ["XY.........."] + ["X..........."] * 13
+        with patch("experiments.furcas.bathin.plan_task", return_value=original):
+            for seed in (1, 7, 31):
+                candidate = plan_task(task, seed)
+                self.assertLessEqual(hits(original), hits(candidate))
+                self.assertLessEqual(sum(a != b for a, b in zip(original, candidate)), 4)
+
 if __name__ == "__main__":
     unittest.main()
 
