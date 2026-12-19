@@ -1,0 +1,931 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "miniature-folio",
+      "seed": 10513,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix": 0,
+        "actors": 1
+      },
+      "bathin": {
+        "deck": [
+          "DduDIAUdiauI",
+          "DIAdDdiauDIA",
+          "diauUIAddiau",
+          "DdiadDIAUdia",
+          "dauDIAUdiauD",
+          "DIdaUdiauDAU",
+          "diDIAUdiauDA",
+          "DIAUduDdiauD",
+          "DIdiaADIAUdi",
+          "DIAUAdDduDIA",
+          "DdiauaADIAUd",
+          "diauaDuDIAUd",
+          "DIAdiadiauDI",
+          "DdaAUdiauDIA"
+        ],
+        "hits": [
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauaDuDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          }
+        }
+      },
+      "suffix": {
+        "deck": [
+          "DduDIAUdiauI",
+          "DIAdDdiauDIA",
+          "diauUIAddiau",
+          "DdiadDIAUdia",
+          "dauDIAUdiauD",
+          "DIdaUdiauDAU",
+          "diDIAUdiauDA",
+          "DIAUduDdiauD",
+          "DIdiaADIAUdi",
+          "DIAUAdDduDIA",
+          "DdiauaADIAUd",
+          "diauaDuDIAUd",
+          "DIAdiadiauDI",
+          "DdaAUdiauDiA"
+        ],
+        "hits": [
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauaDuDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "DduDIAUdiauI",
+          "DIAdDdiauDIA",
+          "diauUIAddiau",
+          "DdiadDIAUdia",
+          "dauDIAUdiauD",
+          "DIdaUdiauDAU",
+          "diDIAUdiauDA",
+          "DIAUduDdiauD",
+          "DIdiaADIAUdi",
+          "DIAUAdDduDIA",
+          "DdiauaADIAUd",
+          "diauaDuDIAUd",
+          "DIAdiadiauDI",
+          "DdaAUdiauDiA"
+        ],
+        "hits": [
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauaDuDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-folio",
+      "seed": 10667,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix": 0,
+        "actors": 1
+      },
+      "bathin": {
+        "deck": [
+          "DdAauDIAUdia",
+          "dauDIAUdiauD",
+          "DIAUAdDduDIA",
+          "diDIAUdiauDA",
+          "diaDiauDIAUd",
+          "diauDauDIAUd",
+          "DIAUdDuDIAUd",
+          "DIdiaADIAUdi",
+          "DIAdiadiauDI",
+          "DIdaUdiauDAU",
+          "dDUdiauDIAUi",
+          "DIAdadiauDIA",
+          "diauaUIAdiau",
+          "DdiadDIAUdia"
+        ],
+        "hits": [
+          "archiving-index-promotes-pencil-once-title-filed",
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink",
+          "drafting-title-erases-filed-index"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauDauDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          },
+          "drafting-title-erases-filed-index": {
+            "trace": "diaD",
+            "step": 4,
+            "expected": "[\"pending\",\"filed\",true]",
+            "actual": "[\"pending\",\"blank\",true]"
+          },
+          "archiving-index-promotes-pencil-once-title-filed": {
+            "trace": "DIAda",
+            "step": 5,
+            "expected": "[\"filed\",\"pending\",true]",
+            "actual": "[\"filed\",\"filed\",false]"
+          }
+        }
+      },
+      "suffix": {
+        "deck": [
+          "DdAauDIAUdua",
+          "dauDIAUdiauD",
+          "DIAUAdDduDIA",
+          "diDIAUdiauDA",
+          "diaDiauDIAUd",
+          "diauDauDIAUd",
+          "DIAUdDuDIAUd",
+          "DIdiaADIAUdi",
+          "DIAdiadiauDI",
+          "DIdaUdiauDAU",
+          "dDUdiauDIAUi",
+          "DIAdadiauDIA",
+          "diauaUIAdiau",
+          "DdiadDIAUdia"
+        ],
+        "hits": [
+          "archiving-index-promotes-pencil-once-title-filed",
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink",
+          "drafting-title-erases-filed-index"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauDauDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          },
+          "drafting-title-erases-filed-index": {
+            "trace": "diaD",
+            "step": 4,
+            "expected": "[\"pending\",\"filed\",true]",
+            "actual": "[\"pending\",\"blank\",true]"
+          },
+          "archiving-index-promotes-pencil-once-title-filed": {
+            "trace": "DIAda",
+            "step": 5,
+            "expected": "[\"filed\",\"pending\",true]",
+            "actual": "[\"filed\",\"filed\",false]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "DdAauDIAUdua",
+          "dauDIAUdiauD",
+          "DIAUAdDduDIA",
+          "diDIAUdiauDA",
+          "diaDiauDIAUd",
+          "diauDauDIAUd",
+          "DIAUdDuDIAUd",
+          "DIdiaADIAUdi",
+          "DIAdiadiauDI",
+          "DIdaUdiauDAU",
+          "dDUdiauDIAUi",
+          "DIAdadiauDIA",
+          "diauaUIAdiau",
+          "DdiadDIAUdia"
+        ],
+        "hits": [
+          "archiving-index-promotes-pencil-once-title-filed",
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink",
+          "drafting-title-erases-filed-index"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauDauDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          },
+          "drafting-title-erases-filed-index": {
+            "trace": "diaD",
+            "step": 4,
+            "expected": "[\"pending\",\"filed\",true]",
+            "actual": "[\"pending\",\"blank\",true]"
+          },
+          "archiving-index-promotes-pencil-once-title-filed": {
+            "trace": "DIAda",
+            "step": 5,
+            "expected": "[\"filed\",\"pending\",true]",
+            "actual": "[\"filed\",\"filed\",false]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-folio",
+      "seed": 10753,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix": 0,
+        "actors": 1
+      },
+      "bathin": {
+        "deck": [
+          "DduDIAUdiauI",
+          "DIAdDdiauDIA",
+          "diauUIAddiau",
+          "DdiadDIAUdia",
+          "dauDIAUdiauD",
+          "DIdaUdiauDAU",
+          "diDIAUdiauDA",
+          "DIAUduDdiauD",
+          "DIdiaADIAUdi",
+          "DIAUAdDduDIA",
+          "DdiauaADIAUd",
+          "diauaDuDIAUd",
+          "DIAdiadiauDI",
+          "DdaAUdiauDIA"
+        ],
+        "hits": [
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauaDuDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          }
+        }
+      },
+      "suffix": {
+        "deck": [
+          "DduDIAUdiauI",
+          "DIAdDdiauDIA",
+          "diauUIAddiau",
+          "DdiadDIAUdia",
+          "dauDIAUdiauD",
+          "DIdaUdiauDAU",
+          "diDIAUdiauDA",
+          "DIAUduDdiauD",
+          "DIdiaADIAUdi",
+          "DIAUAdDduDIA",
+          "DdiauaADIAUd",
+          "diauaDuDIAUd",
+          "DIAdiadiauDI",
+          "DdaAUdiauDiA"
+        ],
+        "hits": [
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauaDuDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "DduDIAUdiauI",
+          "DIAdDdiauDIA",
+          "diauUIAddiau",
+          "DdiadDIAUdia",
+          "dauDIAUdiauD",
+          "DIdaUdiauDAU",
+          "diDIAUdiauDA",
+          "DIAUduDdiauD",
+          "DIdiaADIAUdi",
+          "DIAUAdDduDIA",
+          "DdiauaADIAUd",
+          "diauaDuDIAUd",
+          "DIAdiadiauDI",
+          "DdaAUdiauDiA"
+        ],
+        "hits": [
+          "archiving-title-misses-shared-witness-toggle",
+          "draft-erasure-smudges-neighbor-ink"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "draft-erasure-smudges-neighbor-ink": {
+            "trace": "diauaDuDIAUd",
+            "step": 12,
+            "expected": "[\"blank\",\"pending\",false]",
+            "actual": "[\"blank\",\"blank\",false]"
+          },
+          "archiving-title-misses-shared-witness-toggle": {
+            "trace": "DIdiaA",
+            "step": 6,
+            "expected": "[\"filed\",\"filed\",false]",
+            "actual": "[\"filed\",\"filed\",true]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-lantern-marquee",
+      "seed": 10513,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix": 1,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "cWFfwCfwfCxW",
+          "WwxXwcfxWCFX",
+          "fwXwCffcFfFX",
+          "WcfwfFfXwcfx",
+          "cwWfCFXwxXXw",
+          "FcFCwWcwXfFF",
+          "wxCFwcWFffcX",
+          "CcfFfCXXwcfx",
+          "CFWFFfxWCXXw",
+          "FFCFccwFWxcx",
+          "WFcWww.xwcCC",
+          "wfcxXwfxxWCF",
+          "xxCfwFXXCCfW",
+          "cCCWcXWfXxxF"
+        ],
+        "hits": [
+          "cooling-square-fails-after-warm-marquee",
+          "round-flash-reads-square-instead",
+          "square-flash-sets-round-to-cool",
+          "turning-round-off-also-clears-marquee",
+          "turning-square-off-leaves-own-pending-color"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "square-flash-sets-round-to-cool": {
+            "trace": "WcfwfF",
+            "step": 6,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "FFCFccwFWxcx",
+            "step": 12,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "cwWfCF",
+            "step": 6,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "cooling-square-fails-after-warm-marquee": {
+            "trace": "fwXwCffcFf",
+            "step": 10,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "turning-round-off-also-clears-marquee": {
+            "trace": "cCCWcXWfX",
+            "step": 9,
+            "expected": "[false,true,2]",
+            "actual": "[false,true,0]"
+          }
+        }
+      },
+      "suffix": {
+        "deck": [
+          "cWFfwCfwfCxW",
+          "WwxXwcfxWCFX",
+          "fwXwCffcFWfW",
+          "WcfwfFfXwcXf",
+          "cwWfCFXwxXwf",
+          "FcFCwWcwXfFF",
+          "wxCFwcWFffcX",
+          "CcfFfCXXwcfx",
+          "CFWFFfxWCXxX",
+          "FFCFccwFWxcx",
+          "WFcWwwxwcCCX",
+          "wfcxXwfxxWCF",
+          "xxCfwFXXCCfW",
+          "cCCWcXWfXxxF"
+        ],
+        "hits": [
+          "cooling-square-fails-after-warm-marquee",
+          "round-flash-reads-square-instead",
+          "square-flash-sets-round-to-cool",
+          "turning-round-off-also-clears-marquee",
+          "turning-square-off-leaves-own-pending-color"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "square-flash-sets-round-to-cool": {
+            "trace": "WcfwfF",
+            "step": 6,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "FFCFccwFWxcx",
+            "step": 12,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "cwWfCF",
+            "step": 6,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "cooling-square-fails-after-warm-marquee": {
+            "trace": "fwXwCffcFWf",
+            "step": 11,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "turning-round-off-also-clears-marquee": {
+            "trace": "cCCWcXWfX",
+            "step": 9,
+            "expected": "[false,true,2]",
+            "actual": "[false,true,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "cWFfwCfwfCxW",
+          "WwxXwcfxWCFX",
+          "fwXwCffcFWfW",
+          "WcfwfFfXwcXf",
+          "cwWfCFXwxXXw",
+          "FcFCwWcwXfFF",
+          "wxCFwcWFffcX",
+          "CcfFfCXXwcfx",
+          "CFWFFfxWCXxX",
+          "FFCFccwFWxcx",
+          "WFcWwwxwcCCX",
+          "wfcxXwfxxWCF",
+          "xxCfwFXXCCfW",
+          "cCCWcXWfXxxF"
+        ],
+        "hits": [
+          "cooling-square-fails-after-warm-marquee",
+          "round-flash-reads-square-instead",
+          "square-flash-sets-round-to-cool",
+          "turning-round-off-also-clears-marquee",
+          "turning-square-off-leaves-own-pending-color"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "square-flash-sets-round-to-cool": {
+            "trace": "WcfwfF",
+            "step": 6,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "FFCFccwFWxcx",
+            "step": 12,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "cwWfCF",
+            "step": 6,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "cooling-square-fails-after-warm-marquee": {
+            "trace": "fwXwCffcFWf",
+            "step": 11,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "turning-round-off-also-clears-marquee": {
+            "trace": "cCCWcXWfX",
+            "step": 9,
+            "expected": "[false,true,2]",
+            "actual": "[false,true,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-lantern-marquee",
+      "seed": 10667,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix": 0,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "WXfxCCFXwcfx",
+          "CFXXxWCFwwcf",
+          "cwFXCXWFfFWx",
+          "WcfwCFffxWCF",
+          "CwfwFfWCXXwc",
+          "CcFCxxcXFcCf",
+          "wWwXFwcWCWFf",
+          "w.WCwFXXwWFX",
+          "FXcfcXCwxCwW",
+          "CFWFFfxWCXXw",
+          "WFcWFfwcfxWC",
+          "WFCcXfWCFXwc",
+          "WwxwCWF.wccX",
+          "wfcxXwfxxWCF"
+        ],
+        "hits": [
+          "round-flash-reads-square-instead",
+          "turning-square-off-leaves-own-pending-color"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "WFcWFfwcfx",
+            "step": 10,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "CwfwF",
+            "step": 5,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          }
+        }
+      },
+      "suffix": {
+        "deck": [
+          "WXfxCCFXwccx",
+          "CFXXxWCFwwcf",
+          "cwFXCXWFfFWx",
+          "WcfwCFffxWCC",
+          "CwfwFfWCXXwc",
+          "CcFCxxcXFcCf",
+          "wWwXFwcWCWFf",
+          "w.WCwFXXwWFX",
+          "FXcfcXCwxCwW",
+          "CFWFFfxWCXWf",
+          "WFcWFfwcfxWC",
+          "WFCcXfWCFXfw",
+          "WwxwCWF.wccX",
+          "wfcxXwfxxWCF"
+        ],
+        "hits": [
+          "round-flash-reads-square-instead",
+          "turning-square-off-leaves-own-pending-color"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "WFcWFfwcfx",
+            "step": 10,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "CwfwF",
+            "step": 5,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WXfxCCFXwccx",
+          "CFXXxWCFwwcf",
+          "cwFXCXWFfFWx",
+          "WcfwCFffxWCC",
+          "CwfwFfWCXXwc",
+          "CcFCxxcXFcCf",
+          "wWwXFwcWCWFf",
+          "w.WCwFXXwWFX",
+          "FXcfcXCwxCwW",
+          "CFWFFfxWCXWf",
+          "WFcWFfwcfxWC",
+          "WFCcXfWCFXfw",
+          "WwxwCWF.wccX",
+          "wfcxXwfxxWCF"
+        ],
+        "hits": [
+          "round-flash-reads-square-instead",
+          "turning-square-off-leaves-own-pending-color"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "WFcWFfwcfx",
+            "step": 10,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "CwfwF",
+            "step": 5,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-lantern-marquee",
+      "seed": 10753,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix": 2,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "WwfFXwcfxWCF",
+          "wfcxXwfxxWCF",
+          "wCcWXFWWCFWf",
+          "CxwCFCFCfxWw",
+          "WcfwwFfCFXwc",
+          "CFWFFfxWCXXw",
+          "cfwffFXwcxxW",
+          "WCWWfwCFwcwF",
+          "WFCcWFfcfxWC",
+          "wXCwXWcfWXcC",
+          "fWcwxFc.CXCf",
+          "CCwxwwWFWcXF",
+          "FCccfxCcx.ff",
+          "CFXcfWCFcfXW"
+        ],
+        "hits": [
+          "round-flash-reads-square-instead",
+          "square-flash-sets-round-to-cool",
+          "turning-round-off-also-clears-marquee",
+          "turning-square-off-leaves-own-pending-color",
+          "warming-round-also-tints-square"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "warming-round-also-tints-square": {
+            "trace": "WFCcWFf",
+            "step": 7,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "square-flash-sets-round-to-cool": {
+            "trace": "WcfwwF",
+            "step": 6,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "WFCcWFfcfx",
+            "step": 10,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "WcfwwFfCF",
+            "step": 9,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "turning-round-off-also-clears-marquee": {
+            "trace": "wXCwXWcfWX",
+            "step": 10,
+            "expected": "[false,true,2]",
+            "actual": "[false,true,0]"
+          }
+        }
+      },
+      "suffix": {
+        "deck": [
+          "WwfFXwcfxWCF",
+          "wfcxXwfxxWCF",
+          "wCcWXFWWCFWF",
+          "CxwCFCFCfxWw",
+          "WcfwwFfCFXwc",
+          "CFWFFfxWFfXX",
+          "cfwffFXwcxxW",
+          "WCWWfwCFwcwf",
+          "WFCcWFfcfxWC",
+          "wXCwXWcfWXcC",
+          "fWcwxFcCXCcf",
+          "CCwxwwWFWcXF",
+          "FCccfxCcxffX",
+          "CFXcfWCFcCfX"
+        ],
+        "hits": [
+          "round-flash-reads-square-instead",
+          "square-flash-sets-round-to-cool",
+          "turning-round-off-also-clears-marquee",
+          "turning-square-off-leaves-own-pending-color",
+          "warming-round-also-tints-square"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "warming-round-also-tints-square": {
+            "trace": "WFCcWFf",
+            "step": 7,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "square-flash-sets-round-to-cool": {
+            "trace": "WcfwwF",
+            "step": 6,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "WFCcWFfcfx",
+            "step": 10,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "WcfwwFfCF",
+            "step": 9,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "turning-round-off-also-clears-marquee": {
+            "trace": "wXCwXWcfWX",
+            "step": 10,
+            "expected": "[false,true,2]",
+            "actual": "[false,true,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WwfFXwcfxWCF",
+          "wfcxXwfxxWCF",
+          "wCcWXFWWCFWF",
+          "CxwCFCFCfxWw",
+          "WcfwwFfCFXwc",
+          "CFWFFfxWFfXX",
+          "cfwffFXwcxxW",
+          "WCWWfwCFwcwF",
+          "WFCcWFfcfxWC",
+          "wXCwXWcfWXcC",
+          "fWcwxFcCXCcf",
+          "CCwxwwWFWcXF",
+          "FCccfxCcxffX",
+          "CFXcfWCFcfXW"
+        ],
+        "hits": [
+          "round-flash-reads-square-instead",
+          "square-flash-sets-round-to-cool",
+          "turning-round-off-also-clears-marquee",
+          "turning-square-off-leaves-own-pending-color",
+          "warming-round-also-tints-square"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "warming-round-also-tints-square": {
+            "trace": "WFCcWFf",
+            "step": 7,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "square-flash-sets-round-to-cool": {
+            "trace": "WcfwwF",
+            "step": 6,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "turning-square-off-leaves-own-pending-color": {
+            "trace": "WFCcWFfcfx",
+            "step": 10,
+            "expected": "[true,false,2]",
+            "actual": "[true,true,2]"
+          },
+          "round-flash-reads-square-instead": {
+            "trace": "WcfwwFfCF",
+            "step": 9,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "turning-round-off-also-clears-marquee": {
+            "trace": "wXCwXWcfWX",
+            "step": 10,
+            "expected": "[false,true,2]",
+            "actual": "[false,true,0]"
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 20,
+    "actors": 20,
+    "suffix": 20,
+    "total": 36
+  },
+  "gained": [],
+  "lost": [],
+  "novel_families": [],
+  "control_mismatches": 0,
+  "vs_previous": {
+    "gained": [],
+    "lost": [],
+    "novel_families": []
+  },
+  "correct_controls": 18,
+  "replacement_reference": {
+    "bathin": "bathin",
+    "actors": "bathin",
+    "suffix": "actors"
+  }
+}
