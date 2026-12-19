@@ -1,0 +1,673 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "collage-picture-cards",
+      "seed": 12011,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_edge": 0,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "gpcgRPccGPRC",
+          "gpgcgRPcGPRC",
+          "GRprcGPRCgpr",
+          "GgrPpPRCgprc",
+          "grPRCgprcGPR",
+          "GPgcpgrCprcc",
+          "gcRrcGPRCgpr",
+          "gGCRGPppgGcc",
+          "GCgpRPccGPRC",
+          "GCPGrCpCgprc",
+          "GgpgcgrPpprc",
+          "GPCGRRPpGPRC",
+          "GPGgcpgRPcRC",
+          "GPGCGRgGPpGP"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      },
+      "suffix_edge": {
+        "deck": [
+          "gpcgRPccGPRC",
+          "gpgcgRPcGPRC",
+          "GRprcGPRCgpr",
+          "GgrPpPRCgprc",
+          "grPRCgprcGPR",
+          "GPgcpgrCprcc",
+          "gcRrcGPRCgpr",
+          "gGCRGPppgGcc",
+          "GCgpRPccGPRC",
+          "GCPGrCpCgprc",
+          "GgpgcgrPpprc",
+          "GPCGRRPpGPRC",
+          "GPGgcpgRPcRC",
+          "GPGCGRgGPpGP"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      },
+      "actors": {
+        "deck": [
+          "gpcgRPccGPRC",
+          "gpgcgRPcGPRC",
+          "GRprcGPRCgpr",
+          "GgrPpPRCgprc",
+          "grPRCgprcGPR",
+          "GPgcpgrCprcc",
+          "gcRrcGPRCgpr",
+          "gGCRGPppgGcc",
+          "GCgpRPccGPRC",
+          "GCPGrCpCgprc",
+          "GgpgcgrPpprc",
+          "GPCGRRPpGPRC",
+          "GPGgcpgRPcRC",
+          "GPGCGRgGPpGP"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      }
+    },
+    {
+      "workflow": "collage-picture-cards",
+      "seed": 12109,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_edge": 1,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "GgcGPRCgprcP",
+          "GCgpgPCccGPR",
+          "gcpgRPccGPRC",
+          "CGrgRPrGCgcp",
+          "gpcPrcGPRCgp",
+          "RgRpGRcRpPCp",
+          "GPCRrPpCgprc",
+          "gpgcgrPpgprc",
+          "gpgCGPRCgprc",
+          "GCPGrCpCgprc",
+          "GgpgcgRPcPRC",
+          "GPGgpcgRPcRC",
+          "GPgpRPccGPRC",
+          "GPGCGRgRPpRC"
+        ],
+        "hits": [
+          "captures-sea-but-ignores-wetness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "captures-sea-but-ignores-wetness": {
+            "trace": "GgpgcgRPc",
+            "step": 9,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,2]"
+          }
+        }
+      },
+      "suffix_edge": {
+        "deck": [
+          "GgcGPRCgprcP",
+          "GCgpgPCccGPR",
+          "gcpgRPccGPRC",
+          "CGrgRPrGCgcp",
+          "gpcPrcGPRCgp",
+          "RgRpGRcRpPpC",
+          "GPCRrPpCgprc",
+          "gpgcgrPpgprc",
+          "gpgCGPRCgprc",
+          "GCPGrCpCgprc",
+          "GgpgcgRPcPRC",
+          "GPGgpcgRPcRC",
+          "GPgpRPccGPRC",
+          "GPGCGRgRPpRC"
+        ],
+        "hits": [
+          "captures-sea-but-ignores-wetness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "captures-sea-but-ignores-wetness": {
+            "trace": "GgpgcgRPc",
+            "step": 9,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "GgcGPRCgprcP",
+          "GCgpgPCccGPR",
+          "gcpgRPccGPRC",
+          "CGrgRPrGCgcp",
+          "gpcPrcGPRCgp",
+          "RgRpGRcRpPCp",
+          "GPCRrPpCgprc",
+          "gpgcgrPpgprc",
+          "gpgCGPRCgprc",
+          "GCPGrCpCgprc",
+          "GgpgcgRPcPRC",
+          "GPGgpcgRPcRC",
+          "GPgpRPccGPRC",
+          "GPGCGRgRPpRC"
+        ],
+        "hits": [
+          "captures-sea-but-ignores-wetness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "captures-sea-but-ignores-wetness": {
+            "trace": "GgpgcgRPc",
+            "step": 9,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "collage-picture-cards",
+      "seed": 12227,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_edge": 0,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "GPgcpgCCgprc",
+          "RcgPpGcpGprg",
+          "gpgcgRPcGPRC",
+          "GCgPrcGPRCgp",
+          "gpcgRPccGPRC",
+          "GgpgcgprrcGP",
+          "GCPGrgprcGPR",
+          "GPGCGRgGPpGP",
+          "gcpgpPcRCgpr",
+          "gpgCGPRCgprc",
+          "GPCGrCpCgprc",
+          "GPCgRPpcGPRC",
+          "GPGgpcCCgprc",
+          "gGPpRCgprcGP"
+        ],
+        "hits": [
+          "place-sun-removes-glue-from-sea"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "place-sun-removes-glue-from-sea": {
+            "trace": "GPCgRPp",
+            "step": 7,
+            "expected": "[true,true,3]",
+            "actual": "[true,false,3]"
+          }
+        }
+      },
+      "suffix_edge": {
+        "deck": [
+          "GPgcpgCCgprc",
+          "RcgPpGcpGprg",
+          "gpgcgRPcGPRC",
+          "GCgPrcGPRCgp",
+          "gpcgRPccGPRC",
+          "GgpgcgprrcGP",
+          "GCPGrgprcGPR",
+          "GPGCGRgGPpGP",
+          "gcpgpPcRCgpr",
+          "gpgCGPRCgprc",
+          "GPCGrCpCgprc",
+          "GPCgRPpcGPRC",
+          "GPGgpcCCgprc",
+          "gGPpRCgprcGP"
+        ],
+        "hits": [
+          "place-sun-removes-glue-from-sea"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "place-sun-removes-glue-from-sea": {
+            "trace": "GPCgRPp",
+            "step": 7,
+            "expected": "[true,true,3]",
+            "actual": "[true,false,3]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "GPgcpgCCgprc",
+          "RcgPpGcpGprg",
+          "gpgcgRPcGPRC",
+          "GCgPrcGPRCgp",
+          "gpcgRPccGPRC",
+          "GgpgcgprrcGP",
+          "GCPGrgprcGPR",
+          "GPGCGRgGPpGP",
+          "gcpgpPcRCgpr",
+          "gpgCGPRCgprc",
+          "GPCGrCpCgprc",
+          "GPCgRPpcGPRC",
+          "GPGgpcCCgprc",
+          "gGPpRCgprcGP"
+        ],
+        "hits": [
+          "place-sun-removes-glue-from-sea"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "place-sun-removes-glue-from-sea": {
+            "trace": "GPCgRPp",
+            "step": 7,
+            "expected": "[true,true,3]",
+            "actual": "[true,false,3]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paper-wind-mobiles",
+      "seed": 12011,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_edge": 2,
+        "actors": 2
+      },
+      "bathin": {
+        "deck": [
+          "htvtTVLhvllH",
+          "HhTVvhtvlHTV",
+          "HThtvVHTVLht",
+          "TvhhvLtVLTtV",
+          "vvLVlHHtlhVh",
+          "hthHTVLhtvlH",
+          "htvHVhtvlHTV",
+          "HTVTtvlHVLLh",
+          "HTVLHVtvlHTV",
+          "HTVhVHTLLhtv",
+          "HhtvlhtHVvHT",
+          "htvlhvTVLhtv",
+          "HThltvlHTVLL",
+          "HThtvhtvlHTV"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "HTVhVHTL",
+            "step": 8,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      },
+      "suffix_edge": {
+        "deck": [
+          "htvtTVLhvllH",
+          "HhTVvhtvlHTV",
+          "HThtvVHTVLht",
+          "TvhhvLtVLTtV",
+          "vvLVlHHtlhhV",
+          "hthHTVLhtvll",
+          "htvHVhtvlHTV",
+          "HTVTtvlHVLLh",
+          "HTVLHlVvHtTV",
+          "HTVhVHTLLhtv",
+          "HhtvlhtHVvHT",
+          "htvlhvTVLhtv",
+          "HThltvlHTVLt",
+          "HThtvhtvlHTV"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "HTVhVHTL",
+            "step": 8,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "htvtTVLhvllH",
+          "HhTVvhtvlHTV",
+          "HThtvVHTVLht",
+          "TvhhvLtVLTtV",
+          "vvLVlHHtlhVh",
+          "hthHTVLhtvll",
+          "htvHVhtvlHTV",
+          "HTVTtvlHVLLh",
+          "HTVLHVtvlHTV",
+          "HTVhVHTLLhtv",
+          "HhtvlhtHVvHT",
+          "htvlhvTVLhtv",
+          "HThltvlHTVLt",
+          "HThtvhtvlHTV"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "HTVhVHTL",
+            "step": 8,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paper-wind-mobiles",
+      "seed": 12109,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_edge": 2,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "HThltvlHTVLL",
+          "HTVLHVtvlHTV",
+          "htvlhvTVLhtv",
+          "hHvTVLHLLHtt",
+          "htvHVhtvlHTV",
+          "HhtvlhttVvlv",
+          "HhtVvHTVLhtv",
+          "lvthHhLTTVvl",
+          "HhtTVvtvlHTV",
+          "HThtvhtvlHTV",
+          "HTVTtvlHVLLh",
+          "htvtTVLhvllH",
+          "HTVhvHTVLhtv",
+          "HTVhtVTLLhtv"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "hHvTVL",
+            "step": 6,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      },
+      "suffix_edge": {
+        "deck": [
+          "HThltvlHTVLL",
+          "HTVLHHVtvlTV",
+          "htvlhvTVLhtv",
+          "hHvTVLHLLHtt",
+          "htvHVhtvlHTV",
+          "HhtvlhttVvlv",
+          "HhtVvHTVLhtv",
+          "lvthHhLTTVvl",
+          "htHTVvtvlVTH",
+          "HThtvhtvlHTV",
+          "HTVTtvlHVLLh",
+          "htvtTVLhvllH",
+          "HTVhvHTVLhtv",
+          "HTVhtVTLLhtv"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "hHvTVL",
+            "step": 6,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "HThltvlHTVLL",
+          "HTVLHVtvlHTV",
+          "htvlhvTVLhtv",
+          "hHvTVLHLLHtt",
+          "htvHVhtvlHTV",
+          "HhtvlhttVvlv",
+          "HhtVvHTVLhtv",
+          "lvthHhLTTVvl",
+          "HhtTVvtvlHTV",
+          "HThtvhtvlHTV",
+          "HTVTtvlHVLLh",
+          "htvtTVLhvllH",
+          "HTVhvHTVLhtv",
+          "HTVhtVTLLhtv"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "hHvTVL",
+            "step": 6,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paper-wind-mobiles",
+      "seed": 12227,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_edge": 1,
+        "actors": 2
+      },
+      "bathin": {
+        "deck": [
+          "httTVLhvllHT",
+          "HThltvlHTVLL",
+          "HTVhtHvvlHTV",
+          "tlHhTHLHltlv",
+          "HhtVvHTVLhtv",
+          "htvtTVLhvllH",
+          "HhttVvTVLhtv",
+          "HhtvlhTVvHTV",
+          "htvHVhtvlHTV",
+          "HTVLHVtvlHTV",
+          "hthHTVLhtvlH",
+          "htvlhvTVLhtv",
+          "HTVTtvlHVLLh",
+          "HThtvhtvlHTV"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "HhttVvTVL",
+            "step": 9,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      },
+      "suffix_edge": {
+        "deck": [
+          "httTVLhvVlvT",
+          "HThltvlHTVLL",
+          "HTVhtHvvlHTV",
+          "tlHhTHLHltlv",
+          "HhtVvHTVLhtv",
+          "htvtTVLhvllH",
+          "HhttVvTVLhtv",
+          "HhtvlhTVvHTV",
+          "htvHVhtvlHTV",
+          "HTVLHvVtHlTV",
+          "hthHTVLhtvlv",
+          "htvlhvTVLhtv",
+          "HTVTtvlHVLLh",
+          "HThtvhtvlHTV"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "HhttVvTVL",
+            "step": 9,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "httTVLhvVlvT",
+          "HThltvlHTVLL",
+          "HTVhtHvvlHTV",
+          "tlHhTHLHltlv",
+          "HhtVvHTVLhtv",
+          "htvtTVLhvllH",
+          "HhttVvTVLhtv",
+          "HhtvlhTVvHTV",
+          "htvHVhtvlHTV",
+          "HTVLHVtvlHTV",
+          "hthHTVLhtvlv",
+          "htvlhvTVLhtv",
+          "HTVTtvlHVLLh",
+          "HThtvhtvlHTV"
+        ],
+        "hits": [
+          "lowering-crane-drops-hanging-kite",
+          "lowering-kite-loosens-crane-string"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-kite-loosens-crane-string": {
+            "trace": "HThtvhtvlHTV",
+            "step": 12,
+            "expected": "[\"hanging\",\"down\",2]",
+            "actual": "[\"ringing\",\"down\",1]"
+          },
+          "lowering-crane-drops-hanging-kite": {
+            "trace": "HhttVvTVL",
+            "step": 9,
+            "expected": "[\"down\",\"hanging\",1]",
+            "actual": "[\"down\",\"down\",1]"
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 8,
+    "actors": 8,
+    "suffix_edge": 8,
+    "total": 36
+  },
+  "gained": [],
+  "lost": [],
+  "novel_families": [],
+  "control_mismatches": 0,
+  "vs_previous": {
+    "gained": [],
+    "lost": [],
+    "novel_families": []
+  },
+  "correct_controls": 18,
+  "replacement_reference": {
+    "bathin": "bathin",
+    "actors": "bathin",
+    "suffix_edge": "actors"
+  }
+}

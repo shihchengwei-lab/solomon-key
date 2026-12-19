@@ -1,0 +1,1018 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "folded-paper-regatta",
+      "seed": 14107,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_deck": 14,
+        "actors": 0
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 139,
+          "retained": 139
+        },
+        "suffix_deck": {
+          "required": 139,
+          "retained": 68
+        },
+        "actors": {
+          "required": 139,
+          "retained": 139
+        }
+      },
+      "bathin": {
+        "deck": [
+          "FSfsFStsbTSB",
+          "ftsbfsTSBtsb",
+          "FTSBFStsbTSB",
+          "fstsbFTSBfts",
+          "FfttSsTSBfts",
+          "FfTSsftsbFTS",
+          "FTftsbftFSBf",
+          "FSftsbfTsTSB",
+          "sBftbTFBfTBf",
+          "FftsbFSsbFTS",
+          "FTSBfsFSbTSB",
+          "fttsFTSBftsb",
+          "fTBbFBsttbFf",
+          "FTfsFStsbFTS"
+        ],
+        "hits": [
+          "beaching-moon-untrims-star",
+          "beaching-star-clears-pennant"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-moon-untrims-star": {
+            "trace": "FTftsbftFS",
+            "step": 10,
+            "expected": "[\"afloat\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",2]"
+          },
+          "beaching-star-clears-pennant": {
+            "trace": "FTftsbftFSB",
+            "step": 11,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "FfsfFSFbBtFS",
+          "FfTSBFTFbsFS",
+          "ftFbsFSFbFSF",
+          "FftTSBFTFsFS",
+          "FSftsbfFTsFS",
+          "FTfFsFSFSbBF",
+          "fFfSsFFSSbBt",
+          "FftsbftTFbSs",
+          "FTSBFfFSsFFS",
+          "FftsTbfFSFSb",
+          "ftsbftFbFSFB",
+          "FfsTftsFSFSb",
+          "FSftFBSSbBtf",
+          "FTSftsFSbFSb"
+        ],
+        "hits": [
+          "beaching-moon-untrims-star",
+          "beaching-star-clears-pennant",
+          "sailing-moon-undercuts-star-trim",
+          "sailing-untrimmed-star-borrows-moon-trim",
+          "trimming-star-also-trims-moon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-moon-untrims-star": {
+            "trace": "FftsTbfFS",
+            "step": 9,
+            "expected": "[\"afloat\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",2]"
+          },
+          "trimming-star-also-trims-moon": {
+            "trace": "FfTSBFTFbs",
+            "step": 10,
+            "expected": "[\"folded\",\"shore\",1]",
+            "actual": "[\"folded\",\"afloat\",2]"
+          },
+          "sailing-moon-undercuts-star-trim": {
+            "trace": "FftTSBFTFsFS",
+            "step": 12,
+            "expected": "[\"afloat\",\"afloat\",1]",
+            "actual": "[\"shore\",\"afloat\",2]"
+          },
+          "beaching-star-clears-pennant": {
+            "trace": "FftTSB",
+            "step": 6,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          },
+          "sailing-untrimmed-star-borrows-moon-trim": {
+            "trace": "ftsbftFbFS",
+            "step": 10,
+            "expected": "[\"shore\",\"folded\",2]",
+            "actual": "[\"afloat\",\"folded\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "FSfsFStsbTSB",
+          "ftsbfsTSBtsb",
+          "FTSBFStsbTSB",
+          "fstsbFTSBfts",
+          "FfttSsTSBfts",
+          "FfTSsftsbFTS",
+          "FTftsbftFSBf",
+          "FSftsbfTsTSB",
+          "sBftbTFBfTBf",
+          "FftsbFSsbFTS",
+          "FTSBfsFSbTSB",
+          "fttsFTSBftsb",
+          "fTBbFBsttbFf",
+          "FTfsFStsbFTS"
+        ],
+        "hits": [
+          "beaching-moon-untrims-star",
+          "beaching-star-clears-pennant"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-moon-untrims-star": {
+            "trace": "FTftsbftFS",
+            "step": 10,
+            "expected": "[\"afloat\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",2]"
+          },
+          "beaching-star-clears-pennant": {
+            "trace": "FTftsbftFSB",
+            "step": 11,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "folded-paper-regatta",
+      "seed": 14243,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_deck": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 140,
+          "retained": 140
+        },
+        "suffix_deck": {
+          "required": 141,
+          "retained": 54
+        },
+        "actors": {
+          "required": 140,
+          "retained": 140
+        }
+      },
+      "bathin": {
+        "deck": [
+          "FSfsFStsbTSB",
+          "ftsbfsTSBtsb",
+          "FTSBFStsbTSB",
+          "sffFTbsbsSbt",
+          "FfttSsTSBfts",
+          "FTfFSsftsbFT",
+          "fBstsbFTSBft",
+          "FTftsfBtsbbF",
+          "FftsbFSsbFTS",
+          "SbTFstTtbTBS",
+          "tFffbSFbsbBf",
+          "ftBbFTSBftsb",
+          "FTSBfsFSbTSB",
+          "fttsFTSBftsb"
+        ],
+        "hits": [
+          "beaching-star-clears-pennant"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-star-clears-pennant": {
+            "trace": "ftBbFTSB",
+            "step": 8,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "FftsbftSFBsS",
+          "FTftSBFTBFsS",
+          "fFBSBFFTBFTs",
+          "FffbsSBFBFTB",
+          "ftFBFTBFTsBF",
+          "FTfSBFTBFsSB",
+          "ftsbfFTBFTsB",
+          "FfStFSBTsBFB",
+          "FTftsbftBSsB",
+          "FTSBFfBsSBFB",
+          "FftsbSfFSBTs",
+          "FTfSBFFfSBTs",
+          "FTfsSBFTfSsF",
+          "ftsFTSBBFBFT"
+        ],
+        "hits": [
+          "beaching-moon-untrims-star",
+          "beaching-star-clears-pennant",
+          "sailing-moon-undercuts-star-trim",
+          "sailing-untrimmed-star-borrows-moon-trim",
+          "trimming-star-also-trims-moon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-moon-untrims-star": {
+            "trace": "FTftsbftBS",
+            "step": 10,
+            "expected": "[\"afloat\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",2]"
+          },
+          "trimming-star-also-trims-moon": {
+            "trace": "FTfSBFTBFs",
+            "step": 10,
+            "expected": "[\"folded\",\"shore\",1]",
+            "actual": "[\"folded\",\"afloat\",2]"
+          },
+          "sailing-moon-undercuts-star-trim": {
+            "trace": "FTftSBFTBFsS",
+            "step": 12,
+            "expected": "[\"afloat\",\"afloat\",1]",
+            "actual": "[\"shore\",\"afloat\",2]"
+          },
+          "beaching-star-clears-pennant": {
+            "trace": "FTftSB",
+            "step": 6,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          },
+          "sailing-untrimmed-star-borrows-moon-trim": {
+            "trace": "FftsbftS",
+            "step": 8,
+            "expected": "[\"shore\",\"folded\",2]",
+            "actual": "[\"afloat\",\"folded\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "FSfsFStsbTSB",
+          "ftsbfsTSBtsb",
+          "FTSBFStsbTSB",
+          "sffFTbsbsSbt",
+          "FfttSsTSBfts",
+          "FTfFSsftsbFT",
+          "fBstsbFTSBft",
+          "FTftsfBtsbbF",
+          "FftsbFSsbFTS",
+          "SbTFstTtbTBF",
+          "tFffbSFbsbBf",
+          "ftBbFTSBftsb",
+          "FTSBfsFSbTSB",
+          "fttsFTSBftsb"
+        ],
+        "hits": [
+          "beaching-star-clears-pennant"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-star-clears-pennant": {
+            "trace": "ftBbFTSB",
+            "step": 8,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "folded-paper-regatta",
+      "seed": 14401,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_deck": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 138,
+          "retained": 138
+        },
+        "suffix_deck": {
+          "required": 140,
+          "retained": 61
+        },
+        "actors": {
+          "required": 138,
+          "retained": 138
+        }
+      },
+      "bathin": {
+        "deck": [
+          "ftsbfsTSBtsb",
+          "btSsFbFBtSTf",
+          "FTfTSstsbFTS",
+          "FTSBfsFSbTSB",
+          "FTSBFStsbTSB",
+          "fTBfbssttFBF",
+          "FTftsftsbFTS",
+          "FfstSTSBftsb",
+          "ftFTSBftsbFT",
+          "FTTSftsbFTSB",
+          "FftsbfSsTSBf",
+          "FfttSsTSBfts",
+          "FfSstsbFTSBf",
+          "fttsFTSBftsb"
+        ],
+        "hits": [
+          "beaching-star-clears-pennant"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-star-clears-pennant": {
+            "trace": "ftFTSB",
+            "step": 6,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "FftsbftSFsSt",
+          "FTftsbftBFsS",
+          "fFBsStBsTFtB",
+          "FSftsbfFBsSt",
+          "FfTBsStBtBsT",
+          "FTfFbSttBtBs",
+          "ftsbfFFSttBs",
+          "FTSBFftSFstB",
+          "ftFTtBstBsTF",
+          "FTSfBFstBsTt",
+          "FTfTfstBsTFb",
+          "FTSBFTftBSst",
+          "FfFbSttBstBs",
+          "FTftFbsStBtB"
+        ],
+        "hits": [
+          "beaching-moon-untrims-star",
+          "beaching-star-clears-pennant",
+          "sailing-untrimmed-star-borrows-moon-trim"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-moon-untrims-star": {
+            "trace": "FTftsbftBFsS",
+            "step": 12,
+            "expected": "[\"afloat\",\"afloat\",1]",
+            "actual": "[\"shore\",\"afloat\",2]"
+          },
+          "beaching-star-clears-pennant": {
+            "trace": "FTfFbSttB",
+            "step": 9,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          },
+          "sailing-untrimmed-star-borrows-moon-trim": {
+            "trace": "FftsbftS",
+            "step": 8,
+            "expected": "[\"shore\",\"folded\",2]",
+            "actual": "[\"afloat\",\"folded\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ftsbfsTSBtsb",
+          "btSsFbFBtSTf",
+          "FTfTSstsbFTS",
+          "FTSBfsFSbTSB",
+          "FTSBFStsbTSB",
+          "fTBfbssttFBF",
+          "FTftsftsbFTS",
+          "FfstSTSBfttB",
+          "ftFTSBftsbFT",
+          "FTTSftsbFTSB",
+          "FftsbfSsTSBf",
+          "FfttSsTSBfts",
+          "FfSstsbFTSBf",
+          "fttsFTSBftsb"
+        ],
+        "hits": [
+          "beaching-star-clears-pennant"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "beaching-star-clears-pennant": {
+            "trace": "ftFTSB",
+            "step": 6,
+            "expected": "[\"shore\",\"folded\",1]",
+            "actual": "[\"shore\",\"folded\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-duet-phrases",
+      "seed": 14107,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_deck": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 139,
+          "retained": 139
+        },
+        "suffix_deck": {
+          "required": 140,
+          "retained": 55
+        },
+        "actors": {
+          "required": 139,
+          "retained": 139
+        }
+      },
+      "bathin": {
+        "deck": [
+          "wpxtTPXwtpxW",
+          "pwXwTtTPptXp",
+          "XxPtwtwPPxTT",
+          "WwptPpTPXwtp",
+          "wpttpTPXwxpx",
+          "WTwtpwTPpWTP",
+          "WpwtPWXwTPXp",
+          "WPwtxPtpxWTT",
+          "WTPWwtwwppxW",
+          "WwtpxXTPXwtp",
+          "WwtTPptpxWTP",
+          "WTPXwxtpxWTP",
+          "WPXwtxtpxWTP",
+          "WwTPpwtpxWTP"
+        ],
+        "hits": [
+          "playing-alto-with-tenor-ready-sounds-tenor",
+          "playing-tenor-also-transposes-alto"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "playing-tenor-also-transposes-alto": {
+            "trace": "WwptPpTP",
+            "step": 8,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "playing-alto-with-tenor-ready-sounds-tenor": {
+            "trace": "WTwtpwTPpWTP",
+            "step": 12,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,3]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "WwtTPWptPpWP",
+          "WPwtTpPPpWWP",
+          "WwptTtpPWWPW",
+          "WwTPptPWWPWP",
+          "wtptWtPpWxWP",
+          "WwtpTtPPpWWP",
+          "WTwTPWPxWPxX",
+          "WPwTpTPpWxWP",
+          "wptWWPpWPWPx",
+          "WwtptTpxPWWP",
+          "WwxXPxXtwWWP",
+          "WPTwtPpWWPWP",
+          "WPXwtWtPpWPW",
+          "WwTPWpTPPxWW"
+        ],
+        "hits": [
+          "playing-alto-with-tenor-ready-sounds-tenor",
+          "rewriting-alto-drops-tenor-transposition"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rewriting-alto-drops-tenor-transposition": {
+            "trace": "WwtTPWp",
+            "step": 7,
+            "expected": "[true,true,4]",
+            "actual": "[true,true,3]"
+          },
+          "playing-alto-with-tenor-ready-sounds-tenor": {
+            "trace": "WwTPWpTP",
+            "step": 8,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,3]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "wpxtTPXwtpxW",
+          "pwXwTtTPptXp",
+          "XxPtwtwPxTWW",
+          "WwptPpTPXwtp",
+          "wpttpTPXwxpx",
+          "WTwtpwTPpWTP",
+          "WpwtPWXwTPXp",
+          "WPwtxPtpxWTT",
+          "WTPWwtwwppxW",
+          "WwtpxXTPXwtp",
+          "WwtTPptpxWTP",
+          "WTPXwxtpxWTP",
+          "WPXwtxtpxWTP",
+          "WwTPpwtpxWTP"
+        ],
+        "hits": [
+          "playing-alto-with-tenor-ready-sounds-tenor",
+          "playing-tenor-also-transposes-alto"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "playing-tenor-also-transposes-alto": {
+            "trace": "WwptPpTP",
+            "step": 8,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,1]"
+          },
+          "playing-alto-with-tenor-ready-sounds-tenor": {
+            "trace": "WTwtpwTPpWTP",
+            "step": 12,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,3]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-duet-phrases",
+      "seed": 14243,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_deck": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 140,
+          "retained": 140
+        },
+        "suffix_deck": {
+          "required": 140,
+          "retained": 59
+        },
+        "actors": {
+          "required": 140,
+          "retained": 140
+        }
+      },
+      "bathin": {
+        "deck": [
+          "WwtpxXTPXwtp",
+          "WTPWwXpTPXwt",
+          "WPwtWPptpxWT",
+          "WTPwtTWTPXwt",
+          "WPXwtPTXwwpp",
+          "WTwtpwPPpTPX",
+          "wpxtTPXwtpxW",
+          "pwwWTxpxpPxt",
+          "WxTwpWTpXWWX",
+          "WTPXwxtpxWTP",
+          "xTwtPpWPwPpw",
+          "PXwtTWpTtXXx",
+          "WPTTPtpxWXPX",
+          "WwptTPppxWTP"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      },
+      "suffix_deck": {
+        "deck": [
+          "WwPTpTPXXWWp",
+          "WTwtpwPtpPXX",
+          "WwtPTTppPXXW",
+          "wpWTpPXXWXTp",
+          "WwptTpXXWXTp",
+          "WPTwPpXXWXTp",
+          "WwtpwTWXXWWp",
+          "wtWwXXWWTXTp",
+          "WTwptTtpPXXW",
+          "WTwPWpxPXXWW",
+          "WTwtPWTTpPXX",
+          "WwwtXXWWTXTp",
+          "wtpwptXWXTpX",
+          "WwtpwtTpPXXW"
+        ],
+        "hits": [
+          "erasing-alto-reverts-tenor-arrangement",
+          "playing-alto-with-tenor-ready-sounds-tenor",
+          "playing-tenor-also-transposes-alto",
+          "rewriting-alto-drops-tenor-transposition"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rewriting-alto-drops-tenor-transposition": {
+            "trace": "WTwtPWTTp",
+            "step": 9,
+            "expected": "[true,true,4]",
+            "actual": "[true,true,3]"
+          },
+          "playing-tenor-also-transposes-alto": {
+            "trace": "WwtPTTppP",
+            "step": 9,
+            "expected": "[true,true,1]",
+            "actual": "[true,true,2]"
+          },
+          "erasing-alto-reverts-tenor-arrangement": {
+            "trace": "WwptTpXXWXTp",
+            "step": 12,
+            "expected": "[false,true,4]",
+            "actual": "[false,true,3]"
+          },
+          "playing-alto-with-tenor-ready-sounds-tenor": {
+            "trace": "wpWTpP",
+            "step": 6,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,3]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WwtpxXTPXwtp",
+          "WTPWwXpTPXwt",
+          "WPwtWPptpxWT",
+          "WTPwtTWTPXwt",
+          "WPXwtPTXwwpp",
+          "WTwtpwPPpTPX",
+          "wpxtTPXwtpxW",
+          "pwwWTxpxpPtx",
+          "WxTwpWTpXWWX",
+          "WTPXwxtpxWTP",
+          "xTwtPpWPwPpw",
+          "PXwtTWpTtXXx",
+          "WPTTPtpxWXPX",
+          "WwptTPppxWTP"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      }
+    },
+    {
+      "workflow": "toy-duet-phrases",
+      "seed": 14401,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_deck": 14,
+        "actors": 2
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 140,
+          "retained": 140
+        },
+        "suffix_deck": {
+          "required": 142,
+          "retained": 71
+        },
+        "actors": {
+          "required": 140,
+          "retained": 140
+        }
+      },
+      "bathin": {
+        "deck": [
+          "WTwtpwWWTPXw",
+          "WTPXwxtpxWTP",
+          "wWTPwPpwpT.T",
+          "WPXwxtpxWWTP",
+          "WTPwTPppxWTP",
+          "xwXWWxtXpwPw",
+          "PWwPTwtxpTxP",
+          "wtpwxwtpxWTP",
+          "Wwpt.PpwtpxW",
+          "WwtptPpPXwtp",
+          "WPwtPWTPXwtp",
+          "WTwpxXTPXwtp",
+          "WTPWwtTPpWTP",
+          "wpttpTPXwxpx"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      },
+      "suffix_deck": {
+        "deck": [
+          "WwtptPTpPttX",
+          "WTwtptPTpPtt",
+          "WPTwttPpttXt",
+          "WTPTwttPpttX",
+          "wtWPpttXttXp",
+          "WPwtPwPXttXp",
+          "WwptpTpPttXt",
+          "WTwptpTpPttX",
+          "wptWtptXtXpT",
+          "WTPwtTTpPtXt",
+          "WwTPPttXttXp",
+          "WwPxPtXtXpTW",
+          "WwpTxPtXtXpT",
+          "WwWwttXttXpt"
+        ],
+        "hits": [
+          "playing-alto-with-tenor-ready-sounds-tenor"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "playing-alto-with-tenor-ready-sounds-tenor": {
+            "trace": "WwtptPTpP",
+            "step": 9,
+            "expected": "[true,true,2]",
+            "actual": "[true,true,3]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WTwtpwWWTPXw",
+          "WTPXwxtpxWTP",
+          "wWTPwPpwpTTt",
+          "WPXwxtpxWWTP",
+          "WTPwTPppxWTP",
+          "xwXWWxtXpwPw",
+          "PWwPTwtxpTxP",
+          "wtpwxwtpxWTP",
+          "WwptPpwtpxWt",
+          "WwtptPpPXwtp",
+          "WPwtPWTPXwtp",
+          "WTwpxXTPXwtp",
+          "WTPWwtTPpWTP",
+          "wpttpTPXwxpx"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 6,
+    "actors": 6,
+    "suffix_deck": 20,
+    "total": 36
+  },
+  "gained": [
+    [
+      "folded-paper-regatta",
+      "beaching-moon-untrims-star",
+      14243
+    ],
+    [
+      "folded-paper-regatta",
+      "beaching-moon-untrims-star",
+      14401
+    ],
+    [
+      "folded-paper-regatta",
+      "sailing-moon-undercuts-star-trim",
+      14107
+    ],
+    [
+      "folded-paper-regatta",
+      "sailing-moon-undercuts-star-trim",
+      14243
+    ],
+    [
+      "folded-paper-regatta",
+      "sailing-untrimmed-star-borrows-moon-trim",
+      14107
+    ],
+    [
+      "folded-paper-regatta",
+      "sailing-untrimmed-star-borrows-moon-trim",
+      14243
+    ],
+    [
+      "folded-paper-regatta",
+      "sailing-untrimmed-star-borrows-moon-trim",
+      14401
+    ],
+    [
+      "folded-paper-regatta",
+      "trimming-star-also-trims-moon",
+      14107
+    ],
+    [
+      "folded-paper-regatta",
+      "trimming-star-also-trims-moon",
+      14243
+    ],
+    [
+      "toy-duet-phrases",
+      "erasing-alto-reverts-tenor-arrangement",
+      14243
+    ],
+    [
+      "toy-duet-phrases",
+      "playing-alto-with-tenor-ready-sounds-tenor",
+      14243
+    ],
+    [
+      "toy-duet-phrases",
+      "playing-alto-with-tenor-ready-sounds-tenor",
+      14401
+    ],
+    [
+      "toy-duet-phrases",
+      "playing-tenor-also-transposes-alto",
+      14243
+    ],
+    [
+      "toy-duet-phrases",
+      "rewriting-alto-drops-tenor-transposition",
+      14107
+    ],
+    [
+      "toy-duet-phrases",
+      "rewriting-alto-drops-tenor-transposition",
+      14243
+    ]
+  ],
+  "lost": [
+    [
+      "toy-duet-phrases",
+      "playing-tenor-also-transposes-alto",
+      14107
+    ]
+  ],
+  "novel_families": [
+    [
+      "folded-paper-regatta",
+      "sailing-moon-undercuts-star-trim"
+    ],
+    [
+      "folded-paper-regatta",
+      "sailing-untrimmed-star-borrows-moon-trim"
+    ],
+    [
+      "folded-paper-regatta",
+      "trimming-star-also-trims-moon"
+    ],
+    [
+      "toy-duet-phrases",
+      "erasing-alto-reverts-tenor-arrangement"
+    ],
+    [
+      "toy-duet-phrases",
+      "rewriting-alto-drops-tenor-transposition"
+    ]
+  ],
+  "control_mismatches": 0,
+  "vs_previous": {
+    "gained": [
+      [
+        "folded-paper-regatta",
+        "beaching-moon-untrims-star",
+        14243
+      ],
+      [
+        "folded-paper-regatta",
+        "beaching-moon-untrims-star",
+        14401
+      ],
+      [
+        "folded-paper-regatta",
+        "sailing-moon-undercuts-star-trim",
+        14107
+      ],
+      [
+        "folded-paper-regatta",
+        "sailing-moon-undercuts-star-trim",
+        14243
+      ],
+      [
+        "folded-paper-regatta",
+        "sailing-untrimmed-star-borrows-moon-trim",
+        14107
+      ],
+      [
+        "folded-paper-regatta",
+        "sailing-untrimmed-star-borrows-moon-trim",
+        14243
+      ],
+      [
+        "folded-paper-regatta",
+        "sailing-untrimmed-star-borrows-moon-trim",
+        14401
+      ],
+      [
+        "folded-paper-regatta",
+        "trimming-star-also-trims-moon",
+        14107
+      ],
+      [
+        "folded-paper-regatta",
+        "trimming-star-also-trims-moon",
+        14243
+      ],
+      [
+        "toy-duet-phrases",
+        "erasing-alto-reverts-tenor-arrangement",
+        14243
+      ],
+      [
+        "toy-duet-phrases",
+        "playing-alto-with-tenor-ready-sounds-tenor",
+        14243
+      ],
+      [
+        "toy-duet-phrases",
+        "playing-alto-with-tenor-ready-sounds-tenor",
+        14401
+      ],
+      [
+        "toy-duet-phrases",
+        "playing-tenor-also-transposes-alto",
+        14243
+      ],
+      [
+        "toy-duet-phrases",
+        "rewriting-alto-drops-tenor-transposition",
+        14107
+      ],
+      [
+        "toy-duet-phrases",
+        "rewriting-alto-drops-tenor-transposition",
+        14243
+      ]
+    ],
+    "lost": [
+      [
+        "toy-duet-phrases",
+        "playing-tenor-also-transposes-alto",
+        14107
+      ]
+    ],
+    "novel_families": [
+      [
+        "folded-paper-regatta",
+        "sailing-moon-undercuts-star-trim"
+      ],
+      [
+        "folded-paper-regatta",
+        "sailing-untrimmed-star-borrows-moon-trim"
+      ],
+      [
+        "folded-paper-regatta",
+        "trimming-star-also-trims-moon"
+      ],
+      [
+        "toy-duet-phrases",
+        "erasing-alto-reverts-tenor-arrangement"
+      ],
+      [
+        "toy-duet-phrases",
+        "rewriting-alto-drops-tenor-transposition"
+      ]
+    ]
+  },
+  "correct_controls": 18,
+  "replacement_reference": {
+    "bathin": "bathin",
+    "actors": "bathin",
+    "suffix_deck": "actors"
+  },
+  "free_rebuild": true
+}

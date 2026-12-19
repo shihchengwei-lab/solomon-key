@@ -1,0 +1,1013 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "toy-car-pitstops",
+      "seed": 15511,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_hybrid": 14,
+        "actors": 4
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_hybrid": {
+          "required": 133,
+          "retained": 71
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        }
+      },
+      "bathin": {
+        "deck": [
+          "swrwWRBsrbbS",
+          "swrbwrbsrwwr",
+          "SWRBWbRwrbSW",
+          "SWsBRrbSRBBs",
+          "SswWRrwrbSWR",
+          "SWRswWSRBBsw",
+          "Rwssr.RwSbBb",
+          "SWRBswRrBswr",
+          "WsSRWrWrbrWs",
+          "SswrSRwrbSWR",
+          "SWRWwrbSRBBs",
+          "SWssRrSWRBsw",
+          "swwrSWRBswrb",
+          "SWswrwsrbbSW"
+        ],
+        "hits": [
+          "bringing-plum-onto-stand-clears-lap-counter",
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-mint-packs-finished-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-mint-packs-finished-plum": {
+            "trace": "swwrSWRB",
+            "step": 8,
+            "expected": "[\"pit\",\"finish\",2]",
+            "actual": "[\"pit\",\"box\",2]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SswWRr",
+            "step": 6,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          },
+          "bringing-plum-onto-stand-clears-lap-counter": {
+            "trace": "SWRBs",
+            "step": 5,
+            "expected": "[\"pit\",\"pit\",1]",
+            "actual": "[\"pit\",\"pit\",0]"
+          }
+        }
+      },
+      "suffix_hybrid": {
+        "deck": [
+          "SswrSRwrbSWR",
+          "SswWRrwrbSWR",
+          "SWssRrSWRBsr",
+          "sSWWSrBrsbWW",
+          "swrbwSWRBbrB",
+          "swSrWbrBWWsb",
+          "sSWwsBWWrWrs",
+          "swrSbwbrBWrs",
+          "SWRBWRBsRWWr",
+          "sSSRrBWrsbWr",
+          "swrbSWwsBWWr",
+          "swrbwrbSwsrB",
+          "swSsSBWrWrsb",
+          "swrbSWSRrWsb"
+        ],
+        "hits": [
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-plum-unwinds-mint",
+          "winding-mint-also-winds-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-mint-also-winds-plum": {
+            "trace": "swrbSWSRr",
+            "step": 9,
+            "expected": "[\"finish\",\"pit\",2]",
+            "actual": "[\"finish\",\"finish\",0]"
+          },
+          "returning-plum-unwinds-mint": {
+            "trace": "swSrWbrB",
+            "step": 8,
+            "expected": "[\"pit\",\"pit\",1]",
+            "actual": "[\"box\",\"pit\",1]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SswWRr",
+            "step": 6,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "swrwWRBsrbbS",
+          "swrbwrbsrwwr",
+          "SWRBWbRwrbSW",
+          "SWsBRrbSRBBb",
+          "SswWRrwrbSWR",
+          "SWRswWSRBBsw",
+          "RwssrRwSbBbr",
+          "SWRBswRrBswr",
+          "WsSRWrWrbrWS",
+          "SswrSRwrbSWR",
+          "SWRWwrbSRBBs",
+          "SWssRrSWRBsr",
+          "swwrSWRBswrb",
+          "SWswrwsrbbSW"
+        ],
+        "hits": [
+          "bringing-plum-onto-stand-clears-lap-counter",
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-mint-packs-finished-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-mint-packs-finished-plum": {
+            "trace": "swwrSWRB",
+            "step": 8,
+            "expected": "[\"pit\",\"finish\",2]",
+            "actual": "[\"pit\",\"box\",2]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SswWRr",
+            "step": 6,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          },
+          "bringing-plum-onto-stand-clears-lap-counter": {
+            "trace": "SWRBs",
+            "step": 5,
+            "expected": "[\"pit\",\"pit\",1]",
+            "actual": "[\"pit\",\"pit\",0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-car-pitstops",
+      "seed": 15601,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_hybrid": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_hybrid": {
+          "required": 131,
+          "retained": 66
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        }
+      },
+      "bathin": {
+        "deck": [
+          "rSBBRWssSWSB",
+          "SWRBWbRwrbSW",
+          "SWRWwrbSRBBs",
+          "swrbwBrWRBsw",
+          "swsSWRBswrbS",
+          "swBwbbwWsRBb",
+          "SWRBWswrsRwr",
+          "swrSRswrbSWR",
+          "SWssRrSWRBsw",
+          "SswrWRrbSWRB",
+          "SwrSsSbWsrbS",
+          "SWRswRrSWRBs",
+          "SWswrwsrbbSW",
+          "swrwWRBsrbbS"
+        ],
+        "hits": [
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-mint-packs-finished-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-mint-packs-finished-plum": {
+            "trace": "SWRswRrSWRB",
+            "step": 11,
+            "expected": "[\"pit\",\"finish\",2]",
+            "actual": "[\"pit\",\"box\",2]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SWRswRr",
+            "step": 7,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          }
+        }
+      },
+      "suffix_hybrid": {
+        "deck": [
+          "SswrWRrbSWRB",
+          "SWssRrSWRBsw",
+          "swrSRswrbSWR",
+          "sSbswwbRsSrB",
+          "swSWRBsbRwwR",
+          "sSWSrwwbbwbR",
+          "swSrbwRWbwwR",
+          "SWRBWRBswbRb",
+          "sSWwBbwwRsSr",
+          "swSrbwrbWsrR",
+          "swSrbWsBbwbR",
+          "swrbwrbwSWbR",
+          "swSWsSbRwwbb",
+          "SsWBbwbRSrBw"
+        ],
+        "hits": [
+          "winding-mint-also-winds-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-mint-also-winds-plum": {
+            "trace": "swSrbWsBb",
+            "step": 9,
+            "expected": "[\"pit\",\"box\",1]",
+            "actual": "[\"pit\",\"pit\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "rSBBRWssSWSB",
+          "SWRBWbRwrbSW",
+          "SWRWwrbSRBBs",
+          "swrbwBrWRBsw",
+          "swsSWRBswrbS",
+          "swBwbbwWsBRr",
+          "SWRBWswrsRwr",
+          "swrSRswrbSWR",
+          "SWssRrSWRBsw",
+          "SswrWRrbSWRB",
+          "SwrSsSbWsrbS",
+          "SWRswRrSWRBs",
+          "SWswrwsrbbSW",
+          "swrwWRBsrbbS"
+        ],
+        "hits": [
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-mint-packs-finished-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-mint-packs-finished-plum": {
+            "trace": "SWRswRrSWRB",
+            "step": 11,
+            "expected": "[\"pit\",\"finish\",2]",
+            "actual": "[\"pit\",\"box\",2]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SWRswRr",
+            "step": 7,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-car-pitstops",
+      "seed": 15817,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_hybrid": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_hybrid": {
+          "required": 130,
+          "retained": 64
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        }
+      },
+      "bathin": {
+        "deck": [
+          "swrSRswrbSWR",
+          "SWRswRrSWRBs",
+          "WrbSrWrBWWBb",
+          "SWssRrSWRBsw",
+          "SWswrwsrbbSW",
+          "swrbwBrWRBsw",
+          "rRBSsSsbwsRB",
+          "SWRBWbRwrbSW",
+          "srsRWBRSRrWS",
+          "SWRWwrbSRBBs",
+          "SWRBWswrSRWR",
+          "SswrWRrbSWRB",
+          "swsSWRBswrbS",
+          "swrwWRBsrbbS"
+        ],
+        "hits": [
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-mint-packs-finished-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-mint-packs-finished-plum": {
+            "trace": "SWRswRrSWRB",
+            "step": 11,
+            "expected": "[\"pit\",\"finish\",2]",
+            "actual": "[\"pit\",\"box\",2]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SWRswRr",
+            "step": 7,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          }
+        }
+      },
+      "suffix_hybrid": {
+        "deck": [
+          "SswrWRrbSWRB",
+          "SWssRrSWRBsw",
+          "swrSRswrbSWR",
+          "swSWbwwBwbwB",
+          "sSWrSbwbBwbB",
+          "swrbwSWBsbBb",
+          "swrbSWbswwbB",
+          "swrbwrbSWBrB",
+          "swSWRBRbwwBw",
+          "SWRBsRbwbBwb",
+          "swSsRbBbwbBr",
+          "SWRBWRBWsrbB",
+          "swrbwrbwSbRb",
+          "swrbwrSWbwbB"
+        ],
+        "hits": [
+          "bringing-plum-onto-stand-clears-lap-counter",
+          "winding-mint-also-winds-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-mint-also-winds-plum": {
+            "trace": "swrbSWb",
+            "step": 7,
+            "expected": "[\"pit\",\"box\",1]",
+            "actual": "[\"pit\",\"pit\",1]"
+          },
+          "bringing-plum-onto-stand-clears-lap-counter": {
+            "trace": "SWRBs",
+            "step": 5,
+            "expected": "[\"pit\",\"pit\",1]",
+            "actual": "[\"pit\",\"pit\",0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "swrSRswrbSWR",
+          "SWRswRrSWRBs",
+          "WrbSrWrBWWBb",
+          "SWssRrSWRBsw",
+          "SWswrwsrbbSW",
+          "swrbwBrWRBsw",
+          "rRBSsSsbwssB",
+          "SWRBWbRwrbSW",
+          "srsRWBRSRrWS",
+          "SWRWwrbSRBBs",
+          "SWRBWswrSRWR",
+          "SswrWRrbSWRB",
+          "swsSWRBswrbS",
+          "swrwWRBsrbbS"
+        ],
+        "hits": [
+          "racing-plum-maintains-stale-lap-counter",
+          "returning-mint-packs-finished-plum"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-mint-packs-finished-plum": {
+            "trace": "SWRswRrSWRB",
+            "step": 11,
+            "expected": "[\"pit\",\"finish\",2]",
+            "actual": "[\"pit\",\"box\",2]"
+          },
+          "racing-plum-maintains-stale-lap-counter": {
+            "trace": "SWRswRr",
+            "step": 7,
+            "expected": "[\"finish\",\"finish\",2]",
+            "actual": "[\"finish\",\"finish\",1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "window-seed-trays",
+      "seed": 15511,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_hybrid": 14,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_hybrid": {
+          "required": 131,
+          "retained": 77
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        }
+      },
+      "bathin": {
+        "deck": [
+          "SswwDdWDMswd",
+          "SsmSWDMswdmS",
+          "SWDMsdWDMwdm",
+          "swdmSDwdmWDM",
+          "SWswDdWDMswd",
+          "SWsWDdwdmSWD",
+          "SswdmsdwDwdm",
+          "mwsmWSDddDSw",
+          "SswdWDdmSWDM",
+          "SWDMSDsdMwdm",
+          "SWswdmsSDdSW",
+          "swdmsdWDMswd",
+          "SWDswSmWDMMs",
+          "swSsSsMWSSWw"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      },
+      "suffix_hybrid": {
+        "deck": [
+          "SsmSWDMswdmS",
+          "SswdWDdmSWDM",
+          "SWswDdWDMswd",
+          "swSWDMSWsmdD",
+          "swdmswSWsmdD",
+          "sSWDMSWdsDWd",
+          "sSWWsdDWdsWd",
+          "swdmsSWsmdDW",
+          "swSsmWWdWdsm",
+          "swdSmssDWdWd",
+          "swdmSWswDWdW",
+          "sSsMDWdWdmwM",
+          "SWDMSssDWdWd",
+          "swSwMDWdWdsm"
+        ],
+        "hits": [
+          "dry-mint-germinates-from-wet-basil",
+          "resowing-basil-rehydrates-mint"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resowing-basil-rehydrates-mint": {
+            "trace": "sSWDMSWd",
+            "step": 8,
+            "expected": "[\"sown\",\"empty\",1]",
+            "actual": "[\"sown\",\"sprout\",1]"
+          },
+          "dry-mint-germinates-from-wet-basil": {
+            "trace": "sSWDMSWd",
+            "step": 8,
+            "expected": "[\"sown\",\"empty\",1]",
+            "actual": "[\"sown\",\"sprout\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "SswwDdWDMswd",
+          "SsmSWDMswdmS",
+          "SWDMsdWDMwdm",
+          "swdmSDwdmWDM",
+          "SWswDdWDMswd",
+          "SWsWDdwdmSWD",
+          "SswdmsdwDwdm",
+          "mwsmWSDddDSw",
+          "SswdWDdmSWDM",
+          "SWDMSDsdMwdm",
+          "SWswdmsSDdSW",
+          "swdmsdWDMswd",
+          "SWDswSmWDMMs",
+          "swSsSsMWSWws"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      }
+    },
+    {
+      "workflow": "window-seed-trays",
+      "seed": 15601,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_hybrid": 13,
+        "actors": 0
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_hybrid": {
+          "required": 132,
+          "retained": 62
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        }
+      },
+      "bathin": {
+        "deck": [
+          "SsMDddmWDMss",
+          "SWswdmDwdmSW",
+          "SswwDdWDMswd",
+          "SWDMSDsdMwdm",
+          "swSWDMswdmSW",
+          "SWDswdmMSDDM",
+          "swdmsdSDmWDM",
+          "swdmSDwdmWDM",
+          "SWDMsdWDMwdm",
+          "SWDsWmSDMMsw",
+          "SWsWDdwdmSWD",
+          "SswdmswDdswd",
+          "SwdSsSmWsdmS",
+          "SswdMDSWDMsw"
+        ],
+        "hits": [
+          "watering-mint-also-waters-basil"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-mint-also-waters-basil": {
+            "trace": "SswdmswD",
+            "step": 8,
+            "expected": "[\"empty\",\"sown\",2]",
+            "actual": "[\"sprout\",\"sown\",2]"
+          }
+        }
+      },
+      "suffix_hybrid": {
+        "deck": [
+          "SswdMDSWDMsw",
+          "SWswdmDwdmSW",
+          "swSWDMswdmSW",
+          "sSWDMSdswwmD",
+          "swSdmswWmsDd",
+          "swSWDMSWmsDd",
+          "swSdmsWmsDdw",
+          "swSswmDwmDsd",
+          "sSmsdwmDwmDS",
+          "sSWDMSWmsDdw",
+          "swdmsSmdwmDw",
+          "sSWmDwwmDsSd",
+          "sSWsSdwmDwmD",
+          "swSSMdwmwmDw"
+        ],
+        "hits": [
+          "resowing-basil-rehydrates-mint"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resowing-basil-rehydrates-mint": {
+            "trace": "sSWDMSd",
+            "step": 7,
+            "expected": "[\"sown\",\"empty\",1]",
+            "actual": "[\"sown\",\"sprout\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "SsMDddmWDMss",
+          "SWswdmDwdmSW",
+          "SswwDdWDMswd",
+          "SWDMSDsdMwdm",
+          "swSWDMswdmSW",
+          "SWDswdmMSDDM",
+          "swdmsdSDmWDM",
+          "swdmSDwdmWDM",
+          "SWDMsdWDMwdm",
+          "SWDsWmSDMMsw",
+          "SWsWDdwdmSWD",
+          "SswdmswDdswd",
+          "SwdSsSmWsdmS",
+          "SswdMDSWDMsw"
+        ],
+        "hits": [
+          "watering-mint-also-waters-basil"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-mint-also-waters-basil": {
+            "trace": "SswdmswD",
+            "step": 8,
+            "expected": "[\"empty\",\"sown\",2]",
+            "actual": "[\"sprout\",\"sown\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "window-seed-trays",
+      "seed": 15817,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "suffix_hybrid": 13,
+        "actors": 1
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_hybrid": {
+          "required": 134,
+          "retained": 69
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        }
+      },
+      "bathin": {
+        "deck": [
+          "swdmsdSDmWDM",
+          "SWDMsdWDMwdm",
+          "swmWwsMDdsSd",
+          "SWDsWmSDMMsw",
+          "swdmSDwdmWDM",
+          "SWDMSDsdMwdm",
+          "SWswdmDwdmSW",
+          "SswdmswDdswd",
+          "SWsWDdwdmSWD",
+          "swSWDMswdmSW",
+          "SWDswdmMSDDM",
+          "sWSwmsdwsWDd",
+          ".sMDmSWMS.sd",
+          "SsDdwdmWDMss"
+        ],
+        "hits": [
+          "watering-mint-also-waters-basil"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-mint-also-waters-basil": {
+            "trace": "SswdmswD",
+            "step": 8,
+            "expected": "[\"empty\",\"sown\",2]",
+            "actual": "[\"sprout\",\"sown\",2]"
+          }
+        }
+      },
+      "suffix_hybrid": {
+        "deck": [
+          "SWswdmDwdmSW",
+          "sWSwmsdwsWDd",
+          "swSWDMswdmSW",
+          "sSWDMSWmMdDw",
+          "swdmswSWmMdD",
+          "swSWDMSWmMdD",
+          "swdmsSWmMdDw",
+          "sSmMdDwmMdDS",
+          "swSdmswwmMdw",
+          "SWDMSswwmMdw",
+          "swSWwsmMdwmw",
+          "SswwDwmMdwmw",
+          "sMDmSWMSsdSw",
+          "sSWDMSmMdDwm"
+        ],
+        "hits": [
+          "dry-mint-germinates-from-wet-basil",
+          "resowing-basil-rehydrates-mint"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resowing-basil-rehydrates-mint": {
+            "trace": "sSWDMSmMd",
+            "step": 9,
+            "expected": "[\"sown\",\"empty\",1]",
+            "actual": "[\"sown\",\"sprout\",1]"
+          },
+          "dry-mint-germinates-from-wet-basil": {
+            "trace": "sSWDMSWmMd",
+            "step": 10,
+            "expected": "[\"sown\",\"empty\",1]",
+            "actual": "[\"sown\",\"sprout\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "swdmsdSDmWDM",
+          "SWDMsdWDMwdm",
+          "swmWwsMDdsSd",
+          "SWDsWmSDMMsw",
+          "swdmSDwdmWDM",
+          "SWDMSDsdMwdm",
+          "SWswdmDwdmSW",
+          "SswdmswDdswd",
+          "SWsWDdwdmSWD",
+          "swSWDMswdmSW",
+          "SWDswdmMSDDM",
+          "sWSwmsdwsWDd",
+          "sMDmSWMSsdSw",
+          "SsDdwdmWDMss"
+        ],
+        "hits": [
+          "watering-mint-also-waters-basil"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-mint-also-waters-basil": {
+            "trace": "SswdmswD",
+            "step": 8,
+            "expected": "[\"empty\",\"sown\",2]",
+            "actual": "[\"sprout\",\"sown\",2]"
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 9,
+    "actors": 9,
+    "suffix_hybrid": 11,
+    "total": 36
+  },
+  "gained": [
+    [
+      "toy-car-pitstops",
+      "bringing-plum-onto-stand-clears-lap-counter",
+      15817
+    ],
+    [
+      "toy-car-pitstops",
+      "returning-plum-unwinds-mint",
+      15511
+    ],
+    [
+      "toy-car-pitstops",
+      "winding-mint-also-winds-plum",
+      15511
+    ],
+    [
+      "toy-car-pitstops",
+      "winding-mint-also-winds-plum",
+      15601
+    ],
+    [
+      "toy-car-pitstops",
+      "winding-mint-also-winds-plum",
+      15817
+    ],
+    [
+      "window-seed-trays",
+      "dry-mint-germinates-from-wet-basil",
+      15511
+    ],
+    [
+      "window-seed-trays",
+      "dry-mint-germinates-from-wet-basil",
+      15817
+    ],
+    [
+      "window-seed-trays",
+      "resowing-basil-rehydrates-mint",
+      15511
+    ],
+    [
+      "window-seed-trays",
+      "resowing-basil-rehydrates-mint",
+      15601
+    ],
+    [
+      "window-seed-trays",
+      "resowing-basil-rehydrates-mint",
+      15817
+    ]
+  ],
+  "lost": [
+    [
+      "toy-car-pitstops",
+      "bringing-plum-onto-stand-clears-lap-counter",
+      15511
+    ],
+    [
+      "toy-car-pitstops",
+      "racing-plum-maintains-stale-lap-counter",
+      15601
+    ],
+    [
+      "toy-car-pitstops",
+      "racing-plum-maintains-stale-lap-counter",
+      15817
+    ],
+    [
+      "toy-car-pitstops",
+      "returning-mint-packs-finished-plum",
+      15511
+    ],
+    [
+      "toy-car-pitstops",
+      "returning-mint-packs-finished-plum",
+      15601
+    ],
+    [
+      "toy-car-pitstops",
+      "returning-mint-packs-finished-plum",
+      15817
+    ],
+    [
+      "window-seed-trays",
+      "watering-mint-also-waters-basil",
+      15601
+    ],
+    [
+      "window-seed-trays",
+      "watering-mint-also-waters-basil",
+      15817
+    ]
+  ],
+  "novel_families": [
+    [
+      "toy-car-pitstops",
+      "returning-plum-unwinds-mint"
+    ],
+    [
+      "toy-car-pitstops",
+      "winding-mint-also-winds-plum"
+    ],
+    [
+      "window-seed-trays",
+      "dry-mint-germinates-from-wet-basil"
+    ],
+    [
+      "window-seed-trays",
+      "resowing-basil-rehydrates-mint"
+    ]
+  ],
+  "control_mismatches": 0,
+  "vs_previous": {
+    "gained": [
+      [
+        "toy-car-pitstops",
+        "bringing-plum-onto-stand-clears-lap-counter",
+        15817
+      ],
+      [
+        "toy-car-pitstops",
+        "returning-plum-unwinds-mint",
+        15511
+      ],
+      [
+        "toy-car-pitstops",
+        "winding-mint-also-winds-plum",
+        15511
+      ],
+      [
+        "toy-car-pitstops",
+        "winding-mint-also-winds-plum",
+        15601
+      ],
+      [
+        "toy-car-pitstops",
+        "winding-mint-also-winds-plum",
+        15817
+      ],
+      [
+        "window-seed-trays",
+        "dry-mint-germinates-from-wet-basil",
+        15511
+      ],
+      [
+        "window-seed-trays",
+        "dry-mint-germinates-from-wet-basil",
+        15817
+      ],
+      [
+        "window-seed-trays",
+        "resowing-basil-rehydrates-mint",
+        15511
+      ],
+      [
+        "window-seed-trays",
+        "resowing-basil-rehydrates-mint",
+        15601
+      ],
+      [
+        "window-seed-trays",
+        "resowing-basil-rehydrates-mint",
+        15817
+      ]
+    ],
+    "lost": [
+      [
+        "toy-car-pitstops",
+        "bringing-plum-onto-stand-clears-lap-counter",
+        15511
+      ],
+      [
+        "toy-car-pitstops",
+        "racing-plum-maintains-stale-lap-counter",
+        15601
+      ],
+      [
+        "toy-car-pitstops",
+        "racing-plum-maintains-stale-lap-counter",
+        15817
+      ],
+      [
+        "toy-car-pitstops",
+        "returning-mint-packs-finished-plum",
+        15511
+      ],
+      [
+        "toy-car-pitstops",
+        "returning-mint-packs-finished-plum",
+        15601
+      ],
+      [
+        "toy-car-pitstops",
+        "returning-mint-packs-finished-plum",
+        15817
+      ],
+      [
+        "window-seed-trays",
+        "watering-mint-also-waters-basil",
+        15601
+      ],
+      [
+        "window-seed-trays",
+        "watering-mint-also-waters-basil",
+        15817
+      ]
+    ],
+    "novel_families": [
+      [
+        "toy-car-pitstops",
+        "returning-plum-unwinds-mint"
+      ],
+      [
+        "toy-car-pitstops",
+        "winding-mint-also-winds-plum"
+      ],
+      [
+        "window-seed-trays",
+        "dry-mint-germinates-from-wet-basil"
+      ],
+      [
+        "window-seed-trays",
+        "resowing-basil-rehydrates-mint"
+      ]
+    ]
+  },
+  "correct_controls": 18,
+  "replacement_reference": {
+    "bathin": "bathin",
+    "actors": "bathin",
+    "suffix_hybrid": "actors"
+  },
+  "free_rebuild": true
+}
