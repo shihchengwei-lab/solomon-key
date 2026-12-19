@@ -1,0 +1,264 @@
+{
+  "format": "ragnarok-spar-1",
+  "trace_budget": 8,
+  "events_per_trace": 8,
+  "training_variants": 36,
+  "rounds": [
+    {
+      "round": 1,
+      "first": "goetia",
+      "goetia": {
+        "wrong_version": "overdue/C->free",
+        "witness": {
+          "prefix": "HPTC",
+          "expected": "overdue",
+          "got": "free"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 1
+      },
+      "einherjar": {
+        "wrong_version": "overdue/C->free",
+        "witness": {
+          "prefix": "HPTC",
+          "expected": "overdue",
+          "got": "free"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 1
+      }
+    },
+    {
+      "round": 2,
+      "first": "einherjar",
+      "einherjar": {
+        "wrong_version": "overdue/T->free",
+        "witness": {
+          "prefix": "HPTT",
+          "expected": "overdue",
+          "got": "free"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 2
+      },
+      "goetia": {
+        "wrong_version": "overdue/T->free",
+        "witness": {
+          "prefix": "HPTT",
+          "expected": "overdue",
+          "got": "free"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 2
+      }
+    },
+    {
+      "round": 3,
+      "first": "goetia",
+      "goetia": {
+        "wrong_version": "loaned/E->held",
+        "witness": {
+          "prefix": "HPE",
+          "expected": "free",
+          "got": "held"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 3
+      },
+      "einherjar": {
+        "wrong_version": "loaned/E->held",
+        "witness": {
+          "prefix": "HPE",
+          "expected": "free",
+          "got": "held"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 3
+      }
+    },
+    {
+      "round": 4,
+      "first": "einherjar",
+      "einherjar": null,
+      "goetia": {
+        "wrong_version": "held/C->held",
+        "witness": {
+          "prefix": "HC",
+          "expected": "free",
+          "got": "held"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 4
+      }
+    },
+    {
+      "round": 5,
+      "first": "goetia",
+      "goetia": {
+        "wrong_version": "held/H->free",
+        "witness": {
+          "prefix": "HH",
+          "expected": "held",
+          "got": "free"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 5
+      },
+      "einherjar": null
+    },
+    {
+      "round": 6,
+      "first": "einherjar",
+      "einherjar": null,
+      "goetia": {
+        "wrong_version": "held/T->held",
+        "witness": {
+          "prefix": "HT",
+          "expected": "free",
+          "got": "held"
+        },
+        "replaced": true,
+        "candidate_decks_checked": 344,
+        "defender_known_hits": 6
+      }
+    },
+    {
+      "round": 7,
+      "first": "goetia",
+      "goetia": null,
+      "einherjar": null
+    }
+  ],
+  "stop": "訓練池已無未上場又能漏過對手的錯版",
+  "scores": {
+    "goetia": {
+      "before": 16,
+      "after": 8,
+      "total": 38,
+      "new": [],
+      "lost": [
+        "free/E->held",
+        "free/E->loaned",
+        "free/E->overdue",
+        "free/E->retired",
+        "free/P->held",
+        "free/P->loaned",
+        "free/P->overdue",
+        "free/P->retired"
+      ],
+      "misses": [
+        "free/E->held",
+        "free/E->loaned",
+        "free/E->overdue",
+        "free/E->retired",
+        "free/P->held",
+        "free/P->loaned",
+        "free/P->overdue",
+        "free/P->retired",
+        "loaned/H->free",
+        "loaned/H->held",
+        "loaned/H->overdue",
+        "loaned/H->retired",
+        "loaned/R->free",
+        "loaned/R->held",
+        "loaned/R->overdue",
+        "loaned/R->retired",
+        "overdue/E->free",
+        "overdue/E->held",
+        "overdue/E->loaned",
+        "overdue/E->overdue",
+        "overdue/R->free",
+        "overdue/R->held",
+        "overdue/R->overdue",
+        "overdue/R->retired",
+        "retired/H->free",
+        "retired/H->held",
+        "retired/H->loaned",
+        "retired/H->overdue",
+        "retired/returns",
+        "serial/misroute"
+      ],
+      "training_hits": 36,
+      "deck": [
+        "HPTTCCNN",
+        "HPECCNNN",
+        "THENPNCN",
+        "RRRRRRRR",
+        "RRRRRRRR",
+        "HCHNHCCN",
+        "HHHHHHHH",
+        "CHHNTTTT"
+      ],
+      "promoted": false
+    },
+    "einherjar": {
+      "before": 8,
+      "after": 4,
+      "total": 38,
+      "new": [],
+      "lost": [
+        "free/P->held",
+        "free/P->loaned",
+        "free/P->overdue",
+        "free/P->retired"
+      ],
+      "misses": [
+        "free/P->held",
+        "free/P->loaned",
+        "free/P->overdue",
+        "free/P->retired",
+        "held/E->free",
+        "held/E->loaned",
+        "held/E->overdue",
+        "held/E->retired",
+        "loaned/C->free",
+        "loaned/C->held",
+        "loaned/C->overdue",
+        "loaned/C->retired",
+        "loaned/H->free",
+        "loaned/H->held",
+        "loaned/H->overdue",
+        "loaned/H->retired",
+        "loaned/R->free",
+        "loaned/R->held",
+        "loaned/R->overdue",
+        "loaned/R->retired",
+        "overdue/E->free",
+        "overdue/E->held",
+        "overdue/E->loaned",
+        "overdue/E->overdue",
+        "overdue/R->free",
+        "overdue/R->held",
+        "overdue/R->overdue",
+        "overdue/R->retired",
+        "retired/H->free",
+        "retired/H->held",
+        "retired/H->loaned",
+        "retired/H->overdue",
+        "retired/returns",
+        "serial/misroute"
+      ],
+      "training_hits": 36,
+      "deck": [
+        "HPTTCCNN",
+        "HPECCNNN",
+        "HHCCNNNN",
+        "HTCCNNNN",
+        "ENNNNNNN",
+        "RNNNNNNN",
+        "NNNNNNNN",
+        "HPTNNNNN"
+      ],
+      "promoted": false
+    }
+  },
+  "verdict": "goetia"
+}

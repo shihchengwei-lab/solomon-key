@@ -149,3 +149,5 @@ MIT
 合作賽：`python ragnarok_coop.py demo` 將但他林草稿與 Lamport 的選項接上原版瓦沙克。
 
 終場：`python ragnarok_finale.py` 一次驗收其餘三席。
+
+新擂台：`python ragnarok_spar.py` 讓雙方輪流出錯版、修題庫，再用未參與訓練的轉移決勝。
