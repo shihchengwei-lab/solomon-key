@@ -64,16 +64,22 @@ def edges_seen(model, deck):
     return seen
 
 
-def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False, suffix_edge_trial=False, suffix_deck_trial=False, suffix_hybrid_trial=False):
+def compare(module, challenger, action_metadata=None, earlier=None, *, frame_trial=False, suffix_trial=False, suffix_edge_trial=False, suffix_deck_trial=False, suffix_hybrid_trial=False,
+            experimental=None, peers=None):
     tasks, panels = module.fixtures()
     if action_metadata is not None and set(action_metadata) != set(tasks):
         raise ValueError("action metadata must match the published workflows")
     rows, all_hits = [], {"bathin": set(), "actors": set()}
-    rebuild = suffix_deck_trial or suffix_hybrid_trial
+    peers = peers or {}
+    rebuild = suffix_deck_trial or suffix_hybrid_trial or experimental is not None
     diagnostic_trial = frame_trial or suffix_trial or suffix_edge_trial or rebuild
     latest = "suffix_hybrid" if suffix_hybrid_trial else "suffix_deck" if suffix_deck_trial else "suffix_edge" if suffix_edge_trial else "suffix" if suffix_trial else "frame" if frame_trial else "lineage" if earlier else "actors"
+    latest = experimental or latest
+    if peers and (not rebuild or earlier is None or set(peers) & {"bathin", "actors", latest}):
+        raise ValueError("peer arms require distinct names and a rebuild trial with the actor baseline")
     if earlier is not None:
         all_hits[latest] = set()
+    all_hits.update({name: set() for name in peers})
     for key, original in sorted(tasks.items()):
         chars = original["alphabet"]
         task = {**original, "alphabet": chars if "." in chars else "." + chars,
@@ -92,15 +98,16 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
             decks = {"bathin": a, latest: b}
             if earlier is not None:
                 decks["actors"] = submit(earlier, task, seed)
+            decks.update({name: submit(p, task, seed) for name, p in peers.items()})
             old_edges = edges_seen(task["model"], a)
             replacements, retained = {}, {}
             for arm, deck in decks.items():
-                incumbent = decks["actors"] if diagnostic_trial and arm == latest else a
+                incumbent = decks["actors"] if diagnostic_trial and (arm == latest or arm in peers) else a
                 required = edges_seen(task["model"], incumbent) if incumbent is not a else old_edges
                 replacements[arm] = sum(left != right for left, right in zip(incumbent, deck))
                 walked = edges_seen(task["model"], deck)
                 retained[arm] = {"required": len(required), "retained": len(required & walked)}
-                if rebuild and arm == latest:
+                if rebuild and (arm == latest or arm in peers):
                     continue
                 if replacements[arm] > 4:
                     raise ValueError(f"{key}/{seed}/{arm}: replaced more than four routes")
@@ -158,7 +165,7 @@ def compare(module, challenger, action_metadata=None, earlier=None, *, frame_tri
             sum(panel["family"] is None for panel in panels[row["workflow"]]) * len(all_hits)
             for row in rows
         )
-        result["replacement_reference"] = {"bathin": "bathin", "actors": "bathin", latest: "actors"}
+        result["replacement_reference"] = {"bathin": "bathin", "actors": "bathin", latest: "actors", **{name: "actors" for name in peers}}
     if rebuild:
         result["free_rebuild"] = True
     return result
