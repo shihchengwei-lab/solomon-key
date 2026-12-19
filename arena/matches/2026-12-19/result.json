@@ -1,0 +1,499 @@
+{
+  "board": "d7ba686e31201b44f2ddb8e7ea8d45e991d052e5ab8cd170f3632a7ab7a32993",
+  "budget": {
+    "events_per_trace": 12,
+    "traces": 14
+  },
+  "false_controls": {
+    "main": 0,
+    "valhalla-ab": 0
+  },
+  "macro_family_recall": {
+    "main": "133/240",
+    "valhalla-ab": "19/30"
+  },
+  "mode": "ragnarok",
+  "pins": {
+    "main": "21ba002007bb596522d36338fe7380d484f66d93",
+    "valhalla-ab": "7e0230d27b25a01998f85812ac6ea4d0908277d2"
+  },
+  "private_packet": "6f83605a4b9510bd4b81153754cda0dbbedea1a678da51bd18229ee9dd967973",
+  "result": "valhalla-ab",
+  "submission_fingerprints": {
+    "main": "bb5af860d6a786b44dc2a89a2f6184de19d5eebd2e1479e1c68262cb6f289e84",
+    "valhalla-ab": "709956624cf95608030ba5c4ed6757e199a7a9ee054663a7509bf378fabb6729"
+  },
+  "tasks": {
+    "main": {
+      "locker-fee": {
+        "389": {
+          "case_hits": [
+            "cap-one-too-low",
+            "fee-on-empty-member",
+            "fee-on-empty-nonmember",
+            "no-member-waiver",
+            "one-item-fee-omitted"
+          ],
+          "false_controls": [],
+          "families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "matched_families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "cap-one-too-low",
+            "fee-on-empty-nonmember",
+            "one-item-fee-omitted"
+          ],
+          "false_controls": [],
+          "families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "matched_families": [
+            "ceiling",
+            "setup-fee",
+            "zero-items"
+          ]
+        },
+        "509": {
+          "case_hits": [
+            "cap-one-too-low",
+            "fee-on-empty-member",
+            "fee-on-empty-nonmember",
+            "no-member-waiver",
+            "one-item-fee-omitted"
+          ],
+          "false_controls": [],
+          "families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "matched_families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ]
+        }
+      },
+      "playback": {
+        "389": {
+          "case_hits": [
+            "resume-shifts-playhead"
+          ],
+          "false_controls": [],
+          "families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "matched_families": [
+            "resume"
+          ]
+        },
+        "457": {
+          "case_hits": [],
+          "false_controls": [],
+          "families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "matched_families": []
+        },
+        "509": {
+          "case_hits": [
+            "pause-then-tick-moves",
+            "tick-at-end-loop-pauses",
+            "turn-loop-off-midpoint-resets"
+          ],
+          "false_controls": [],
+          "families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "matched_families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock"
+          ]
+        }
+      },
+      "reading-room": {
+        "389": {
+          "case_hits": [
+            "full-admission-overshoots"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "matched_families": [
+            "capacity"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "full-admission-overshoots"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "matched_families": [
+            "capacity"
+          ]
+        },
+        "509": {
+          "case_hits": [
+            "reopen-loses-occupant"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "matched_families": [
+            "reopen"
+          ]
+        }
+      },
+      "signed-quantization": {
+        "389": {
+          "case_hits": [
+            "clip-only-positive",
+            "clip-too-early",
+            "floor-negative",
+            "round-positive-near-boundary"
+          ],
+          "false_controls": [],
+          "families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "matched_families": [
+            "clipping",
+            "rounding-threshold",
+            "sign-rounding"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "clip-only-positive",
+            "clip-too-early",
+            "positive-three-steps-read-wrong",
+            "round-positive-near-boundary"
+          ],
+          "false_controls": [],
+          "families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "matched_families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold"
+          ]
+        },
+        "509": {
+          "case_hits": [
+            "clip-only-positive",
+            "clip-too-early",
+            "floor-negative",
+            "positive-three-steps-read-wrong",
+            "round-positive-near-boundary"
+          ],
+          "false_controls": [],
+          "families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "matched_families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ]
+        }
+      }
+    },
+    "valhalla-ab": {
+      "locker-fee": {
+        "389": {
+          "case_hits": [
+            "cap-one-too-low",
+            "fee-on-empty-member",
+            "fee-on-empty-nonmember",
+            "no-member-waiver",
+            "one-item-fee-omitted"
+          ],
+          "false_controls": [],
+          "families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "matched_families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "cap-one-too-low",
+            "fee-on-empty-member",
+            "fee-on-empty-nonmember",
+            "no-member-waiver",
+            "one-item-fee-omitted"
+          ],
+          "false_controls": [],
+          "families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "matched_families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ]
+        },
+        "509": {
+          "case_hits": [
+            "cap-one-too-low",
+            "fee-on-empty-member",
+            "fee-on-empty-nonmember",
+            "no-member-waiver",
+            "one-item-fee-omitted"
+          ],
+          "false_controls": [],
+          "families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "matched_families": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ]
+        }
+      },
+      "playback": {
+        "389": {
+          "case_hits": [
+            "resume-shifts-playhead"
+          ],
+          "false_controls": [],
+          "families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "matched_families": [
+            "resume"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "resume-shifts-playhead",
+            "tick-at-end-loop-pauses",
+            "turn-loop-off-midpoint-resets"
+          ],
+          "false_controls": [],
+          "families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "matched_families": [
+            "end-loop",
+            "loop-switch",
+            "resume"
+          ]
+        },
+        "509": {
+          "case_hits": [
+            "resume-shifts-playhead",
+            "tick-at-end-loop-pauses"
+          ],
+          "false_controls": [],
+          "families": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "matched_families": [
+            "end-loop",
+            "resume"
+          ]
+        }
+      },
+      "reading-room": {
+        "389": {
+          "case_hits": [
+            "late-closed-admission"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "matched_families": [
+            "closed-admission"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "late-closed-admission"
+          ],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "matched_families": [
+            "closed-admission"
+          ]
+        },
+        "509": {
+          "case_hits": [],
+          "false_controls": [],
+          "families": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "matched_families": []
+        }
+      },
+      "signed-quantization": {
+        "389": {
+          "case_hits": [
+            "clip-only-positive",
+            "clip-too-early",
+            "floor-negative",
+            "positive-three-steps-read-wrong",
+            "round-positive-near-boundary"
+          ],
+          "false_controls": [],
+          "families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "matched_families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ]
+        },
+        "457": {
+          "case_hits": [
+            "clip-only-positive",
+            "clip-too-early",
+            "floor-negative",
+            "positive-three-steps-read-wrong",
+            "round-positive-near-boundary"
+          ],
+          "false_controls": [],
+          "families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "matched_families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ]
+        },
+        "509": {
+          "case_hits": [
+            "clip-only-positive",
+            "clip-too-early",
+            "floor-negative",
+            "positive-three-steps-read-wrong",
+            "round-positive-near-boundary"
+          ],
+          "false_controls": [],
+          "families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "matched_families": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ]
+        }
+      }
+    }
+  }
+}
