@@ -1,0 +1,181 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "reading-room",
+      "seed": 389,
+      "replaced": 4,
+      "families": 3,
+      "bathin": {
+        "deck": [
+          "BAbCABCabcAB",
+          "BbBAcbbbAbaa",
+          "ABaCABCabcBB",
+          "ABCcABaabcBB",
+          "A.aaC.aCAc.A",
+          "BCbBCaccABCa",
+          "BAAbcABCabcA",
+          "aCAA..C..bCA",
+          "cBCBbAAccbBc",
+          "bBCCAAbaAaCa",
+          ".BC.bbca.ACB",
+          "bcbCBcCcbBca",
+          "baA.bbCbBB.C",
+          "ABaBcABCbbcA"
+        ],
+        "hits": [
+          "departure-clears-other-seat",
+          "duplicate-arrival-fills-second-seat",
+          "opposite-seat-on-arrival"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "BAbCABCabcAB",
+          "BbBAcbbbAbaa",
+          "CBAaBAbBaCcB",
+          "ABCcABaabcBB",
+          "A.aaC.aCAc.A",
+          "BCbBCaccABCa",
+          "BAAbcABCccBA",
+          "CCCBBAbABAba",
+          "cBCBbAAccbBc",
+          "bBCCAAbaAaCa",
+          "BCbbcaAAABBA",
+          "bcbCBcCcbBca",
+          "baA.bbCbBB.C",
+          "ABaBcABCbbcA"
+        ],
+        "hits": [
+          "departure-clears-other-seat",
+          "duplicate-arrival-fills-second-seat",
+          "opposite-seat-on-arrival"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "reading-room",
+      "seed": 457,
+      "replaced": 4,
+      "families": 3,
+      "bathin": {
+        "deck": [
+          "aAAbcAAAB.ba",
+          "CbBacCbaAcbB",
+          "ACaCABCbccAB",
+          "aBAbAaAcBCAB",
+          "BCbBCaccABCa",
+          "ABaBcABCbbcA",
+          "BAbCABCabcAB",
+          "BAaCC.ABBbaa",
+          "c.bBcacbCBCB",
+          "ABCcABaabcBB",
+          "bcCCab.AbC.b",
+          "B.BAAbcB.Cca",
+          "ACAabcBBCabA",
+          "ABaCAB......"
+        ],
+        "hits": [
+          "departure-clears-other-seat",
+          "duplicate-arrival-fills-second-seat",
+          "opposite-seat-on-arrival"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "aAAbcAAAB.ba",
+          "CbBacCbaAcbB",
+          "ACaCABCbccAB",
+          "CAcAbAaAAaac",
+          "BCbBCaccABCa",
+          "ABaBcABCbbcA",
+          "BAbCABCabCcA",
+          "BAaCC.ABBbaa",
+          "c.bBcacbCBCB",
+          "ABCcABaabcBB",
+          "bcCCab.AbC.b",
+          "B.BAAbcB.Cca",
+          "ACAabAaAAaac",
+          "ABaCAcAAaAcb"
+        ],
+        "hits": [
+          "departure-clears-other-seat",
+          "duplicate-arrival-fills-second-seat",
+          "opposite-seat-on-arrival"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "reading-room",
+      "seed": 509,
+      "replaced": 4,
+      "families": 3,
+      "bathin": {
+        "deck": [
+          "BAbbBa......",
+          "ABaBAb......",
+          "ACBbcABCabcB",
+          "CBcabcABCacA",
+          "ACaCaB......",
+          "BCaABCbbcABC",
+          "ABaAcABCbbcA",
+          "BCcabbcABCab",
+          "CaA.AcccCbBA",
+          "BcABcAC.b.AA",
+          "CACaC.......",
+          "ABaCABCabcBB",
+          "BBcCBbAACcab",
+          ".aBACbaCbCaA"
+        ],
+        "hits": [
+          "departure-clears-other-seat",
+          "duplicate-arrival-fills-second-seat",
+          "opposite-seat-on-arrival"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "BAbbBa......",
+          "ABaBAaabbCbC",
+          "ACBbccCbCABa",
+          "CBcabcABCacA",
+          "ACaCaB......",
+          "BCaABCbbcABC",
+          "ABaAcABCbbcA",
+          "BCcabbcABCab",
+          "CaA.AcccCbBA",
+          "BcABcAC.b.AA",
+          "CACabBbbCAbC",
+          "ABaCABCabcBB",
+          "BBcCBbAACcab",
+          "aBACbaCCCbCA"
+        ],
+        "hits": [
+          "departure-clears-other-seat",
+          "duplicate-arrival-fills-second-seat",
+          "opposite-seat-on-arrival"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 9,
+    "actors": 9,
+    "total": 9
+  },
+  "gained": [],
+  "lost": [],
+  "novel_families": [],
+  "control_mismatches": 0
+}

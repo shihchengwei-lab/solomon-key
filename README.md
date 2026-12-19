@@ -1,5 +1,7 @@
 # 所羅門的小鑰匙 · Solomon's Key
 
+> **實驗分支：多角色狀態試煉。** [閱覽室反例、盲測結果與重跑指令](experiments/actor_fuzzing/REPORT.md)。
+
 **給 AI 寫的程式一份可執行的驗收契約。** 你定義規則、範例和輸入範圍，AI 寫實作，裁判用屬性測試（property-based testing）判程式行為。不通過就交回能重跑的反例；判分不靠另一個 AI 猜。
 
 > **Solomon's Key is a contract-first test harness for AI-written code.** Seal rules and examples, run deterministic property-based tests, and replay the counterexamples. It also has a state-aware test generator and an optional Rust/WebAssembly execution path.

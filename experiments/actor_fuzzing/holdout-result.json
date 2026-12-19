@@ -1,0 +1,357 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "kitchen-prep-tickets",
+      "seed": 6101,
+      "replaced": 4,
+      "families": 5,
+      "bathin": {
+        "deck": [
+          "ABaAaCCaABba",
+          "XAYaXCABXcaC",
+          "BZCYbCBZaBcY",
+          "ABaCbAbXYZAB",
+          "CCbccABBY.bX",
+          "BAZCAbYYYcXZ",
+          "ABaAaBZABCab",
+          "ABbCCbYZABCa",
+          "BCXaABCbbcXY",
+          "BBCccCaABZcZ",
+          "AcbYCBABYZXX",
+          "baCCA.XZcYBX",
+          "BCbBYCZaBabb",
+          "ABaAbCABCabc"
+        ],
+        "hits": [
+          "full-counter-reassigns-ticket",
+          "inactive-cook-closes-other-ticket",
+          "withdraw-preserves-wrong-ticket"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "ABaAaCCaABba",
+          "XAYaXCABXcaC",
+          "BZCYbCBZcYZa",
+          "ABaCbAbXYZAB",
+          "CCbccABBYbba",
+          "BAZCAbYYYcXZ",
+          "ABaAaBZABCab",
+          "ABbCCbYZABCa",
+          "BCXaABCbbcXY",
+          "BBCccCaABZcZ",
+          "AcbYCBABYZbX",
+          "baCCAXZcYBaX",
+          "BCbBYCZaBabb",
+          "ABaAbCABCabc"
+        ],
+        "hits": [
+          "full-counter-reassigns-ticket",
+          "inactive-cook-closes-other-ticket",
+          "withdraw-preserves-wrong-ticket"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "kitchen-prep-tickets",
+      "seed": 6221,
+      "replaced": 4,
+      "families": 5,
+      "bathin": {
+        "deck": [
+          "BAABBYacXAAX",
+          "BBBa.bZaBZaY",
+          "ABaAbCAbYZAB",
+          "ABaCbCABCabc",
+          "BCXaABCbbcXY",
+          "ACBXABccZcbY",
+          "aXaaCaACZAXZ",
+          "ACaBacXYZABC",
+          "ABaCbBZABCab",
+          "ABbCAXYZABCa",
+          "AcAYZBBCabcX",
+          "CCXbcbCABbca",
+          "bbcaYCBbAYaZ",
+          "ABaAaCCaABba"
+        ],
+        "hits": [
+          "completion-counts-twice",
+          "duplicate-enqueue-erases-completions",
+          "full-counter-reassigns-ticket",
+          "inactive-cook-closes-other-ticket"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "BAABBYacXAAX",
+          "BBBabZaBZaYY",
+          "ABaAbCAbYZAB",
+          "ABaCbCABCabc",
+          "BCXaABCbbcYB",
+          "ACBXABccZcYb",
+          "aXaaCaACZAXZ",
+          "ACaBacXYZAAA",
+          "ABaCbBZABCab",
+          "ABbCAXYZABCa",
+          "AcAYZBBCabcX",
+          "CCXbcbCABbca",
+          "bbcaYCBbAYaZ",
+          "ABaAaCCaABba"
+        ],
+        "hits": [
+          "completion-counts-twice",
+          "duplicate-enqueue-erases-completions",
+          "full-counter-reassigns-ticket",
+          "inactive-cook-closes-other-ticket"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "kitchen-prep-tickets",
+      "seed": 6343,
+      "replaced": 4,
+      "families": 5,
+      "bathin": {
+        "deck": [
+          "ABaCbbCBCabc",
+          "ABaAaABcZACa",
+          "BBaXCBYBaAbB",
+          "cBZbaCAbBaAa",
+          "ACaaCYZABCab",
+          "ABbCZAbcXYZA",
+          "ABaAbCAbYZAB",
+          "BccAaBCaCXcY",
+          "XaBBCXCZACYc",
+          "AYAcbaAYcacC",
+          "ZCXaBcBaZCYA",
+          "CZbZCcbXZcaC",
+          "ABabAXYZBBCa",
+          "CYCABCabcXYZ"
+        ],
+        "hits": [
+          "duplicate-enqueue-erases-completions",
+          "full-counter-reassigns-ticket",
+          "inactive-cook-closes-other-ticket"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "ABaCbbCBCabc",
+          "ABaAaABcZACa",
+          "BBaXCBYBaAbB",
+          "cBZbaCAbBaAa",
+          "ACaaCYZABCab",
+          "ABbCZAbcXYAX",
+          "ABaAbCAbYZAB",
+          "BccAaBCaCXcY",
+          "XaBBCXCZACYc",
+          "AYAcbaAYcacC",
+          "ZCXaBcBaZCYA",
+          "CZbZCcbXZcAA",
+          "ABabAXYZBBBC",
+          "CYCABCabcXAY"
+        ],
+        "hits": [
+          "duplicate-enqueue-erases-completions",
+          "full-counter-reassigns-ticket",
+          "inactive-cook-closes-other-ticket"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "rehearsal-instrument",
+      "seed": 6101,
+      "replaced": 4,
+      "families": 5,
+      "bathin": {
+        "deck": [
+          "B.BYXbbAbbYY",
+          "ABAYb.BaaA.X",
+          "XAaXaX.BaBbY",
+          "aBaB.YA.XXaA",
+          "BBabb.AAX.aX",
+          "AXYbXABaabXY",
+          "b.baYbXBXXab",
+          "AaAXbXYABaab",
+          "B.bYAaBbXYb.",
+          "AaB.abXYABab",
+          "AaBY.aXYABbb",
+          ".bBAaYXBXAab",
+          "BAYYbBAXbbAB",
+          "AX.aabXYABab"
+        ],
+        "hits": [
+          "competing-loan-switches-holder",
+          "duplicate-loan-inflates-total",
+          "return-erases-loan-total",
+          "second-loan-posted-to-previous-player",
+          "wrong-player-tune-check-posts"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "B.BYXbbAbbYY",
+          "ABAYbBaaBXaY",
+          "XAaXaX.BaBbY",
+          "aBaB.YA.XXaA",
+          "BBabb.AAX.aX",
+          "AXYbXABaabXY",
+          "bbaYbXBXXaaX",
+          "AaAXbXYABaab",
+          "B.bYAaBbXYb.",
+          "BYYaaYBXAbaY",
+          "AaBY.aXYABbb",
+          ".bBAaYXBXAab",
+          "BAYYbBAXbbAB",
+          "BbBbAbaaYBaY"
+        ],
+        "hits": [
+          "competing-loan-switches-holder",
+          "duplicate-loan-inflates-total",
+          "return-erases-loan-total",
+          "second-loan-posted-to-previous-player",
+          "wrong-player-tune-check-posts"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "rehearsal-instrument",
+      "seed": 6221,
+      "replaced": 4,
+      "families": 5,
+      "bathin": {
+        "deck": [
+          ".AAaXAYY.AYX",
+          "AXXaBabaBAYb",
+          "abXYBYYYAYBb",
+          "AaAXbXYABabX",
+          "AaBY.aXYABbb",
+          "ABAX.AbbYbaY",
+          "BaBbAAbBYYAa",
+          "AAbXYABabXYA",
+          "YBaXYXAabaAB",
+          "B.bBXBBaAXAY",
+          "AaAX.aXYABab",
+          "BAYaAYYBBA.A",
+          "BY.bBBA.Yb.Y",
+          "XaXAAY.Ya.BB"
+        ],
+        "hits": [
+          "competing-loan-switches-holder",
+          "duplicate-loan-inflates-total",
+          "return-erases-loan-total",
+          "second-loan-posted-to-previous-player",
+          "wrong-player-tune-check-posts"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          ".AAaXAYY.AYX",
+          "AXXaBabaBAYb",
+          "abXYBXaAaXbA",
+          "AaAXbXYABabX",
+          "AaBY.aXYABbb",
+          "ABAX.AbbYbaY",
+          "BaBbAAbBYBbA",
+          "AAbXYABabXYA",
+          "YBaXYXAabaAB",
+          "B.bBXBBaAXAY",
+          "AaAX.aXYABab",
+          "BAYaAYYBBA.A",
+          "BYbBbAAaaXbY",
+          "XaXAAYYXBAaA"
+        ],
+        "hits": [
+          "competing-loan-switches-holder",
+          "duplicate-loan-inflates-total",
+          "return-erases-loan-total",
+          "second-loan-posted-to-previous-player",
+          "wrong-player-tune-check-posts"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "rehearsal-instrument",
+      "seed": 6343,
+      "replaced": 4,
+      "families": 5,
+      "bathin": {
+        "deck": [
+          ".A.X.bb.XYbX",
+          "XbAYBba.B.XA",
+          "AaBAaXYABabX",
+          "AaAaBBX.....",
+          "aaB.bAbABYYA",
+          "A.BXbAbBaAAA",
+          "AaAXbXYABabX",
+          "AaAX.aXYABab",
+          "XBAABXBY.BXb",
+          "BYBaXYAbabXY",
+          "AaBaba......",
+          "AaBY.aXYABbb",
+          "X.bYYAAbaaA.",
+          "BaAYa.ABaYYX"
+        ],
+        "hits": [
+          "competing-loan-switches-holder",
+          "duplicate-loan-inflates-total",
+          "return-erases-loan-total",
+          "second-loan-posted-to-previous-player",
+          "wrong-player-tune-check-posts"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "AXbbXYbaABXB",
+          "XbAYYXBXAaBB",
+          "AaBAaXYABabX",
+          "AaAaBXXBXAaY",
+          "aaB.bAbABYYA",
+          "A.BXbAbBaAAA",
+          "AaAXbXYABabX",
+          "AaAX.aXYABab",
+          "XBAABXBY.BXb",
+          "BYBaXYAbabXY",
+          "AaBaba......",
+          "BbBbBYBXAaYb",
+          "X.bYYAAbaaA.",
+          "BaAYa.ABaYYX"
+        ],
+        "hits": [
+          "competing-loan-switches-holder",
+          "duplicate-loan-inflates-total",
+          "return-erases-loan-total",
+          "second-loan-posted-to-previous-player",
+          "wrong-player-tune-check-posts"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 25,
+    "actors": 25,
+    "total": 30
+  },
+  "gained": [],
+  "lost": [],
+  "novel_families": [],
+  "control_mismatches": 0
+}
