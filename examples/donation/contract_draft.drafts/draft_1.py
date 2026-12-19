@@ -90,3 +90,6 @@ def REFERENCE(total, believers):
     for k in order[:left]:
         shares[k] += 1
     return shares
+
+# 你在但他林的問題裡選了 A
+EXAMPLES = EXAMPLES + [({'total': 2, 'believers': [1, 1, 1]}, [1, 1, 0])]

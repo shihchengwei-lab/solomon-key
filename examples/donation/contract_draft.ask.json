@@ -1,7 +1,0 @@
-{
- "A": "contract_draft.drafts/draft_1.py",
- "B": "contract_draft.drafts/draft_2.py",
- "input": "{'total': 2, 'believers': [1, 1, 1]}",
- "a": "[1, 1, 0]",
- "b": "[2, 0, 0]"
-}

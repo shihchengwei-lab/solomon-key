@@ -174,7 +174,10 @@ def _likeness(mod, extra=3):
     """但他林的異象：不看整份契約，只看幾組具體的輸入和答案。"""
     import copy
     from hypothesis import HealthCheck, given, settings, strategies as st
-    shown = [(inp, out, "範例") for inp, out in mod.EXAMPLES[:4]]
+    picked = list(mod.EXAMPLES[:4])
+    if len(mod.EXAMPLES) > 4:   # 最後一個範例常是你剛回答的那一題，一定要讓你看到
+        picked = picked[:3] + [mod.EXAMPLES[-1]]
+    shown = [(inp, out, "範例") for inp, out in picked]
     seen = {repr(i) for i, _, _ in shown}
     more = []
 
