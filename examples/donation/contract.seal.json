@@ -1,0 +1,13 @@
+{
+  "contract": "examples/donation/contract.py",
+  "sha256": "0a5b65a221e2ab512407ca77d4226a5b22279cf53bd2c7d4b59bcc5331a256b6",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "sealed_at": "2026-12-19T20:37:56",
+  "sealed_by": "使用者本人同意（12/20 04:37 在主頻道選「封印」）"
+}
