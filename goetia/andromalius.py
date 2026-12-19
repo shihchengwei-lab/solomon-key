@@ -64,10 +64,10 @@ def _v2_problems(code, func_name, already):
     """新安德雷斐斯（第二代檢查）：題庫評分通過後換上，和舊檢查一起用，兩邊任一擋下就擋下。"""
     import importlib.util
     from pathlib import Path
-    f = Path(__file__).with_name("hunters") / "andromalius_v2.py"
+    f = Path(__file__).with_name("hunters") / "andromalius_v3.py"
     if not f.exists():
         return []
-    spec = importlib.util.spec_from_file_location("andromalius_v2", f)
+    spec = importlib.util.spec_from_file_location("andromalius_current", f)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     try:
