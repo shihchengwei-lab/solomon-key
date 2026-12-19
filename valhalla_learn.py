@@ -43,6 +43,21 @@ def schema_for(case):
     return {"fields": {k: {"type": "int", "min": a, "max": b} for k, (a, b) in case.fields.items()}}
 
 
+def relation_probes(schema, anchor, rule):
+    """Instantiate a learned relation using only the target schema."""
+    slope, delta = rule
+    fields = [(k, s) for k, s in schema["fields"].items()
+              if s["type"] == "int" and s.get("min") is not None and s.get("max") is not None]
+    for (x, a), (y, b) in product(fields, repeat=2):
+        if x == y:
+            continue
+        low = max(a["min"], -(-(b["min"] - delta) // slope))
+        high = min(a["max"], (b["max"] - delta) // slope)
+        if low <= high:
+            point = (low + high) // 2
+            yield {**anchor, x: point, y: slope * point + delta}
+
+
 def make_generator(relations):
     """Compile a data-only profile into the same callable interface as v2."""
     relations = tuple(tuple(rule) for rule in relations)
@@ -57,30 +72,19 @@ def make_generator(relations):
         rows = base(schema, n, seed)
         if len(rows) <= 2:
             return rows
-        fields = [(k, s) for k, s in schema["fields"].items()
-                  if s["type"] == "int" and s.get("min") is not None and s.get("max") is not None]
         probes = []
-        for slope, delta in relations:
-            # Every ordered field pair is eligible. No fixture names or concrete
-            # training inputs are kept; derive values from the new schema.
-            for (x, a), (y, b) in product(fields, repeat=2):
-                if x == y:
-                    continue
-                low = max(a["min"], -(-(b["min"] - delta) // slope))
-                high = min(a["max"], (b["max"] - delta) // slope)
-                if low <= high:
-                    point = (low + high) // 2
-                    row = {**rows[0], x: point, y: slope * point + delta}
-                    if row not in rows and row not in probes:
-                        probes.append(copy.deepcopy(row))
+        for rule in relations:
+            for row in relation_probes(schema, rows[0], rule):
+                if row not in rows and row not in probes:
+                    probes.append(copy.deepcopy(row))
         probes = probes[:min(8, len(rows) - 2)]
         return rows[:-len(probes)] + probes if probes else rows
 
     return generate
 
 
-def score(cases, seeds, relations):
-    generate = make_generator(relations)
+def score(cases, seeds, relations=(), *, generator=None):
+    generate = generator if generator is not None else make_generator(relations)
     results = {}
     for case in cases:
         schema = schema_for(case)

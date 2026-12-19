@@ -1,0 +1,240 @@
+{
+  "format": "ragnarok-1",
+  "budget": 32,
+  "training_seeds": [
+    3,
+    19,
+    47,
+    89
+  ],
+  "final_seeds": [
+    211,
+    487,
+    997,
+    1663
+  ],
+  "evolution": {
+    "rounds": [
+      {
+        "round": 1,
+        "attempted": 16,
+        "rejected_regression": 0,
+        "promoted": true,
+        "plan": [
+          [
+            [
+              1,
+              0
+            ],
+            7
+          ]
+        ],
+        "training": {
+          "caught": 4,
+          "total": 12,
+          "draw_cost": 288
+        }
+      },
+      {
+        "round": 2,
+        "attempted": 9,
+        "rejected_regression": 0,
+        "promoted": true,
+        "plan": [
+          [
+            [
+              1,
+              0
+            ],
+            7
+          ],
+          [
+            [
+              1,
+              7
+            ],
+            15
+          ]
+        ],
+        "training": {
+          "caught": 8,
+          "total": 12,
+          "draw_cost": 224
+        }
+      },
+      {
+        "round": 3,
+        "attempted": 4,
+        "rejected_regression": 0,
+        "promoted": true,
+        "plan": [
+          [
+            [
+              1,
+              0
+            ],
+            7
+          ],
+          [
+            [
+              1,
+              7
+            ],
+            15
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            23
+          ]
+        ],
+        "training": {
+          "caught": 12,
+          "total": 12,
+          "draw_cost": 192
+        }
+      },
+      {
+        "round": 4,
+        "attempted": 1,
+        "rejected_regression": 0,
+        "promoted": false,
+        "plan": [
+          [
+            [
+              1,
+              0
+            ],
+            7
+          ],
+          [
+            [
+              1,
+              7
+            ],
+            15
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            23
+          ]
+        ],
+        "training": {
+          "caught": 12,
+          "total": 12,
+          "draw_cost": 192
+        }
+      }
+    ],
+    "stop": "沒有保住舊命中又能進步的候選",
+    "oracle_inputs": 3709,
+    "baseline": {
+      "caught": 0,
+      "total": 12,
+      "draw_cost": 384
+    },
+    "champion": {
+      "caught": 12,
+      "total": 12,
+      "draw_cost": 192
+    }
+  },
+  "full_guard": {
+    "passed": true,
+    "baseline": "錯誤版本揭穿 8/8，正確版本誤判 0，保留題揭穿 6/6",
+    "contender": "錯誤版本揭穿 8/8，正確版本誤判 0，保留題揭穿 6/6",
+    "missed": [],
+    "reasons": []
+  },
+  "entrant": [
+    [
+      [
+        1,
+        0
+      ],
+      7
+    ],
+    [
+      [
+        1,
+        7
+      ],
+      15
+    ],
+    [
+      [
+        2,
+        0
+      ],
+      23
+    ]
+  ],
+  "ragnarok": {
+    "scores": {
+      "demon_vassago": {
+        "caught": 14,
+        "total": 24,
+        "draw_cost": 434
+      },
+      "first_einherjar": {
+        "caught": 14,
+        "total": 24,
+        "draw_cost": 429
+      },
+      "ragnarok_einherjar": {
+        "caught": 21,
+        "total": 24,
+        "draw_cost": 314
+      }
+    },
+    "lost_demon_hits": [],
+    "verdict": "einherjar_win",
+    "new_hits_vs_demon": [
+      "shipping/dispatch@211",
+      "shipping/dispatch@487",
+      "shipping/dispatch@997",
+      "shipping/dispatch@1663",
+      "audio/stereo@487",
+      "audio/stereo@997",
+      "audio/stereo@1663"
+    ],
+    "new_hits_vs_first": [
+      "shipping/dispatch@211",
+      "shipping/dispatch@487",
+      "shipping/dispatch@997",
+      "shipping/dispatch@1663",
+      "audio/stereo@487",
+      "audio/stereo@997",
+      "audio/stereo@1663"
+    ]
+  },
+  "promoted": true,
+  "selected_plan": [
+    [
+      [
+        1,
+        0
+      ],
+      7
+    ],
+    [
+      [
+        1,
+        7
+      ],
+      15
+    ],
+    [
+      [
+        2,
+        0
+      ],
+      23
+    ]
+  ]
+}

@@ -137,3 +137,5 @@ MIT
 `python valhalla.py trial` 讓工具改進自己的瓦沙克出題器：
 挑戰者先在訓練題較量，再以保留題與原題庫決定是否留下。
 見[競技規則與實測](docs/VALHALLA.md)。
+
+想看三次換代後的同場對戰，執行 `python ragnarok.py`。
