@@ -1,0 +1,226 @@
+{
+  "format": "ragnarok-forge-1",
+  "rounds_per_task": 3,
+  "decks_per_round": 24,
+  "traces_per_deck": 8,
+  "events_per_trace": 8,
+  "tasks": {
+    "print-queue": {
+      "holdout": 206,
+      "arms": {
+        "incumbent": {
+          "rounds": [
+            {
+              "round": 1,
+              "changed": true,
+              "training_hits": 20,
+              "coverage_vetoes": 0
+            },
+            {
+              "round": 2,
+              "changed": true,
+              "training_hits": 24,
+              "coverage_vetoes": 0
+            },
+            {
+              "round": 3,
+              "changed": false,
+              "training_hits": 24,
+              "coverage_vetoes": 0
+            }
+          ],
+          "deck_evaluations": 73,
+          "training_faults": 24,
+          "event_pairs_checked": 112128,
+          "deck": [
+            "SPPCNNNN",
+            "SFCNNNNN",
+            "FSCNPNRN",
+            "DDDDDDDD",
+            "DDDDDDDD",
+            "SRSNSRRN",
+            "SSSSSSSS",
+            "FFFFNRSS"
+          ],
+          "caught": 23,
+          "mechanisms": [
+            "duplicate-event",
+            "prior-event",
+            "unexpected-transition"
+          ]
+        },
+        "challenger": {
+          "rounds": [
+            {
+              "round": 1,
+              "changed": false,
+              "training_hits": 12,
+              "coverage_vetoes": 24
+            },
+            {
+              "round": 2,
+              "changed": false,
+              "training_hits": 12,
+              "coverage_vetoes": 24
+            },
+            {
+              "round": 3,
+              "changed": false,
+              "training_hits": 12,
+              "coverage_vetoes": 24
+            }
+          ],
+          "deck_evaluations": 73,
+          "training_faults": 24,
+          "event_pairs_checked": 112128,
+          "deck": [
+            "PFFNNNFF",
+            "DNDNNCCF",
+            "FSCNPNRN",
+            "DDDDDDDD",
+            "DDDDDDDD",
+            "SRSNSRRN",
+            "SSSSSSSS",
+            "FFFFNRSS"
+          ],
+          "caught": 25,
+          "mechanisms": [
+            "duplicate-event",
+            "lost-transition",
+            "prior-event",
+            "unexpected-transition",
+            "wrong-destination"
+          ]
+        }
+      },
+      "lost": [
+        "('paused', 'P'):('paused', 'C')->paused",
+        "('printing', 'F'):('ready', 'C')->queued",
+        "('printing', 'P'):('paused', 'P')->queued",
+        "('queued', 'S'):('printing', 'F')->printing",
+        "('queued', 'S'):('printing', 'P')->printing",
+        "-:('ready', 'C')->queued"
+      ],
+      "added": [
+        "('cancelled', 'C'):('cancelled', 'F')->queued",
+        "('queued', 'C'):('cancelled', 'C')->queued",
+        "('queued', 'P'):('queued', 'F')->printing",
+        "-:('cancelled', 'C')->queued",
+        "-:('cancelled', 'F')->queued",
+        "-:('queued', 'C')->printing",
+        "-:('queued', 'C')->queued",
+        "-:('queued', 'P')->printing"
+      ]
+    },
+    "packing-table": {
+      "holdout": 247,
+      "arms": {
+        "incumbent": {
+          "rounds": [
+            {
+              "round": 1,
+              "changed": true,
+              "training_hits": 30,
+              "coverage_vetoes": 0
+            },
+            {
+              "round": 2,
+              "changed": true,
+              "training_hits": 35,
+              "coverage_vetoes": 0
+            },
+            {
+              "round": 3,
+              "changed": false,
+              "training_hits": 35,
+              "coverage_vetoes": 0
+            }
+          ],
+          "deck_evaluations": 73,
+          "training_faults": 35,
+          "event_pairs_checked": 163520,
+          "deck": [
+            "FWSSDNNN",
+            "FWQODNNN",
+            "SFDNWNQN",
+            "OOOOOOOO",
+            "OOOOOOOO",
+            "FQFNFQQN",
+            "FFFFFFFF",
+            "FFNQSSSS"
+          ],
+          "caught": 25,
+          "mechanisms": [
+            "duplicate-event",
+            "lost-transition",
+            "prior-event",
+            "unexpected-transition",
+            "wrong-destination"
+          ]
+        },
+        "challenger": {
+          "rounds": [
+            {
+              "round": 1,
+              "changed": false,
+              "training_hits": 20,
+              "coverage_vetoes": 24
+            },
+            {
+              "round": 2,
+              "changed": false,
+              "training_hits": 20,
+              "coverage_vetoes": 24
+            },
+            {
+              "round": 3,
+              "changed": false,
+              "training_hits": 20,
+              "coverage_vetoes": 24
+            }
+          ],
+          "deck_evaluations": 73,
+          "training_faults": 35,
+          "event_pairs_checked": 163520,
+          "deck": [
+            "WSSNNNSS",
+            "ONONNDDS",
+            "SFDNWNQN",
+            "OOOOOOOO",
+            "OOOOOOOO",
+            "FQFNFQQN",
+            "FFFFFFFF",
+            "FFNQSSSS"
+          ],
+          "caught": 21,
+          "mechanisms": [
+            "duplicate-event",
+            "prior-event",
+            "unexpected-transition"
+          ]
+        }
+      },
+      "lost": [
+        "('empty', 'F'):('filled', 'W')->filled",
+        "('filled', 'W'):('weighed', 'Q')->weighed",
+        "('filled', 'W'):('weighed', 'S')->weighed",
+        "('rework', 'O'):('filled', 'D')->empty",
+        "('sealed', 'S'):('sealed', 'D')->sealed",
+        "('weighed', 'Q'):('rework', 'O')->rework",
+        "('weighed', 'S'):('sealed', 'S')->empty",
+        "-:('sealed', 'D')->empty",
+        "-:('sealed', 'D')->sealed"
+      ],
+      "added": [
+        "('empty', 'D'):('empty', 'D')->filled",
+        "('empty', 'D'):('empty', 'S')->filled",
+        "('empty', 'W'):('empty', 'S')->filled",
+        "-:('empty', 'D')->filled",
+        "-:('empty', 'W')->filled"
+      ]
+    }
+  },
+  "new_fault_mechanisms": [],
+  "promoted": false,
+  "selected": "incumbent"
+}
