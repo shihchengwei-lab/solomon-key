@@ -1,0 +1,11 @@
+{
+  "contract": "examples/andromalius5/contract.py",
+  "sha256": "2ac1131c49f71cd5f533acb866420b637bb4e2b86eec7d95e77c2446685c878e",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-19T08:41:11",
+  "sealed_by": "使用者本人同意（12/19 16:41 在主頻道選「封印」）"
+}

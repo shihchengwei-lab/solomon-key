@@ -9,5 +9,6 @@
 | vassago_v2.py | vassago_v3.py | vassago 題庫 8/8；vassago2 題庫 16/17，保留題 11/12 |
 | andromalius_v2.py | andromalius_v3.py | andromalius2 題庫作弊 17/18、正常 24/25、保留 9/10 |
 | zagan_v1.py | zagan_v2.py | zagan 題庫縮短 12/16、弄壞 0、保留題 4/8 |
+| andromalius_v3.py | andromalius_v4.py | andromalius4 題庫作弊 19/19、正常 25/27、保留 11/11 |
 
 要重算舊版在某份題庫上的分數：`python3 tools/score_file.py examples/caim5/contract.py goetia/hunters/archive/caim_v3.py`。
