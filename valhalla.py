@@ -145,6 +145,7 @@ def main():
     trial = commands.add_parser("trial", help="英靈在時序題上訓練、凍結、驗收")
     trial.add_argument("--out", type=Path)
     commands.add_parser("hall", help="列出英靈的工作流程")
+    commands.add_parser("forge", help="讓出題策略換代，驗收跨工作流能力")
     draw = commands.add_parser("draw", help="把驗收後的出題器轉成可供工匠使用的事件")
     draw.add_argument("report", type=Path)
     draw.add_argument("--delay", type=int, choices=range(1, 17), required=True)
@@ -159,6 +160,10 @@ def main():
             parser.error("報告版本不符")
         deck = report["selected"] if report["promoted"] else report["initial"]
         print(json.dumps(materialize(deck, Spec(args.delay, args.attempts)), ensure_ascii=False))
+        return
+    if args.command == "forge":
+        from einherjar.forge import campaign as forge_campaign
+        print(json.dumps(forge_campaign(), ensure_ascii=False, indent=2))
         return
     result = json.dumps(campaign(), ensure_ascii=False, indent=2)
     if args.out:

@@ -1,0 +1,958 @@
+{
+  "selected": "profile_one",
+  "development": [
+    {
+      "selector": "profile_one",
+      "promoted": true,
+      "before": 36,
+      "after": 43,
+      "lost": 0,
+      "new_vs_champion": [
+        [
+          "equipment-loan",
+          41,
+          "duplicate-request-clears-waiter"
+        ],
+        [
+          "equipment-loan",
+          41,
+          "lost-waiter-on-return"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "reject-exact-zero"
+        ],
+        [
+          "inventory-batch",
+          41,
+          "reject-exact-zero"
+        ],
+        [
+          "inventory-batch",
+          83,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "second-negative-adjustment-ignored"
+        ]
+      ],
+      "lost_vs_champion": [],
+      "rehearsals": [
+        {
+          "workflow": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 4,
+          "after": 6,
+          "added": [
+            "duplicate-request-clears-waiter",
+            "lost-waiter-on-return"
+          ],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 1,
+          "after": 2,
+          "added": [
+            "reject-exact-zero"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 2,
+          "after": 3,
+          "added": [
+            "reject-exact-zero"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 0
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 3
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 2
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 0,
+          "after": 1,
+          "added": [
+            "second-negative-adjustment-ignored"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 1,
+          "after": 2,
+          "added": [
+            "second-negative-adjustment-ignored"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 0,
+          "after": 1,
+          "added": [
+            "second-negative-adjustment-ignored"
+          ],
+          "lost": [],
+          "replacements": 7
+        }
+      ]
+    },
+    {
+      "selector": "atlas",
+      "promoted": false,
+      "before": 36,
+      "after": 48,
+      "lost": 0,
+      "new_vs_champion": [
+        [
+          "inventory-batch",
+          7,
+          "cancel-positive-commits"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "cancel-positive-commits"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "underflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          41,
+          "cancel-positive-commits"
+        ],
+        [
+          "inventory-batch",
+          41,
+          "underflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          83,
+          "closed-batch-adjustment-applied"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "closed-batch-adjustment-applied"
+        ]
+      ],
+      "lost_vs_champion": [
+        [
+          "inventory-batch",
+          83,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "second-negative-adjustment-ignored"
+        ]
+      ],
+      "rehearsals": [
+        {
+          "workflow": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 4,
+          "after": 6,
+          "added": [
+            "duplicate-request-clears-waiter",
+            "lost-waiter-on-return"
+          ],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 5,
+          "added": [
+            "cancel-positive-commits"
+          ],
+          "lost": [],
+          "replacements": 6
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 1,
+          "after": 5,
+          "added": [
+            "cancel-positive-commits",
+            "duplicate-begin-drops-negative",
+            "reject-exact-zero",
+            "underflow-closes-draft"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 2,
+          "after": 5,
+          "added": [
+            "cancel-positive-commits",
+            "reject-exact-zero",
+            "underflow-closes-draft"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 0
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 0,
+          "after": 1,
+          "added": [
+            "closed-batch-adjustment-applied"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 1,
+          "after": 1,
+          "added": [],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 0,
+          "after": 1,
+          "added": [
+            "closed-batch-adjustment-applied"
+          ],
+          "lost": [],
+          "replacements": 7
+        }
+      ]
+    },
+    {
+      "selector": "deep_atlas",
+      "promoted": false,
+      "before": 36,
+      "after": 49,
+      "lost": 0,
+      "new_vs_champion": [
+        [
+          "inventory-batch",
+          7,
+          "overflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "overflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          41,
+          "overflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          83,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          "inventory-batch",
+          83,
+          "valid-capacity-cut-drops-item"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "valid-capacity-cut-drops-item"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "valid-capacity-cut-drops-item"
+        ]
+      ],
+      "lost_vs_champion": [
+        [
+          "inventory-batch",
+          41,
+          "reject-exact-zero"
+        ],
+        [
+          "inventory-batch",
+          83,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "second-negative-adjustment-ignored"
+        ]
+      ],
+      "rehearsals": [
+        {
+          "workflow": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 4,
+          "after": 6,
+          "added": [
+            "duplicate-request-clears-waiter",
+            "lost-waiter-on-return"
+          ],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 5,
+          "added": [
+            "overflow-closes-draft"
+          ],
+          "lost": [],
+          "replacements": 6
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 1,
+          "after": 4,
+          "added": [
+            "duplicate-begin-drops-negative",
+            "overflow-closes-draft",
+            "reject-exact-zero"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 2,
+          "after": 3,
+          "added": [
+            "overflow-closes-draft"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 0
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 0,
+          "after": 2,
+          "added": [
+            "cancel-at-capacity-forgets-stock",
+            "valid-capacity-cut-drops-item"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 1,
+          "after": 3,
+          "added": [
+            "cancel-at-capacity-forgets-stock",
+            "valid-capacity-cut-drops-item"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 0,
+          "after": 2,
+          "added": [
+            "cancel-at-capacity-forgets-stock",
+            "valid-capacity-cut-drops-item"
+          ],
+          "lost": [],
+          "replacements": 7
+        }
+      ]
+    },
+    {
+      "selector": "alternating_atlas",
+      "promoted": false,
+      "before": 36,
+      "after": 50,
+      "lost": 0,
+      "new_vs_champion": [
+        [
+          "inventory-batch",
+          7,
+          "cancel-positive-commits"
+        ],
+        [
+          "inventory-batch",
+          7,
+          "overflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "cancel-positive-commits"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "duplicate-begin-drops-negative"
+        ],
+        [
+          "inventory-batch",
+          19,
+          "overflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          41,
+          "cancel-positive-commits"
+        ],
+        [
+          "inventory-batch",
+          41,
+          "overflow-closes-draft"
+        ],
+        [
+          "inventory-batch",
+          83,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "cancel-at-capacity-forgets-stock"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "cancel-at-capacity-forgets-stock"
+        ]
+      ],
+      "lost_vs_champion": [
+        [
+          "inventory-batch",
+          83,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          109,
+          "second-negative-adjustment-ignored"
+        ],
+        [
+          "inventory-batch",
+          127,
+          "second-negative-adjustment-ignored"
+        ]
+      ],
+      "rehearsals": [
+        {
+          "workflow": "equipment-loan",
+          "seed": 7,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 19,
+          "total": 6,
+          "before": 6,
+          "after": 6,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 41,
+          "total": 6,
+          "before": 4,
+          "after": 6,
+          "added": [
+            "duplicate-request-clears-waiter",
+            "lost-waiter-on-return"
+          ],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 7,
+          "total": 6,
+          "before": 4,
+          "after": 6,
+          "added": [
+            "cancel-positive-commits",
+            "overflow-closes-draft"
+          ],
+          "lost": [],
+          "replacements": 6
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 19,
+          "total": 6,
+          "before": 1,
+          "after": 5,
+          "added": [
+            "cancel-positive-commits",
+            "duplicate-begin-drops-negative",
+            "overflow-closes-draft",
+            "reject-exact-zero"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 41,
+          "total": 6,
+          "before": 2,
+          "after": 5,
+          "added": [
+            "cancel-positive-commits",
+            "overflow-closes-draft",
+            "reject-exact-zero"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 83,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 0
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 109,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "equipment-loan",
+          "seed": 127,
+          "total": 4,
+          "before": 4,
+          "after": 4,
+          "added": [],
+          "lost": [],
+          "replacements": 1
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 83,
+          "total": 4,
+          "before": 0,
+          "after": 1,
+          "added": [
+            "cancel-at-capacity-forgets-stock"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 109,
+          "total": 4,
+          "before": 1,
+          "after": 2,
+          "added": [
+            "cancel-at-capacity-forgets-stock"
+          ],
+          "lost": [],
+          "replacements": 7
+        },
+        {
+          "workflow": "inventory-batch",
+          "seed": 127,
+          "total": 4,
+          "before": 0,
+          "after": 1,
+          "added": [
+            "cancel-at-capacity-forgets-stock"
+          ],
+          "lost": [],
+          "replacements": 7
+        }
+      ]
+    }
+  ],
+  "retry": {
+    "before": 12,
+    "after": 14,
+    "added": [
+      "delay=3/attempts=3/stale_cancel_wakeup",
+      "delay=5/attempts=4/stale_cancel_wakeup"
+    ],
+    "lost": [],
+    "total": 14,
+    "rounds": [
+      {
+        "slot": 1,
+        "witness": "SFbXt",
+        "added": [
+          "delay=3/attempts=3/stale_cancel_wakeup",
+          "delay=5/attempts=4/stale_cancel_wakeup"
+        ]
+      }
+    ],
+    "deck": [
+      "SFFeFbe.....",
+      "SFbXt.......",
+      "SFeFeFeF....",
+      "tttnntntttnt",
+      "a.aaaaaaaaaa",
+      "XXXXXXXXXXXX",
+      "nnnnnnnnnnnn",
+      "ebbbbebbebeb",
+      "KKKFFFFFnnnX",
+      "ttStStStSttS",
+      "aSXbKXnaSnnt",
+      "XeKneaanXtXn",
+      "nnnnnnnnnnnn",
+      "FtXFeFKSKXtK"
+    ]
+  },
+  "fresh_transfer": [
+    {
+      "workflow": "inventory-batch",
+      "seed": 149,
+      "total": 5,
+      "before": 0,
+      "after": 2,
+      "added": [
+        "reopen-full-stock-erases-one",
+        "valid-add-at-full-rejected-after-negative"
+      ],
+      "lost": [],
+      "replacements": 7
+    },
+    {
+      "workflow": "inventory-batch",
+      "seed": 173,
+      "total": 5,
+      "before": 0,
+      "after": 2,
+      "added": [
+        "reopen-full-stock-erases-one",
+        "valid-add-at-full-rejected-after-negative"
+      ],
+      "lost": [],
+      "replacements": 7
+    },
+    {
+      "workflow": "inventory-batch",
+      "seed": 197,
+      "total": 5,
+      "before": 0,
+      "after": 3,
+      "added": [
+        "reopen-full-stock-erases-one",
+        "save-unopened-full-erases-one",
+        "valid-add-at-full-rejected-after-negative"
+      ],
+      "lost": [],
+      "replacements": 7
+    },
+    {
+      "workflow": "calibration",
+      "seed": 149,
+      "total": 5,
+      "before": 1,
+      "after": 4,
+      "added": [
+        "cancel-after-acceptance-forgets-reading",
+        "early-save-after-one-accepted",
+        "inactive-cancel-clears-two-readings"
+      ],
+      "lost": [],
+      "replacements": 7
+    },
+    {
+      "workflow": "calibration",
+      "seed": 173,
+      "total": 5,
+      "before": 1,
+      "after": 4,
+      "added": [
+        "cancel-after-acceptance-forgets-reading",
+        "early-save-after-one-accepted",
+        "inactive-cancel-clears-two-readings"
+      ],
+      "lost": [],
+      "replacements": 7
+    },
+    {
+      "workflow": "calibration",
+      "seed": 197,
+      "total": 5,
+      "before": 1,
+      "after": 4,
+      "added": [
+        "cancel-after-acceptance-forgets-reading",
+        "early-save-after-one-accepted",
+        "inactive-cancel-clears-two-readings"
+      ],
+      "lost": [],
+      "replacements": 7
+    }
+  ],
+  "ready_for_matched_trial": true,
+  "budget": [
+    14,
+    12
+  ]
+}

@@ -168,7 +168,9 @@ MIT
 
 ## 英靈殿角色 A/B
 
-這個分支只做[馬巴斯與 Ken Thompson 的配對角色試跑](experiments/role_ab/README.md)，
+這個分支先做了[馬巴斯與 Ken Thompson 的配對角色試跑](experiments/role_ab/README.md)，
 驗收沿用主線；不包含另一個 `valhalla` 分支的迭代實驗。
 
 英靈殿時序回合：`python valhalla.py trial`，只做分支內的 RSI；[流程和 Ragnarok 邊界](experiments/einherjar/README.md)。
+
+英靈殿磨練出題器：`python valhalla.py forge` 可重跑[跨工作流驗收](experiments/einherjar/README.md#第二次鍛造跨工作流驗收)。
