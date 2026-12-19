@@ -1,5 +1,5 @@
 {
-  "contract": "/mnt/attach/project-files/solomon-key/examples/hours/contract.py",
+  "contract": "examples/hours/contract.py",
   "medium": "信箱模式（題目寫到 inbox/hours，由外部 AI 回答）",
   "attempts": [
     {

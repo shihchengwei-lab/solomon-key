@@ -1,5 +1,5 @@
 {
-  "contract": "/mnt/attach/project-files/solomon-key/examples/merit/contract.py",
+  "contract": "examples/merit/contract.py",
   "medium": "信箱模式（題目寫到 inbox/merit，由外部 AI 回答）",
   "attempts": [
     {

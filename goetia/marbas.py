@@ -14,7 +14,7 @@ from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
 CODE_RE = re.compile(r"```(?:python)?\n(.*?)```", re.S)
 
 
-def build_prompt(public_view, feedback=None):
+def build_prompt(public_view, feedback=None, base_code=None):
     p = [
         "你是工匠馬巴斯。請用 Python 寫出下面這個函式的實作。",
         public_view,
@@ -23,6 +23,10 @@ def build_prompt(public_view, feedback=None):
         "任何名稱或屬性都不准含有連續兩個底線（例如 __name__、__class__），也不准用 global / nonlocal。",
         "只回傳一個 ```python 程式碼區塊，不要解釋。",
     ]
+    if base_code:
+        p.append("改良模式：下面是目前已經在用、通過過檢查的版本。請在它的基礎上加強，"
+                 "保留它原本做得到的事，再補上它做不到的；不要整個重寫成別的東西。\n"
+                 "```python\n" + base_code.rstrip() + "\n```")
     if feedback:
         p.append(feedback)
     return "\n\n".join(p)
@@ -84,7 +88,7 @@ class InboxMedium:
         self.inbox.mkdir(parents=True, exist_ok=True)
         self.timeout = timeout
         self.n = 0
-        self.label = f"信箱模式（題目寫到 {self.inbox}，由外部 AI 回答）"
+        self.label = f"信箱模式（題目寫到 {self.inbox.name}/，由外部 AI 回答）"
 
     def write(self, prompt):
         import time

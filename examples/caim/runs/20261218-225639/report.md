@@ -1,6 +1,6 @@
 # 召喚報告：propose_alternatives
 
-- AI 來源：信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/caim2，由外部 AI 回答）
+- AI 來源：信箱模式（題目寫到 inbox/caim2，由外部 AI 回答）
 - 嘗試次數：3
 - 結果：未通過
 

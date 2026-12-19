@@ -1,6 +1,6 @@
 {
-  "contract": "/mnt/attach/project-files/solomon-key/examples/caim/contract.py",
-  "medium": "信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/caim2，由外部 AI 回答）",
+  "contract": "examples/caim/contract.py",
+  "medium": "信箱模式（題目寫到 inbox/caim2，由外部 AI 回答）",
   "attempts": [
     {
       "n": 1,

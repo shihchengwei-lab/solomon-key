@@ -1,6 +1,6 @@
 {
-  "contract": "/mnt/attach/project-files/solomon-key/examples/andromalius/contract.py",
-  "medium": "信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/andromalius，由外部 AI 回答）",
+  "contract": "examples/andromalius/contract.py",
+  "medium": "信箱模式（題目寫到 inbox/andromalius，由外部 AI 回答）",
   "attempts": [
     {
       "n": 1,

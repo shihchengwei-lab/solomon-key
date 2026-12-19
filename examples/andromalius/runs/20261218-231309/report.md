@@ -1,6 +1,6 @@
 # 召喚報告：scan_code
 
-- AI 來源：信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/andromalius，由外部 AI 回答）
+- AI 來源：信箱模式（題目寫到 inbox/andromalius，由外部 AI 回答）
 - 嘗試次數：1
 - 結果：通過
 

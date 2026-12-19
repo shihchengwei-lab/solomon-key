@@ -2,6 +2,8 @@
 """所羅門的小鑰匙：契約驅動的 AI 程式碼結界。
 
   python3 solomon.py grimoire                      列出魔神分工
+  python3 solomon.py interview "<口語需求>" --out <契約.py> --medium inbox --inbox <資料夾>
+                                                   但他林把需求寫成契約草稿（不封印）
   python3 solomon.py audit   <契約.py>              凱姆挑毛病（不封印）
   python3 solomon.py seal    <契約.py> [--yes]      所羅門王封印契約
   python3 solomon.py unseal  <契約.py>              解除封印以修改契約
@@ -24,14 +26,21 @@ def main():
     s = sub.add_parser("seal"); s.add_argument("contract"); s.add_argument("--yes", action="store_true")
     s.add_argument("--sealed-by", default="使用者本人")
     u = sub.add_parser("unseal"); u.add_argument("contract")
+    d = sub.add_parser("interview"); d.add_argument("request"); d.add_argument("--out", required=True)
+    d.add_argument("--medium", default="inbox", choices=["scripted", "inbox", "claude-cli"])
+    d.add_argument("--script"); d.add_argument("--inbox")
     m = sub.add_parser("summon"); m.add_argument("contract")
     m.add_argument("--medium", default="scripted", choices=["scripted", "inbox", "claude-cli"])
     m.add_argument("--script"); m.add_argument("--inbox"); m.add_argument("--max-attempts", type=int, default=5)
     m.add_argument("--trials", type=int, default=1000)
+    m.add_argument("--base", help="改良模式：給工匠看目前在用的版本，請它在上面加強")
     args = ap.parse_args()
-    if args.cmd in ("audit", "seal"):
-        import resource
-        resource.setrlimit(resource.RLIMIT_AS, (4 * 1024 ** 3, 4 * 1024 ** 3))
+    if args.cmd in ("audit", "seal", "interview"):
+        try:
+            import resource
+            resource.setrlimit(resource.RLIMIT_AS, (4 * 1024 ** 3, 4 * 1024 ** 3))
+        except (ImportError, ValueError):
+            pass
 
     if args.cmd == "grimoire":
         for key, d in GRIMOIRE.items():
@@ -44,9 +53,13 @@ def main():
         sys.exit(0 if seal_mod.seal(args.contract, args.yes, args.sealed_by) else 1)
     elif args.cmd == "unseal":
         seal_mod.unseal(args.contract)
+    elif args.cmd == "interview":
+        from goetia import dantalion
+        medium = marbas.make_medium(args.medium, args.script, args.inbox)
+        sys.exit(0 if dantalion.interview(args.request, medium, args.out) else 1)
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox)
-        code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials)
+        code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base)
         sys.exit(0 if code else 1)
 
 

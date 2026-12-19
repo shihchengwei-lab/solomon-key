@@ -1,5 +1,5 @@
 {
-  "contract": "/mnt/attach/project-files/solomon-key/examples/caim/contract.py",
+  "contract": "examples/caim/contract.py",
   "medium": "劇本模式（預先寫好的版本，沒有呼叫 AI）",
   "attempts": [
     {

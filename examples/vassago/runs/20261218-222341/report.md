@@ -1,6 +1,6 @@
 # 召喚報告：generate_inputs
 
-- AI 來源：信箱模式（題目寫到 /mnt/project-files/solomon-key/inbox/vassago，由外部 AI 回答）
+- AI 來源：信箱模式（題目寫到 inbox/vassago，由外部 AI 回答）
 - 嘗試次數：1
 - 結果：通過
 

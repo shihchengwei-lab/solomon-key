@@ -53,7 +53,15 @@ def _say_verdict(seal_p, scan_p, trial, verdict):
     print(f"  {tag('orobas')} {'通過。' if verdict['passed'] else '不通過。'}")
 
 
-def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None):
+def _rel(p):
+    root = Path(__file__).resolve().parents[1]
+    try:
+        return str(Path(p).resolve().relative_to(root))
+    except ValueError:
+        return Path(p).name
+
+
+def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None):
     contract_path = Path(contract_path).resolve()
     seal_p = andromalius.check_seal(contract_path)
     if seal_p:
@@ -64,7 +72,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None):
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_root or contract_path.parent / "runs") / stamp
     run_dir.mkdir(parents=True, exist_ok=True)
-    log = {"contract": str(contract_path), "medium": medium.label, "attempts": [], "refine": None}
+    log = {"contract": _rel(contract_path), "medium": medium.label, "attempts": [], "refine": None}
 
     print(f"\n召喚開始。AI 來源：{medium.label}")
     print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
@@ -72,7 +80,8 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None):
     feedback, final_code, history = None, None, []
     for n in range(1, max_attempts + 1):
         print(f"\n第 {n} 次｜{tag('marbas')} 交出實作")
-        code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback)))
+        base_code = Path(base).read_text(encoding="utf-8") if base else None
+        code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code)))
         cand = run_dir / f"attempt_{n}.py"
         cand.write_text(code, encoding="utf-8")
         seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
@@ -108,7 +117,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None):
 
     (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     (run_dir / "report.md").write_text(_report(mod, log, final_code), encoding="utf-8")
-    print(f"\n報告：{run_dir / 'report.md'}")
+    print(f"\n報告：{_rel(run_dir / 'report.md')}")
     return final_code
 
 

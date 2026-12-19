@@ -1,5 +1,5 @@
 {
-  "contract": "/mnt/attach/project-files/solomon-key/examples/rituals/contract.py",
+  "contract": "examples/rituals/contract.py",
   "medium": "信箱模式（題目寫到 inbox/rituals，由外部 AI 回答）",
   "attempts": [
     {

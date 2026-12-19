@@ -5,12 +5,15 @@
 """
 import copy
 import hashlib
+import os
 import importlib.util
 from pathlib import Path
 
 from hypothesis import strategies as st
 
-BASE = Path("/mnt/project-files/solomon-key/examples")
+# 專案根目錄：試煉在暫存資料夾跑時由工具用環境變數 SOLOMON_HOME 告知；直接載入時用這個檔案的位置往上推。
+_ROOT = Path(os.environ["SOLOMON_HOME"]) if os.environ.get("SOLOMON_HOME") else Path(__file__).resolve().parents[2]
+BASE = _ROOT / "examples"
 TRIAL_TIMEOUT = 900
 
 # ---------- 輸入格式 ----------

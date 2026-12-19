@@ -1,11 +1,11 @@
 {
-  "contract": "/mnt/project-files/solomon-key/examples/vassago/contract.py",
-  "sha256": "737b558d6b4147ac0fd6cdfa6f50edae8e34571d43e788e6eb84db62c4bdb663",
+  "contract": "examples/vassago/contract.py",
+  "sha256": "d88302554dad533a72e98b9afae009893e840e5a421beb1c55c28ec4ff717e4f",
   "rules": [
     "R1",
     "R2",
     "R3"
   ],
-  "sealed_at": "2026-12-18T22:23:23",
-  "sealed_by": "Claude 代使用者封印（使用者 12/18 22:20 在主頻道授權）"
+  "sealed_at": "2026-12-19T02:53:49",
+  "sealed_by": "使用者本人同意（12/19 02:53 在主頻道選「重新封印」；改動只有專案路徑那一行）"
 }

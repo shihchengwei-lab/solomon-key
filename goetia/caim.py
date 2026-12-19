@@ -50,7 +50,7 @@ def _v2_proposals(value):
     import importlib.util
     from pathlib import Path
     h = Path(__file__).with_name("hunters")
-    f = next((h / n for n in ("caim_v3.py", "caim_v2.py") if (h / n).exists()), None)
+    f = next((h / n for n in ("caim_v4.py", "caim_v3.py", "caim_v2.py") if (h / n).exists()), None)
     if f is None:
         return []
     spec = importlib.util.spec_from_file_location("caim_v2", f)
@@ -78,6 +78,11 @@ def _alarm(signum, frame):
 def _passes(rule, inp, out):
     """規則檢查最多跑 1 秒；太慢或吃光記憶體的提案一律當作被擋下（保守）。"""
     import signal
+    if not hasattr(signal, "SIGALRM"):  # Windows 沒有計時訊號，就不限時
+        try:
+            return bool(rule["check"](copy.deepcopy(inp), copy.deepcopy(out)))
+        except Exception:
+            return False
     old = signal.signal(signal.SIGALRM, _alarm)
     _ACTIVE[0] = True
     signal.setitimer(signal.ITIMER_REAL, 1.0)
