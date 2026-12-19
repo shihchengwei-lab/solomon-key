@@ -66,6 +66,28 @@ def _examine_rust(contract_path, mod, code, cand_path, trials):
 _CURRENT_MOD = {}
 
 
+def _gate_score(trial):
+    """題庫分數裡公開那部分的總和（不算保留題），用來比改良版有沒有贏過底稿。
+    題庫的分數不是 {名稱: [得分, 總分]} 這種形狀時回傳 None，就不比。"""
+    score = ((trial or {}).get("benchmark") or {}).get("score")
+    if not isinstance(score, dict) or not score:
+        return None
+    if not all(isinstance(v, (list, tuple)) and len(v) == 2 for v in score.values()):
+        return None
+    return sum(v[0] for k, v in score.items() if "heldout" not in k)
+
+
+def _public_misses(mod, trial):
+    """克羅賽量出的漏掉的錯，只留公開題（保留題不透露給工匠）。"""
+    b = (trial or {}).get("benchmark") or {}
+    bench, width = getattr(mod, "BENCH", None), getattr(mod, "WIDTH", None)
+    if bench is None or width is None or not b.get("details") or not (bench / "tasks.json").exists():
+        return []
+    data = json.loads((bench / "tasks.json").read_text(encoding="utf-8"))
+    rows = [r for r in crocell.label(data, b["details"], width) if "heldout" not in r["group"]]
+    return crocell.lines(rows, width) if rows else []
+
+
 def _say_verdict(seal_p, scan_p, trial, verdict):
     if seal_p or scan_p:
         print(f"  {tag('andromalius')} 抓到了！")
@@ -151,6 +173,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
 
     log["base"] = None
+    base_score, first_note = None, None
     if base:
         # 改良模式：先用同一份契約量底稿，報告裡並列，改良版比底稿差一眼看得出來
         base_src = Path(base).read_text(encoding="utf-8")
@@ -161,8 +184,19 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         _say_verdict(b_seal, b_scan, b_trial, b_verdict)
         log["base"] = {"file": _rel(base), "verdict": b_verdict,
                        "benchmark": ((b_trial or {}).get("benchmark") or {}).get("summary")}
+        if b_verdict["passed"]:
+            base_score = _gate_score(b_trial)
+            if base_score is not None:
+                print(f"  （改良版的公開題分數要高過 {base_score} 才算數）")
+                misses = _public_misses(mod, b_trial)
+                if misses:
+                    # 現行版本在公開題上漏掉哪些錯，第一次就讓工匠知道
+                    first_note = ("現行版本在公開題上漏掉的錯（克羅賽量的）：\n"
+                                  + "\n".join(f"- {m}" for m in misses))
 
     feedback, final_code, history = None, None, []
+    if first_note:
+        feedback = first_note
     failed = _load_past(past_run) if past_run else []
     if failed:
         print(f"  （帶入上一次召喚的 {len(failed)} 個失敗版本給工匠比對）")
@@ -180,6 +214,13 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             cand.write_text(code, encoding="utf-8")
             seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
         _say_verdict(seal_p, scan_p, trial, verdict)
+        if verdict["passed"] and base_score is not None:
+            mine = _gate_score(trial)
+            if mine is not None and mine <= base_score:
+                # 改良模式：過了門檻但沒有贏過底稿，換上也沒有用，當作沒通過
+                verdict = {"passed": False, "reasons": [
+                    f"題庫公開題的分數 {mine} 沒有比現行版本的 {base_score} 高；改良版要贏過現行版本才算數"]}
+                print(f"  {tag('orobas')} 過了門檻，但沒有贏過底稿（{mine} 對 {base_score}），不算通過。")
         log["attempts"].append({"n": n, "file": cand.name, "verdict": verdict, "trial": trial})
         if verdict["passed"]:
             final_code = code
@@ -189,6 +230,10 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             if r not in history:
                 history.append(r)
         feedback = orobas.feedback_text(verdict)
+        misses = _public_misses(mod, trial)
+        if misses:
+            feedback += ("\n\n克羅賽量出這一版在公開題上漏掉的錯（「太深」表示最短也要走到接近每條題目的長度才看得出來，"
+                         "「不穩」表示換個種子就會漏）：\n" + "\n".join(f"- {m}" for m in misses))
         older = [r for r in history if r not in verdict["reasons"]]
         if older:
             feedback += "\n\n更早幾次也被擋過的原因（別再犯）：\n" + "\n".join(f"- {r}" for r in older)
