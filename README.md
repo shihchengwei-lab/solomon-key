@@ -1,17 +1,12 @@
-# 所羅門的小鑰匙 Solomon's Key
+# 所羅門的小鑰匙 · Solomon's Key
 
-讓 AI 寫程式之前，先把「什麼叫做對」寫成一份**契約**，由人封印。
-AI 只能在契約圍出的結界裡寫；裁判不用 AI，用上千組隨機輸入驗證，同樣的程式碼永遠得到同樣的判決。
-通過了才放出來，沒通過就帶著具體的反例回去重寫。
+**給 AI 寫的程式一份可執行的驗收契約。** 你定義規則、範例和輸入範圍，AI 寫實作，裁判用屬性測試（property-based testing）判程式行為。不通過就交回能重跑的反例；判分不靠另一個 AI 猜。
 
-> **English summary.** A small prototype of a *contract-driven harness* for AI-written code.
-> A human seals a contract (plain-language rules + example inputs/outputs). An AI writes the
-> implementation; a deterministic, non-AI judge (property-based testing with Hypothesis) checks it
-> against the sealed contract, feeds counterexamples back, and only releases code that passes.
-> Each part of the pipeline is named after a demon from the *Ars Goetia*. The tool was also used to
-> rewrite three of its own modules under sealed, fixed benchmarks. Code and docs are in Traditional Chinese.
+> **Solomon's Key is a contract-first test harness for AI-written code.** Seal rules and examples, run deterministic property-based tests, and replay the counterexamples. It also has a state-aware test generator and an optional Rust/WebAssembly execution path.
 
----
+[五分鐘跑示範](#五分鐘跑起來) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
+
+**先封契約、再召喚、最後試煉。** 瓦沙克用屬性測試找反例；如果你手上有一張狀態表，巴欽可以另外排出要走哪些事件路線。魔神是工具的名字，契約才是它們的工作範圍。
 
 ## 為什麼要這樣做
 
@@ -24,13 +19,18 @@ AI 只能在契約圍出的結界裡寫；裁判不用 AI，用上千組隨機�
 
 ## 五分鐘跑起來
 
-需要 Python 3.10 以上，以及 [Hypothesis](https://hypothesis.readthedocs.io/)：
+以下示範用 Python 3.12 和 Bash；Windows 可以用 WSL。它會用預先寫好的答案走完試煉，**不用模型帳號，也不用 Rust 工具鏈**。
 
-```
-pip install -r requirements.txt      # 只有 hypothesis，版本釘死，讓每次結果一樣
+```sh
+git clone https://github.com/shihchengwei-lab/solomon-key.git
+cd solomon-key
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 bash run_demo.sh
-python3 -m unittest discover tests   # 工具自己的測試（25 個），在暫存複本上跑，不動封好的契約
 ```
+
+要跑專案自己的測試：`python3 -m unittest discover -s tests`。
 
 示範會依序做三件事：
 
@@ -38,7 +38,6 @@ python3 -m unittest discover tests   # 工具自己的測試（25 個），在�
 2. 封印正式契約（香火值分配）。
 3. 召喚工匠交出五個預先寫好的版本，看每一關擋下什麼：漏掉零頭、零頭給錯人、偷改契約、背範例答案，最後一版通過，並被精煉成兩行。
 
-示範用的是「劇本模式」，不需要任何 AI 帳號。
 
 ## 魔神分工
 
@@ -78,7 +77,7 @@ EXAMPLES = [({"total": 10, "temples": 3}, [4, 3, 3]), ...]
 
 軟體工程裡的「契約式設計」（Design by Contract）是在每個函式上寫前置條件、後置條件和不變量，程式執行時隨時檢查。
 這個工具的契約不一樣：它是**交貨前的驗收規則**，只從外面看一個函式「給這個輸入，回傳的東西要滿足什麼」，不管函式裡面怎麼寫，也不在正式執行時檢查。
-所以它適合「把一個定義清楚的函式交給 AI 寫」，不適合描述一整個系統的狀態變化。
+所以它適合「把一個定義清楚的函式交給 AI 寫」，不適合描述一整個系統的狀態變化。若已有明確的有限狀態表，可以另外用 `solomon.py plan` 讓巴欽產生事件題單；這跟函式契約的驗收是兩條不同的入口。
 
 ### 反例存檔
 
