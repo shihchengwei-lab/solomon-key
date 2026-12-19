@@ -114,7 +114,7 @@ class ScriptedMedium:
 
     def __init__(self, folder):
         self.folder = Path(folder)
-        self.attempts = sorted([f for f in self.folder.glob("attempt_*") if f.suffix in (".py", ".rs")],
+        self.attempts = sorted([f for f in self.folder.glob("attempt_*") if f.suffix in (".py", ".rs", ".md")],
                                key=lambda p: int(p.stem.split("_")[1]))
         self.i = 0
 

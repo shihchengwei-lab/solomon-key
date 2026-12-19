@@ -3,7 +3,8 @@
 
   python3 solomon.py grimoire                      列出魔神分工
   python3 solomon.py interview "<口語需求>" --out <契約.py> --medium inbox --inbox <資料夾>
-                                                   但他林把需求寫成契約草稿（不封印）
+                                                   但他林把需求寫成契約草稿（不封印），最多問你一題
+  python3 solomon.py choose  <契約.py> A|B          回答但他林的那一題
   python3 solomon.py audit   <契約.py>              凱姆挑毛病（不封印）
   python3 solomon.py seal    <契約.py> [--yes]      所羅門王封印契約
   python3 solomon.py unseal  <契約.py>              解除封印以修改契約
@@ -29,6 +30,7 @@ def main():
     d = sub.add_parser("interview"); d.add_argument("request"); d.add_argument("--out", required=True)
     d.add_argument("--medium", default="inbox", choices=["scripted", "inbox", "claude-cli"])
     d.add_argument("--script"); d.add_argument("--inbox")
+    ch = sub.add_parser("choose", help="回答但他林的那一題（A 或 B）"); ch.add_argument("out"); ch.add_argument("pick")
     m = sub.add_parser("summon"); m.add_argument("contract")
     m.add_argument("--medium", default="scripted", choices=["scripted", "inbox", "claude-cli"])
     m.add_argument("--script"); m.add_argument("--inbox"); m.add_argument("--max-attempts", type=int, default=5)
@@ -41,7 +43,7 @@ def main():
     b.add_argument("table", help="JSON：{\"alphabet\": 事件字母, \"model\": {\"start\", \"edges\", \"observe\"}}")
     b.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
-    if args.cmd in ("audit", "seal", "interview"):
+    if args.cmd in ("audit", "seal", "interview", "choose"):
         try:
             import resource
             resource.setrlimit(resource.RLIMIT_AS, (4 * 1024 ** 3, 4 * 1024 ** 3))
@@ -59,6 +61,9 @@ def main():
         sys.exit(0 if seal_mod.seal(args.contract, args.yes, args.sealed_by) else 1)
     elif args.cmd == "unseal":
         seal_mod.unseal(args.contract)
+    elif args.cmd == "choose":
+        from goetia import dantalion
+        sys.exit(0 if dantalion.choose(args.out, args.pick) else 1)
     elif args.cmd == "interview":
         from goetia import dantalion
         medium = marbas.make_medium(args.medium, args.script, args.inbox)

@@ -12,6 +12,9 @@ def show(mod):
     print("規則（實作必須永遠遵守）：")
     for r in mod.RULES:
         print(f"  {r['id']}  {r['text']}")
+    if getattr(mod, "CONJURATION", False):
+        from . import conjuration
+        print(f"  （另有固定咒文：{conjuration.text()}）")
     if getattr(mod, "BENCHMARK_TEXT", None):
         print(f"\n題庫評分：{mod.BENCHMARK_TEXT}")
     print("\n範例（輸入 → 你認定的正確答案）：")

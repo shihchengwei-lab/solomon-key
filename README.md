@@ -44,7 +44,7 @@ bash run_demo.sh
 | 角色 | 《所羅門的小鑰匙》裡的能力 | 在這個工具裡做什麼 |
 |---|---|---|
 | 所羅門王（你） | 以印戒號令魔神 | 讀規則和範例，封印契約。 |
-| #71 但他林 Dantalion | 知曉人心 | 把一句口語需求寫成契約草稿，並列出它自己先假設的地方。草稿載入前先過安全檢查。 |
+| #71 但他林 Dantalion | 知曉人心 | 把一句口語需求寫成兩種讀法的契約草稿，找出兩種讀法答案不同的輸入，最多只問你一題 A 或 B；沒分歧就不問。封印前給你看幾組具體的輸入和答案（異象），不用讀整份契約。草稿載入前先過安全檢查。 |
 | #53 凱姆 Caim | 最會辯論 | 封印前挑毛病：把範例答案改一點點，看規則會不會擋。規則全放行的，就是漏寫的規則。 |
 | #5 馬巴斯 Marbas | 精通機械技藝 | 寫實作的工匠（AI）。 |
 | #72 安德雷斐斯 Andromalius | 揪出竊賊與不正行為 | 防作弊：檢查封印有沒有被動過、實作有沒有碰系統或偷改東西。 |
@@ -89,7 +89,8 @@ EXAMPLES = [({"total": 10, "temples": 3}, [4, 3, 3]), ...]
 ```
 python3 solomon.py grimoire                       # 列出魔神分工
 python3 solomon.py interview "<口語需求>" --out examples/x/contract.py --medium inbox --inbox inbox/x
-                                                  # 但他林：寫契約草稿（不封印）
+                                                  # 但他林：寫契約草稿（不封印），最多問一題
+python3 solomon.py choose examples/x/contract.py A                # 回答那一題（A 或 B）
 python3 solomon.py audit   <契約.py>               # 凱姆：只挑毛病
 python3 solomon.py seal    <契約.py>               # 封印（會問 y/N）
 python3 solomon.py unseal  <契約.py>               # 解封以修改
@@ -165,6 +166,8 @@ python3 solomon.py summon  <契約.py> --medium claude-cli                   # �
 **第十四輪（rust-wasm 分支）：工匠改交 Rust**：加上 `--lang rust`，工匠的實作編成沒有外部匯入的 WebAssembly，在隔離環境（三角陣）裡測，執行中改模組、開檔、讀時鐘這類作弊寫不出來。AI 用 Rust 寫的巴欽第 1 次就過：比賽題 108/114、保留題 60/60。見 [`docs/RUST.md`](docs/RUST.md)。
 
 **第十五輪：Rust 這條路補齊**：扎岡也會精煉 Rust；改良模式先量底稿，比底稿差的改良版一眼看得出來；巴欽改用 Rust 版（108/114、60/60，比 Python 版快約 3 倍），沒有 Rust 工具時退回 Python 版。
+
+**第十六輪：但他林減輕封印負擔**：照《小鑰匙》召喚文的做法，標準條款（合法輸入不出錯、同樣輸入答案一樣、不改動輸入、回傳型別對）變成「固定咒文」，契約寫 `CONJURATION = True` 就由工具自動加上，你只看這次的差事。但他林擬兩種讀法，最多問一題 A 或 B，再用幾組具體的輸入和答案讓你確認。
 
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 

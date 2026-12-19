@@ -97,11 +97,22 @@ def _passes(rule, inp, out):
         signal.signal(signal.SIGALRM, old)
 
 
+def _rules(mod):
+    """契約自己的規則，加上固定咒文裡只看輸出就能檢查的那條（回傳型別）。"""
+    rules = list(mod.RULES)
+    if getattr(mod, "CONJURATION", False):
+        from . import conjuration
+        check = conjuration.return_check(mod.SIGNATURE)
+        if check is not None:
+            rules.append({"id": "C4", "text": conjuration.CLAUSES[3][1], "check": lambda i, o: check(o)})
+    return rules
+
+
 def audit(mod):
     """回傳 (矛盾清單, 漏洞清單)。"""
     conflicts, gaps = [], []
     for inp, expected in mod.EXAMPLES:
-        broken = [r["id"] for r in mod.RULES if not _passes(r, inp, expected)]
+        broken = [r["id"] for r in _rules(mod) if not _passes(r, inp, expected)]
         if broken:
             conflicts.append((inp, expected, broken))
             continue
@@ -110,6 +121,6 @@ def audit(mod):
             if m in seen or m == expected:
                 continue
             seen.append(m)
-            if all(_passes(r, inp, m) for r in mod.RULES):
+            if all(_passes(r, inp, m) for r in _rules(mod)):
                 gaps.append((inp, expected, m))
     return conflicts, gaps

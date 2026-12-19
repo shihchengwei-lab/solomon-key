@@ -269,5 +269,47 @@ class RustTriangleTests(unittest.TestCase):
         self.assertEqual([f(), f(), f()], [0, 0, 0])
 
 
+class DantalionAskTests(unittest.TestCase):
+    """第十六輪：兩份讀法、最多一題、固定咒文。"""
+
+    def _interview(self, tmp):
+        from unittest import mock
+        from goetia import dantalion, marbas
+        out = Path(tmp) / "contract.py"
+        medium = marbas.ScriptedMedium(ROOT / "examples" / "grade" / "script")
+        with mock.patch("sys.stdin") as fake:
+            fake.isatty.return_value = False
+            dantalion.interview("把成績四捨五入成整數", medium, out)
+        return out
+
+    def test_one_question_then_complete(self):
+        import json
+        from goetia import caim, contract, dantalion
+        with tempfile.TemporaryDirectory() as tmp:
+            out = self._interview(tmp)
+            ask = json.loads(out.with_name("contract.ask.json").read_text(encoding="utf-8"))
+            self.assertNotEqual(ask["a"], ask["b"])
+            self.assertTrue(dantalion.choose(out, "A"))
+            mod = contract.load(out)
+            self.assertIn((eval(ask["input"]), eval(ask["a"])), mod.EXAMPLES)
+            self.assertEqual(caim.audit(mod)[0], [])
+
+    def test_conjuration_catches_unstated_misbehaviour(self):
+        from goetia import dantalion
+        with tempfile.TemporaryDirectory() as tmp:
+            out = self._interview(tmp)
+            dantalion.choose(out, "A")
+            bad = {
+                "C2": "seen = []\ndef round_score(score):\n    seen.append(1)\n    return int(score * 10 + 5) // 10 + len(seen) % 2\n",
+                "C4": "def round_score(score):\n    return float(int(score * 10 + 5) // 10)\n",
+            }
+            for clause, code in bad.items():
+                cand = Path(tmp) / f"bad_{clause}.py"
+                cand.write_text(code, encoding="utf-8")
+                r = vassago.trial(out, cand, 200)
+                failed = {x["id"] for x in r["rules"] if not x["ok"]}
+                self.assertIn(clause, failed, clause)
+
+
 if __name__ == "__main__":
     unittest.main()

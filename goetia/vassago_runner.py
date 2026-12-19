@@ -72,7 +72,14 @@ def main():
             replay = []
     result["replayed"] = len(replay)
 
-    for rule in c.RULES:
+    rules = list(c.RULES)
+    if getattr(c, "CONJURATION", False):
+        # 固定咒文：每份契約都有的標準條款，由工具提供，不寫在契約裡
+        import os
+        conj = load(os.path.join(os.environ["SOLOMON_HOME"], "goetia", "conjuration.py"), "conjuration")
+        rules += conj.rules_for(c, fn)
+
+    for rule in rules:
         replay_hit = None
         for inp in replay:
             out, crash = call(inp)
@@ -130,9 +137,9 @@ def main():
             schema = None
     if hunters and schema is not None:
         gen = load(f"{hunters}/vassago_v3.py", "vassago_current").generate_inputs
-        extra = [i for i in gen(copy.deepcopy(schema), n * len(c.RULES), 0) if valid(i)]
+        extra = [i for i in gen(copy.deepcopy(schema), n * len(rules), 0) if valid(i)]
         result["v2_inputs"] = len(extra)
-        for entry, rule in zip(result["rules"], c.RULES):
+        for entry, rule in zip(result["rules"], rules):
             if not entry["ok"]:
                 continue
             for inp in extra:

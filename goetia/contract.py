@@ -38,6 +38,9 @@ def public_view(mod) -> str:
     lines = [f"函式簽名：{mod.SIGNATURE}", f"用途：{mod.DESCRIPTION}", "必須遵守的規則："]
     for r in mod.RULES:
         lines.append(f"  {r['id']}. {r['text']}")
+    if getattr(mod, "CONJURATION", False):
+        from . import conjuration
+        lines.append("固定咒文（每份契約都有）：" + conjuration.text())
     lines.append("範例（輸入 → 正確輸出）：")
     for inp, out in mod.EXAMPLES:
         lines.append(f"  {inp} → {out!r}")
