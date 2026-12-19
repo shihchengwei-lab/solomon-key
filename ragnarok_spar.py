@@ -77,7 +77,19 @@ def pool_witnesses(pool):
         yield variant, w
 
 
-def improve(deck, known, witness):
+def covered_edges(deck):
+    """Behavioral coverage of the reference model (idle padding is not a goal)."""
+    covered = set()
+    for trace in deck:
+        state = START
+        for event in trace:
+            if event != "N":
+                covered.add((state, event))
+            state = ORACLE.step(state, event)
+    return covered
+
+
+def improve(deck, known, witness, protect_edges=False):
     """One replacement per turn, never loses a previously earned training hit."""
     before = hits(deck, known)
     prefixes = {witness}
@@ -89,6 +101,7 @@ def improve(deck, known, witness):
             if len(witness) + 1 < WIDTH:
                 prefixes.update(witness + event + tail for tail in EVENTS if tail != "N")
     candidates = sorted({pad(p) for p in prefixes})
+    protected = covered_edges(deck) if protect_edges else set()
     best = deck
     best_count = len(before)
     checked = 0
@@ -97,8 +110,10 @@ def improve(deck, known, witness):
             continue
         for slot in range(SLOTS):
             new = deck[:slot] + (trace,) + deck[slot + 1:]
-            after = hits(new, known)
             checked += 1
+            if protected and not protected <= covered_edges(new):
+                continue
+            after = hits(new, known)
             if before <= after and len(after) > best_count:
                 best, best_count = new, len(after)
     return best, checked
@@ -111,7 +126,7 @@ class Team:
     sent: set = field(default_factory=set)
 
 
-def turn(attacker, defender, pool):
+def turn(attacker, defender, pool, protect_edges=False):
     variant = attack(pool, defender.deck, attacker.sent)
     if variant is None:
         return None
@@ -119,7 +134,7 @@ def turn(attacker, defender, pool):
     defender.known.append(variant)
     witness = shortest(variant)
     old = defender.deck
-    defender.deck, checked = improve(old, defender.known, witness)
+    defender.deck, checked = improve(old, defender.known, witness, protect_edges)
     return {"wrong_version": variant.name, "witness": failure(witness, variant),
             "replaced": defender.deck != old, "candidate_decks_checked": checked,
             "defender_known_hits": len(hits(defender.deck, defender.known))}
@@ -130,7 +145,7 @@ def _final():
     return tuple(final_mutants())
 
 
-def campaign(*, limit=MAX_ROUNDS, final_loader=_final, starts=None):
+def prepare(*, limit=MAX_ROUNDS, starts=None, protect_edges=False):
     if not 1 <= limit <= MAX_ROUNDS:
         raise ValueError("輪數超出安全停手範圍")
     original, einherjar = start_decks() if starts is None else starts
@@ -148,18 +163,23 @@ def campaign(*, limit=MAX_ROUNDS, final_loader=_final, starts=None):
         if index % 2 == 0:
             with_initiative = with_initiative[::-1]
         for seat, attacker, defender in with_initiative:
-            exchanges[seat] = turn(attacker, defender, pool)
+            exchanges[seat] = turn(attacker, defender, pool, protect_edges)
         rounds.append({"round": index, "first": with_initiative[0][0], **exchanges})
         if all(exchange is None for exchange in exchanges.values()):
             stop = "訓練池已無未上場又能漏過對手的錯版"
             break
 
+    return (original, einherjar), (demon.deck, warrior.deck), pool, rounds, stop
+
+
+def campaign(*, limit=MAX_ROUNDS, final_loader=_final, starts=None):
+    (original, einherjar), (demon, warrior), pool, rounds, stop = prepare(limit=limit, starts=starts)
     # Do not import the final fixture until the two decks can no longer change.
     final = final_loader()
     if any((state, event) in TRAIN_EDGES for v in final for state, event, _ in v.changes):
         raise ValueError("決戰混入訓練用的狀態轉移")
     scores = {}
-    for name, before, after in (("goetia", original, demon.deck), ("einherjar", einherjar, warrior.deck)):
+    for name, before, after in (("goetia", original, demon), ("einherjar", einherjar, warrior)):
         initial, final_hits = hits(before, final), hits(after, final)
         scores[name] = {"before": len(initial), "after": len(final_hits), "total": len(final),
                         "new": sorted(final_hits - initial), "lost": sorted(initial - final_hits),

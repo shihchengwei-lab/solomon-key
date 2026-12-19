@@ -1,0 +1,583 @@
+{
+  "format": "ragnarok-spar-guard-1",
+  "traces_per_side": 8,
+  "events_per_trace": 8,
+  "possible_non_idle_edges": 30,
+  "new_faults_require_adjacent_context": true,
+  "runs": {
+    "unguarded": {
+      "rounds": [
+        {
+          "round": 1,
+          "first": "goetia",
+          "goetia": {
+            "wrong_version": "overdue/C->free",
+            "witness": {
+              "prefix": "HPTC",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 1
+          },
+          "einherjar": {
+            "wrong_version": "overdue/C->free",
+            "witness": {
+              "prefix": "HPTC",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 1
+          }
+        },
+        {
+          "round": 2,
+          "first": "einherjar",
+          "einherjar": {
+            "wrong_version": "overdue/T->free",
+            "witness": {
+              "prefix": "HPTT",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 2
+          },
+          "goetia": {
+            "wrong_version": "overdue/T->free",
+            "witness": {
+              "prefix": "HPTT",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 2
+          }
+        },
+        {
+          "round": 3,
+          "first": "goetia",
+          "goetia": {
+            "wrong_version": "loaned/E->held",
+            "witness": {
+              "prefix": "HPE",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 3
+          },
+          "einherjar": {
+            "wrong_version": "loaned/E->held",
+            "witness": {
+              "prefix": "HPE",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 3
+          }
+        },
+        {
+          "round": 4,
+          "first": "einherjar",
+          "einherjar": null,
+          "goetia": {
+            "wrong_version": "held/C->held",
+            "witness": {
+              "prefix": "HC",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 4
+          }
+        },
+        {
+          "round": 5,
+          "first": "goetia",
+          "goetia": {
+            "wrong_version": "held/H->free",
+            "witness": {
+              "prefix": "HH",
+              "expected": "held",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 5
+          },
+          "einherjar": null
+        },
+        {
+          "round": 6,
+          "first": "einherjar",
+          "einherjar": null,
+          "goetia": {
+            "wrong_version": "held/T->held",
+            "witness": {
+              "prefix": "HT",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 6
+          }
+        },
+        {
+          "round": 7,
+          "first": "goetia",
+          "goetia": null,
+          "einherjar": null
+        }
+      ],
+      "stop": "訓練池已無未上場又能漏過對手的錯版",
+      "teams": {
+        "goetia": {
+          "coverage": {
+            "before": 12,
+            "after": 14,
+            "lost": [
+              [
+                "free",
+                "E"
+              ],
+              [
+                "free",
+                "P"
+              ]
+            ],
+            "added": [
+              [
+                "loaned",
+                "E"
+              ],
+              [
+                "loaned",
+                "T"
+              ],
+              [
+                "overdue",
+                "C"
+              ],
+              [
+                "overdue",
+                "T"
+              ]
+            ]
+          },
+          "old_regression": {
+            "before": 16,
+            "after": 8,
+            "total": 38,
+            "lost": [
+              "free/E->held",
+              "free/E->loaned",
+              "free/E->overdue",
+              "free/E->retired",
+              "free/P->held",
+              "free/P->loaned",
+              "free/P->overdue",
+              "free/P->retired"
+            ]
+          },
+          "fresh_history": {
+            "before": 15,
+            "after": 20,
+            "total": 180,
+            "lost": [
+              "free/E+free/E->held",
+              "free/E+free/T->held",
+              "free/P+free/T->held"
+            ],
+            "added": [
+              "free/C+free/C->held",
+              "free/H+held/P->held",
+              "held/P+loaned/E->loaned",
+              "held/P+loaned/T->loaned",
+              "loaned/E+free/C->held",
+              "loaned/T+overdue/T->retired",
+              "overdue/C+overdue/C->retired",
+              "overdue/T+overdue/C->retired"
+            ]
+          },
+          "training_hits": 36,
+          "final_deck": [
+            "HPTTCCNN",
+            "HPECCNNN",
+            "THENPNCN",
+            "RRRRRRRR",
+            "RRRRRRRR",
+            "HCHNHCCN",
+            "HHHHHHHH",
+            "CHHNTTTT"
+          ],
+          "promoted": false
+        },
+        "einherjar": {
+          "coverage": {
+            "before": 8,
+            "after": 12,
+            "lost": [
+              [
+                "free",
+                "P"
+              ],
+              [
+                "free",
+                "T"
+              ]
+            ],
+            "added": [
+              [
+                "held",
+                "C"
+              ],
+              [
+                "held",
+                "H"
+              ],
+              [
+                "held",
+                "T"
+              ],
+              [
+                "loaned",
+                "E"
+              ],
+              [
+                "overdue",
+                "C"
+              ],
+              [
+                "overdue",
+                "T"
+              ]
+            ]
+          },
+          "old_regression": {
+            "before": 8,
+            "after": 4,
+            "total": 38,
+            "lost": [
+              "free/P->held",
+              "free/P->loaned",
+              "free/P->overdue",
+              "free/P->retired"
+            ]
+          },
+          "fresh_history": {
+            "before": 2,
+            "after": 13,
+            "total": 180,
+            "lost": [],
+            "added": [
+              "free/C+free/C->held",
+              "free/H+held/H->loaned",
+              "free/H+held/T->held",
+              "held/C+free/C->held",
+              "held/H+held/C->held",
+              "held/P+loaned/E->loaned",
+              "held/T+free/C->held",
+              "loaned/E+free/C->held",
+              "loaned/T+overdue/T->retired",
+              "overdue/C+overdue/C->retired",
+              "overdue/T+overdue/C->retired"
+            ]
+          },
+          "training_hits": 36,
+          "final_deck": [
+            "HPTTCCNN",
+            "HPECCNNN",
+            "HHCCNNNN",
+            "HTCCNNNN",
+            "ENNNNNNN",
+            "RNNNNNNN",
+            "NNNNNNNN",
+            "HPTNNNNN"
+          ],
+          "promoted": false
+        }
+      }
+    },
+    "guarded": {
+      "rounds": [
+        {
+          "round": 1,
+          "first": "goetia",
+          "goetia": {
+            "wrong_version": "overdue/C->free",
+            "witness": {
+              "prefix": "HPTC",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 1
+          },
+          "einherjar": {
+            "wrong_version": "overdue/C->free",
+            "witness": {
+              "prefix": "HPTC",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 1
+          }
+        },
+        {
+          "round": 2,
+          "first": "einherjar",
+          "einherjar": {
+            "wrong_version": "overdue/T->free",
+            "witness": {
+              "prefix": "HPTT",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 2
+          },
+          "goetia": {
+            "wrong_version": "overdue/T->free",
+            "witness": {
+              "prefix": "HPTT",
+              "expected": "overdue",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 2
+          }
+        },
+        {
+          "round": 3,
+          "first": "goetia",
+          "goetia": {
+            "wrong_version": "loaned/E->held",
+            "witness": {
+              "prefix": "HPE",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 3
+          },
+          "einherjar": {
+            "wrong_version": "loaned/E->held",
+            "witness": {
+              "prefix": "HPE",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 3
+          }
+        },
+        {
+          "round": 4,
+          "first": "einherjar",
+          "einherjar": null,
+          "goetia": {
+            "wrong_version": "held/C->held",
+            "witness": {
+              "prefix": "HC",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 4
+          }
+        },
+        {
+          "round": 5,
+          "first": "goetia",
+          "goetia": {
+            "wrong_version": "held/H->free",
+            "witness": {
+              "prefix": "HH",
+              "expected": "held",
+              "got": "free"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 5
+          },
+          "einherjar": null
+        },
+        {
+          "round": 6,
+          "first": "einherjar",
+          "einherjar": null,
+          "goetia": {
+            "wrong_version": "held/T->held",
+            "witness": {
+              "prefix": "HT",
+              "expected": "free",
+              "got": "held"
+            },
+            "replaced": true,
+            "candidate_decks_checked": 344,
+            "defender_known_hits": 6
+          }
+        },
+        {
+          "round": 7,
+          "first": "goetia",
+          "goetia": null,
+          "einherjar": null
+        }
+      ],
+      "stop": "訓練池已無未上場又能漏過對手的錯版",
+      "teams": {
+        "goetia": {
+          "coverage": {
+            "before": 12,
+            "after": 16,
+            "lost": [],
+            "added": [
+              [
+                "loaned",
+                "E"
+              ],
+              [
+                "loaned",
+                "T"
+              ],
+              [
+                "overdue",
+                "C"
+              ],
+              [
+                "overdue",
+                "T"
+              ]
+            ]
+          },
+          "old_regression": {
+            "before": 16,
+            "after": 16,
+            "total": 38,
+            "lost": []
+          },
+          "fresh_history": {
+            "before": 15,
+            "after": 22,
+            "total": 180,
+            "lost": [
+              "free/R+free/R->held"
+            ],
+            "added": [
+              "free/C+free/C->held",
+              "free/H+held/P->held",
+              "held/P+loaned/E->loaned",
+              "held/P+loaned/T->loaned",
+              "loaned/E+free/C->held",
+              "loaned/T+overdue/T->retired",
+              "overdue/C+overdue/C->retired",
+              "overdue/T+overdue/C->retired"
+            ]
+          },
+          "training_hits": 36,
+          "final_deck": [
+            "PTTNNNTT",
+            "RNRNNEET",
+            "THENPNCN",
+            "HPTTCCNN",
+            "HPECCNNN",
+            "HCHNHCCN",
+            "HHHHHHHH",
+            "CHHNTTTT"
+          ],
+          "promoted": false
+        },
+        "einherjar": {
+          "coverage": {
+            "before": 8,
+            "after": 14,
+            "lost": [],
+            "added": [
+              [
+                "held",
+                "C"
+              ],
+              [
+                "held",
+                "H"
+              ],
+              [
+                "held",
+                "T"
+              ],
+              [
+                "loaned",
+                "E"
+              ],
+              [
+                "overdue",
+                "C"
+              ],
+              [
+                "overdue",
+                "T"
+              ]
+            ]
+          },
+          "old_regression": {
+            "before": 8,
+            "after": 8,
+            "total": 38,
+            "lost": []
+          },
+          "fresh_history": {
+            "before": 2,
+            "after": 13,
+            "total": 180,
+            "lost": [],
+            "added": [
+              "free/C+free/C->held",
+              "free/H+held/H->loaned",
+              "free/H+held/T->held",
+              "held/C+free/C->held",
+              "held/H+held/C->held",
+              "held/P+loaned/E->loaned",
+              "held/T+free/C->held",
+              "loaned/E+free/C->held",
+              "loaned/T+overdue/T->retired",
+              "overdue/C+overdue/C->retired",
+              "overdue/T+overdue/C->retired"
+            ]
+          },
+          "training_hits": 36,
+          "final_deck": [
+            "HPTTCCNN",
+            "PNNNNNNN",
+            "HPECCNNN",
+            "TNNNNNNN",
+            "ENNNNNNN",
+            "RNNNNNNN",
+            "HHCCNNNN",
+            "HTCCNNNN"
+          ],
+          "promoted": true
+        }
+      }
+    }
+  }
+}

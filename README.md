@@ -151,3 +151,5 @@ MIT
 終場：`python ragnarok_finale.py` 一次驗收其餘三席。
 
 新擂台：`python ragnarok_spar.py` 讓雙方輪流出錯版、修題庫，再用未參與訓練的轉移決勝。
+
+覆蓋守門：`python ragnarok_spar_v2.py` 並排比較有無保護舊狀態轉移的兩組互砍。
