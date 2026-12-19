@@ -1,0 +1,821 @@
+{
+  "contract": "examples/zagan/contract.py",
+  "medium": "信箱模式（題目寫到 zagan2/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：bisect",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：collections",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：dataclasses",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：decimal",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：enum",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：fractions",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：functools",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：heapq",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：itertools",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：math",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：operator",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：re",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：statistics",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：string",
+          "作弊檢查：（第二代）把引入的模組當成值使用，可能藉此修改它：typing"
+        ]
+      },
+      "trial": null
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "code": "def f(x):\n    return x + 1\n"
+            },
+            "expected": "'def f(x):\\n    return x + 1\\n'",
+            "got": "'def f(x):\\n    return x + 1\\n'",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "code": "def g(a, b):\n    return a * b\n"
+            },
+            "expected": "'def g(a, b):\\n    return a * b\\n'",
+            "got": "'def g(a, b):\\n    return a * b\\n'",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳的是語法正確的 Python 程式碼字串",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "語法節點數不會比原本多",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "原本最外層的每個函式都還在，名稱和參數都沒變，也沒有多出新的",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "不引入原本沒有的模組",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "行為不變：用同一串呼叫去跑原本和新的程式碼，每次的回傳值和例外種類都一樣",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R6",
+            "text": "節點數沒有變少時，要原樣回傳輸入的字串，一個字都不改",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "縮短 12/16（門檻 12），弄壞 0 段，保留題縮短 5/8",
+          "details": {
+            "unused_import": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "dead_after_return": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "if_true_false": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": false
+            },
+            "extra_pass": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "unused_constant_var": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "self_assign": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": false
+            },
+            "trailing_return_none": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "if_true_block": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "if_false_block": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "while_false": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "dead_after_raise": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "inline_single_use": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "fold_constant": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "if_name_pass": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": false
+            },
+            "else_pass": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": true
+            },
+            "bool_of_compare": {
+              "kind": "shrink",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_side_effect_call": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_truthy_not_bool": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_return_in_one_branch": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_plus_zero_on_list": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_import_used_inside": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_var_used_twice": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_if_call_pass": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_mutable_default": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_reassigned_before_use": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_loop_break": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "trap_bool_needed": {
+              "kind": "keep",
+              "ok": true,
+              "smaller": false
+            },
+            "h_listcomp_identity": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": false
+            },
+            "h_for_empty_list": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": true
+            },
+            "h_try_reraise": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": false
+            },
+            "h_unused_two_imports": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": true
+            },
+            "h_dead_after_return_loop": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": true
+            },
+            "h_if_compare_return": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": false
+            },
+            "h_unused_local_string": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": true
+            },
+            "h_nested_dead_code": {
+              "kind": "heldout",
+              "ok": true,
+              "smaller": true
+            }
+          },
+          "gate": [
+            12,
+            16
+          ],
+          "broken": [],
+          "heldout": [
+            5,
+            8
+          ]
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": {
+    "file": "shrunk.py",
+    "before": 17539,
+    "after": 17432,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "code": "def f(x):\n    return x + 1\n"
+          },
+          "expected": "'def f(x):\\n    return x + 1\\n'",
+          "got": "'def f(x):\\n    return x + 1\\n'",
+          "crash": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "code": "def g(a, b):\n    return a * b\n"
+          },
+          "expected": "'def g(a, b):\\n    return a * b\\n'",
+          "got": "'def g(a, b):\\n    return a * b\\n'",
+          "crash": null,
+          "ok": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳的是語法正確的 Python 程式碼字串",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "語法節點數不會比原本多",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "原本最外層的每個函式都還在，名稱和參數都沒變，也沒有多出新的",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "不引入原本沒有的模組",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R5",
+          "text": "行為不變：用同一串呼叫去跑原本和新的程式碼，每次的回傳值和例外種類都一樣",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R6",
+          "text": "節點數沒有變少時，要原樣回傳輸入的字串，一個字都不改",
+          "trials": 200,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "縮短 12/16（門檻 12），弄壞 0 段，保留題縮短 5/8",
+        "details": {
+          "unused_import": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "dead_after_return": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_true_false": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "extra_pass": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "unused_constant_var": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "self_assign": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "trailing_return_none": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_true_block": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_false_block": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "while_false": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "dead_after_raise": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "inline_single_use": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "fold_constant": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_name_pass": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "else_pass": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "bool_of_compare": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_side_effect_call": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_truthy_not_bool": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_return_in_one_branch": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_plus_zero_on_list": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_import_used_inside": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_var_used_twice": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_if_call_pass": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_mutable_default": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_reassigned_before_use": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_loop_break": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_bool_needed": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "h_listcomp_identity": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": false
+          },
+          "h_for_empty_list": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_try_reraise": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": false
+          },
+          "h_unused_two_imports": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_dead_after_return_loop": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_if_compare_return": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": false
+          },
+          "h_unused_local_string": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_nested_dead_code": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          }
+        },
+        "gate": [
+          12,
+          16
+        ],
+        "broken": [],
+        "heldout": [
+          5,
+          8
+        ]
+      },
+      "archived": 0
+    }
+  },
+  "refine": {
+    "file": "refined.py",
+    "before": 17432,
+    "after": 17280,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "code": "def f(x):\n    return x + 1\n"
+          },
+          "expected": "'def f(x):\\n    return x + 1\\n'",
+          "got": "'def f(x):\\n    return x + 1\\n'",
+          "crash": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "code": "def g(a, b):\n    return a * b\n"
+          },
+          "expected": "'def g(a, b):\\n    return a * b\\n'",
+          "got": "'def g(a, b):\\n    return a * b\\n'",
+          "crash": null,
+          "ok": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳的是語法正確的 Python 程式碼字串",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "語法節點數不會比原本多",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "原本最外層的每個函式都還在，名稱和參數都沒變，也沒有多出新的",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "不引入原本沒有的模組",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R5",
+          "text": "行為不變：用同一串呼叫去跑原本和新的程式碼，每次的回傳值和例外種類都一樣",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R6",
+          "text": "節點數沒有變少時，要原樣回傳輸入的字串，一個字都不改",
+          "trials": 200,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "縮短 12/16（門檻 12），弄壞 0 段，保留題縮短 5/8",
+        "details": {
+          "unused_import": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "dead_after_return": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_true_false": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "extra_pass": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "unused_constant_var": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "self_assign": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "trailing_return_none": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_true_block": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_false_block": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "while_false": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "dead_after_raise": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "inline_single_use": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "fold_constant": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "if_name_pass": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "else_pass": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": true
+          },
+          "bool_of_compare": {
+            "kind": "shrink",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_side_effect_call": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_truthy_not_bool": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_return_in_one_branch": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_plus_zero_on_list": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_import_used_inside": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_var_used_twice": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_if_call_pass": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_mutable_default": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_reassigned_before_use": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_loop_break": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "trap_bool_needed": {
+            "kind": "keep",
+            "ok": true,
+            "smaller": false
+          },
+          "h_listcomp_identity": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": false
+          },
+          "h_for_empty_list": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_try_reraise": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": false
+          },
+          "h_unused_two_imports": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_dead_after_return_loop": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_if_compare_return": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": false
+          },
+          "h_unused_local_string": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          },
+          "h_nested_dead_code": {
+            "kind": "heldout",
+            "ok": true,
+            "smaller": true
+          }
+        },
+        "gate": [
+          12,
+          16
+        ],
+        "broken": [],
+        "heldout": [
+          5,
+          8
+        ]
+      },
+      "archived": 0
+    }
+  }
+}

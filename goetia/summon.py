@@ -100,7 +100,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_root or contract_path.parent / "runs") / stamp
     run_dir.mkdir(parents=True, exist_ok=True)
-    log = {"contract": _rel(contract_path), "medium": medium.label, "attempts": [], "refine": None}
+    log = {"contract": _rel(contract_path), "medium": medium.label, "attempts": [], "shrink": None, "refine": None}
 
     print(f"\n召喚開始。AI 來源：{medium.label}")
     print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
@@ -143,7 +143,8 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             b0, b1 = zagan.size(final_code), zagan.size(shrunk)
             ok = s_verdict["passed"] and b1 < b0
             print(f"  程式碼大小 {b0} → {b1} 個語法節點，{'採用' if ok else '不採用'}")
-            log["shrink"] = {"before": b0, "after": b1, "accepted": ok}
+            log["shrink"] = {"file": "shrunk.py", "before": b0, "after": b1, "accepted": ok,
+                             "verdict": s_verdict, "trial": s_trial}
             if ok:
                 final_code = shrunk
         print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
@@ -155,7 +156,8 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         _say_verdict(r_seal, r_scan, r_trial, r_verdict)
         print(f"  程式碼大小 {before} → {after} 個語法節點，"
               f"{'採用精煉版' if accepted else '保留原版'}")
-        log["refine"] = {"before": before, "after": after, "accepted": accepted, "verdict": r_verdict}
+        log["refine"] = {"file": "refined.py", "before": before, "after": after, "accepted": accepted,
+                         "verdict": r_verdict, "trial": r_trial}
         if accepted:
             final_code = refined
         (run_dir / "final.py").write_text(final_code, encoding="utf-8")
@@ -187,6 +189,13 @@ def _report(mod, log, final_code):
                     L.append(f"- {r['id']}：輸入 {r['counterexample']['input']}")
     if not seen:
         L.append("- 沒有")
+    sh = log.get("shrink")
+    if sh:
+        b = (sh.get("trial") or {}).get("benchmark") or {}
+        L += ["", "## 不用 AI 的精煉器", "", f"- 大小 {sh['before']} → {sh['after']}，{'採用' if sh['accepted'] else '不採用'}",
+              f"- 重審：{'通過' if sh['verdict']['passed'] else '不通過'}"
+              + (f"；{b['summary']}" if b.get("summary") else "")]
+        L += [f"  - {r}" for r in sh["verdict"]["reasons"]]
     if log["refine"]:
         rf = log["refine"]
         L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}，"

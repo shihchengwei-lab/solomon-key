@@ -1,0 +1,2176 @@
+import re
+import bisect
+import collections
+import dataclasses
+import decimal
+import enum
+import fractions
+import functools
+import heapq
+import itertools
+import math
+import operator
+import statistics
+import string
+import typing
+
+_MODS = {
+    'bisect': bisect, 'collections': collections, 'dataclasses': dataclasses,
+    'decimal': decimal, 'enum': enum, 'fractions': fractions,
+    'functools': functools, 'heapq': heapq, 'itertools': itertools,
+    'math': math, 'operator': operator, 're': re, 'statistics': statistics,
+    'string': string, 'typing': typing,
+}
+
+_STD = frozenset((
+    'abc argparse array asyncio base64 binascii bz2 calendar cmath codecs '
+    'colorsys configparser contextlib contextvars copy csv datetime difflib '
+    'email fnmatch gc getpass glob graphlib gzip hashlib hmac html http io '
+    'ipaddress json keyword locale logging lzma mimetypes numbers os pathlib '
+    'pickle platform pprint queue random reprlib secrets shlex shutil struct '
+    'subprocess sys tempfile textwrap threading time timeit traceback types '
+    'unicodedata urllib uuid warnings weakref xml zipfile zlib concurrent').split())
+_DOTTED = frozenset(('os.path', 'collections.abc', 'urllib.parse', 'urllib.request',
+                     'xml.etree.ElementTree', 'concurrent.futures', 'email.message',
+                     'http.client', 'logging.handlers'))
+_FROM_RAW = {
+    'os': 'path getcwd listdir environ sep linesep name',
+    'sys': 'argv exit path stdout stderr stdin maxsize version platform',
+    'json': 'dumps loads dump load JSONDecodeError',
+    'random': 'randint choice choices random shuffle seed sample uniform randrange',
+    'datetime': 'datetime date time timedelta timezone',
+    'copy': 'copy deepcopy',
+    'pprint': 'pprint pformat',
+    'time': 'time sleep perf_counter monotonic',
+    'pathlib': 'Path PurePath',
+    'abc': 'ABC ABCMeta abstractmethod',
+    'contextlib': 'contextmanager suppress',
+    'os.path': 'join exists basename dirname abspath splitext isfile isdir',
+    'types': 'SimpleNamespace',
+}
+_FROM = dict((k, frozenset(v.split())) for k, v in _FROM_RAW.items())
+_IMPORT_RISK = frozenset(('globals', 'locals', 'vars', 'eval', 'exec', 'getattr',
+                          'importlib', 'modules', 'dir'))
+
+_KW = frozenset((
+    'False None True and as assert async await break class continue def del '
+    'elif else except finally for from global if import in is lambda nonlocal '
+    'not or pass raise return try while with yield').split())
+
+_OPS = (
+    '**=', '//=', '>>=', '<<=', '...',
+    '**', '//', '>>', '<<', '<=', '>=', '==', '!=', '->', '+=', '-=', '*=',
+    '/=', '%=', '&=', '|=', '^=', '@=', ':=',
+    '+', '-', '*', '/', '%', '@', '&', '|', '^', '~', '<', '>', '(', ')',
+    '[', ']', '{', '}', ',', ':', '.', ';', '=',
+)
+_OPEN = frozenset('([{')
+_CLOSE = frozenset(')]}')
+_AUG = frozenset(('+=', '-=', '*=', '/=', '//=', '%=', '**=', '>>=', '<<=',
+                  '&=', '|=', '^=', '@='))
+_PREFIXES = frozenset(('r', 'u', 'f', 'b', 'br', 'rb', 'fr', 'rf'))
+_DUNDER = '_' * 2
+_DIMP = _DUNDER + 'import' + _DUNDER
+_CLAUSES = frozenset(('elif', 'else', 'except', 'finally'))
+_TERMS = frozenset(('return', 'raise', 'continue', 'break'))
+_INTROSPECT = frozenset(('locals', 'vars', 'eval', 'exec', 'dir', 'globals',
+                         'nonlocal', 'global', 'del'))
+_SAFE_BUILTINS = frozenset((
+    'abs', 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes',
+    'callable', 'chr', 'dict', 'divmod', 'enumerate', 'filter', 'float',
+    'format', 'frozenset', 'hash', 'hex', 'id', 'int', 'isinstance',
+    'issubclass', 'iter', 'len', 'list', 'map', 'max', 'min', 'next', 'object',
+    'oct', 'ord', 'pow', 'print', 'range', 'repr', 'reversed', 'round', 'set',
+    'slice', 'sorted', 'str', 'sum', 'tuple', 'type', 'zip',
+    'Exception', 'ValueError', 'TypeError', 'KeyError', 'IndexError',
+    'RuntimeError', 'ZeroDivisionError', 'AttributeError', 'StopIteration',
+    'NotImplementedError', 'ArithmeticError', 'LookupError', 'AssertionError',
+    'OverflowError'))
+_REALOPS = frozenset(('+', '-', '*', '/', '//', '%', '**', '@', '<', '>',
+                      '<=', '>=', '==', '!=', '|', '&', '^', '<<', '>>'))
+_CMPOPS = frozenset(('<', '>', '<=', '>=', '==', '!='))
+_FOLDOPS = frozenset(('+', '-', '*', '/', '//', '%', '**'))
+_BPREC = {'|': -3, '^': -2, '&': -1, '<<': 0, '>>': 0, '+': 1, '-': 1,
+          '*': 2, '/': 2, '//': 2, '%': 2, '@': 2, '**': 4}
+_ARITH_PREV = frozenset((
+    '(', '[', '{', ',', '=', ':', ';', ':=', '->', 'return', 'if', 'elif',
+    'while', 'and', 'or', 'not', 'in', 'else', 'yield', 'assert')) | _AUG | _CMPOPS
+_ARITH_NEXT = frozenset((
+    ')', ']', '}', ',', ':', ';', 'if', 'else', 'and', 'or', 'for', 'in',
+    'not')) | _CMPOPS
+_CMP_PREV = frozenset((
+    '(', '[', '{', ',', '=', ':', ';', ':=', 'return', 'if', 'elif', 'while',
+    'and', 'or', 'not', 'else', 'yield', 'assert')) | _AUG
+_CMP_NEXT = frozenset((')', ']', '}', ',', ':', ';', 'if', 'else', 'and',
+                       'or', 'for'))
+_LIM = 2 ** 64
+
+Tok = collections.namedtuple('Tok', 'kind text start end')
+LL = collections.namedtuple('LL', 'toks indent start end')
+Prog = collections.namedtuple('Prog', 'src lls isl bend scope')
+
+_NAME_RE = re.compile(r'[^\W\d]\w*')
+_NUM_RE = re.compile(
+    r'0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|'
+    r'(?:[0-9][0-9_]*(?:\.[0-9_]*)?|\.[0-9][0-9_]*)(?:[eE][+-]?[0-9][0-9_]*)?[jJ]?')
+_DEC_RE = re.compile(r'[0-9][0-9_]*')
+_FLT_RE = re.compile(r'[0-9_]*\.?[0-9_]*(?:[eE][+-]?[0-9_]+)?')
+
+
+class _Bad(Exception):
+    pass
+
+
+def _scan_string(src, start, qpos, toks, isl):
+    n = len(src)
+    ch = src[qpos]
+    q = ch * 3 if src.startswith(ch * 3, qpos) else ch
+    i = qpos + len(q)
+    while True:
+        if i >= n:
+            raise _Bad()
+        c = src[i]
+        if c == '\\':
+            if src.startswith('\r\n', i + 1):
+                isl.add(i + 3)
+                i += 3
+                continue
+            if i + 1 < n and src[i + 1] == '\n':
+                isl.add(i + 2)
+            i += 2
+            continue
+        if src.startswith(q, i):
+            i += len(q)
+            break
+        if c == '\n':
+            if len(q) == 1:
+                raise _Bad()
+            isl.add(i + 1)
+        i += 1
+    toks.append(Tok('STRING', src[start:i], start, i))
+    return i
+
+
+def _tokenize(src):
+    toks = []
+    isl = set()
+    n = len(src)
+    i = 0
+    depth = 0
+    pending = False
+    while i < n:
+        c = src[i]
+        if c == '\n':
+            if depth == 0 and pending:
+                toks.append(Tok('NEWLINE', '\n', i, i + 1))
+                pending = False
+            i += 1
+            continue
+        if c in ' \t\r\f':
+            i += 1
+            continue
+        if c == '#':
+            j = src.find('\n', i)
+            i = n if j < 0 else j
+            continue
+        if c == '\\':
+            if src.startswith('\\\n', i):
+                i += 2
+                continue
+            if src.startswith('\\\r\n', i):
+                i += 3
+                continue
+            raise _Bad()
+        if c in '\'"':
+            i = _scan_string(src, i, i, toks, isl)
+            pending = True
+            continue
+        m = _NAME_RE.match(src, i)
+        if m:
+            j = m.end()
+            word = m.group()
+            if j < n and src[j] in '\'"' and word.lower() in _PREFIXES:
+                i = _scan_string(src, i, j, toks, isl)
+            else:
+                toks.append(Tok('NAME', word, i, j))
+                i = j
+            pending = True
+            continue
+        if c.isdigit() or (c == '.' and i + 1 < n and src[i + 1].isdigit()):
+            m = _NUM_RE.match(src, i)
+            if not m:
+                raise _Bad()
+            toks.append(Tok('NUMBER', m.group(), i, m.end()))
+            i = m.end()
+            pending = True
+            continue
+        op = None
+        for cand in _OPS:
+            if src.startswith(cand, i):
+                op = cand
+                break
+        if op is None:
+            raise _Bad()
+        if op in _OPEN:
+            depth += 1
+        elif op in _CLOSE:
+            depth -= 1
+            if depth < 0:
+                raise _Bad()
+        toks.append(Tok('OP', op, i, i + len(op)))
+        i += len(op)
+        pending = True
+    if depth:
+        raise _Bad()
+    if pending:
+        toks.append(Tok('NEWLINE', '', n, n))
+    return toks, isl
+
+
+def _head_word(ll):
+    t = ll.toks
+    if t[0].text == 'async' and len(t) > 1:
+        return t[1].text
+    return t[0].text
+
+
+def _is_header(ll):
+    t = ll.toks
+    return len(t) > 1 and t[-1].kind == 'OP' and t[-1].text == ':'
+
+
+def _is_def(ll):
+    return _is_header(ll) and _head_word(ll) == 'def'
+
+
+def _def_name(ll):
+    t = ll.toks
+    i = 1 if t[0].text == 'def' else 2
+    if i < len(t) and t[i].kind == 'NAME':
+        return t[i].text
+    return None
+
+
+def _parse(src):
+    toks, isl = _tokenize(src)
+    lls = []
+    cur = []
+    for tk in toks:
+        if tk.kind != 'NEWLINE':
+            cur.append(tk)
+            continue
+        if not cur:
+            continue
+        first = cur[0]
+        ls = src.rfind('\n', 0, first.start) + 1
+        ind = src[ls:first.start]
+        if ind.strip(' '):
+            raise _Bad()
+        end = tk.end if tk.text else len(src)
+        lls.append(LL(tuple(cur), len(ind), ls, end))
+        cur = []
+    total = len(lls)
+    bend = []
+    for k in range(total):
+        j = k + 1
+        while j < total and lls[j].indent > lls[k].indent:
+            j += 1
+        bend.append(j)
+    scope = []
+    stack = []
+    for k in range(total):
+        while stack and lls[stack[-1]].indent >= lls[k].indent:
+            stack.pop()
+        scope.append(stack[-1] if stack else -1)
+        if _is_header(lls[k]) and _head_word(lls[k]) in ('def', 'class'):
+            stack.append(k)
+    return Prog(src, lls, isl, bend, scope)
+
+
+def _str_prefix(s):
+    q = 0
+    while q < len(s) and s[q] not in '\'"':
+        q += 1
+    return s[:q]
+
+
+def _fstr_words(toks):
+    out = collections.Counter()
+    for x in toks:
+        if x.kind == 'STRING' and 'f' in _str_prefix(x.text).lower():
+            out.update(_NAME_RE.findall(x.text))
+    return out
+
+
+def _params(ll):
+    t = ll.toks
+    i = 0
+    while i < len(t) and t[i].text != '(':
+        i += 1
+    names = set()
+    depth = 0
+    expect = True
+    lam = False
+    for x in t[i:]:
+        if x.kind == 'OP' and x.text in _OPEN:
+            depth += 1
+            if depth == 1:
+                continue
+        elif x.kind == 'OP' and x.text in _CLOSE:
+            depth -= 1
+            if depth == 0:
+                break
+        if depth == 1:
+            if lam:
+                if x.kind == 'OP' and x.text == ':':
+                    lam = False
+                continue
+            if x.kind == 'NAME' and x.text == 'lambda':
+                lam = True
+                expect = False
+                continue
+            if x.kind == 'OP' and x.text == ',':
+                expect = True
+                continue
+            if expect:
+                if x.kind == 'OP' and x.text in ('*', '**'):
+                    continue
+                if x.kind == 'NAME':
+                    names.add(x.text)
+                expect = False
+    return names
+
+
+def _siblings(P, k):
+    lls = P.lls
+    ind = lls[k].indent
+    j = k - 1
+    while j >= 0 and lls[j].indent >= ind:
+        j -= 1
+    hi = P.bend[j] if j >= 0 else len(lls)
+    return [m for m in range(j + 1, hi) if lls[m].indent == ind]
+
+
+def _drop(P, a, b):
+    ind = P.lls[a].indent
+    other = any(m < a or m >= b for m in _siblings(P, a))
+    text = '' if other else ' ' * ind + 'pass\n'
+    return (P.lls[a].start, P.lls[b - 1].end, text)
+
+
+def _dedent(P, a, b, delta, edits):
+    if delta <= 0:
+        return False
+    src = P.src
+    s = P.lls[a].start
+    e = P.lls[b - 1].end
+    pos = s
+    while pos < e:
+        if pos in P.isl:
+            return False
+        k = 0
+        while k < delta and pos + k < e and src[pos + k] == ' ':
+            k += 1
+        if k:
+            edits.append((pos, pos + k, ''))
+        nl = src.find('\n', pos, e)
+        if nl < 0:
+            break
+        pos = nl + 1
+    return True
+
+
+def _apply(src, edits):
+    edits = sorted(edits, key=lambda x: (x[0], x[1]))
+    for i in range(len(edits) - 1):
+        if edits[i][1] > edits[i + 1][0]:
+            raise _Bad()
+    for s, e, t in reversed(edits):
+        src = src[:s] + t + src[e:]
+    return src
+
+
+def _match(t, i):
+    depth = 0
+    for j in range(i, len(t)):
+        x = t[j]
+        if x.kind == 'OP':
+            if x.text in _OPEN:
+                depth += 1
+            elif x.text in _CLOSE:
+                depth -= 1
+                if depth == 0:
+                    return j
+    return None
+
+
+def _split_top(toks):
+    parts = [[]]
+    depth = 0
+    for x in toks:
+        if x.kind == 'OP':
+            if x.text in _OPEN:
+                depth += 1
+            elif x.text in _CLOSE:
+                depth -= 1
+            elif x.text == ',' and depth == 0:
+                parts.append([])
+                continue
+        parts[-1].append(x)
+    return parts
+
+
+def _precise_bound(ll):
+    t = ll.toks
+    n = len(t)
+    names = set()
+    depth = 0
+    for idx in range(n):
+        x = t[idx]
+        if x.kind == 'OP':
+            if x.text in _OPEN:
+                depth += 1
+            elif x.text in _CLOSE:
+                depth -= 1
+            elif x.text == ':=':
+                if idx > 0 and t[idx - 1].kind == 'NAME':
+                    names.add(t[idx - 1].text)
+            elif depth == 0 and (x.text == '=' or x.text in _AUG):
+                for z in t[:idx]:
+                    if z.kind == 'NAME':
+                        names.add(z.text)
+            continue
+        if x.kind != 'NAME':
+            continue
+        w = x.text
+        if w in ('as', 'def', 'class'):
+            if idx + 1 < n and t[idx + 1].kind == 'NAME':
+                names.add(t[idx + 1].text)
+        elif w in ('import', 'global', 'nonlocal', 'del'):
+            for z in t[idx + 1:]:
+                if z.kind == 'NAME':
+                    names.add(z.text)
+        elif w in ('for', 'lambda'):
+            d2 = 0
+            for z in t[idx + 1:]:
+                if z.kind == 'OP' and z.text in _OPEN:
+                    d2 += 1
+                elif z.kind == 'OP' and z.text in _CLOSE:
+                    d2 -= 1
+                    if d2 < 0:
+                        break
+                elif d2 == 0 and ((w == 'for' and z.kind == 'NAME' and z.text == 'in')
+                                  or (w == 'lambda' and z.kind == 'OP' and z.text == ':')):
+                    break
+                if z.kind == 'NAME':
+                    names.add(z.text)
+        elif w in ('match', 'case') and idx == 0:
+            for z in t:
+                if z.kind == 'NAME':
+                    names.add(z.text)
+    return names
+
+
+def _strict_local(P, f, name, segset, params):
+    if name in params:
+        return True
+    for m in range(f + 1, P.bend[f]):
+        if m in segset or P.scope[m] != f:
+            continue
+        t = P.lls[m].toks
+        if (len(t) >= 2 and t[0].kind == 'NAME' and t[0].text == name
+                and t[1].kind == 'OP' and (t[1].text == '=' or t[1].text in _AUG)):
+            return True
+        if (len(t) >= 3 and t[0].text == 'for' and t[1].kind == 'NAME'
+                and t[1].text == name and t[2].text == 'in'):
+            return True
+    return False
+
+
+def _seg_ok(P, f, seg):
+    if f < 0 or not _is_def(P.lls[f]):
+        return False
+    segset = set(seg)
+    lines = [P.lls[m] for m in seg]
+    for ll in lines:
+        for x in ll.toks:
+            if x.kind == 'NAME' and x.text in ('yield', 'await', 'global', 'nonlocal'):
+                return False
+    cands = set()
+    for ll in lines:
+        cands |= _precise_bound(ll)
+    cands = set(c for c in cands if c not in _KW)
+    if not cands:
+        return True
+    outside = collections.Counter()
+    for m in itertools.chain((f,), range(f + 1, P.bend[f])):
+        if m in segset:
+            continue
+        for x in P.lls[m].toks:
+            if x.kind == 'NAME':
+                outside[x.text] += 1
+        outside.update(_fstr_words(P.lls[m].toks))
+    params = _params(P.lls[f])
+    for nm in cands:
+        if outside[nm] and not _strict_local(P, f, nm, segset, params):
+            return False
+    return True
+
+
+def _import_ok(mod, core, wide):
+    if mod is None:
+        parts = [p for p in core if p != '.']
+        if not parts or any(_DUNDER in p for p in parts):
+            return False
+        if len(parts) == 1:
+            if parts[0] in _MODS:
+                return True
+            return wide and parts[0] in _STD
+        if parts == ['collections', 'abc']:
+            return hasattr(collections, 'abc')
+        return wide and '.'.join(parts) in _DOTTED
+    if len(core) != 1 or _DUNDER in core[0]:
+        return False
+    name = core[0]
+    if mod in _MODS:
+        return hasattr(_MODS[mod], name)
+    if mod == 'collections.abc' and hasattr(collections, 'abc'):
+        return hasattr(collections.abc, name)
+    if not wide:
+        return False
+    allowed = _FROM.get(mod)
+    return allowed is not None and name in allowed
+
+
+def _t_imports(P):
+    cnt = collections.Counter()
+    wide = True
+    for ll in P.lls:
+        for x in ll.toks:
+            if x.kind == 'NAME':
+                cnt[x.text] += 1
+                if x.text in _IMPORT_RISK or x.text == _DIMP:
+                    wide = False
+        cnt.update(_fstr_words(ll.toks))
+    for k, ll in enumerate(P.lls):
+        t = ll.toks
+        if t[0].kind != 'NAME' or t[0].text not in ('import', 'from'):
+            continue
+        ok = True
+        paren = False
+        for x in t:
+            if x.kind == 'OP':
+                if x.text in ('(', ')'):
+                    paren = True
+                elif x.text not in (',', '.'):
+                    ok = False
+            elif x.kind != 'NAME':
+                ok = False
+        if not ok:
+            continue
+        texts = [x.text for x in t if not (x.kind == 'OP' and x.text in ('(', ')'))]
+        own = collections.Counter(texts)
+        if texts[0] == 'import':
+            if paren:
+                continue
+            mod = None
+            body = texts[1:]
+            prefix = 'import '
+        else:
+            if 'import' not in texts:
+                continue
+            ii = texts.index('import')
+            mparts = texts[1:ii]
+            if not mparts or mparts[0] == '.':
+                continue
+            mod = ''.join(mparts)
+            if _DUNDER in mod:
+                continue
+            body = texts[ii + 1:]
+            prefix = 'from ' + mod + ' import '
+        items = []
+        curi = []
+        for s in body:
+            if s == ',':
+                items.append(curi)
+                curi = []
+            else:
+                curi.append(s)
+        items.append(curi)
+        if paren and len(items) > 1 and not items[-1]:
+            items.pop()
+        if not items or any(not it for it in items):
+            continue
+        keep = []
+        removed = False
+        for it in items:
+            if 'as' in it:
+                ai = it.index('as')
+                core = it[:ai]
+                if len(it) != ai + 2:
+                    ok = False
+                    break
+                bound = it[ai + 1]
+            else:
+                core = it
+                bound = it[0]
+            if not core:
+                ok = False
+                break
+            if cnt[bound] - own[bound] <= 0 and _import_ok(mod, core, wide):
+                removed = True
+            else:
+                keep.append(''.join(' as ' if s == 'as' else s for s in it))
+        if not ok or not removed:
+            continue
+        if keep:
+            return [(t[0].start, t[-1].end, prefix + ', '.join(keep))]
+        return [_drop(P, k, k + 1)]
+    return None
+
+
+def _clause_end(P, m, d):
+    lls = P.lls
+    ll = lls[m]
+    ct = ll.toks
+    for x in ct:
+        if x.kind == 'OP' and x.text == ';':
+            return None
+    if _is_header(ll):
+        b = P.bend[m]
+        if b == m + 1:
+            return None
+        bind = lls[m + 1].indent
+        last = None
+        for s in range(m + 1, b):
+            if lls[s].indent == bind and lls[s].toks[0].text not in _CLAUSES:
+                last = s
+        if last is None or _term_end(P, last, d + 1) is None:
+            return None
+        return b
+    depth = 0
+    for i, x in enumerate(ct):
+        if x.kind != 'OP':
+            continue
+        if x.text in _OPEN:
+            depth += 1
+        elif x.text in _CLOSE:
+            depth -= 1
+        elif x.text == ':' and depth == 0:
+            if i + 1 < len(ct) and ct[i + 1].kind == 'NAME' and ct[i + 1].text in _TERMS:
+                return m + 1
+            return None
+    return None
+
+
+def _while_forever_end(P, k):
+    # `while <truthy const>:` block with no `break` anywhere inside and no
+    # else clause: control never reaches the statement after it.
+    lls = P.lls
+    ll = lls[k]
+    t = ll.toks
+    if not _is_header(ll):
+        return None
+    for x in t:
+        if x.kind == 'OP' and x.text == ';':
+            return None
+    ci = _cond_split(t)
+    if ci is None or ci != len(t) - 1 or ci < 2:
+        return None
+    if _cond_val(t[1:ci]) is not True:
+        return None
+    b = P.bend[k]
+    if b == k + 1:
+        return None
+    for m in range(k + 1, b):
+        for x in lls[m].toks:
+            if x.kind == 'NAME' and x.text == 'break':
+                return None
+    if b < len(lls) and lls[b].indent == ll.indent and lls[b].toks[0].text == 'else':
+        return None
+    return b
+
+
+def _term_end(P, k, d):
+    if d > 40:
+        return None
+    lls = P.lls
+    t = lls[k].toks
+    if t[0].kind != 'NAME':
+        return None
+    w = t[0].text
+    if w in _TERMS:
+        for x in t:
+            if x.kind == 'OP' and x.text == ';':
+                return None
+        return k + 1
+    if w == 'while':
+        return _while_forever_end(P, k)
+    if w != 'if':
+        return None
+    ind = lls[k].indent
+    total = len(lls)
+    m = k
+    while True:
+        e = _clause_end(P, m, d)
+        if e is None:
+            return None
+        if lls[m].toks[0].text == 'else':
+            return e
+        if e >= total or lls[e].indent != ind:
+            return None
+        if lls[e].toks[0].text not in ('elif', 'else'):
+            return None
+        m = e
+
+
+def _t_unreach(P):
+    lls = P.lls
+    total = len(lls)
+    for k, ll in enumerate(lls):
+        if ll.indent == 0:
+            continue
+        if ll.toks[0].text in _CLAUSES:
+            continue
+        e = _term_end(P, k, 0)
+        if e is None or e >= total:
+            continue
+        ind = ll.indent
+        if lls[e].indent != ind or lls[e].toks[0].text in _CLAUSES:
+            continue
+        j = e
+        while j < total and lls[j].indent >= ind:
+            j += 1
+        seg = list(range(e, j))
+        if not _seg_ok(P, P.scope[k], seg):
+            continue
+        return [(lls[e].start, lls[j - 1].end, '')]
+    return None
+
+
+def _num(s):
+    if _DEC_RE.fullmatch(s):
+        try:
+            return int(s.replace('_', ''))
+        except ValueError:
+            return None
+    if (_FLT_RE.fullmatch(s) and any(c.isdigit() for c in s)
+            and ('.' in s or 'e' in s or 'E' in s)):
+        try:
+            v = float(s.replace('_', ''))
+        except ValueError:
+            return None
+        if math.isfinite(v):
+            return v
+    return None
+
+
+def _truth(tok):
+    if tok.kind == 'NAME':
+        if tok.text == 'True':
+            return True
+        if tok.text in ('False', 'None'):
+            return False
+        return None
+    if tok.kind == 'NUMBER':
+        v = _num(tok.text)
+        if v is None:
+            return None
+        return v != 0
+    return None
+
+
+def _lit(tok):
+    if tok.kind == 'NUMBER':
+        return _num(tok.text)
+    if tok.kind == 'STRING':
+        s = tok.text
+        if (len(s) >= 2 and s[0] in '\'"' and s[-1] == s[0] and '\\' not in s
+                and '\n' not in s and not s.startswith(s[0] * 3)):
+            body = s[1:-1]
+            if s[0] not in body:
+                return body
+        return None
+    return None
+
+
+# ---------------- constant expression evaluator ----------------
+
+def _chk(v):
+    if v is None or isinstance(v, bool):
+        return v
+    if isinstance(v, int):
+        if abs(v) >= _LIM:
+            raise _Bad()
+        return v
+    if isinstance(v, float):
+        if not math.isfinite(v):
+            raise _Bad()
+        return v
+    if isinstance(v, str):
+        if len(v) > 200:
+            raise _Bad()
+        return v
+    raise _Bad()
+
+
+def _binop(x, o, y):
+    if x is None or y is None:
+        raise _Bad()
+    xs = isinstance(x, str)
+    ys = isinstance(y, str)
+    try:
+        if xs or ys:
+            if o == '+' and xs and ys:
+                r = x + y
+            elif o == '*' and xs != ys:
+                c = x if ys else y
+                if isinstance(c, float) or c > 1000:
+                    raise _Bad()
+                r = x * y
+            else:
+                raise _Bad()
+        elif o == '+':
+            r = x + y
+        elif o == '-':
+            r = x - y
+        elif o == '*':
+            r = x * y
+        elif o == '/':
+            r = x / y
+        elif o == '//':
+            r = x // y
+        elif o == '%':
+            r = x % y
+        elif o == '**':
+            if isinstance(x, int) and isinstance(y, int):
+                if y > 64 or abs(x).bit_length() * max(y, 0) > 64:
+                    raise _Bad()
+            r = x ** y
+        elif o in ('<<', '>>', '&', '|', '^'):
+            if isinstance(x, float) or isinstance(y, float):
+                raise _Bad()
+            if o in ('<<', '>>') and (y < 0 or y > 64):
+                raise _Bad()
+            if o == '<<':
+                r = x << y
+            elif o == '>>':
+                r = x >> y
+            elif o == '&':
+                r = x & y
+            elif o == '|':
+                r = x | y
+            else:
+                r = x ^ y
+        else:
+            raise _Bad()
+    except (ArithmeticError, ValueError, TypeError):
+        raise _Bad()
+    return _chk(r)
+
+
+def _unary(o, v):
+    if v is None or isinstance(v, str):
+        raise _Bad()
+    if o == '~' and (isinstance(v, float) or isinstance(v, bool)):
+        raise _Bad()
+    try:
+        if o == '-':
+            r = -v
+        elif o == '+':
+            r = +v
+        else:
+            r = ~v
+    except (ArithmeticError, ValueError, TypeError):
+        raise _Bad()
+    return _chk(r)
+
+
+def _cmpv(x, o, y):
+    try:
+        if o == '==':
+            return x == y
+        if o == '!=':
+            return x != y
+        if x is None or y is None:
+            raise _Bad()
+        if isinstance(x, str) != isinstance(y, str):
+            raise _Bad()
+        if o == '<':
+            return x < y
+        if o == '>':
+            return x > y
+        if o == '<=':
+            return x <= y
+        if o == '>=':
+            return x >= y
+    except TypeError:
+        raise _Bad()
+    raise _Bad()
+
+
+class _CE(object):
+    def __init__(self, toks):
+        self.t = toks
+        self.i = 0
+        self.d = 0
+
+    def peek(self):
+        if self.i < len(self.t):
+            return self.t[self.i]
+        return None
+
+    def at(self, text):
+        x = self.peek()
+        return x is not None and x.kind in ('OP', 'NAME') and x.text == text
+
+    def op_in(self, ops):
+        x = self.peek()
+        if x is not None and x.kind == 'OP' and x.text in ops:
+            self.i += 1
+            return x.text
+        return None
+
+    def full(self):
+        v = self.or_()
+        if self.i != len(self.t):
+            raise _Bad()
+        return _chk(v)
+
+    def or_(self):
+        self.d += 1
+        if self.d > 60:
+            raise _Bad()
+        v = self.and_()
+        while self.at('or'):
+            self.i += 1
+            w = self.and_()
+            v = v or w
+        self.d -= 1
+        return v
+
+    def and_(self):
+        v = self.not_()
+        while self.at('and'):
+            self.i += 1
+            w = self.not_()
+            v = v and w
+        return v
+
+    def not_(self):
+        if self.at('not'):
+            self.i += 1
+            return not self.not_()
+        return self.cmp()
+
+    def cmp(self):
+        v = self.bor()
+        items = [v]
+        ops = []
+        while True:
+            o = self.op_in(_CMPOPS)
+            if o is None:
+                break
+            ops.append(o)
+            items.append(self.bor())
+        if not ops:
+            return v
+        for j, o in enumerate(ops):
+            if not _cmpv(items[j], o, items[j + 1]):
+                return False
+        return True
+
+    def bor(self):
+        v = self.bxor()
+        while self.op_in(('|',)):
+            v = _binop(v, '|', self.bxor())
+        return v
+
+    def bxor(self):
+        v = self.band()
+        while self.op_in(('^',)):
+            v = _binop(v, '^', self.band())
+        return v
+
+    def band(self):
+        v = self.shift()
+        while self.op_in(('&',)):
+            v = _binop(v, '&', self.shift())
+        return v
+
+    def shift(self):
+        v = self.arith()
+        while True:
+            o = self.op_in(('<<', '>>'))
+            if o is None:
+                break
+            v = _binop(v, o, self.arith())
+        return v
+
+    def arith(self):
+        v = self.term()
+        while True:
+            o = self.op_in(('+', '-'))
+            if o is None:
+                break
+            v = _binop(v, o, self.term())
+        return v
+
+    def term(self):
+        v = self.factor()
+        while True:
+            o = self.op_in(('*', '/', '//', '%'))
+            if o is None:
+                break
+            v = _binop(v, o, self.factor())
+        return v
+
+    def factor(self):
+        o = self.op_in(('-', '+', '~'))
+        if o is not None:
+            self.d += 1
+            if self.d > 60:
+                raise _Bad()
+            v = _unary(o, self.factor())
+            self.d -= 1
+            return v
+        return self.power()
+
+    def power(self):
+        v = self.atom()
+        if self.op_in(('**',)):
+            v = _binop(v, '**', self.factor())
+        return v
+
+    def atom(self):
+        x = self.peek()
+        if x is None:
+            raise _Bad()
+        self.i += 1
+        if x.kind == 'NUMBER':
+            v = _num(x.text)
+            if v is None:
+                raise _Bad()
+            return v
+        if x.kind == 'STRING':
+            v = _lit(x)
+            if v is None:
+                raise _Bad()
+            while True:
+                y = self.peek()
+                if y is None or y.kind != 'STRING':
+                    break
+                w = _lit(y)
+                if w is None:
+                    raise _Bad()
+                v = v + w
+                self.i += 1
+            return _chk(v)
+        if x.kind == 'NAME':
+            if x.text == 'True':
+                return True
+            if x.text == 'False':
+                return False
+            if x.text == 'None':
+                return None
+            raise _Bad()
+        if x.kind == 'OP' and x.text == '(':
+            v = self.or_()
+            if not self.at(')'):
+                raise _Bad()
+            self.i += 1
+            return v
+        raise _Bad()
+
+
+def _ceval(toks):
+    if not toks:
+        return False, None
+    try:
+        v = _CE(list(toks)).full()
+    except Exception:
+        return False, None
+    return True, v
+
+
+def _fold_worth(toks):
+    n = 0
+    prev_str = False
+    for x in toks:
+        if x.kind == 'STRING':
+            if not prev_str:
+                n += 1
+            prev_str = True
+            continue
+        prev_str = False
+        if x.kind == 'NUMBER':
+            n += 1
+        elif x.kind == 'NAME':
+            if x.text in ('True', 'False', 'None'):
+                n += 1
+            elif x.text == 'not':
+                return True
+    return n >= 2
+
+
+def _fmt2(v):
+    if v is None:
+        return 'None'
+    if isinstance(v, bool):
+        return 'True' if v else 'False'
+    if isinstance(v, int):
+        return str(v)
+    return repr(v)
+
+
+# ---------------- constant conditions ----------------
+
+def _cond_split(t):
+    depth = 0
+    for i in range(1, len(t)):
+        x = t[i]
+        if x.kind != 'OP':
+            continue
+        if x.text in _OPEN:
+            depth += 1
+        elif x.text in _CLOSE:
+            depth -= 1
+        elif x.text == ':' and depth == 0:
+            return i
+    return None
+
+
+def _cond_val(toks):
+    if not toks:
+        return None
+    if len(toks) == 1:
+        v = _truth(toks[0])
+        if v is not None:
+            return v
+    ok, v = _ceval(toks)
+    if not ok:
+        return None
+    return bool(v)
+
+
+def _chain(P, bk, ind):
+    lls = P.lls
+    total = len(lls)
+    chain = []
+    m = bk
+    while m < total and lls[m].indent == ind and lls[m].toks[0].text in ('elif', 'else'):
+        ct = lls[m].toks
+        cb = _is_header(lls[m])
+        ce = P.bend[m] if cb else m + 1
+        chain.append((m, ce, cb))
+        m = ce
+        if ct[0].text == 'else':
+            break
+    return chain
+
+
+def _t_const(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if len(t) < 3 or t[0].kind != 'NAME' or t[0].text not in ('if', 'while', 'elif'):
+            continue
+        if ll.indent == 0:
+            continue
+        ci = _cond_split(t)
+        if ci is None or ci < 2:
+            continue
+        val = _cond_val(t[1:ci])
+        if val is None:
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]):
+            continue
+        ind = ll.indent
+        block = ci == len(t) - 1
+        bk = P.bend[k] if block else k + 1
+        if block and bk == k + 1:
+            continue
+        chain = _chain(P, bk, ind)
+        kw = t[0].text
+        if kw == 'elif':
+            if val:
+                removed = [x for (a, b, c) in chain for x in range(a, b)]
+                if removed and not _seg_ok(P, f, removed):
+                    continue
+                edits = [(t[0].start, t[ci].end, 'else:')]
+                if chain:
+                    edits.append((lls[chain[0][0]].start, lls[chain[-1][1] - 1].end, ''))
+                return edits
+            if not _seg_ok(P, f, list(range(k, bk))):
+                continue
+            return [(ll.start, lls[bk - 1].end, '')]
+        if kw == 'while':
+            if val or chain:
+                continue
+            if not _seg_ok(P, f, list(range(k, bk))):
+                continue
+            return [_drop(P, k, bk)]
+        if val:
+            removed = [x for (a, b, c) in chain for x in range(a, b)]
+            if removed and not _seg_ok(P, f, removed):
+                continue
+            edits = []
+            if chain:
+                edits.append((lls[chain[0][0]].start, lls[chain[-1][1] - 1].end, ''))
+            if block:
+                delta = lls[k + 1].indent - ind
+                edits.append((ll.start, lls[k + 1].start, ''))
+                if not _dedent(P, k + 1, bk, delta, edits):
+                    continue
+            else:
+                edits.append((t[0].start, t[ci + 1].start, ''))
+            return edits
+        if not _seg_ok(P, f, list(range(k, bk))):
+            continue
+        if not chain:
+            return [_drop(P, k, bk)]
+        m, ce, cb = chain[0]
+        ct = lls[m].toks
+        edits = [(ll.start, lls[m].start, '')]
+        if ct[0].text == 'elif':
+            edits.append((ct[0].start, ct[0].end, 'if'))
+            return edits
+        if cb:
+            if ce == m + 1:
+                continue
+            delta = lls[m + 1].indent - ind
+            edits.append((lls[m].start, lls[m + 1].start, ''))
+            if not _dedent(P, m + 1, ce, delta, edits):
+                continue
+        else:
+            if len(ct) < 3 or ct[1].text != ':':
+                continue
+            edits.append((ct[0].start, ct[2].start, ''))
+        return edits
+    return None
+
+
+# ---------------- temp inlining (from previous version) ----------------
+
+def _rhs_ok(rest):
+    depth = 0
+    for x in rest:
+        if x.kind == 'OP':
+            if x.text in _OPEN:
+                depth += 1
+            elif x.text in _CLOSE:
+                depth -= 1
+            elif x.text in (';', ':='):
+                return False
+            elif depth == 0 and (x.text == '=' or x.text in _AUG):
+                return False
+        elif x.kind == 'NAME' and x.text in ('yield', 'await'):
+            return False
+    return True
+
+
+def _region(s, ll):
+    h = s[0]
+    if h.kind != 'NAME':
+        return None
+    w = h.text
+    n = len(s)
+    if w == 'return':
+        return (1, n, 'ret')
+    if w == 'raise':
+        return (1, n, 'other')
+    if w == 'if':
+        if _is_header(ll):
+            return (1, n - 1, 'other')
+        return None
+    if w == 'for':
+        if not _is_header(ll):
+            return None
+        depth = 0
+        for i, x in enumerate(s):
+            if x.kind == 'OP':
+                if x.text in _OPEN:
+                    depth += 1
+                elif x.text in _CLOSE:
+                    depth -= 1
+            elif x.kind == 'NAME' and x.text == 'in' and depth == 0:
+                return (i + 1, n - 1, 'other')
+        return None
+    if w in _KW:
+        return None
+    marks = []
+    depth = 0
+    for i, x in enumerate(s):
+        if x.kind == 'OP':
+            if x.text in _OPEN:
+                depth += 1
+            elif x.text in _CLOSE:
+                depth -= 1
+            elif depth == 0 and (x.text in ('=', ':', ':=') or x.text in _AUG):
+                marks.append(i)
+    if not marks:
+        return (0, n, 'other')
+    if marks == [1] and s[1].text == '=' and n > 2:
+        return (2, n, 'asg')
+    if (marks == [1] and s[1].text in _AUG and n > 2 and s[0].kind == 'NAME'
+            and s[0].text not in _KW):
+        return (2, n, 'aug')
+    return None
+
+
+def _defs_info(P):
+    bind = collections.Counter()
+    allparams = set()
+    for ll in P.lls:
+        for nm in _precise_bound(ll):
+            bind[nm] += 1
+        if _is_def(ll):
+            allparams |= _params(ll)
+    mods = {}
+    for ll in P.lls:
+        if ll.indent != 0:
+            continue
+        tx = [x.text for x in ll.toks]
+        if len(tx) == 2 and tx[0] == 'import' and tx[1] in _MODS:
+            nm = tx[1]
+            mod = _MODS[tx[1]]
+        elif len(tx) == 4 and tx[0] == 'import' and tx[2] == 'as' and tx[1] in _MODS:
+            nm = tx[3]
+            mod = _MODS[tx[1]]
+        else:
+            continue
+        if bind[nm] == 1 and nm not in allparams:
+            mods[nm] = mod
+    calls = set()
+    for nm in _SAFE_BUILTINS:
+        if bind[nm] == 0 and nm not in allparams:
+            calls.add(nm)
+    defcount = collections.Counter()
+    for ll in P.lls:
+        if ll.indent == 0 and _is_def(ll):
+            dn = _def_name(ll)
+            if dn:
+                defcount[dn] += 1
+    for nm, c in defcount.items():
+        if c == 1 and bind[nm] == 1 and nm not in allparams:
+            calls.add(nm)
+    return calls, mods
+
+
+def _sure_locals(P, f, k):
+    lls = P.lls
+    ind = lls[k].indent
+    out = set()
+    j = k - 1
+    while j > f:
+        lj = lls[j]
+        if lj.indent < ind:
+            break
+        if lj.indent == ind:
+            tj = lj.toks
+            if (len(tj) >= 3 and tj[0].kind == 'NAME' and tj[0].text not in _KW
+                    and tj[1].kind == 'OP' and tj[1].text == '='):
+                out.add(tj[0].text)
+        j -= 1
+    return out
+
+
+def _atom_ok(x, loads):
+    if x.kind == 'NUMBER':
+        return True
+    if x.kind == 'STRING':
+        return 'f' not in _str_prefix(x.text).lower()
+    if x.kind == 'NAME':
+        if x.text in ('True', 'False', 'None'):
+            return True
+        return x.text in loads and x.text not in _KW
+    return False
+
+
+def _prefix_ok(pre, loads, calls, mods):
+    i = 0
+    n = len(pre)
+    depth = 0
+    pending = set()
+    prev_unary = False
+    while i < n:
+        x = pre[i]
+        nx = pre[i + 1] if i + 1 < n else None
+        if x.kind == 'OP' and x.text in _OPEN:
+            depth += 1
+            i += 1
+            prev_unary = False
+            continue
+        if (x.kind == 'OP' and x.text in ('-', '+', '~')) or (x.kind == 'NAME' and x.text == 'not'):
+            i += 1
+            prev_unary = True
+            continue
+        if nx is not None and x.kind == 'NAME' and x.text not in _KW and nx.kind == 'OP':
+            if nx.text == '(' and x.text in calls:
+                depth += 1
+                i += 2
+                prev_unary = False
+                continue
+            if nx.text == '[' and x.text in loads:
+                depth += 1
+                i += 2
+                prev_unary = False
+                continue
+            if (nx.text == '=' and i > 0 and pre[i - 1].kind == 'OP'
+                    and pre[i - 1].text in ('(', ',')):
+                i += 2
+                prev_unary = False
+                continue
+            if (nx.text == '.' and x.text in mods and i + 3 < n
+                    and pre[i + 2].kind == 'NAME' and pre[i + 3].kind == 'OP'
+                    and pre[i + 3].text == '(' and _DUNDER not in pre[i + 2].text
+                    and hasattr(mods[x.text], pre[i + 2].text)):
+                depth += 1
+                i += 4
+                prev_unary = False
+                continue
+        if (nx is not None and nx.kind == 'OP' and (nx.text == ',' or nx.text in _REALOPS)
+                and _atom_ok(x, loads)):
+            if prev_unary or depth in pending:
+                return False
+            if nx.text in _REALOPS:
+                pending.add(depth)
+            i += 2
+            prev_unary = False
+            continue
+        return False
+    return True
+
+
+def _t_temp(P):
+    lls = P.lls
+    total = len(lls)
+    info = None
+    for k in range(total - 1):
+        ll = lls[k]
+        t = ll.toks
+        if len(t) < 3 or t[0].kind != 'NAME' or t[0].text in _KW:
+            continue
+        if t[1].kind != 'OP' or t[1].text != '=':
+            continue
+        y = t[0].text
+        rest = t[2:]
+        if not _rhs_ok(rest):
+            continue
+        n2 = lls[k + 1]
+        if n2.indent != ll.indent:
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]) or P.scope[k + 1] != f:
+            continue
+        s = n2.toks
+        if any(x.kind == 'OP' and x.text == ';' for x in s):
+            continue
+        ypos = [i for i, x in enumerate(s) if x.kind == 'NAME' and x.text == y]
+        if len(ypos) != 1:
+            continue
+        yi = ypos[0]
+        bad = False
+        body_cnt = 0
+        fw = collections.Counter()
+        for m in range(f, P.bend[f]):
+            for x in lls[m].toks:
+                if x.kind == 'NAME':
+                    if x.text in _INTROSPECT:
+                        bad = True
+                    if m > f and x.text == y:
+                        body_cnt += 1
+            fw.update(_fstr_words(lls[m].toks))
+        if bad or fw[y]:
+            continue
+        rhs_cnt = sum(1 for x in rest if x.kind == 'NAME' and x.text == y)
+        if body_cnt != 2 + rhs_cnt:
+            continue
+        params = _params(lls[f])
+        reg = _region(s, n2)
+        if reg is None:
+            continue
+        lo, hi, kind = reg
+        if not (lo <= yi < hi):
+            continue
+        if kind == 'aug':
+            if s[0].text == y or s[0].text not in (params | _sure_locals(P, f, k)):
+                continue
+        whole = (yi == lo and hi == lo + 1)
+        if rhs_cnt:
+            if y not in params or kind != 'ret' or not whole:
+                continue
+            if any(x.kind == 'NAME' and x.text in ('lambda', 'for') for x in rest):
+                continue
+        if yi + 1 < len(s) and s[yi + 1].kind == 'OP' and s[yi + 1].text in ('=', ':='):
+            continue
+        pre = s[lo:yi]
+        if pre:
+            if info is None:
+                info = _defs_info(P)
+            calls, mods = info
+            loads = params | _sure_locals(P, f, k)
+            if not _prefix_ok(pre, loads, calls | loads, mods):
+                continue
+        d_y = sum(1 for x in pre if x.kind == 'OP' and x.text in _OPEN)
+        d = d_y
+        ok = True
+        for x in s[yi + 1:hi]:
+            if x.kind == 'OP':
+                if x.text in _OPEN:
+                    d += 1
+                elif x.text in _CLOSE:
+                    d -= 1
+            elif (x.kind == 'NAME' and x.text in ('if', 'for', 'async', 'yield', 'await')
+                  and d <= d_y):
+                ok = False
+                break
+        if not ok:
+            continue
+        etext = P.src[rest[0].start:rest[-1].end]
+        nxt_dot = (yi + 1 < len(s) and s[yi + 1].kind == 'OP' and s[yi + 1].text == '.')
+        if whole and kind in ('ret', 'asg'):
+            new = etext
+        elif whole and kind == 'aug' and not (rest[0].kind == 'OP' and rest[0].text == '*'):
+            new = etext
+        elif len(rest) == 1 and rest[0].kind in ('NAME', 'STRING'):
+            new = etext
+        elif len(rest) == 1 and rest[0].kind == 'NUMBER' and not nxt_dot:
+            new = etext
+        else:
+            new = '(' + etext + ')'
+        return [(ll.start, ll.end, ''), (s[yi].start, s[yi].end, new)]
+    return None
+
+
+# ---------------- small removals ----------------
+
+def _try_has_except(P, k):
+    lls = P.lls
+    ind = lls[k].indent
+    j = k - 1
+    while j >= 0:
+        lj = lls[j]
+        if lj.indent < ind:
+            return False
+        if lj.indent == ind:
+            w = lj.toks[0].text
+            if w == 'except':
+                return True
+            if w != 'else':
+                return False
+        j -= 1
+    return False
+
+
+def _t_pass(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        tx = [x.text for x in ll.toks]
+        if tx == ['pass']:
+            if any(m != k for m in _siblings(P, k)):
+                return [(ll.start, ll.end, '')]
+        elif tx == ['else', ':', 'pass']:
+            return [(ll.start, ll.end, '')]
+        elif tx == ['else', ':'] and P.bend[k] == k + 2:
+            if [x.text for x in lls[k + 1].toks] == ['pass']:
+                return [(ll.start, lls[k + 1].end, '')]
+        elif tx == ['finally', ':', 'pass']:
+            if _try_has_except(P, k):
+                return [(ll.start, ll.end, '')]
+        elif tx == ['finally', ':'] and P.bend[k] == k + 2:
+            if ([x.text for x in lls[k + 1].toks] == ['pass']
+                    and _try_has_except(P, k)):
+                return [(ll.start, lls[k + 1].end, '')]
+    return None
+
+
+def _t_retnone(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if (len(t) == 2 and t[0].kind == 'NAME' and t[0].text == 'return'
+                and t[1].kind == 'NAME' and t[1].text == 'None'):
+            f = P.scope[k]
+            if f >= 0 and _is_def(lls[f]):
+                return [(t[0].end, t[1].end, '')]
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if len(t) == 1 and t[0].kind == 'NAME' and t[0].text == 'return':
+            f = P.scope[k]
+            if f < 0 or not _is_def(lls[f]):
+                continue
+            if P.bend[f] != k + 1 or f + 1 >= len(lls):
+                continue
+            if lls[f + 1].indent != ll.indent:
+                continue
+            if not any(m != k for m in _siblings(P, k)):
+                continue
+            return [(ll.start, ll.end, '')]
+    return None
+
+
+def _lit_stmt(t):
+    if all(x.kind == 'STRING' for x in t):
+        return all('f' not in _str_prefix(x.text).lower() for x in t)
+    if len(t) != 1:
+        return False
+    x = t[0]
+    if x.kind == 'NUMBER':
+        return True
+    if x.kind == 'NAME':
+        return x.text in ('True', 'False', 'None')
+    return x.kind == 'OP' and x.text == '...'
+
+
+def _t_deadexpr(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if ll.indent == 0 or not _lit_stmt(t):
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]):
+            continue
+        if t[0].kind == 'STRING' and k == f + 1:
+            continue
+        if any(m != k for m in _siblings(P, k)):
+            return [(ll.start, ll.end, '')]
+        return [(t[0].start, t[-1].end, 'pass')]
+    return None
+
+
+def _t_continue(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if len(t) != 1 or t[0].kind != 'NAME' or t[0].text != 'continue':
+            continue
+        ind = ll.indent
+        j = k - 1
+        while j >= 0 and lls[j].indent >= ind:
+            j -= 1
+        if j < 0 or not _is_header(lls[j]):
+            continue
+        if _head_word(lls[j]) not in ('for', 'while'):
+            continue
+        if lls[j + 1].indent != ind or P.bend[j] != k + 1:
+            continue
+        if not any(m != k for m in _siblings(P, k)):
+            continue
+        return [(ll.start, ll.end, '')]
+    return None
+
+
+def _func_names(P, f):
+    cnt = collections.Counter()
+    bad = False
+    asn = set()
+    for m in range(f + 1, P.bend[f]):
+        t = P.lls[m].toks
+        for idx, x in enumerate(t):
+            if x.kind == 'NAME':
+                cnt[x.text] += 1
+                if x.text in _INTROSPECT or x.text == _DIMP:
+                    bad = True
+                if x.text == 'as' and idx + 1 < len(t) and t[idx + 1].kind == 'NAME':
+                    asn.add(t[idx + 1].text)
+        cnt.update(_fstr_words(t))
+    return cnt, bad, asn
+
+
+def _pure(toks, safe, d=0):
+    if not toks or d > 20:
+        return False
+    if len(toks) == 1:
+        x = toks[0]
+        if x.kind == 'NAME':
+            return x.text in safe or x.text in ('True', 'False', 'None')
+        if x.kind == 'NUMBER':
+            return True
+        if x.kind == 'STRING':
+            return 'f' not in _str_prefix(x.text).lower()
+        return x.kind == 'OP' and x.text == '...'
+    if all(x.kind == 'STRING' for x in toks):
+        return all('f' not in _str_prefix(x.text).lower() for x in toks)
+    ok, v = _ceval(toks)
+    if ok:
+        return True
+    parts = _split_top(toks)
+    if len(parts) > 1:
+        if not parts[-1]:
+            parts = parts[:-1]
+        return all(p and _pure(p, safe, d + 1) for p in parts)
+    first = toks[0]
+    if first.kind == 'OP' and first.text in ('(', '[') and _match(toks, 0) == len(toks) - 1:
+        inner = toks[1:-1]
+        if not inner:
+            return True
+        parts = _split_top(inner)
+        if len(parts) > 1 and not parts[-1]:
+            parts = parts[:-1]
+        return all(p and _pure(p, safe, d + 1) for p in parts)
+    return False
+
+
+def _t_deadstore(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if len(t) < 3 or ll.indent == 0:
+            continue
+        if t[0].kind != 'NAME' or t[0].text in _KW:
+            continue
+        if t[1].kind != 'OP' or t[1].text != '=':
+            continue
+        rest = t[2:]
+        if not _rhs_ok(rest):
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]):
+            continue
+        y = t[0].text
+        cnt, bad, asn = _func_names(P, f)
+        if bad or cnt[y] != 1:
+            continue
+        safe = (_params(lls[f]) | _sure_locals(P, f, k)) - asn
+        if not _pure(rest, safe):
+            continue
+        return [_drop(P, k, k + 1)]
+    return None
+
+
+def _simple_params(toks):
+    for x in toks:
+        if x.kind == 'OP' and x.text in _OPEN:
+            return False
+    parts = _split_top(toks)
+    if parts and not parts[-1]:
+        parts = parts[:-1]
+    for p in parts:
+        if not p:
+            return False
+        tx = [x.text for x in p]
+        kinds = [x.kind for x in p]
+        if tx == ['*'] or tx == ['/']:
+            continue
+        if len(p) == 2 and tx[0] in ('*', '**') and kinds[1] == 'NAME':
+            continue
+        if len(p) == 1 and kinds[0] == 'NAME' and tx[0] not in _KW:
+            continue
+        if len(p) == 3 and kinds[0] == 'NAME' and tx[1] == '=':
+            dv = p[2]
+            if dv.kind == 'NUMBER' or (dv.kind == 'NAME' and dv.text in ('True', 'False', 'None')):
+                continue
+            if dv.kind == 'STRING' and 'f' not in _str_prefix(dv.text).lower():
+                continue
+        return False
+    return True
+
+
+def _t_deadfunc(P):
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if ll.indent == 0 or len(t) < 5 or not _is_header(ll):
+            continue
+        if t[0].kind != 'NAME' or t[0].text != 'def' or t[1].kind != 'NAME':
+            continue
+        if t[2].text != '(' or t[-2].text != ')' or _match(t, 2) != len(t) - 2:
+            continue
+        if k > 0 and lls[k - 1].toks[0].text == '@':
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]):
+            continue
+        if not _simple_params(list(t[3:-2])):
+            continue
+        name = t[1].text
+        cnt, bad, asn = _func_names(P, f)
+        if bad or cnt[name] != 1:
+            continue
+        return [_drop(P, k, P.bend[k])]
+    return None
+
+
+# ---------------- constant folding ----------------
+
+def _try_fold(toks):
+    if not toks or not _fold_worth(toks):
+        return None
+    ok, v = _ceval(toks)
+    if not ok:
+        return None
+    return (toks[0].start, toks[-1].end, _fmt2(v))
+
+
+def _t_cfold(P):
+    for ll in P.lls:
+        t = ll.toks
+        n = len(t)
+        if any(x.kind == 'OP' and x.text == ';' for x in t):
+            continue
+        spans = []
+        h = t[0]
+        if h.kind == 'NAME' and h.text == 'return':
+            if n > 1:
+                spans.append((1, n))
+        elif h.kind == 'NAME' and h.text in ('if', 'elif', 'while'):
+            ci = _cond_split(t)
+            if ci is not None and ci > 1:
+                spans.append((1, ci))
+        elif (n > 2 and h.kind == 'NAME' and h.text not in _KW and t[1].kind == 'OP'
+              and (t[1].text == '=' or t[1].text in _AUG) and _rhs_ok(t[2:])):
+            spans.append((2, n))
+        for i in range(n):
+            x = t[i]
+            if x.kind == 'OP' and x.text in _OPEN:
+                j = _match(t, i)
+                if j is not None and j > i + 1:
+                    spans.append((i + 1, j))
+        for a, b in spans:
+            e = _try_fold(t[a:b])
+            if e is not None:
+                return [e]
+    return None
+
+
+def _calc(x, op, y):
+    try:
+        xs = isinstance(x, str)
+        ys = isinstance(y, str)
+        if xs or ys:
+            if op == '+' and xs and ys:
+                r = x + y
+            elif op == '*' and xs != ys:
+                if xs:
+                    s, c = x, y
+                else:
+                    s, c = y, x
+                if not isinstance(c, int) or c < 0 or c > 1000:
+                    return None
+                r = s * c
+            else:
+                return None
+            if len(r) > 200:
+                return None
+            return r
+        if op == '<':
+            return x < y
+        if op == '>':
+            return x > y
+        if op == '<=':
+            return x <= y
+        if op == '>=':
+            return x >= y
+        if op == '==':
+            return x == y
+        if op == '!=':
+            return x != y
+        if op == '+':
+            r = x + y
+        elif op == '-':
+            r = x - y
+        elif op == '*':
+            r = x * y
+        elif op in ('/', '//', '%'):
+            if y == 0:
+                return None
+            if op == '/':
+                r = x / y
+            elif op == '//':
+                r = x // y
+            else:
+                r = x % y
+        elif op == '**':
+            if isinstance(x, int) and isinstance(y, int):
+                if y > 64 or x.bit_length() * y > 64:
+                    return None
+            r = x ** y
+        else:
+            return None
+    except (ArithmeticError, ValueError, TypeError):
+        return None
+    if isinstance(r, bool):
+        return None
+    if isinstance(r, float):
+        if not math.isfinite(r):
+            return None
+        return r
+    if isinstance(r, int):
+        if abs(r) >= 2 ** 64:
+            return None
+        return r
+    return None
+
+
+def _fmt(r):
+    if isinstance(r, bool):
+        return 'True' if r else 'False'
+    if isinstance(r, int):
+        return str(r)
+    return repr(r)
+
+
+def _prev_ok(p, o):
+    if p is None:
+        return True
+    if p.kind in ('OP', 'NAME') and p.text in _ARITH_PREV:
+        return True
+    if p.kind != 'OP':
+        return False
+    if p.text in ('**', '~'):
+        return o == '**'
+    if p.text in ('-', '+') and o in ('//', '%'):
+        return False
+    pp = _BPREC.get(p.text)
+    if pp is None:
+        return False
+    return pp < _BPREC[o]
+
+
+def _next_ok(n, o):
+    if n is None:
+        return True
+    if n.kind in ('OP', 'NAME') and n.text in _ARITH_NEXT:
+        return True
+    if n.kind != 'OP':
+        return False
+    np_ = _BPREC.get(n.text)
+    if np_ is None or n.text == '**':
+        return False
+    return np_ <= _BPREC[o]
+
+
+def _t_fold(P):
+    for ll in P.lls:
+        t = ll.toks
+        nt = len(t)
+        for i in range(nt - 2):
+            a, o, b = t[i], t[i + 1], t[i + 2]
+            if o.kind != 'OP':
+                continue
+            if a.kind not in ('NUMBER', 'STRING') or b.kind not in ('NUMBER', 'STRING'):
+                continue
+            op = o.text
+            if op not in _FOLDOPS and op not in _CMPOPS:
+                continue
+            x = _lit(a)
+            y = _lit(b)
+            if x is None or y is None:
+                continue
+            p = t[i - 1] if i > 0 else None
+            n = t[i + 3] if i + 3 < nt else None
+            if op in _CMPOPS:
+                if isinstance(x, str) or isinstance(y, str):
+                    continue
+                if p is not None and not (p.kind in ('OP', 'NAME') and p.text in _CMP_PREV):
+                    continue
+                if n is not None and not (n.kind in ('OP', 'NAME') and n.text in _CMP_NEXT):
+                    continue
+            else:
+                if not _prev_ok(p, op) or not _next_ok(n, op):
+                    continue
+            r = _calc(x, op, y)
+            if r is None:
+                continue
+            return [(a.start, b.end, _fmt(r))]
+    return None
+
+
+# ---------------- new in this version ----------------
+
+def _t_assert(P):
+    # `assert <truthy constant>[, msg]` never fails and never evaluates msg.
+    lls = P.lls
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if ll.indent == 0 or len(t) < 2:
+            continue
+        if t[0].kind != 'NAME' or t[0].text != 'assert':
+            continue
+        if any(x.kind == 'OP' and x.text in (';', ':=') for x in t):
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]):
+            continue
+        parts = _split_top(list(t[1:]))
+        if not parts[0] or len(parts) > 2:
+            continue
+        if _cond_val(parts[0]) is not True:
+            continue
+        if not _seg_ok(P, f, [k]):
+            continue
+        return [_drop(P, k, k + 1)]
+    return None
+
+
+def _t_forempty(P):
+    # `for x in ()/[]/{}/'':` with no else clause never runs its body.
+    lls = P.lls
+    total = len(lls)
+    for k, ll in enumerate(lls):
+        t = ll.toks
+        if ll.indent == 0 or len(t) < 5 or not _is_header(ll):
+            continue
+        if t[0].kind != 'NAME' or t[0].text != 'for':
+            continue
+        bk = P.bend[k]
+        if bk == k + 1:
+            continue
+        depth = 0
+        ii = None
+        for i in range(1, len(t)):
+            x = t[i]
+            if x.kind == 'OP':
+                if x.text in _OPEN:
+                    depth += 1
+                elif x.text in _CLOSE:
+                    depth -= 1
+            elif x.kind == 'NAME' and x.text == 'in' and depth == 0:
+                ii = i
+                break
+        if ii is None or ii < 2:
+            continue
+        it = t[ii + 1:-1]
+        tx = [x.text for x in it]
+        empty = (len(it) == 2 and it[0].kind == 'OP'
+                 and tx in (['(', ')'], ['[', ']'], ['{', '}']))
+        if not empty and len(it) == 1 and it[0].kind == 'STRING':
+            empty = _lit(it[0]) == ''
+        if not empty:
+            continue
+        f = P.scope[k]
+        if f < 0 or not _is_def(lls[f]):
+            continue
+        if bk < total and lls[bk].indent == ll.indent and lls[bk].toks[0].text == 'else':
+            continue
+        if not _seg_ok(P, f, list(range(k, bk))):
+            continue
+        return [_drop(P, k, bk)]
+    return None
+
+
+def _t_notnot(P):
+    # In an if/elif/while test only truthiness matters: `not not X` -> `X`.
+    for ll in P.lls:
+        t = ll.toks
+        if len(t) < 5 or t[0].kind != 'NAME' or t[0].text not in ('if', 'elif', 'while'):
+            continue
+        if not (t[1].kind == 'NAME' and t[1].text == 'not'
+                and t[2].kind == 'NAME' and t[2].text == 'not'):
+            continue
+        ci = _cond_split(t)
+        if ci is None or ci < 4:
+            continue
+        rest = t[3:ci]
+        depth = 0
+        ok = True
+        for x in rest:
+            if x.kind == 'OP':
+                if x.text in _OPEN:
+                    depth += 1
+                elif x.text in _CLOSE:
+                    depth -= 1
+                elif depth == 0 and x.text in (',', ':=', ';'):
+                    ok = False
+                    break
+            elif (x.kind == 'NAME' and depth == 0
+                  and x.text in ('and', 'or', 'if', 'else', 'lambda', 'for')):
+                ok = False
+                break
+        if not ok:
+            continue
+        return [(t[1].start, t[3].start, '')]
+    return None
+
+
+def _t_ternary(P):
+    # `return A if <const> else B` / `x = A if <const> else B` -> keep one arm.
+    for ll in P.lls:
+        t = ll.toks
+        n = len(t)
+        if any(x.kind == 'OP' and x.text == ';' for x in t):
+            continue
+        h = t[0]
+        if h.kind == 'NAME' and h.text == 'return':
+            lo = 1
+        elif (n > 2 and h.kind == 'NAME' and h.text not in _KW and t[1].kind == 'OP'
+              and t[1].text == '='):
+            lo = 2
+        else:
+            continue
+        span = list(t[lo:])
+        if len(span) < 5 or not _rhs_ok(span):
+            continue
+        depth = 0
+        ifs = []
+        elses = []
+        bad = False
+        for i, x in enumerate(span):
+            if x.kind == 'OP':
+                if x.text in _OPEN:
+                    depth += 1
+                elif x.text in _CLOSE:
+                    depth -= 1
+                elif depth == 0 and x.text in (',', '*', '**') and i == 0:
+                    bad = True
+                elif depth == 0 and x.text == ',':
+                    bad = True
+            elif x.kind == 'NAME' and depth == 0:
+                if x.text == 'if':
+                    ifs.append(i)
+                elif x.text == 'else':
+                    elses.append(i)
+                elif x.text in ('lambda', 'for', 'async'):
+                    bad = True
+        if bad or len(ifs) != 1 or len(elses) != 1:
+            continue
+        a = ifs[0]
+        c = elses[0]
+        if not (0 < a and a + 1 < c and c < len(span) - 1):
+            continue
+        val = _cond_val(span[a + 1:c])
+        if val is None:
+            continue
+        keep = span[:a] if val else span[c + 1:]
+        new = P.src[keep[0].start:keep[-1].end]
+        return [(span[0].start, span[-1].end, new)]
+    return None
+
+
+_TRANSFORMS = (_t_imports, _t_unreach, _t_const, _t_retnone, _t_pass,
+               _t_deadexpr, _t_continue, _t_deadstore, _t_deadfunc,
+               _t_temp, _t_cfold, _t_fold,
+               _t_assert, _t_forempty, _t_notnot, _t_ternary)
+
+
+def _step(src):
+    P = _parse(src)
+    for fn in _TRANSFORMS:
+        try:
+            edits = fn(P)
+        except _Bad:
+            edits = None
+        if edits:
+            return _apply(src, edits)
+    return None
+
+
+def shrink_code(code: str) -> str:
+    if not isinstance(code, str):
+        return code
+    cur = code
+    try:
+        for _ in range(2000):
+            nxt = _step(cur)
+            if nxt is None or nxt == cur:
+                break
+            _parse(nxt)
+            cur = nxt
+    except Exception:
+        pass
+    if cur == code:
+        return code
+    return cur
