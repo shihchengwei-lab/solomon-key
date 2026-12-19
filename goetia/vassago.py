@@ -20,12 +20,15 @@ def _limit_memory():
 HUNTERS = Path(__file__).with_name("hunters")
 
 
-def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True):
+def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None):
     contract_path, candidate_path = Path(contract_path).resolve(), Path(candidate_path).resolve()
     cmd = [sys.executable, "-I", str(RUNNER), str(contract_path), str(candidate_path), str(trials)]
-    if use_v2 and (HUNTERS / "vassago_v2.py").exists():
+    if use_v2 and (HUNTERS / "vassago_v3.py").exists():
         cmd.append(str(HUNTERS))
     env = dict(os.environ, SOLOMON_HOME=str(Path(__file__).resolve().parents[1]))
+    env.pop("SOLOMON_REPLAY", None)
+    if replay_file and Path(replay_file).exists():
+        env["SOLOMON_REPLAY"] = str(Path(replay_file).resolve())
     try:
         proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
                               cwd=str(Path(candidate_path).parent), preexec_fn=_limit_memory if resource else None)
@@ -40,3 +43,27 @@ def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True):
         return {"loaded": False, "load_error": (proc.stderr.strip().splitlines() or ["未知錯誤"])[-1],
                 "examples": [], "rules": []}
     return json.loads(lines[-1])
+
+
+def archive_counterexamples(trial_result, replay_file):
+    """把這次抓到的反例加進存檔（去重），下次試煉會先重跑它們。回傳新增幾筆。"""
+    if not trial_result:
+        return 0
+    path = Path(replay_file)
+    data = {"inputs": []}
+    if path.exists():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            data = {"inputs": []}
+    added = 0
+    for r in trial_result.get("rules", []):
+        ce = r.get("counterexample") or {}
+        if not r.get("ok", True) and ce.get("input") is not None:
+            key = repr(ce["input"])
+            if key not in data["inputs"]:
+                data["inputs"].append(key)
+                added += 1
+    if added:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return added

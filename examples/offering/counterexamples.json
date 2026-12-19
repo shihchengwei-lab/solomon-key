@@ -1,0 +1,6 @@
+{
+  "inputs": [
+    "{'total': 1, 'temples': 2}",
+    "{'total': 2, 'temples': 3}"
+  ]
+}

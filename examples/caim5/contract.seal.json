@@ -1,0 +1,11 @@
+{
+  "contract": "examples/caim5/contract.py",
+  "sha256": "3d86ad7b179b7f17cb1f309051c9cc0c19e0aac0eb86c5ca902ae7683f21b30c",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-19T03:37:35",
+  "sealed_by": "使用者本人同意（12/19 11:37 在主頻道選「封印」）"
+}

@@ -46,14 +46,15 @@ def _mutants(value):
 
 
 def _v2_proposals(value):
-    """新凱姆（第二代提案器）：題庫評分通過後換上，跟舊的變造一起用。"""
+    """現行凱姆提案器（hunters/caim_v4.py）：題庫評分通過後換上，跟舊的變造一起用。
+    舊版本放在 hunters/archive/，只供比較，不會被載入。"""
     import importlib.util
     from pathlib import Path
     h = Path(__file__).with_name("hunters")
-    f = next((h / n for n in ("caim_v4.py", "caim_v3.py", "caim_v2.py") if (h / n).exists()), None)
-    if f is None:
+    f = h / "caim_v4.py"
+    if not f.exists():
         return []
-    spec = importlib.util.spec_from_file_location("caim_v2", f)
+    spec = importlib.util.spec_from_file_location("caim_current", f)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     try:

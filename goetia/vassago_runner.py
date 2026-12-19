@@ -51,7 +51,35 @@ def main():
 
     from hypothesis import HealthCheck, given, settings, strategies as st
 
+    # 反例存檔：先重跑以前抓到過的反例（MacIver 的建議），再做隨機轟炸
+    import ast
+    import os
+    replay = []
+    rp = os.environ.get("SOLOMON_REPLAY")
+    if rp and os.path.exists(rp):
+        try:
+            replay = [ast.literal_eval(x) for x in json.load(open(rp, encoding="utf-8")).get("inputs", [])]
+        except Exception:
+            replay = []
+    result["replayed"] = len(replay)
+
     for rule in c.RULES:
+        replay_hit = None
+        for inp in replay:
+            out, crash = call(inp)
+            bad = crash is not None
+            if not bad:
+                try:
+                    bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+                except Exception as e:
+                    crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+            if bad:
+                replay_hit = {"input": inp, "got": repr(out), "crash": crash}
+                break
+        if replay_hit is not None:
+            result["rules"].append({"id": rule["id"], "text": rule["text"], "trials": n, "ok": False,
+                                    "found_by": "replay", "counterexample": replay_hit})
+            continue
         @settings(max_examples=n, derandomize=True, database=None, deadline=None,
                   suppress_health_check=list(HealthCheck))
         @given(st.fixed_dictionaries(c.INPUTS))
@@ -81,7 +109,7 @@ def main():
                                            "crash": f"{type(err).__name__}: {err}"}
         result["rules"].append(entry)
 
-    # 新瓦沙克（第二代出題器）：舊的轟炸之後，再用邊界導向的題目補試一輪
+    # 新瓦沙克（現行出題器 hunters/vassago_v3.py）：舊的轟炸之後，再用邊界導向的題目補試一輪
     hunters = sys.argv[4] if len(sys.argv) > 4 else None
     schema = getattr(c, "INPUT_SCHEMA", None)
     valid = getattr(c, "INPUT_VALID", lambda i: True)
@@ -92,7 +120,7 @@ def main():
         except Exception:
             schema = None
     if hunters and schema is not None:
-        gen = load(f"{hunters}/vassago_v2.py", "vassago_v2").generate_inputs
+        gen = load(f"{hunters}/vassago_v3.py", "vassago_current").generate_inputs
         extra = [i for i in gen(copy.deepcopy(schema), n * len(c.RULES), 0) if valid(i)]
         result["v2_inputs"] = len(extra)
         for entry, rule in zip(result["rules"], c.RULES):

@@ -1,0 +1,11 @@
+{
+  "contract": "examples/vassago2/contract.py",
+  "sha256": "635847ccbeb1bd879817b59023b6cd3f2c40c5ea10f4f1323c4bc274afe428ac",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-19T03:37:34",
+  "sealed_by": "使用者本人同意（12/19 11:37 在主頻道選「封印」）"
+}

@@ -1,0 +1,299 @@
+{
+  "contract": "examples/vassago2/contract.py",
+  "medium": "信箱模式（題目寫到 vassago3/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "schema": {
+                "fields": {
+                  "x": {
+                    "type": "int",
+                    "min": 5,
+                    "max": 5
+                  }
+                }
+              },
+              "n": 3,
+              "seed": 0
+            },
+            "expected": "[{'x': 5}, {'x': 5}, {'x': 5}]",
+            "got": "[{'x': 5}, {'x': 5}, {'x': 5}]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "schema": {
+                "fields": {
+                  "x": {
+                    "type": "int",
+                    "min": 0,
+                    "max": 9
+                  }
+                }
+              },
+              "n": 0,
+              "seed": 7
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "剛好回傳 n 組，每組是 dict，欄位名跟 schema 的 fields 一模一樣",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "每個值都符合格式：整數在範圍內、字只用 alphabet 裡的字、長度在範圍內、tuple 長度對、optional 是 None 或符合",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "n 至少 50 時，最外層每個整數欄位的最小值和最大值都要出現；最外層每個 list 或 str 欄位，最短和最長的長度都要出現",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "錯誤版本揭穿 17/17，正確版本誤判 0，保留題揭穿 11/12",
+          "details": {
+            "offering/ai": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "offering/loop": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "offering/one_temple": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R1"
+            },
+            "offering/zero_total": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R1"
+            },
+            "offering/big_temples": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R4"
+            },
+            "offering/memorized": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R2"
+            },
+            "offering/no_remainder": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R2"
+            },
+            "offering/remainder_last": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R4"
+            },
+            "merit/ai": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "merit/all_to_first": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R3"
+            },
+            "merit/floor_round": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R3"
+            },
+            "merit/tie_last": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R5"
+            },
+            "merit/float": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R5"
+            },
+            "merit/tie_by_weight": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R5"
+            },
+            "rituals/ai": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "rituals/drop_last": {
+              "kind": "heldout",
+              "caught": false,
+              "how": null
+            },
+            "rituals/unsorted": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R4"
+            },
+            "rituals/closed_gap": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R4"
+            },
+            "rituals/touching_kept": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R3"
+            },
+            "poem/ai": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "poem/ref": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "poem/ascii_wide": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R4"
+            },
+            "poem/one_unit_per_line": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R4"
+            },
+            "poem/hang_all": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R3"
+            },
+            "poem/narrow_punct": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R3"
+            },
+            "poem/no_hang": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R4"
+            },
+            "hours/ai": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "hours/ref": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "hours/no_week_wrap": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R3"
+            },
+            "hours/24h_spill": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R5"
+            },
+            "hours/close_inclusive": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R5"
+            },
+            "lot/ref": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "lot/no_pad_over_99": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R1"
+            },
+            "lot/no_space": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R4"
+            },
+            "lot/space_pad": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R2"
+            },
+            "names/ref": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "names/sorted": {
+              "kind": "heldout",
+              "caught": true,
+              "how": "R2"
+            },
+            "names/empty_gives_blank": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R4"
+            },
+            "names/maxsplit": {
+              "kind": "wrong",
+              "caught": true,
+              "how": "R3"
+            }
+          },
+          "gate": [
+            17,
+            17
+          ],
+          "false_alarms": 0,
+          "heldout": [
+            11,
+            12
+          ]
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "refine": {
+    "before": 3809,
+    "after": 3662,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    }
+  }
+}

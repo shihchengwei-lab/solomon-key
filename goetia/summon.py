@@ -25,7 +25,10 @@ def _examine(contract_path, mod, code, cand_path, trials):
             else:
                 k_copy = Path(tmp) / "candidate.py"
                 k_copy.write_text(code, encoding="utf-8")
-                trial = vassago.trial(c_copy, k_copy, trials, timeout=getattr(mod, 'TRIAL_TIMEOUT', 120))
+                replay = Path(contract_path).with_name("counterexamples.json")
+                trial = vassago.trial(c_copy, k_copy, trials, timeout=getattr(mod, 'TRIAL_TIMEOUT', 120),
+                                      replay_file=replay)
+                trial["archived"] = vassago.archive_counterexamples(trial, replay)
         seal_p = seal_p or andromalius.check_seal(contract_path)  # 跑完再驗一次封印
     return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
 
@@ -37,6 +40,8 @@ def _say_verdict(seal_p, scan_p, trial, verdict):
             print(f"     · {p}")
         print("     這一版不准進入試煉。")
     elif trial is not None and trial.get("loaded"):
+        if trial.get("replayed"):
+            print(f"  {tag('vassago')} 先重跑存檔裡的 {trial['replayed']} 組舊反例")
         ex_ok = sum(e["ok"] for e in trial["examples"])
         print(f"  {tag('vassago')} 範例 {ex_ok}/{len(trial['examples'])} 通過；"
               f"每條規則各轟炸 {trial['rules'][0]['trials'] if trial['rules'] else 0} 組隨機輸入")
@@ -46,7 +51,8 @@ def _say_verdict(seal_p, scan_p, trial, verdict):
             else:
                 ce = r["counterexample"]
                 what = f"出錯 {ce['crash']}" if ce["crash"] else f"回傳 {ce['got']}"
-                print(f"     ✗ {r['id']} {r['text']}　最小反例：{ce['input']} → {what}")
+                src = {"replay": "（存檔反例）", "v2": "（新瓦沙克）"}.get(r.get("found_by"), "")
+                print(f"     ✗ {r['id']} {r['text']}　反例{src}：{ce['input']} → {what}")
     b = (trial or {}).get("benchmark")
     if b is not None:
         print(f"  【題庫】{b.get('summary', '')}")

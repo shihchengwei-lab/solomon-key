@@ -1,0 +1,344 @@
+import functools
+from collections import deque
+
+_M64 = (1 << 64) - 1
+
+
+class _Rng:
+    """SplitMix64 — deterministic across Python versions and platforms."""
+
+    def __init__(self, seed):
+        try:
+            s = int(seed)
+        except Exception:
+            s = 0
+        s = s * 2 if s >= 0 else -s * 2 - 1  # zigzag: fold negatives in
+        x = 0x6A09E667F3BCC909
+        while True:  # absorb the seed 64 bits at a time
+            x ^= s & _M64
+            x = (x * 0x9E3779B97F4A7C15 + 0x632BE59BD9B4E019) & _M64
+            s >>= 64
+            if not s:
+                break
+        self.s = x
+
+    def next64(self):
+        self.s = (self.s + 0x9E3779B97F4A7C15) & _M64
+        z = self.s
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & _M64
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & _M64
+        return z ^ (z >> 31)
+
+    def below(self, k):
+        """Uniform integer in [0, k), by rejection sampling."""
+        if k <= 1:
+            return 0
+        bits = (k - 1).bit_length()
+        words = -(-bits // 64)
+        while True:
+            r = 0
+            for _ in range(words):
+                r = (r << 64) | self.next64()
+            r >>= words * 64 - bits
+            if r < k:
+                return r
+
+    def randint(self, a, b):
+        if b < a:
+            a, b = b, a
+        return a + self.below(b - a + 1)
+
+    def random(self):
+        return (self.next64() >> 11) * (1.0 / 9007199254740992.0)
+
+    def choice(self, seq):
+        return seq[self.below(len(seq))]
+
+    def pick(self, weights):
+        """Index chosen with probability proportional to its weight."""
+        total = sum(weights)
+        if total <= 0:
+            return 0
+        r = self.below(total)
+        for i, w in enumerate(weights):
+            if r < w:
+                return i
+            r -= w
+        return len(weights) - 1
+
+
+# int strategies: edge, special, small_lo, small_hi, tiny, uniform, log, round
+_MIXED_INT = (3, 3, 3, 2, 2, 3, 3, 2)
+_INT_PROFILES = (
+    _MIXED_INT,
+    (1, 1, 6, 1, 6, 1, 1, 2),   # small
+    (8, 4, 2, 2, 1, 1, 1, 1),   # edge
+    (1, 2, 1, 1, 0, 6, 5, 2),   # wide
+    (1, 2, 4, 1, 4, 1, 2, 5),   # ratio / divisibility
+)
+# length strategies: lo, hi, lo+1, hi-1, small, uniform, log
+_MIXED_LEN = (2, 2, 2, 2, 3, 3, 2)
+_LEN_PROFILES = (
+    (3, 1, 3, 1, 6, 1, 1),
+    _MIXED_LEN,
+    (1, 5, 1, 4, 1, 3, 2),
+    (2, 1, 2, 1, 5, 2, 3),
+)
+_ROUND_MODS = (2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 25, 49, 100, 1000, 1000000)
+# per-field force for rows 0 and 1, then a 1-in-10 chance each of min / max
+_FORCE = ('min', 'max') + (None,) * 8
+
+
+@functools.lru_cache(maxsize=2048)
+def _specials(lo, hi):
+    """Boundary-ish integers (powers of 2 and 10, their neighbours) inside [lo, hi]."""
+    c = {lo, hi, lo + 1, hi - 1, (lo + hi) // 2, 0, 1, -1, 2, -2, 3, 7, 10, 49, 100, 1000}
+    for k in range(1, 65):
+        p = 1 << k
+        c.update((p, p - 1, p + 1, -p, -p + 1))
+    for k in range(1, 20):
+        p = 10 ** k
+        c.update((p, p - 1, p + 1, -p))
+    return tuple(sorted(v for v in c if lo <= v <= hi)) or (lo,)
+
+
+def _clamp(v, lo, hi):
+    return min(max(v, lo), hi)
+
+
+def _copy(v):
+    """Deep-copy nested lists/tuples so repeated items never share an object."""
+    if isinstance(v, list):
+        return [_copy(x) for x in v]
+    if isinstance(v, tuple):
+        return tuple(_copy(x) for x in v)
+    return v
+
+
+def _try_sort(items, reverse=False):
+    try:
+        items.sort(reverse=reverse)
+    except TypeError:
+        pass
+
+
+def _log_offset(rng, span):
+    k = rng.randint(0, span.bit_length())
+    return rng.below(min(span, (1 << k) - 1) + 1)
+
+
+class _Ctx:
+    """Per-row generation style: weight profiles, reuse rate, None rate, value pools."""
+
+    def __init__(self, rng):
+        self.rng = rng
+        self.ip = rng.choice(_INT_PROFILES)
+        self.lp = rng.choice(_LEN_PROFILES)
+        self.reuse = rng.choice((0.0, 0.15, 0.35, 0.6))
+        self.none_p = rng.choice((0.0, 0.0, 0.1, 0.25, 0.5, 1.0))
+        self.pool = deque(maxlen=32)    # recent ints
+        self.spool = deque(maxlen=16)   # recent strs
+
+    def reusing(self):
+        return self.reuse > 0 and self.rng.random() < self.reuse
+
+
+# ---------- int ----------
+
+def _int_bounds(spec):
+    lo, hi = spec.get('min'), spec.get('max')
+    if lo is None and hi is None:
+        lo, hi = -1000, 1000
+    elif lo is None:
+        lo = int(hi) - 1000
+    elif hi is None:
+        hi = int(lo) + 1000
+    lo, hi = sorted((int(lo), int(hi)))
+    return lo, hi
+
+
+def _fresh_int(lo, hi, ctx):
+    rng = ctx.rng
+    s = rng.pick(ctx.ip if rng.below(5) else _MIXED_INT)
+    span = hi - lo
+    if s == 0:    # edge
+        v = rng.choice((lo, hi, lo + 1, hi - 1))
+    elif s == 1:  # special
+        v = rng.choice(_specials(lo, hi))
+    elif s == 2:  # near lo
+        v = lo + rng.below(min(span, 16) + 1)
+    elif s == 3:  # near hi
+        v = hi - rng.below(min(span, 16) + 1)
+    elif s == 4:  # tiny, around zero
+        a, b = max(lo, -10), min(hi, 10)
+        v = rng.randint(a, b) if a <= b else lo + rng.below(min(span, 10) + 1)
+    elif s == 5:  # uniform
+        v = rng.randint(lo, hi)
+    elif s == 6:  # log-scaled distance from either end
+        off = _log_offset(rng, span)
+        v = lo + off if rng.below(2) else hi - off
+    else:         # round multiples
+        m = rng.choice(_ROUND_MODS)
+        a, b = -(-lo // m), hi // m
+        if a > b:
+            v = rng.randint(lo, hi)
+        elif rng.below(5) >= 3:
+            v = m * rng.randint(a, b)
+        elif a <= 0 <= b and rng.below(2):
+            v = m * rng.randint(max(a, -10), min(b, 20))
+        else:
+            v = m * rng.randint(a, min(b, a + 20))
+    return _clamp(v, lo, hi)
+
+
+def _gen_int(spec, ctx, force):
+    lo, hi = _int_bounds(spec)
+    v = None
+    if force:
+        v = lo if force == 'min' else hi
+    elif ctx.pool and ctx.reusing():
+        c = [p for p in ctx.pool if lo <= p <= hi]
+        if c:
+            v = _clamp(ctx.rng.choice(c) + ctx.rng.choice((0, 0, 0, 1, -1)), lo, hi)
+    if v is None:
+        v = _fresh_int(lo, hi, ctx)
+    ctx.pool.append(v)
+    return v
+
+
+# ---------- sizes ----------
+
+def _size_bounds(spec):
+    lo = spec.get('min_size')
+    lo = 0 if lo is None else max(0, int(lo))
+    hi = spec.get('max_size')
+    hi = lo + 8 if hi is None else max(lo, int(hi))
+    return lo, hi
+
+
+def _gen_len(lo, hi, ctx, force):
+    if force:
+        return lo if force == 'min' else hi
+    rng = ctx.rng
+    s = rng.pick(ctx.lp if rng.below(5) else _MIXED_LEN)
+    if s < 4:
+        v = (lo, hi, lo + 1, hi - 1)[s]
+    elif s == 4:
+        v = lo + rng.below(min(hi - lo, 5) + 1)
+    elif s == 5:
+        v = rng.randint(lo, hi)
+    else:
+        v = lo + _log_offset(rng, hi - lo)
+    return _clamp(v, lo, hi)
+
+
+# ---------- str / list / tuple / optional / bool ----------
+
+def _gen_str(spec, ctx, force):
+    rng = ctx.rng
+    chars = list(dict.fromkeys(spec.get('alphabet', '') or ''))
+    lo, hi = _size_bounds(spec)
+    if not chars:
+        return ''
+    if force is None and ctx.spool and ctx.reusing():
+        cs = set(chars)
+        c = [s for s in ctx.spool if lo <= len(s) <= hi and set(s) <= cs]
+        if c:
+            return rng.choice(c)
+    L = _gen_len(lo, hi, ctx, force)
+    mode = rng.pick((5, 2, 2, 1, 1))  # random, one char, two random chars, first/last char, sorted
+    if mode == 1:
+        s = rng.choice(chars) * L
+    else:
+        pal = chars
+        if mode == 2:
+            pal = (rng.choice(chars), rng.choice(chars))
+        elif mode == 3:
+            pal = (chars[0], chars[-1])
+        s = ''.join(rng.choice(pal) for _ in range(L))
+        if mode == 4:
+            s = ''.join(sorted(s))
+    ctx.spool.append(s)
+    return s
+
+
+def _gen_list(spec, ctx, force):
+    rng = ctx.rng
+    of = spec.get('of') or {'type': 'int', 'min': 0, 'max': 10}
+    lo, hi = _size_bounds(spec)
+    L = _gen_len(lo, hi, ctx, force)
+    if L == 0:
+        return []
+    mode = rng.pick((5, 2, 3, 1, 1))  # random, all equal, few distinct, ascending, descending
+    if mode == 1:
+        v = _gen(of, ctx, None)
+        return [_copy(v) for _ in range(L)]
+    if mode == 2:
+        base = [_gen(of, ctx, None) for _ in range(rng.randint(1, 3))]
+        return [_copy(rng.choice(base)) for _ in range(L)]
+    items = [_gen(of, ctx, None) for _ in range(L)]
+    if mode in (3, 4):
+        _try_sort(items, reverse=mode == 4)
+    return items
+
+
+def _gen_tuple(spec, ctx, force):
+    items = list(spec.get('items') or [])
+    vals = [_gen(it, ctx, force) for it in items]
+    if (force is None and len(items) >= 2
+            and all(it == items[0] for it in items) and ctx.rng.below(4) == 0):
+        m = ctx.rng.below(3)  # all equal, ascending, descending
+        if m == 0:
+            vals = [_copy(vals[0]) for _ in vals]
+        else:
+            _try_sort(vals, reverse=m == 2)
+    return tuple(vals)
+
+
+def _gen_optional(spec, ctx, force):
+    if force is None and ctx.rng.random() < ctx.none_p:
+        return None
+    return _gen(spec.get('of') or {}, ctx, force)
+
+
+def _gen_bool(spec, ctx, force):
+    if force:
+        return force == 'max'
+    return ctx.rng.below(2) == 1
+
+
+_GENERATORS = {
+    'int': _gen_int,
+    'str': _gen_str,
+    'list': _gen_list,
+    'tuple': _gen_tuple,
+    'optional': _gen_optional,
+    'bool': _gen_bool,
+}
+
+
+def _gen(spec, ctx, force):
+    if not isinstance(spec, dict):
+        return None
+    t = spec.get('type')
+    g = _GENERATORS.get(t) if isinstance(t, str) else None
+    return g(spec, ctx, force) if g else None
+
+
+def generate_inputs(schema: dict, n: int, seed: int) -> list[dict]:
+    try:
+        n = int(n)
+    except Exception:
+        n = 0
+    if n <= 0:
+        return []
+    fields = (schema or {}).get('fields') or {}
+    rng = _Rng(seed)
+    out = []
+    for i in range(n):
+        ctx = _Ctx(rng)
+        out.append({
+            name: _gen(spec, ctx, _FORCE[i] if i < 2 else _FORCE[rng.below(10)])
+            for name, spec in fields.items()
+        })
+    return out

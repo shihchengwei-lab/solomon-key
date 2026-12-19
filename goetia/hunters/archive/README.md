@@ -1,0 +1,11 @@
+# 舊版魔神
+
+這裡放已經被新版取代的版本，只供比較分數用，工具不會載入它們。
+
+| 檔案 | 被誰取代 | 當時分數 |
+|---|---|---|
+| caim_v2.py | caim_v4.py | caim 題庫 10/14 |
+| caim_v3.py | caim_v4.py | caim3 題庫 11/14，保留題 4/9；caim5 題庫 18/22，保留題 10/16 |
+| vassago_v2.py | vassago_v3.py | vassago 題庫 8/8；vassago2 題庫 16/17，保留題 11/12 |
+
+要重算舊版在某份題庫上的分數：`python3 tools/score_file.py examples/caim5/contract.py goetia/hunters/archive/caim_v3.py`。
