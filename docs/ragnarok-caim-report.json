@@ -1,0 +1,204 @@
+{
+  "format": "ragnarok-caim-1",
+  "budget_per_example": 500,
+  "evolution": {
+    "rounds": [
+      {
+        "round": 1,
+        "candidates": 1,
+        "regressions": 0,
+        "promoted": true,
+        "moves": [
+          [
+            "shift",
+            13
+          ]
+        ],
+        "found": 3
+      },
+      {
+        "round": 2,
+        "candidates": 0,
+        "regressions": 0,
+        "promoted": false,
+        "moves": [
+          [
+            "shift",
+            13
+          ]
+        ],
+        "found": 3
+      }
+    ],
+    "oracle_proposals": 63,
+    "training_before": 2,
+    "training_after": 3,
+    "old_before": [
+      "hours/R2",
+      "hours/R3",
+      "hours/R5",
+      "lot/R1",
+      "lot/R2",
+      "lot/R3",
+      "lot/R4",
+      "merit/R1",
+      "merit/R3",
+      "merit/R5",
+      "names/R1",
+      "names/R2",
+      "names/R3",
+      "names/R4",
+      "offering/R1",
+      "offering/R2",
+      "offering/R3",
+      "offering/R4",
+      "offering/R5",
+      "poem/R1",
+      "poem/R3",
+      "poem/R4",
+      "rituals/R1",
+      "rituals/R3",
+      "rituals/R4"
+    ],
+    "old_after": [
+      "hours/R2",
+      "hours/R3",
+      "hours/R5",
+      "lot/R1",
+      "lot/R2",
+      "lot/R3",
+      "lot/R4",
+      "merit/R1",
+      "merit/R3",
+      "merit/R5",
+      "names/R1",
+      "names/R2",
+      "names/R3",
+      "names/R4",
+      "offering/R1",
+      "offering/R2",
+      "offering/R3",
+      "offering/R4",
+      "offering/R5",
+      "poem/R1",
+      "poem/R3",
+      "poem/R4",
+      "rituals/R1",
+      "rituals/R3",
+      "rituals/R4"
+    ]
+  },
+  "final": {
+    "total_omissions": 6,
+    "complete_controls": 6,
+    "caim": 3,
+    "einherjar": 5,
+    "gained": [
+      "camera/stereo",
+      "climate/anomaly"
+    ],
+    "lost": [],
+    "caim_false_alarms": [],
+    "einherjar_false_alarms": [],
+    "cases": {
+      "warehouse/transfer": {
+        "expected": [
+          56,
+          84
+        ],
+        "omitted_rule": "initial",
+        "caim": [
+          [
+            84,
+            56
+          ]
+        ],
+        "einherjar": [
+          [
+            84,
+            56
+          ]
+        ]
+      },
+      "camera/stereo": {
+        "expected": [
+          91,
+          143
+        ],
+        "omitted_rule": "origin",
+        "caim": [],
+        "einherjar": [
+          [
+            104,
+            156
+          ]
+        ]
+      },
+      "climate/anomaly": {
+        "expected": [
+          52,
+          91
+        ],
+        "omitted_rule": "origin",
+        "caim": [],
+        "einherjar": [
+          [
+            65,
+            104
+          ]
+        ]
+      },
+      "gallery/label": {
+        "expected": "福甲",
+        "omitted_rule": "mark",
+        "caim": [
+          "福申"
+        ],
+        "einherjar": [
+          "福申"
+        ]
+      },
+      "calendar/label": {
+        "expected": [
+          9,
+          13
+        ],
+        "omitted_rule": "end",
+        "caim": [
+          [
+            9,
+            14
+          ]
+        ],
+        "einherjar": [
+          [
+            9,
+            14
+          ]
+        ]
+      },
+      "shipping/untrained-step": {
+        "expected": [
+          57,
+          133
+        ],
+        "omitted_rule": "start",
+        "caim": [],
+        "einherjar": []
+      }
+    }
+  },
+  "promoted": true,
+  "entrant": [
+    [
+      "shift",
+      13
+    ]
+  ],
+  "selected": [
+    [
+      "shift",
+      13
+    ]
+  ]
+}

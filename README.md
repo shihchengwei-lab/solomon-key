@@ -139,3 +139,5 @@ MIT
 見[競技規則與實測](docs/VALHALLA.md)。
 
 想看三次換代後的同場對戰，執行 `python ragnarok.py`。
+
+第二場出戰的是凱姆：`python ragnarok_caim.py`。
