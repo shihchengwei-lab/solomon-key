@@ -1,0 +1,532 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "pocket-print-studio",
+      "seed": 6521,
+      "replaced": 3,
+      "families": 5,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "lineage": 3,
+        "actors": 3
+      },
+      "bathin": {
+        "deck": [
+          "BPBbpPPXabcp",
+          "AbpbCpxABCPX",
+          "BPbCcpxABCPX",
+          "BxcAPbbPXAPC",
+          "cBxbbpaBpbax",
+          "PBxaBXaCCPPX",
+          "xpAxapCBPcbb",
+          "apbpAxaBPcAa",
+          "cPXxCcpbabXb",
+          "AAbBxbPaXbBc",
+          "ccBaAAcpbcba",
+          "BPCbBCPXabcp",
+          "xcXacCBB.PPp",
+          "CaA.cCCcPABC"
+        ],
+        "hits": [
+          "printing-does-not-clear-tile"
+        ],
+        "false_control": false
+      },
+      "lineage": {
+        "deck": [
+          "BPBbpPPXabcp",
+          "AbpbCpxABCPp",
+          "BPbCcpxABCPX",
+          "BxcAPbbPXAPC",
+          "cBxbbpaBpbax",
+          "PBxaBXaCCPPX",
+          "xpAxapCBPcbb",
+          "apbpAxaBPcAa",
+          "cPXxCcpbabXb",
+          "AAbBxbPaXbBc",
+          "ccBaAAcpbcba",
+          "BPCbBCPXabcp",
+          "xcXacCBBPAXP",
+          "CaAcCCcPABCA"
+        ],
+        "hits": [
+          "printing-does-not-clear-tile"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "BPBbpPPXabcp",
+          "AbpbCpxABCPX",
+          "BPbCcpxABCPX",
+          "BxcAPbbPXAPC",
+          "cBxbbpaBpbax",
+          "PBxaBXaCCPPX",
+          "xpAxapCBPcbb",
+          "apbpAxaBPcAa",
+          "cPXxCcpbabXB",
+          "AAbBxbPaXbBc",
+          "ccBaAAcpbcba",
+          "BPCbBCPXabcp",
+          "xcXacCBBPPbA",
+          "CaAcCCcPABCa"
+        ],
+        "hits": [
+          "mixing-dims-lamp",
+          "printing-does-not-clear-tile"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "pocket-print-studio",
+      "seed": 6653,
+      "replaced": 4,
+      "families": 5,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "lineage": 4,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "BPbXppxABCPX",
+          "BPBbpPPXabcp",
+          "XxcCCcPxabAc",
+          "paxaaPBBaPac",
+          "ACabcpxABCPX",
+          "AbpcXABCPXab",
+          "AbpaxbbcpxAB",
+          "bBBxPcxBaXaA",
+          "CBbAaXXACxcX",
+          "aCCBapxBBcPc",
+          "AabABCPXabcp",
+          "CpbppPcPBbpB",
+          "cbpBAppCCXCb",
+          "bCpBcPCCAPcp"
+        ],
+        "hits": [
+          "printing-does-not-clear-tile",
+          "printing-tile-reads-other-tone"
+        ],
+        "false_control": false
+      },
+      "lineage": {
+        "deck": [
+          "BPbXppxABCBB",
+          "BPBbpPPXabcp",
+          "XxcCCcPxabAc",
+          "paxaaPBBaPcx",
+          "ACabcpxABCPX",
+          "AbpcXABCPXab",
+          "AbpaxbbcpxAp",
+          "bBBxPcxBaXaA",
+          "CBbAaXXACxcX",
+          "aCCBapxBBcPc",
+          "AabABCPXabcp",
+          "CpbppPcPBbpa",
+          "cbpBAppCCXCb",
+          "bCpBcPCCAPcp"
+        ],
+        "hits": [
+          "printing-does-not-clear-tile",
+          "printing-tile-reads-other-tone"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "BPbXppxABCBB",
+          "BPBbpPPXabcp",
+          "XxcCCcPxabAc",
+          "paxaaPBBaPac",
+          "ACabcpxABCPX",
+          "AbpcXABCPXap",
+          "AbpaxbbcpxAp",
+          "bBBxPcxBaXaA",
+          "CBbAaXXACxcX",
+          "aCCBapxBBcPc",
+          "AabABCPXabbc",
+          "CpbppPcPBbpB",
+          "cbpBAppCCXCb",
+          "bCpBcPCCAPcp"
+        ],
+        "hits": [
+          "printing-does-not-clear-tile",
+          "printing-tile-reads-other-tone"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "pocket-print-studio",
+      "seed": 6869,
+      "replaced": 4,
+      "families": 5,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "lineage": 4,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "pBxPPaXPaXcx",
+          "AcPaaBAACBpb",
+          "BbBPBpcxcpbc",
+          "aPAb.ACpcbbB",
+          "bcpPBpacPAXC",
+          "XbPAbPacXPPc",
+          "BPCaXABCPXab",
+          "AbpcxabcpxAB",
+          "CCbbxcXAXbbB",
+          "ACXcAaAaBCaP",
+          "BPBbcPXabcpx",
+          "BPbApBApCxAP",
+          "bCabcpxABCPX",
+          "CaxbBXpXpxbx"
+        ],
+        "hits": [
+          "mixing-dims-lamp",
+          "printing-does-not-clear-tile"
+        ],
+        "false_control": false
+      },
+      "lineage": {
+        "deck": [
+          "pBxPPaXPaXcx",
+          "AcPaaBAACBpB",
+          "BbBPBpcxcpbc",
+          "aPAbACpcbbBa",
+          "bcpPBpacPAXC",
+          "XbPAbPacXPPc",
+          "BPCaXABCPXab",
+          "AbpcxabcpxAp",
+          "CCbbxcXAXbbB",
+          "ACXcAaAaBCaP",
+          "BPBbcPXabcpx",
+          "BPbApBApCxAP",
+          "bCabcpxABCPP",
+          "CaxbBXpXpxbx"
+        ],
+        "hits": [
+          "mixing-dims-lamp",
+          "printing-does-not-clear-tile"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "pBxPPaXPaXcx",
+          "AcPaaBAACBpA",
+          "BbBPBpcxcpbc",
+          "aPAbACpcbbBx",
+          "bcpPBpacPAXC",
+          "XbPAbPacXPcx",
+          "BPCaXABCPXbx",
+          "AbpcxabcpxAB",
+          "CCbbxcXAXbbB",
+          "ACXcAaAaBCaP",
+          "BPBbcPXabcpx",
+          "BPbApBApCxAP",
+          "bCabcpxABCPX",
+          "CaxbBXpXpxbx"
+        ],
+        "hits": [
+          "clearing-one-tile-discards-the-other",
+          "mixing-dims-lamp",
+          "printing-does-not-clear-tile"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "rehearsal-batons",
+      "seed": 6521,
+      "replaced": 0,
+      "families": 5,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "lineage": 0,
+        "actors": 2
+      },
+      "bathin": {
+        "deck": [
+          "BCAbcaaXxBCX",
+          "BCZcZABCXYZa",
+          "bzyBCXYZabcx",
+          "BYbcXxyzABCX",
+          "XbAyXYZabcxy",
+          "BCbcaxYZabcx",
+          "BZxaACBzXCbA",
+          "aAbXccAaCYaa",
+          "bcbzyABBCXYZ",
+          "zbxBaXyyXzYx",
+          "BbcAYzYZabcx",
+          "ycZYx.cXaXxY",
+          "bcaCxabcxyzA",
+          "BCAYXcxyzABC"
+        ],
+        "hits": [
+          "red-handoff-also-advances-blue",
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      },
+      "lineage": {
+        "deck": [
+          "BCAbcaaXxBCX",
+          "BCZcZABCXYZa",
+          "bzyBCXYZabcx",
+          "BYbcXxyzABCX",
+          "XbAyXYZabcxy",
+          "BCbcaxYZabcx",
+          "BZxaACBzXCbA",
+          "aAbXccAaCYaa",
+          "bcbzyABBCXYZ",
+          "zbxBaXyyXzYx",
+          "BbcAYzYZabcx",
+          "ycZYx.cXaXxY",
+          "bcaCxabcxyzA",
+          "BCAYXcxyzABC"
+        ],
+        "hits": [
+          "red-handoff-also-advances-blue",
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "BCAbcaaXxBCX",
+          "BCZcZABCXYZa",
+          "bzyBCXYZabcx",
+          "BYbcXxyzABCX",
+          "XbAyXYZabcxy",
+          "BCbcaxYZabcx",
+          "BZxaACBzXCbA",
+          "aAbXccAaCYaZ",
+          "bcbzyABBCXYZ",
+          "zbxBaXyyXzYx",
+          "BbcAYzYZabcx",
+          "ycZYxcXaXxXY",
+          "bcaCxabcxyzA",
+          "BCAYXcxyzABC"
+        ],
+        "hits": [
+          "red-handoff-also-advances-blue",
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "rehearsal-batons",
+      "seed": 6653,
+      "replaced": 1,
+      "families": 5,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "lineage": 1,
+        "actors": 2
+      },
+      "bathin": {
+        "deck": [
+          "XbcbzABBCXYZ",
+          "BCAYXcxyzABC",
+          "XxYAxCAyCYxc",
+          "BCxZABCXYZab",
+          "BCbcXxyzABCX",
+          "bcBYzYZabcxy",
+          "czBXYBZzZxyY",
+          "bcaAxYZabcyz",
+          "bzCXYZabcxyz",
+          "bBYyXZabccxy",
+          "BYbcacYxCXYZ",
+          "XBC.xbZxAzXy",
+          "BYcYzABCXYZa",
+          "BbxBCXYZabcx"
+        ],
+        "hits": [
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      },
+      "lineage": {
+        "deck": [
+          "XbcbzABBCXYZ",
+          "BCAYXcxyzABC",
+          "XxYAxCAyCYxc",
+          "BCxZABCXYZab",
+          "BCbcXxyzABCX",
+          "bcBYzYZabcxy",
+          "czBXYBZzZxyY",
+          "bcaAxYZabcyz",
+          "bzCXYZabcxyz",
+          "bBYyXZabccxy",
+          "BYbcacYxCXYZ",
+          "XBCxbZxAzXyY",
+          "BYcYzABCXYZa",
+          "BbxBCXYZabcx"
+        ],
+        "hits": [
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "XbcbzABBCXYZ",
+          "BCAYXcxyzABC",
+          "XxYAxCAyCYxc",
+          "BCxZABCXYZab",
+          "BCbcXxyzABCX",
+          "bcBYzYZabcxy",
+          "czBXYBZzZxBy",
+          "bcaAxYZabcyz",
+          "bzCXYZabcxyz",
+          "bBYyXZabccxy",
+          "BYbcacYxCXYZ",
+          "XBCxbZxAzXyz",
+          "BYcYzABCXYZa",
+          "BbxBCXYZabcx"
+        ],
+        "hits": [
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      }
+    },
+    {
+      "workflow": "rehearsal-batons",
+      "seed": 6869,
+      "replaced": 0,
+      "families": 5,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "lineage": 0,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "bcYzbcxyABBC",
+          "BCbcXxyzABCX",
+          "bzyBCXYZabcx",
+          "BbYcxyzABCXY",
+          "BZcxyzABCXYZ",
+          "bcaAxYZabcyz",
+          "BYbaYyzzABCX",
+          "BCAYXcxyzABC",
+          "cXxyCzXXYyAx",
+          "BCbAXyYZabcx",
+          "XbcabxABCXYZ",
+          "BCxZABCXYZab",
+          "bxyXCxacXAZC",
+          "BbcAYzYZabcx"
+        ],
+        "hits": [
+          "early-receipt-skips-required-handoff",
+          "red-handoff-also-advances-blue",
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      },
+      "lineage": {
+        "deck": [
+          "bcYzbcxyABBC",
+          "BCbcXxyzABCX",
+          "bzyBCXYZabcx",
+          "BbYcxyzABCXY",
+          "BZcxyzABCXYZ",
+          "bcaAxYZabcyz",
+          "BYbaYyzzABCX",
+          "BCAYXcxyzABC",
+          "cXxyCzXXYyAx",
+          "BCbAXyYZabcx",
+          "XbcabxABCXYZ",
+          "BCxZABCXYZab",
+          "bxyXCxacXAZC",
+          "BbcAYzYZabcx"
+        ],
+        "hits": [
+          "early-receipt-skips-required-handoff",
+          "red-handoff-also-advances-blue",
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      },
+      "actors": {
+        "deck": [
+          "bcYzbcxyABBC",
+          "BCbcXxyzABCX",
+          "bzyBCXYZabcx",
+          "BbYcxyzABCXY",
+          "BZcxyzABCXYZ",
+          "bcaAxYZabcyz",
+          "BYbaYyzzABCX",
+          "BCAYXcxyzABC",
+          "cXxyCzXXYyAx",
+          "BCbAXyYZabcx",
+          "XbcabxABCXYZ",
+          "BCxZABCXYZab",
+          "bxyXCxacXAZC",
+          "BbcAYzYZabcx"
+        ],
+        "hits": [
+          "early-receipt-skips-required-handoff",
+          "red-handoff-also-advances-blue",
+          "second-blue-handoff-resets-red",
+          "third-blue-handoff-stale-recipient",
+          "wrong-associated-prop-read"
+        ],
+        "false_control": false
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 17,
+    "actors": 19,
+    "lineage": 17,
+    "total": 30
+  },
+  "gained": [],
+  "lost": [],
+  "novel_families": [],
+  "control_mismatches": 0,
+  "vs_previous": {
+    "gained": [],
+    "lost": [
+      [
+        "pocket-print-studio",
+        "clearing-one-tile-discards-the-other",
+        6869
+      ],
+      [
+        "pocket-print-studio",
+        "mixing-dims-lamp",
+        6521
+      ]
+    ]
+  }
+}

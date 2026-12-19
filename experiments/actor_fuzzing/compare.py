@@ -64,11 +64,14 @@ def edges_seen(model, deck):
     return seen
 
 
-def compare(module, challenger, action_metadata=None):
+def compare(module, challenger, action_metadata=None, earlier=None):
     tasks, panels = module.fixtures()
     if action_metadata is not None and set(action_metadata) != set(tasks):
         raise ValueError("action metadata must match the published workflows")
     rows, all_hits = [], {"bathin": set(), "actors": set()}
+    if earlier is not None:
+        all_hits["lineage"] = set()
+    latest = "lineage" if earlier else "actors"
     for key, original in sorted(tasks.items()):
         chars = original["alphabet"]
         task = {**original, "alphabet": chars if "." in chars else "." + chars,
@@ -84,16 +87,22 @@ def compare(module, challenger, action_metadata=None):
             baseline = {k: task[k] for k in ("alphabet", "model")}
             a = submit(lambda t, s: bathin.plan_task(t, s, engine="python"), baseline, seed)
             b = submit(challenger, task, seed)
-            replaced = sum(left != right for left, right in zip(a, b))
-            if replaced > 4:
-                raise ValueError(f"{key}/{seed}: challenger replaced more than four routes")
+            decks = {"bathin": a, latest: b}
+            if earlier is not None:
+                decks["actors"] = submit(earlier, task, seed)
             old_edges = edges_seen(task["model"], a)
-            new_edges = edges_seen(task["model"], b)
-            if old_edges - new_edges:
-                raise ValueError(f"{key}/{seed}: challenger dropped reference transitions")
-            row = {"workflow": key, "seed": seed, "replaced": replaced,
+            replacements = {}
+            for arm, deck in decks.items():
+                replacements[arm] = sum(left != right for left, right in zip(a, deck))
+                if replacements[arm] > 4:
+                    raise ValueError(f"{key}/{seed}/{arm}: replaced more than four routes")
+                if old_edges - edges_seen(task["model"], deck):
+                    raise ValueError(f"{key}/{seed}/{arm}: dropped reference transitions")
+            row = {"workflow": key, "seed": seed, "replaced": replacements[latest],
                    "families": len({family for family, _ in variants if family is not None})}
-            for arm, deck in (("bathin", a), ("actors", b)):
+            if earlier is not None:
+                row["replacements_by_arm"] = replacements
+            for arm, deck in decks.items():
                 expected = [observe(task["model"], trace) for trace in deck]
                 hits = [family for family, variant in variants if any(
                     observe(variant, trace) != target for trace, target in zip(deck, expected)
@@ -104,16 +113,21 @@ def compare(module, challenger, action_metadata=None):
                 all_hits[arm].update((key, family, seed) for family in families)
                 row[arm] = {"deck": deck, "hits": families, "false_control": False}
             rows.append(row)
-    a, b = all_hits["bathin"], all_hits["actors"]
-    return {
+    a, b = all_hits["bathin"], all_hits[latest]
+    result = {
         "engine": "bathin-python",
         "budget": {"slots": 14, "max_events": 12, "max_seconds": 120},
         "trials": rows,
-        "counts": {"bathin": len(a), "actors": len(b), "total": sum(row["families"] for row in rows)},
+        "counts": {**{arm: len(hits) for arm, hits in all_hits.items()},
+                   "total": sum(row["families"] for row in rows)},
         "gained": sorted(b - a), "lost": sorted(a - b),
         "novel_families": sorted({x[:2] for x in b} - {x[:2] for x in a}),
         "control_mismatches": 0,
     }
+    if earlier is not None:
+        actor_hits = all_hits["actors"]
+        result["vs_previous"] = {"gained": sorted(b - actor_hits), "lost": sorted(actor_hits - b)}
+    return result
 
 
 def main():
@@ -121,6 +135,7 @@ def main():
     cli.add_argument("--fixtures", default="experiments.actor_fuzzing.reading_room")
     cli.add_argument("--witness", action="store_true", help="show the fixed same-count seat counterexample")
     cli.add_argument("--actions", type=Path, help="read separately frozen action labels")
+    cli.add_argument("--lineage", action="store_true", help="compare the lineage planner with both previous arms")
     cli.add_argument("--out", type=Path)
     args = cli.parse_args()
     if args.witness:
@@ -128,7 +143,12 @@ def main():
     else:
         from .planner import plan_task
         metadata = json.loads(args.actions.read_text(encoding="utf-8")) if args.actions else None
-        result = compare(import_module(args.fixtures), plan_task, metadata)
+        fixtures = import_module(args.fixtures)
+        if args.lineage:
+            from .lineage import plan_task as lineage_plan
+            result = compare(fixtures, lineage_plan, metadata, earlier=plan_task)
+        else:
+            result = compare(fixtures, plan_task, metadata)
     body = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.out:
         args.out.write_text(body, encoding="utf-8")
