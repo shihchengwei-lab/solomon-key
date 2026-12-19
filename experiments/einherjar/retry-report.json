@@ -1,0 +1,102 @@
+{
+  "format": "einherjar-retry-1",
+  "traces": 14,
+  "events_per_trace": 12,
+  "training": {
+    "before": 0,
+    "after": 12,
+    "total": 12,
+    "rounds": [
+      {
+        "round": 1,
+        "tested": 64,
+        "promoted": true,
+        "training_hits": 8
+      },
+      {
+        "round": 2,
+        "tested": 64,
+        "promoted": true,
+        "training_hits": 10
+      },
+      {
+        "round": 3,
+        "tested": 64,
+        "promoted": true,
+        "training_hits": 12
+      },
+      {
+        "round": 4,
+        "tested": 0,
+        "promoted": false,
+        "training_hits": 12
+      }
+    ]
+  },
+  "reserved": {
+    "before": 4,
+    "after": 12,
+    "total": 14,
+    "lost": [],
+    "added": [
+      "delay=3/attempts=3/double_attempt_after_second",
+      "delay=3/attempts=3/early_after_second",
+      "delay=3/attempts=3/late_after_second",
+      "delay=3/attempts=3/short_retry_cap",
+      "delay=5/attempts=4/double_attempt_after_second",
+      "delay=5/attempts=4/early_after_second",
+      "delay=5/attempts=4/late_after_second",
+      "delay=5/attempts=4/short_retry_cap"
+    ]
+  },
+  "promoted": true,
+  "initial": [
+    "teSKn.nt.SbF",
+    "tKnnKebKeKtb",
+    ".Stn..a.bn.e",
+    "tttnntntttnt",
+    "a.aaaaaaaaaa",
+    "XXXXXXXXXXXX",
+    "nnnnnnnnnnnn",
+    "ebbbbebbebeb",
+    "KKKFFFFFnnnX",
+    "ttStStStSttS",
+    "aSXbKXnaSnnt",
+    "XeKneaanXtXn",
+    "nnnnnnnnnnnn",
+    "FtXFeFKSKXtK"
+  ],
+  "contender": [
+    "SFFeFbe.....",
+    "SFK.........",
+    "SFeFeFeF....",
+    "tttnntntttnt",
+    "a.aaaaaaaaaa",
+    "XXXXXXXXXXXX",
+    "nnnnnnnnnnnn",
+    "ebbbbebbebeb",
+    "KKKFFFFFnnnX",
+    "ttStStStSttS",
+    "aSXbKXnaSnnt",
+    "XeKneaanXtXn",
+    "nnnnnnnnnnnn",
+    "FtXFeFKSKXtK"
+  ],
+  "selected": [
+    "SFFeFbe.....",
+    "SFK.........",
+    "SFeFeFeF....",
+    "tttnntntttnt",
+    "a.aaaaaaaaaa",
+    "XXXXXXXXXXXX",
+    "nnnnnnnnnnnn",
+    "ebbbbebbebeb",
+    "KKKFFFFFnnnX",
+    "ttStStStSttS",
+    "aSXbKXnaSnnt",
+    "XeKneaanXtXn",
+    "nnnnnnnnnnnn",
+    "FtXFeFKSKXtK"
+  ],
+  "ragnarok": "not-run: reserved for a matched main/Valhalla comparison"
+}
