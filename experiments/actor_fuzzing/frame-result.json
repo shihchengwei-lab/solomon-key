@@ -1,0 +1,973 @@
+{
+  "engine": "bathin-python",
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "trials": [
+    {
+      "workflow": "two-puppet-stages",
+      "seed": 9277,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "frame": 1,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "ARarddDardxA",
+          "arARXDRrxaax",
+          "ardRrdxARDXr",
+          "ardarXDaadxx",
+          "ARDARardADXa",
+          "ARDAardRDRDX",
+          "ARaDAXRDXrxr",
+          "ARDarddrxxAD",
+          "ARDrRDXardxR",
+          "DaRAdAXXrXa.",
+          "xaArdDAdrRXA",
+          "ARaxrdxAADXX",
+          "ARDARxdAADXX",
+          "AardaDdRDXar"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "ARDarddrx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "ARDard",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ARDARardADXa",
+            "step": 12,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      },
+      "frame": {
+        "deck": [
+          "ARarddDardrx",
+          "arARXDRrxaax",
+          "ardRrdxARDXr",
+          "ardarXDaadxx",
+          "ARDARardADXa",
+          "ARDAardRDRDX",
+          "ARaDAXRDXrxr",
+          "ARDarddrxxAr",
+          "ARDrRDXardxR",
+          "DaRAdAXXrXaD",
+          "xaArdDAdrRXA",
+          "ARaxrdxAADXX",
+          "ARDARxdAADXX",
+          "AardaDdRDXAx"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "ARDarddrx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "ARDard",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ARDARardADXa",
+            "step": 12,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ARarddDardrx",
+          "arARXDRrxaax",
+          "ardRrdxARDXr",
+          "ardarXDaadxx",
+          "ARDARardADXa",
+          "ARDAardRDRDX",
+          "ARaDAXRDXrxr",
+          "ARDarddrxxAr",
+          "ARDrRDXardxR",
+          "DaRAdAXXrXaD",
+          "xaArdDAdrRXA",
+          "ARaxrdxAADXX",
+          "ARDARxdAADXX",
+          "AardaDdRDXRa"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "ARDarddrx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "ARDard",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ARDARardADXa",
+            "step": 12,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "two-puppet-stages",
+      "seed": 9349,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "frame": 2,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "ARDrRDXardxR",
+          "arDdrdxARDXr",
+          "ARarddDardxA",
+          "ARaaDdARDXar",
+          "ARDarDdARDXa",
+          "aRrrRaDADdR.",
+          "ARDAardrDdxx",
+          "arADdAaaxdXr",
+          "ardarXDaadxx",
+          "ARaxrdxAADXX",
+          "ARDARaradxxA",
+          "AarRDdrdxARD",
+          "ardXARDXadxx",
+          "RARDaDdaXDxR"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "rehearsing-fox-also-rehearses-owl",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "AarRDdrdx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "rehearsing-fox-also-rehearses-owl": {
+            "trace": "ARDAardrD",
+            "step": 9,
+            "expected": "[[true,false],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "AarRDd",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ardXARDXa",
+            "step": 9,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      },
+      "frame": {
+        "deck": [
+          "ARDrRDXardRx",
+          "arDdrdxARDXr",
+          "ARarddDardRx",
+          "ARaaDdARDXar",
+          "ARDarDdARDXx",
+          "aRrrRaDADdAR",
+          "ARDAardrDdxx",
+          "arADdAaaxdXr",
+          "ardarXDaadxx",
+          "ARaxrdxAADXX",
+          "ARDARaradxxA",
+          "AarRDdrdxAaX",
+          "ardXARDXadxx",
+          "RARDaDdaXDxR"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "rehearsing-fox-also-rehearses-owl",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "AarRDdrdx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "rehearsing-fox-also-rehearses-owl": {
+            "trace": "ARDAardrD",
+            "step": 9,
+            "expected": "[[true,false],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "AarRDd",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ardXARDXa",
+            "step": 9,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ARDrRDXardRx",
+          "arDdrdxARDXr",
+          "ARarddDardRx",
+          "ARaaDdARDXar",
+          "ARDarDdARDXa",
+          "aRrrRaDADdAR",
+          "ARDAardrDdxx",
+          "arADdAaaxdXr",
+          "ardarXDaadxx",
+          "ARaxrdxAADXX",
+          "ARDARaradxxA",
+          "AarRDdrdxARA",
+          "ardXARDXadxx",
+          "RARDaDdaXDxR"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "rehearsing-fox-also-rehearses-owl",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "AarRDdrdx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "rehearsing-fox-also-rehearses-owl": {
+            "trace": "ARDAardrD",
+            "step": 9,
+            "expected": "[[true,false],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "AarRDd",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ardXARDXa",
+            "step": 9,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "two-puppet-stages",
+      "seed": 9461,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "frame": 2,
+        "actors": 4
+      },
+      "bathin": {
+        "deck": [
+          "AardaDdRDXar",
+          "ARDARdDardxR",
+          "ARDarddrxxAD",
+          "ardXARDXadxx",
+          "RDaXAxaARdxd",
+          "ardarDdARDXr",
+          "RrAdAR.RxDXA",
+          "ardaradDXaxd",
+          "ARDARardXrdx",
+          "ARaraDdRDXar",
+          "XdxarrDARRXr",
+          "ARDARAxADXXa",
+          "ARDAardrDdxx",
+          "arAraDrXRdxx"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "rehearsing-fox-also-rehearses-owl",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "ARDarddrx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "rehearsing-fox-also-rehearses-owl": {
+            "trace": "ARDAardrD",
+            "step": 9,
+            "expected": "[[true,false],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "ARDard",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ardXARDXa",
+            "step": 9,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      },
+      "frame": {
+        "deck": [
+          "AardaDdRDXXa",
+          "ARDARdDardxR",
+          "ARDarddrxxAD",
+          "ardXARDXadRx",
+          "RDaXAxaARdxd",
+          "ardarDdARDXr",
+          "RrAdARRxDXXA",
+          "ardaradDXaxd",
+          "ARDARardXrdx",
+          "ARaraDdRDXAx",
+          "XdxarrDARRXx",
+          "ARDARAxADXXa",
+          "ARDAardrDdxx",
+          "arAraDrXRdxx"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "rehearsing-fox-also-rehearses-owl",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "ARDarddrx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "rehearsing-fox-also-rehearses-owl": {
+            "trace": "ARDAardrD",
+            "step": 9,
+            "expected": "[[true,false],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "ARDard",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ardXARDXa",
+            "step": 9,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "AardaDdRDXXa",
+          "ARDARdDardxR",
+          "ARDarddrxxAD",
+          "ardXARDXadRx",
+          "RDaXAxaARdxd",
+          "ardarDdARDXr",
+          "RrAdARRxDXXA",
+          "ardaradDXaxd",
+          "ARDARardXrdx",
+          "ARaraDdRDXXA",
+          "XdxarrDARRXr",
+          "ARDARAxADXXa",
+          "ARDAardrDdxx",
+          "arAraDrXRdxx"
+        ],
+        "hits": [
+          "arming-fox-after-owl-reset-does-not-arm",
+          "displaying-fox-skips-bell-on-owl-display",
+          "rehearsing-fox-also-rehearses-owl",
+          "resetting-fox-rewinds-owl-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-fox-rewinds-owl-display": {
+            "trace": "ARDarddrx",
+            "step": 9,
+            "expected": "[[false,true],[false,false],false]",
+            "actual": "[[true,false],[false,false],false]"
+          },
+          "rehearsing-fox-also-rehearses-owl": {
+            "trace": "ARDAardrD",
+            "step": 9,
+            "expected": "[[true,false],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "displaying-fox-skips-bell-on-owl-display": {
+            "trace": "ARDard",
+            "step": 6,
+            "expected": "[[false,true],[false,true],false]",
+            "actual": "[[false,true],[false,true],true]"
+          },
+          "arming-fox-after-owl-reset-does-not-arm": {
+            "trace": "ardXARDXa",
+            "step": 9,
+            "expected": "[[false,false],[true,false],false]",
+            "actual": "[[false,false],[false,true],false]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "two-shelf-pottery",
+      "seed": 9277,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "frame": 0,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "gfefFBEgfbeG",
+          "GFgfFbFBEgfb",
+          "GgfFGBfbbeGF",
+          "gfegEbGFBEgf",
+          "egGfbBGbfFEG",
+          "GFEGggBfBEgf",
+          "GFFBgfbeGFBE",
+          "EFbEGggbEbeB",
+          "gfbEGFBEgfbe",
+          "GFgfegeFbeGB",
+          "GgfFEGEfBEgb",
+          "ggGBFfGgbGgE",
+          "GeFebBBeEFfE",
+          "GgfegfgfbeGF"
+        ],
+        "hits": [
+          "emptying-west-also-empties-east",
+          "firing-east-cures-neighbor-clay",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "firing-east-cures-neighbor-clay": {
+            "trace": "GFEGggBfB",
+            "step": 9,
+            "expected": "[[true,false],[true,false],2]",
+            "actual": "[[true,true],[true,false],2]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gfbEG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFFBgf",
+            "step": 6,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      },
+      "frame": {
+        "deck": [
+          "gfefFBEgfbeG",
+          "GFgfFbFBEgfb",
+          "GgfFGBfbbeGF",
+          "gfegEbGFBEgf",
+          "egGfbBGbfFEG",
+          "GFEGggBfBEgf",
+          "GFFBgfbeGFBE",
+          "EFbEGggbEbeB",
+          "gfbEGFBEgfbe",
+          "GFgfegeFbeGB",
+          "GgfFEGEfBEgb",
+          "ggGBFfGgbGgE",
+          "GeFebBBeEFfE",
+          "GgfegfgfbeGF"
+        ],
+        "hits": [
+          "emptying-west-also-empties-east",
+          "firing-east-cures-neighbor-clay",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "firing-east-cures-neighbor-clay": {
+            "trace": "GFEGggBfB",
+            "step": 9,
+            "expected": "[[true,false],[true,false],2]",
+            "actual": "[[true,true],[true,false],2]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gfbEG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFFBgf",
+            "step": 6,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "gfefFBEgfbeG",
+          "GFgfFbFBEgfb",
+          "GgfFGBfbbeGF",
+          "gfegEbGFBEgf",
+          "egGfbBGbfFEG",
+          "GFEGggBfBEgf",
+          "GFFBgfbeGFBE",
+          "EFbEGggbEbeB",
+          "gfbEGFBEgfbe",
+          "GFgfegeFbeGB",
+          "GgfFEGEfBEgb",
+          "ggGBFfGgbGgE",
+          "GeFebBBeEFfE",
+          "GgfegfgfbeGF"
+        ],
+        "hits": [
+          "emptying-west-also-empties-east",
+          "firing-east-cures-neighbor-clay",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "firing-east-cures-neighbor-clay": {
+            "trace": "GFEGggBfB",
+            "step": 9,
+            "expected": "[[true,false],[true,false],2]",
+            "actual": "[[true,true],[true,false],2]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gfbEG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFFBgf",
+            "step": 6,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "two-shelf-pottery",
+      "seed": 9349,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "frame": 0,
+        "actors": 1
+      },
+      "bathin": {
+        "deck": [
+          "GgfFEGbgBfbe",
+          "GFgfbGFbeGFB",
+          "GFBgfGbbeGFB",
+          "GFBFfbeGBEEg",
+          "GgfFfBfBEgfb",
+          "gfGBbGggebEf",
+          "GEgbBeg.GgeG",
+          "GFEGgeBfbeGF",
+          "GFgfegBbFBEg",
+          "GgfegeFfbeGF",
+          "gfbfFBEgbeeG",
+          "gffbGFBEgfbe",
+          "gfegEbGFBEgf",
+          "eGbEFEFBbfGe"
+        ],
+        "hits": [
+          "emptying-west-also-empties-east",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gffbG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFBgf",
+            "step": 5,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      },
+      "frame": {
+        "deck": [
+          "GgfFEGbgBfbe",
+          "GFgfbGFbeGFB",
+          "GFBgfGbbeGFB",
+          "GFBFfbeGBEEg",
+          "GgfFfBfBEgfb",
+          "gfGBbGggebEf",
+          "GEgbBegGgeGB",
+          "GFEGgeBfbeGF",
+          "GFgfegBbFBEg",
+          "GgfegeFfbeGF",
+          "gfbfFBEgbeeG",
+          "gffbGFBEgfbe",
+          "gfegEbGFBEgf",
+          "eGbEFEFBbfGe"
+        ],
+        "hits": [
+          "emptying-west-also-empties-east",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gffbG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFBgf",
+            "step": 5,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "GgfFEGbgBfbe",
+          "GFgfbGFbeGFB",
+          "GFBgfGbbeGFB",
+          "GFBFfbeGBEEg",
+          "GgfFfBfBEgfb",
+          "gfGBbGggebEf",
+          "GEgbBegGgeGB",
+          "GFEGgeBfbeGF",
+          "GFgfegBbFBEg",
+          "GgfegeFfbeGF",
+          "gfbfFBEgbeeG",
+          "gffbGFBEgfbe",
+          "gfegEbGFBEgf",
+          "eGbEFEFBbfGe"
+        ],
+        "hits": [
+          "emptying-west-also-empties-east",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gffbG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFBgf",
+            "step": 5,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "two-shelf-pottery",
+      "seed": 9461,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "frame": 0,
+        "actors": 0
+      },
+      "bathin": {
+        "deck": [
+          "GgfFbfgbeeGF",
+          "GgfFfBfBEgfb",
+          "GFgfbGFbeGFB",
+          "GFEGgeBfbeGF",
+          "GgFBfgfbeGFB",
+          "GgfFEGbgBfbe",
+          "gfegEbGFBEgf",
+          "gBBEgeBbfGGe",
+          "GFgfeggFbEgf",
+          "gfbgGFBEgfbe",
+          "GFBgfegGbFBE",
+          "GFBFfbeGBEEg",
+          "gGBgEfGGgefb",
+          "gffFBEgbbeGF"
+        ],
+        "hits": [
+          "emptying-east-fails-when-west-is-boxed",
+          "emptying-west-also-empties-east",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gfbgG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "emptying-east-fails-when-west-is-boxed": {
+            "trace": "GFBgfe",
+            "step": 6,
+            "expected": "[[true,true],[false,false],2]",
+            "actual": "[[true,true],[true,false],2]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFBgf",
+            "step": 5,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      },
+      "frame": {
+        "deck": [
+          "GgfFbfgbeeGF",
+          "GgfFfBfBEgfb",
+          "GFgfbGFbeGFB",
+          "GFEGgeBfbeGF",
+          "GgFBfgfbeGFB",
+          "GgfFEGbgBfbe",
+          "gfegEbGFBEgf",
+          "gBBEgeBbfGGe",
+          "GFgfeggFbEgf",
+          "gfbgGFBEgfbe",
+          "GFBgfegGbFBE",
+          "GFBFfbeGBEEg",
+          "gGBgEfGGgefb",
+          "gffFBEgbbeGF"
+        ],
+        "hits": [
+          "emptying-east-fails-when-west-is-boxed",
+          "emptying-west-also-empties-east",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gfbgG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "emptying-east-fails-when-west-is-boxed": {
+            "trace": "GFBgfe",
+            "step": 6,
+            "expected": "[[true,true],[false,false],2]",
+            "actual": "[[true,true],[true,false],2]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFBgf",
+            "step": 5,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "GgfFbfgbeeGF",
+          "GgfFfBfBEgfb",
+          "GFgfbGFbeGFB",
+          "GFEGgeBfbeGF",
+          "GgFBfgfbeGFB",
+          "GgfFEGbgBfbe",
+          "gfegEbGFBEgf",
+          "gBBEgeBbfGGe",
+          "GFgfeggFbEgf",
+          "gfbgGFBEgfbe",
+          "GFBgfegGbFBE",
+          "GFBFfbeGBEEg",
+          "gGBgEfGGgefb",
+          "gffFBEgbbeGF"
+        ],
+        "hits": [
+          "emptying-east-fails-when-west-is-boxed",
+          "emptying-west-also-empties-east",
+          "firing-east-leaves-west-on-dial",
+          "glazing-west-overwrites-last-fired-shelf"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-west-also-empties-east": {
+            "trace": "gfegEbGFBE",
+            "step": 10,
+            "expected": "[[false,false],[true,false],1]",
+            "actual": "[[false,false],[false,false],1]"
+          },
+          "glazing-west-overwrites-last-fired-shelf": {
+            "trace": "gfbgG",
+            "step": 5,
+            "expected": "[[true,false],[true,true],2]",
+            "actual": "[[true,false],[true,true],1]"
+          },
+          "emptying-east-fails-when-west-is-boxed": {
+            "trace": "GFBgfe",
+            "step": 6,
+            "expected": "[[true,true],[false,false],2]",
+            "actual": "[[true,true],[true,false],2]"
+          },
+          "firing-east-leaves-west-on-dial": {
+            "trace": "GFBgf",
+            "step": 5,
+            "expected": "[[true,true],[true,false],2]",
+            "actual": "[[true,true],[true,false],1]"
+          }
+        }
+      }
+    }
+  ],
+  "counts": {
+    "bathin": 22,
+    "actors": 22,
+    "frame": 22,
+    "total": 36
+  },
+  "gained": [],
+  "lost": [],
+  "novel_families": [],
+  "control_mismatches": 0,
+  "vs_previous": {
+    "gained": [],
+    "lost": [],
+    "novel_families": []
+  },
+  "correct_controls": 18,
+  "replacement_reference": {
+    "bathin": "bathin",
+    "actors": "bathin",
+    "frame": "actors"
+  }
+}
