@@ -1,0 +1,96 @@
+{
+  "weights": [
+    1,
+    6,
+    2,
+    2,
+    4
+  ],
+  "grid_size": 49,
+  "train_hits": 50,
+  "train_R1_lost": 0,
+  "default_train": {
+    "R1_lost": 4,
+    "hits": 50
+  },
+  "leave_one_workflow_out": [
+    {
+      "round": 8,
+      "workflow": "bakery-rise-timers",
+      "weights": [
+        3,
+        6,
+        2,
+        2,
+        1
+      ],
+      "hits": 5,
+      "R1_lost": 3
+    },
+    {
+      "round": 8,
+      "workflow": "mini-exhibit-figures",
+      "weights": [
+        3,
+        2,
+        2,
+        2,
+        1
+      ],
+      "hits": 12,
+      "R1_lost": 1
+    },
+    {
+      "round": 9,
+      "workflow": "paper-mosaic-frames",
+      "weights": [
+        1,
+        6,
+        2,
+        2,
+        4
+      ],
+      "hits": 5,
+      "R1_lost": 0
+    },
+    {
+      "round": 9,
+      "workflow": "shadow-puppet-scenes",
+      "weights": [
+        1,
+        6,
+        2,
+        2,
+        4
+      ],
+      "hits": 4,
+      "R1_lost": 0
+    },
+    {
+      "round": 10,
+      "workflow": "drawing-tile-pair",
+      "weights": [
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "hits": 9,
+      "R1_lost": 0
+    },
+    {
+      "round": 10,
+      "workflow": "folded-envelope-display",
+      "weights": [
+        1,
+        6,
+        2,
+        2,
+        4
+      ],
+      "hits": 15,
+      "R1_lost": 0
+    }
+  ]
+}

@@ -4,12 +4,13 @@ from concurrent.futures import ProcessPoolExecutor
 import json
 from pathlib import Path
 from importlib import import_module
+from functools import partial
 from types import SimpleNamespace
 
 from . import compare, planner, suffix_deck
 
 
-MODES = {8: ("behavior", "behavior_deck"), 9: ("interaction", "interaction_deck"), 10: ("portfolio", "portfolio_deck")}
+MODES = {8: ("behavior", "behavior_deck"), 9: ("interaction", "interaction_deck"), 10: ("portfolio", "portfolio_deck"), 11: ("calibrated", "calibrated_deck")}
 THRESHOLD = 26
 
 
@@ -18,6 +19,10 @@ def trial(case):
     mode, module = MODES[number]
     book = import_module(f".r{number}_holdout", __package__)
     candidate_plan = import_module(f".{module}", __package__).plan_task
+    if number == 11:
+        config = Path(__file__).with_name("calibration-r11.json")
+        weights = tuple(json.loads(config.read_text(encoding="utf-8"))["weights"])
+        candidate_plan = partial(candidate_plan, weights=weights)
     tasks, panels = book.fixtures()
     fixture = SimpleNamespace(SEEDS=(seed,), fixtures=lambda: ({name: tasks[name]}, {name: panels[name]}))
     result = compare.compare(fixture, candidate_plan, earlier=planner.plan_task,
