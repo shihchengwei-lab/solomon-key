@@ -26,8 +26,17 @@ def main():
     c = load(contract_path, "sealed_contract")
     result = {"examples": [], "rules": [], "loaded": True}
     try:
-        cand = load(cand_path, "candidate")
-        fn = getattr(cand, c.NAME)
+        if cand_path.endswith(".wasm"):
+            # Rust 工匠：模組在三角陣（沒有外部匯入的 WebAssembly）裡跑，這裡拿到的是陣外的傳話函式
+            import ast
+            import os
+            sig = ast.parse(c.SIGNATURE + ": pass").body[0]
+            params = [a.arg for a in sig.args.args]
+            tri = load(os.path.join(os.environ["SOLOMON_HOME"], "goetia", "triangle.py"), "triangle")
+            fn = tri.summon(cand_path, params)
+        else:
+            cand = load(cand_path, "candidate")
+            fn = getattr(cand, c.NAME)
     except Exception as e:
         result["loaded"] = False
         import traceback

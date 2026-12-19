@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from . import andromalius, contract, marbas, orobas, vassago, zagan
+from . import andromalius, contract, malphas, marbas, orobas, vassago, zagan
 from .grimoire import tag
 
 
@@ -30,6 +30,35 @@ def _examine(contract_path, mod, code, cand_path, trials):
                                       replay_file=replay)
                 trial["archived"] = vassago.archive_counterexamples(trial, replay)
         seal_p = seal_p or andromalius.check_seal(contract_path)  # 跑完再驗一次封印
+    return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
+
+
+def _examine_rust(contract_path, mod, code, cand_path, trials):
+    """Rust 工匠：安德雷斐斯先看原始碼，馬爾法斯編成 wasm，安德雷斐斯再驗編譯紀錄與匯入，瓦沙克在三角陣裡測。"""
+    seal_p = andromalius.check_seal(contract_path)
+    scan_p = andromalius.scan_rust(code)
+    trial = None
+    cand_path.write_text(code, encoding="utf-8")
+    if not seal_p and not scan_p:
+        with tempfile.TemporaryDirectory(prefix="vassago-") as tmp:
+            built = malphas.build(code, Path(tmp) / "candidate.wasm")
+            if not built["ok"]:
+                trial = {"loaded": False, "load_error": "編譯失敗：" + " / ".join(built["errors"][:6]),
+                         "examples": [], "rules": []}
+            else:
+                scan_p = andromalius.check_build(built)
+                if not scan_p:
+                    shutil.copyfile(built["wasm"], cand_path.with_suffix(".wasm"))
+                    c_copy = Path(tmp) / "sealed_contract.py"
+                    shutil.copyfile(contract_path, c_copy)
+                    if contract.fingerprint(c_copy) != contract.read_seal(contract_path)["sha256"]:
+                        seal_p = ["契約複本和封印指紋不符"]
+                    else:
+                        replay = Path(contract_path).with_name("counterexamples.json")
+                        trial = vassago.trial(c_copy, built["wasm"], trials,
+                                              timeout=getattr(mod, "TRIAL_TIMEOUT", 120), replay_file=replay)
+                        trial["archived"] = vassago.archive_counterexamples(trial, replay)
+        seal_p = seal_p or andromalius.check_seal(contract_path)
     return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
 
 
@@ -89,7 +118,8 @@ def _load_past(run_dir):
             for a in log["attempts"] if not a["verdict"]["passed"]]
 
 
-def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None, past_run=None):
+def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None, past_run=None,
+           lang="python"):
     contract_path = Path(contract_path).resolve()
     seal_p = andromalius.check_seal(contract_path)
     if seal_p:
@@ -100,7 +130,12 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_root or contract_path.parent / "runs") / stamp
     run_dir.mkdir(parents=True, exist_ok=True)
-    log = {"contract": _rel(contract_path), "medium": medium.label, "attempts": [], "shrink": None, "refine": None}
+    log = {"contract": _rel(contract_path), "medium": medium.label, "attempts": [], "shrink": None, "refine": None,
+           "lang": lang}
+    rust = lang == "rust"
+    if rust and not malphas.available():
+        print(f"{tag('malphas')} 這台機器沒有 rustc、wasm32-unknown-unknown 目標或 Python 的 wasmtime，蓋不了。")
+        return None
 
     print(f"\n召喚開始。AI 來源：{medium.label}")
     print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
@@ -113,10 +148,15 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         print(f"\n第 {n} 次｜{tag('marbas')} 交出實作")
         base_code = Path(base).read_text(encoding="utf-8") if base else None
         past = _pick_past(failed)
-        code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code, past)))
-        cand = run_dir / f"attempt_{n}.py"
-        cand.write_text(code, encoding="utf-8")
-        seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
+        if rust:
+            code = marbas.extract_rust(medium.write(marbas.build_prompt_rust(view, feedback, base_code, past)))
+            cand = run_dir / f"attempt_{n}.rs"
+            seal_p, scan_p, trial, verdict = _examine_rust(contract_path, mod, code, cand, trials)
+        else:
+            code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code, past)))
+            cand = run_dir / f"attempt_{n}.py"
+            cand.write_text(code, encoding="utf-8")
+            seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
         _say_verdict(seal_p, scan_p, trial, verdict)
         log["attempts"].append({"n": n, "file": cand.name, "verdict": verdict, "trial": trial})
         if verdict["passed"]:
@@ -133,6 +173,10 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
 
     if final_code is None:
         print(f"\n{tag('orobas')} 試了 {max_attempts} 次都沒通過。魔神留在陣裡，沒有東西放出來。")
+    elif rust:
+        # 扎岡的精煉器只懂 Python，Rust 版先不精煉
+        (run_dir / "final.rs").write_text(final_code, encoding="utf-8")
+        shutil.copyfile(run_dir / f"attempt_{len(log['attempts'])}.wasm", run_dir / "final.wasm")
     else:
         shrunk = zagan.shrink(final_code)
         if shrunk != final_code:
@@ -163,12 +207,12 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         (run_dir / "final.py").write_text(final_code, encoding="utf-8")
 
     (run_dir / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
-    (run_dir / "report.md").write_text(_report(mod, log, final_code), encoding="utf-8")
+    (run_dir / "report.md").write_text(_report(mod, log, final_code, "rust" if rust else "python"), encoding="utf-8")
     print(f"\n報告：{_rel(run_dir / 'report.md')}")
     return final_code
 
 
-def _report(mod, log, final_code):
+def _report(mod, log, final_code, fence="python"):
     L = [f"# 召喚報告：{mod.NAME}", "", f"- AI 來源：{log['medium']}",
          f"- 嘗試次數：{len(log['attempts'])}",
          f"- 結果：{'通過' if final_code else '未通過'}", "", "## 契約規則", ""]
@@ -201,5 +245,5 @@ def _report(mod, log, final_code):
         L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}，"
               f"{'採用精煉版' if rf['accepted'] else '保留原版'}"]
     if final_code:
-        L += ["", "## 最終程式碼", "", "```python", final_code.rstrip(), "```"]
+        L += ["", "## 最終程式碼", "", f"```{fence}", final_code.rstrip(), "```"]
     return "\n".join(L) + "\n"

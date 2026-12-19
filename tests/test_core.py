@@ -194,5 +194,69 @@ class BathinTests(unittest.TestCase):
         self.assertEqual(seen, {("a", "O"), ("a", "C"), ("b", "O"), ("b", "C")})
 
 
+def _rust_ready():
+    from goetia import malphas
+    return malphas.available()
+
+
+@unittest.skipUnless(_rust_ready(), "沒有 rustc、wasm32 目標或 wasmtime")
+class RustTriangleTests(unittest.TestCase):
+    HEAD = "use crate::Value;\npub fn solve(input: &Value) -> Value {\n"
+
+    def _build(self, body, prefix=""):
+        import tempfile
+        from goetia import andromalius, malphas
+        code = prefix + self.HEAD + body + "\n}\n"
+        d = tempfile.mkdtemp()
+        b = malphas.build(code, Path(d) / "c.wasm")
+        return code, b, (andromalius.check_build(b) if b["ok"] else None)
+
+    def test_offering_runs_in_triangle(self):
+        from goetia import triangle
+        code, b, post = self._build("let t = input.get(\"total\").as_i64(); let n = input.get(\"temples\").as_i64();\n"
+                                    "Value::from((0..n).map(|i| t / n + if i < t % n { 1 } else { 0 }).collect::<Vec<i64>>())")
+        self.assertTrue(b["ok"])
+        self.assertEqual(post, [])
+        f = triangle.summon(b["wasm"], ["total", "temples"])
+        self.assertEqual(f(10, 3), [4, 3, 3])
+        self.assertEqual(f(total=2, temples=5), [1, 1, 0, 0, 0])
+
+    def test_panic_becomes_a_crash_with_its_message(self):
+        from goetia import triangle
+        code, b, post = self._build("Value::from(1 / input.get(\"x\").as_i64())")
+        f = triangle.summon(b["wasm"], ["x"])
+        with self.assertRaisesRegex(triangle.Broke, "divide by zero"):
+            f(0)
+
+    def test_compile_time_peeking_is_caught(self):
+        from goetia import andromalius
+        for body in ("Value::from(include_str!(\"/etc/hostname\"))", "Value::from(env!(\"HOME\"))"):
+            code, b, post = self._build(body)
+            self.assertTrue(andromalius.scan_rust(code))
+            self.assertTrue(post)  # 就算原始碼檢查漏掉，編譯紀錄也會露餡
+
+    def test_alias_of_include_is_caught_by_build_record(self):
+        code, b, post = self._build("Value::from(grab!(\"/etc/hostname\"))", "use std::include_str as grab;\n")
+        self.assertTrue(post)
+
+    def test_unsafe_and_imports_do_not_build(self):
+        code, b, post = self._build("Value::from(unsafe { host() })", "extern \"C\" { fn host() -> i64; }\n")
+        self.assertFalse(b["ok"])
+
+    def test_endless_loop_runs_out_of_fuel(self):
+        from goetia import triangle
+        code, b, post = self._build("let n = input.get(\"x\").as_i64(); let mut i = 0i64; while i != n - 1 { i += 2; } Value::from(i)")
+        f = triangle.summon(b["wasm"], ["x"], fuel=50_000_000)
+        with self.assertRaises(triangle.Broke):
+            f(2)
+
+    def test_every_call_is_a_fresh_module(self):
+        from goetia import triangle
+        prefix = "use std::sync::atomic::{AtomicI64, Ordering};\nstatic N: AtomicI64 = AtomicI64::new(0);\n"
+        code, b, post = self._build("Value::from(N.fetch_add(1, Ordering::SeqCst))", prefix)
+        f = triangle.summon(b["wasm"], [])
+        self.assertEqual([f(), f(), f()], [0, 0, 0])
+
+
 if __name__ == "__main__":
     unittest.main()

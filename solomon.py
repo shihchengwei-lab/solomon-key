@@ -35,6 +35,8 @@ def main():
     m.add_argument("--trials", type=int, default=1000)
     m.add_argument("--base", help="改良模式：給工匠看目前在用的版本，請它在上面加強")
     m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
+    m.add_argument("--lang", default="python", choices=["python", "rust"],
+                   help="工匠用的語言；rust 會編成 WebAssembly，在沒有外部能力的三角陣裡測")
     b = sub.add_parser("plan", help="巴欽：照狀態表規劃題單")
     b.add_argument("table", help="JSON：{\"alphabet\": 事件字母, \"model\": {\"start\", \"edges\", \"observe\"}}")
     b.add_argument("--seed", type=int, default=0)
@@ -72,7 +74,7 @@ def main():
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox)
         code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
-                                  past_run=args.past)
+                                  past_run=args.past, lang=args.lang)
         sys.exit(0 if code else 1)
 
 

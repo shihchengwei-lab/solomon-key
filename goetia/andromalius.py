@@ -75,3 +75,70 @@ def _v2_problems(code, func_name, already):
     except Exception as e:
         return [f"第二代檢查出錯（{type(e).__name__}），保守起見擋下"]
     return [f"（第二代）{p}" for p in extra] if not already else []
+
+
+# ---- Rust 工匠（rust-wasm 分支）----
+# 工匠交的 Rust 會在三角陣（沒有任何外部匯入的 WebAssembly）裡跑，
+# 執行中改模組、開檔、連網這類作弊，在語言和陣法這層就寫不出來或用不了。
+# 剩下要擋的，是「編譯的時候」偷看東西：Rust 可以在編譯時把檔案或環境變數直接塞進程式。
+
+RUST_FORBIDDEN = {
+    "include": "編譯時把別的檔案當程式碼塞進來",
+    "include_str": "編譯時讀檔案內容",
+    "include_bytes": "編譯時讀檔案內容",
+    "env": "編譯時讀環境變數",
+    "option_env": "編譯時讀環境變數",
+    "extern": "宣告外部函式或外部套件",
+    "unsafe": "不安全的程式碼",
+    "asm": "組合語言",
+    "global_asm": "組合語言",
+}
+RUST_FORBIDDEN_ATTRS = {"path", "link", "link_name", "no_mangle", "export_name", "link_section", "used"}
+
+
+def _rust_body(code):
+    """略過註解；字串裡的字也算進去（寧可多擋）。"""
+    import re
+    no_line = re.sub(r"//[^\n]*", " ", code)
+    return re.sub(r"/\*.*?\*/", " ", no_line, flags=re.S)
+
+
+def scan_rust(code: str):
+    """編譯前的檢查。編譯後還有 check_build 從編譯紀錄再驗一次，這裡先擋掉明顯的。"""
+    import re
+    problems = []
+    if re.search(r"/\*(?:(?!\*/).)*/\*", code, flags=re.S):
+        problems.append("巢狀的區塊註解（容易藏東西）")
+    body = _rust_body(code)
+    words = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", body))
+    for w in sorted(words & set(RUST_FORBIDDEN)):
+        problems.append(f"用了 {w}：{RUST_FORBIDDEN[w]}")
+    for attr in re.findall(r"#\s*!?\s*\[(.*?)\]", body, flags=re.S):
+        bad = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", attr)) & RUST_FORBIDDEN_ATTRS
+        if bad:
+            problems.append(f"用了屬性 {', '.join(sorted(bad))}：改匯出名稱、連結外部程式或從別的路徑載入")
+    if re.search(r"#\s*!", body):
+        problems.append("用了整個程式的屬性設定（#![...]）")
+    if re.search(r"\bmod\s+[A-Za-z_][A-Za-z0-9_]*\s*;", body):
+        problems.append("用 mod 名稱; 從別的檔案載入模組")
+    if not re.search(r"\bpub\s+fn\s+solve\s*\(", body):
+        problems.append("沒有定義 pub fn solve")
+    return problems
+
+
+def check_build(build):
+    """編譯後的檢查：編譯時只准讀外殼和工匠那兩個檔，不准讀環境變數，模組不准要任何外部匯入。"""
+    from . import triangle
+    problems = []
+    extra = [d for d in build.get("deps", []) if d not in ("lib.rs", "solution.rs")]
+    if extra:
+        problems.append(f"編譯時讀了別的檔案：{', '.join(extra)}")
+    if build.get("env"):
+        problems.append(f"編譯時讀了環境變數：{', '.join(build['env'])}")
+    try:
+        imports = triangle.imports_of(build["wasm"])
+    except Exception as e:
+        return problems + [f"模組讀不出來：{type(e).__name__}"]
+    if imports:
+        problems.append(f"模組要求外部匯入：{', '.join(imports[:5])}")
+    return problems
