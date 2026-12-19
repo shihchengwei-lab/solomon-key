@@ -24,3 +24,5 @@ python -m unittest discover -s tests -q
 - [馬巴斯與 Ken Thompson：第一輪角色名 A/B](experiments/role_ab/README.md)
 
 加練紀錄：[長序列與取消分支](experiments/einherjar/DEEP-TRIAL.md)。重跑：`python valhalla.py deep-trial`。
+
+成對收尾加練：[同一路口，兩種收尾](experiments/einherjar/FORK-TRIAL.md)。重跑：`python valhalla.py fork-trial`。
