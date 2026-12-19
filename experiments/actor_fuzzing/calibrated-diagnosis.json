@@ -1,0 +1,86 @@
+{
+  "post_blind_only": true,
+  "reachable": 31,
+  "selected_hits": 17,
+  "selection_misses": 14,
+  "pool_misses": 5,
+  "trials": [
+    {
+      "workflow": "doll-costume-parade",
+      "seed": 20509,
+      "reachable": 4,
+      "selected_hits": 2,
+      "selection_misses": {
+        "pinning-sage-unfastens-saffron-after-saffron-shown": "PFSUFpfSsfFS",
+        "showing-sage-with-unfastened-costume-borrows-saffron-fastener": "pPFSUFsFsffS"
+      },
+      "pool_misses": [
+        "showing-sage-reverts-saffron-to-pinned",
+        "undoing-saffron-fastens-sage"
+      ]
+    },
+    {
+      "workflow": "doll-costume-parade",
+      "seed": 20663,
+      "reachable": 5,
+      "selected_hits": 3,
+      "selection_misses": {
+        "pinning-sage-unfastens-saffron-after-saffron-shown": "PFSUFpSsFSUp",
+        "showing-sage-reverts-saffron-to-pinned": "PpFSfsufUFsS"
+      },
+      "pool_misses": [
+        "undoing-saffron-fastens-sage"
+      ]
+    },
+    {
+      "workflow": "doll-costume-parade",
+      "seed": 20809,
+      "reachable": 5,
+      "selected_hits": 2,
+      "selection_misses": {
+        "pinning-sage-unfastens-saffron-after-saffron-shown": "PFSUFpuSsFup",
+        "showing-sage-reverts-saffron-to-pinned": "pfsuPFsfsSUU",
+        "showing-sage-with-unfastened-costume-borrows-saffron-fastener": "pPFSUFffsSsF"
+      },
+      "pool_misses": [
+        "undoing-saffron-fastens-sage"
+      ]
+    },
+    {
+      "workflow": "handmade-book-jackets",
+      "seed": 20509,
+      "reachable": 5,
+      "selected_hits": 3,
+      "selection_misses": {
+        "clearing-desk-clears-register": "NFPnfc......",
+        "clearing-pocket-unfolds-desk": "NFPNFPnfCp.."
+      },
+      "pool_misses": [
+        "new-pocket-sheet-unfolds-desk-after-two-presses"
+      ]
+    },
+    {
+      "workflow": "handmade-book-jackets",
+      "seed": 20663,
+      "reachable": 6,
+      "selected_hits": 3,
+      "selection_misses": {
+        "clearing-desk-clears-register": "NFPnfc......",
+        "clearing-pocket-unfolds-desk": "NFPNFPnfCp..",
+        "new-pocket-sheet-unfolds-desk-after-two-presses": "NnFfpnfPNpFp"
+      },
+      "pool_misses": []
+    },
+    {
+      "workflow": "handmade-book-jackets",
+      "seed": 20809,
+      "reachable": 6,
+      "selected_hits": 4,
+      "selection_misses": {
+        "clearing-desk-clears-register": "NFPnfc......",
+        "clearing-pocket-unfolds-desk": "NFPNFPnfCp.."
+      },
+      "pool_misses": []
+    }
+  ]
+}

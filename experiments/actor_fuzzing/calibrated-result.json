@@ -1,0 +1,1378 @@
+{
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 16,
+    "actors": 16,
+    "suffix_deck": 23,
+    "calibrated": 17,
+    "total": 36
+  },
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "doll-costume-parade",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          20663
+        ],
+        [
+          "handmade-book-jackets",
+          "new-pocket-sheet-unfolds-desk-after-two-presses",
+          20809
+        ]
+      ],
+      "lost": [
+        [
+          "doll-costume-parade",
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          20663
+        ]
+      ],
+      "novel_families": [
+        [
+          "doll-costume-parade",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener"
+        ],
+        [
+          "handmade-book-jackets",
+          "new-pocket-sheet-unfolds-desk-after-two-presses"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "doll-costume-parade",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          20663
+        ],
+        [
+          "handmade-book-jackets",
+          "new-pocket-sheet-unfolds-desk-after-two-presses",
+          20809
+        ]
+      ],
+      "lost": [
+        [
+          "doll-costume-parade",
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          20663
+        ]
+      ],
+      "novel_families": [
+        [
+          "doll-costume-parade",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener"
+        ],
+        [
+          "handmade-book-jackets",
+          "new-pocket-sheet-unfolds-desk-after-two-presses"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "handmade-book-jackets",
+          "blocked-pocket-press-ticks-register",
+          20663
+        ],
+        [
+          "handmade-book-jackets",
+          "final-fold-desk-also-folds-pocket",
+          20809
+        ]
+      ],
+      "lost": [
+        [
+          "doll-costume-parade",
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          20509
+        ],
+        [
+          "doll-costume-parade",
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          20663
+        ],
+        [
+          "doll-costume-parade",
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          20809
+        ],
+        [
+          "doll-costume-parade",
+          "showing-sage-reverts-saffron-to-pinned",
+          20663
+        ],
+        [
+          "doll-costume-parade",
+          "showing-sage-reverts-saffron-to-pinned",
+          20809
+        ],
+        [
+          "doll-costume-parade",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          20509
+        ],
+        [
+          "doll-costume-parade",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          20809
+        ],
+        [
+          "handmade-book-jackets",
+          "new-pocket-sheet-unfolds-desk-after-two-presses",
+          20663
+        ]
+      ],
+      "novel_families": []
+    }
+  },
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "trials": [
+    {
+      "workflow": "doll-costume-parade",
+      "seed": 20509,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "calibrated": 13,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "calibrated": {
+          "required": 132,
+          "retained": 132
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 66
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PFSUFPSsuPFS",
+          "pfsufUsFSUpf",
+          "PpfsufPFFSUp",
+          "PpfpSsPFSUpf",
+          "FuSfUsupPUSs",
+          "pfpPFSUpfsuP",
+          "PFSpSPFUUpfs",
+          "PpFSspfsuPFS",
+          "pfsuuPSsuPFS",
+          "PFpufsuPFSUU",
+          "PFSUpfSUUpfs",
+          "pfsPSpfsuPFS",
+          "PFpfspfsuPFS",
+          "PFSUUpPPFSUp"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSspfsu",
+            "step": 9,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "calibrated": {
+        "deck": [
+          "PpFSspfsuPFS",
+          "PpfpSsPFSUpf",
+          "pfpPFSUpfsuP",
+          "pfsufUsFSUpf",
+          "PFpufsuPFSPU",
+          "pfsPSpfsuPFS",
+          "PFSUFPSsuPFS",
+          "PFSUpfSUUpfs",
+          "PpfsufPFFSUp",
+          "FuSfUsupPUSs",
+          "PFpfspfsuPFS",
+          "PFSpSPFUUpfs",
+          "pfsuuPSsuPFS",
+          "PFSUUpPPFSUp"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSspfsu",
+            "step": 9,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PFSUFPSsuPFS",
+          "pfsufUsFSUpf",
+          "PpfsufPFFSUp",
+          "PpfpSsPFSUpf",
+          "FuSfUsupPUSs",
+          "pfpPFSUpfsuP",
+          "PFSpSPFUUpfs",
+          "PpFSspfsuPFS",
+          "pfsuuPSsuPFS",
+          "PFpufsuPFSPU",
+          "PFSUpfSUUpfs",
+          "pfsPSpfsuPFS",
+          "PFpfspfsuPFS",
+          "PFSUUpPPFSUp"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSspfsu",
+            "step": 9,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "pPFSUFsFsffS",
+          "pfPfSsfFffFS",
+          "pfsuPFFpsffS",
+          "PFSUFpfSsfFS",
+          "pfPFSUFFpSsf",
+          "pfsPFSUFupSs",
+          "pfsufPFfsSff",
+          "pfPpPSsfFfFS",
+          "pfPFSsufUpSs",
+          "PFpufFfSUfFS",
+          "pfsPuufFfFSU",
+          "pfPFpsSfFSUf",
+          "pPpUsffFSUuf",
+          "pfsPFufSffFS"
+        ],
+        "hits": [
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pinning-sage-unfastens-saffron-after-saffron-shown": {
+            "trace": "PFSUFpfS",
+            "step": 8,
+            "expected": "[\"paraded\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"dressed\",1]"
+          },
+          "undoing-sage-moves-podium": {
+            "trace": "pfPFSsu",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener": {
+            "trace": "pPFSUFs",
+            "step": 7,
+            "expected": "[\"dressed\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"paraded\",2]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "pfsPFS",
+            "step": 6,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "doll-costume-parade",
+      "seed": 20663,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "calibrated": 14,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "calibrated": {
+          "required": 132,
+          "retained": 126
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 61
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PFSUFPSsuPFS",
+          "pfsufUsFSUpf",
+          "PFSUFpSsFSUp",
+          "PpfpSsPFSUpf",
+          "fFSpPsFsSpPP",
+          "pfpPFSUpfsuP",
+          "PFpufsuPFSUU",
+          "PFSUUUFSppfs",
+          "pfsuuPSsuPFS",
+          "PFSpfsufpsfs",
+          "pffFSUpsuuPF",
+          "PFSUpfSUUpfs",
+          "pfsPSpfsuPFS",
+          "PFpfspfsuPFS"
+        ],
+        "hits": [
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pinning-sage-unfastens-saffron-after-saffron-shown": {
+            "trace": "PFSUFpS",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"dressed\",1]"
+          },
+          "undoing-sage-moves-podium": {
+            "trace": "PFSpfsu",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "calibrated": {
+        "deck": [
+          "PpfpSsPFSUpf",
+          "pfpPFSUpfsuP",
+          "pfsufUsFSUpf",
+          "PFSpfsufpsfs",
+          "PFpufsuPFSUU",
+          "pfsPSpfsuPFS",
+          "PFSUFPSsuPFS",
+          "fFSpPsFsSppP",
+          "pffFSUpsuuPP",
+          "PFpfspfsuPFS",
+          "PFSUpfSUUpfs",
+          "pfsuuPSsuPFS",
+          "PpFSUFsFsSPu",
+          "PFSUUUFSppfs"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PFSpfsu",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener": {
+            "trace": "PpFSUFs",
+            "step": 7,
+            "expected": "[\"dressed\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"paraded\",2]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PFSUFPSsuPFS",
+          "pfsufUsFSUpf",
+          "PFSUFpSsFSUp",
+          "PpfpSsPFSUpf",
+          "fFSpPsFsSppP",
+          "pfpPFSUpfsuP",
+          "PFpufsuPFSUU",
+          "PFSUUUFSppfs",
+          "pfsuuPSsuPFS",
+          "PFSpfsufpsfs",
+          "pffFSUpsuuPP",
+          "PFSUpfSUUpfs",
+          "pfsPSpfsuPFS",
+          "PFpfspfsuPFS"
+        ],
+        "hits": [
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pinning-sage-unfastens-saffron-after-saffron-shown": {
+            "trace": "PFSUFpS",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"dressed\",1]"
+          },
+          "undoing-sage-moves-podium": {
+            "trace": "PFSpfsu",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "PpFSUFsFsSPu",
+          "PpfsufSfsSPu",
+          "PpFfsufPfsSP",
+          "pfPfsSPuPupp",
+          "PpFSfsufUFsS",
+          "PFSUFpfSPuPu",
+          "PpFSUfFFsSPu",
+          "PpfFfsPuPupp",
+          "PpFfsSUFPFSP",
+          "pfsuPFsPuPup",
+          "PpFfSUSPuPup",
+          "PpFSupPpFsSU",
+          "pfsufPpSPuPu",
+          "PpFSUFfPpsSP"
+        ],
+        "hits": [
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "showing-sage-reverts-saffron-to-pinned",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pinning-sage-unfastens-saffron-after-saffron-shown": {
+            "trace": "PFSUFpfS",
+            "step": 8,
+            "expected": "[\"paraded\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"dressed\",1]"
+          },
+          "showing-sage-reverts-saffron-to-pinned": {
+            "trace": "PpFSfsufUFsS",
+            "step": 12,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"dressed\",\"paraded\",2]"
+          },
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSfsu",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener": {
+            "trace": "PpFSUFs",
+            "step": 7,
+            "expected": "[\"dressed\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"paraded\",2]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpFfsS",
+            "step": 6,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "doll-costume-parade",
+      "seed": 20809,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "calibrated": 13,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "calibrated": {
+          "required": 134,
+          "retained": 134
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 134,
+          "retained": 76
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PFSUFPSsuPFS",
+          "pfsufUsFSUpf",
+          "PFSUUpPPFSUp",
+          "PpfpSsPFSUpf",
+          "pfpPFSUpfsuP",
+          "PFpufsuPFSUU",
+          "PFSpSPFUUpfs",
+          "fpUp.FPsSUs.",
+          "PpFSspfsuPFS",
+          "pfsuuPSsuPFS",
+          "PFSUpfSUUpfs",
+          "pfsPSpfsuPFS",
+          "sFuPSPpufuuf",
+          "PFpfspfsuPFS"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSspfsu",
+            "step": 9,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "calibrated": {
+        "deck": [
+          "PpFSspfsuPFS",
+          "PpfpSsPFSUpf",
+          "fpUpFPsSUsuS",
+          "pfsPSpfsuPFS",
+          "PFpufsuPFSUU",
+          "pfsufUsFSUpf",
+          "PFSUFPSsuPFS",
+          "pfpPFSUpfsuP",
+          "PFpfspfsuPFS",
+          "PFSUpfSUUpfs",
+          "PFSpSPFUUpfs",
+          "pfsuuPSsuPFS",
+          "sFuPSPpufSus",
+          "PFSUUpPPFSUp"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSspfsu",
+            "step": 9,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PFSUFPSsuPFS",
+          "pfsufUsFSUpf",
+          "PFSUUpPPFSUp",
+          "PpfpSsPFSUpf",
+          "pfpPFSUpfsuP",
+          "PFpufsuPFSUU",
+          "PFSpSPFUUpfs",
+          "fpUpFPsSUsuS",
+          "PpFSspfsuPFS",
+          "pfsuuPSsuPFS",
+          "PFSUpfSUUpfs",
+          "pfsPSpfsuPFS",
+          "sFuPSPpufSus",
+          "PFpfspfsuPFS"
+        ],
+        "hits": [
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "undoing-sage-moves-podium": {
+            "trace": "PpFSspfsu",
+            "step": 9,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "PpfpSsPFS",
+            "step": 9,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "pPFSUFffsSsF",
+          "pfPFSUFFfsSU",
+          "pfsufPFFfsSU",
+          "PFpFsSUUsFuU",
+          "pfsuPFsfsSUU",
+          "PFSUpfSUUsUs",
+          "pfPFSsufUpsS",
+          "pfsuuPpfSUUs",
+          "pfsPFuFSUUsF",
+          "pPFffsSUUUsF",
+          "pfPffSUUsUsF",
+          "pPpuSUUsFuSf",
+          "pfsPuuSUUsFu",
+          "PFSUFpuSsFup"
+        ],
+        "hits": [
+          "pinning-sage-unfastens-saffron-after-saffron-shown",
+          "showing-already-dressed-saffron-leaves-podium-at-sage",
+          "showing-sage-reverts-saffron-to-pinned",
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener",
+          "undoing-sage-moves-podium"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pinning-sage-unfastens-saffron-after-saffron-shown": {
+            "trace": "PFSUFpuS",
+            "step": 8,
+            "expected": "[\"paraded\",\"bare\",1]",
+            "actual": "[\"dressed\",\"bare\",1]"
+          },
+          "showing-sage-reverts-saffron-to-pinned": {
+            "trace": "pfsuPFsfsS",
+            "step": 10,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"dressed\",\"paraded\",2]"
+          },
+          "undoing-sage-moves-podium": {
+            "trace": "pfPFSsu",
+            "step": 7,
+            "expected": "[\"paraded\",\"dressed\",2]",
+            "actual": "[\"paraded\",\"dressed\",1]"
+          },
+          "showing-sage-with-unfastened-costume-borrows-saffron-fastener": {
+            "trace": "pPFSUFffs",
+            "step": 9,
+            "expected": "[\"dressed\",\"dressed\",1]",
+            "actual": "[\"dressed\",\"paraded\",2]"
+          },
+          "showing-already-dressed-saffron-leaves-podium-at-sage": {
+            "trace": "pfsuPFsfsS",
+            "step": 10,
+            "expected": "[\"paraded\",\"paraded\",1]",
+            "actual": "[\"paraded\",\"paraded\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "handmade-book-jackets",
+      "seed": 20509,
+      "replaced": 12,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "calibrated": 12,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 123,
+          "retained": 123
+        },
+        "calibrated": {
+          "required": 124,
+          "retained": 119
+        },
+        "actors": {
+          "required": 123,
+          "retained": 123
+        },
+        "suffix_deck": {
+          "required": 124,
+          "retained": 67
+        }
+      },
+      "bathin": {
+        "deck": [
+          "NnfnPFPNFPCn",
+          "nfpNFPpcNFPC",
+          "nfpnfpPCnfpc",
+          "NFPNnfnfpccN",
+          "NFnfppPnfpcN",
+          "NFPNFnfpnPfP",
+          "NFFfpcNPPCnf",
+          "NFPnfpNNPFFP",
+          "nfpFfpcNFPCn",
+          "FPCcNPnnCpnC",
+          "nFcfNccPfnfp",
+          "nfnNFPCnfpcN",
+          "NFnCNFPnffpc",
+          "NFPnCpNFPCnf"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "NFPnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFPNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "calibrated": {
+        "deck": [
+          "NFnfppPnfpcN",
+          "NnfnPFPNFPCn",
+          "NFPnCpNFPCpn",
+          "NFFfpcNPPCnF",
+          "nfpNFPpcNFPC",
+          "NFnCNFPnffpc",
+          "NFPNFnfpnPfP",
+          "NFPnfpNNPFFP",
+          "nfpnfpPCnfpc",
+          "NFPNnfnfpccN",
+          "nFcfNccPfnfp",
+          "FPCcNPnnCpnC",
+          "nfNpCpfFPCcf",
+          "nfnNFPCnfpcN"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "NFPnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFPNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "NnfnPFPNFPCn",
+          "nfpNFPpcNFPC",
+          "nfpnfpPCnfpc",
+          "NFPNnfnfpccN",
+          "NFnfppPnfpcN",
+          "NFPNFnfpnPfP",
+          "NFFfpcNPPCnF",
+          "NFPnfpNNPFFP",
+          "nfpFfpcNFPCn",
+          "FPCcNPnnCpnC",
+          "nFcfNccPfnfp",
+          "nfnNFPCnfpcN",
+          "NFnCNFPnffpc",
+          "NFPnCpNFPCpn"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "NFPnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFPNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "nNFpnPfPfFPC",
+          "nfNFpnPfPfFP",
+          "nfpnfNFpnPfP",
+          "NFPNFPNnfPFP",
+          "nNPpfPfFfFPf",
+          "nfpNfpPFfFPf",
+          "NFPnNffPFfFP",
+          "nfpnNFpcPfFP",
+          "nfpnfpnNFpcP",
+          "nfNFPpNfFfFP",
+          "nfpNFPnfnpfF",
+          "NnCpffFPCcfF",
+          "nNncPfFfFPfF",
+          "nfNpCpfFPCcf"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPnNffP",
+            "step": 8,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"done\",\"work\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "nfNFpnP",
+            "step": 7,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "nfpnfNFp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "handmade-book-jackets",
+      "seed": 20663,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "calibrated": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 127,
+          "retained": 127
+        },
+        "calibrated": {
+          "required": 127,
+          "retained": 108
+        },
+        "actors": {
+          "required": 127,
+          "retained": 127
+        },
+        "suffix_deck": {
+          "required": 127,
+          "retained": 65
+        }
+      },
+      "bathin": {
+        "deck": [
+          "NFPNCFPCnfpc",
+          "npfpcNFPCnfp",
+          "NnffPFPFPCnf",
+          "nNFfpFccfnFp",
+          "NFPnfNPFPpcN",
+          "NFPNnfnfpccN",
+          "PNpfFnFNPffF",
+          "nfpnCpNFPCnf",
+          "nfpNFPpcNFPC",
+          "fpFnCfnfPCpf",
+          "NFnfpfnfpcNF",
+          "NFncfpcNFPPC",
+          "ppcFnfNpcNPc",
+          "NFPnfpNNPFFP"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "nfpnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFnfpfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "calibrated": {
+        "deck": [
+          "nNFfpFccfnFp",
+          "NFPnfNPFPpcN",
+          "nfpnCpNFPCpn",
+          "NnFfpPNnNncP",
+          "NnffPFPFPCnf",
+          "NFnfpfnfpcNF",
+          "nfpNFPpcNFPC",
+          "PNpfFnFNPffF",
+          "fpFnCfnfPCpf",
+          "NFPNnfnfpccN",
+          "NFPnfpNNPFFP",
+          "ppcFnfNpcNPc",
+          "nfpnfpnfFp..",
+          "NFPNFPnfpCn."
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "nfpnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFnfpfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "NFPNCFPCnfpc",
+          "npfpcNFPCnfp",
+          "NnffPFPFPCnf",
+          "nNFfpFccfnFp",
+          "NFPnfNPFPpcN",
+          "NFPNnfnfpccN",
+          "PNpfFnFNPffF",
+          "nfpnCpNFPCpn",
+          "nfpNFPpcNFPC",
+          "fpFnCfnfPCpf",
+          "NFnfpfnfpcNF",
+          "NFncfpcNFPPC",
+          "ppcFnfNpcNPc",
+          "NFPnfpNNPFFP"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "nfpnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFnfpfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "NnFfpnfPNpFp",
+          "NFPNnfNpFpNc",
+          "NnfNnpFpNcNc",
+          "nfpnfpnNFpcP",
+          "nNFpNcNcnnFP",
+          "NFPnNFpcPNNc",
+          "NnFfpPNnNncP",
+          "NnFfPNnPcPNc",
+          "nfNPcPNcnNcF",
+          "NFPNFPnfpNNc",
+          "NnFfpnfpnfNP",
+          "nfpNnCpNNcNc",
+          "nfpNpfPNcNcn",
+          "NnFfPnFpNNcN"
+        ],
+        "hits": [
+          "final-fold-desk-also-folds-pocket",
+          "new-pocket-sheet-unfolds-desk-after-two-presses",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfNp",
+            "step": 8,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "new-pocket-sheet-unfolds-desk-after-two-presses": {
+            "trace": "NnFfpnfPNpFp",
+            "step": 12,
+            "expected": "[\"work\",\"done\",0]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NnFfpnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "handmade-book-jackets",
+      "seed": 20809,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "calibrated": 13,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 124,
+          "retained": 124
+        },
+        "calibrated": {
+          "required": 125,
+          "retained": 107
+        },
+        "actors": {
+          "required": 124,
+          "retained": 124
+        },
+        "suffix_deck": {
+          "required": 125,
+          "retained": 55
+        }
+      },
+      "bathin": {
+        "deck": [
+          "NFPnCpNFPCnf",
+          "NFPNnfnfpccN",
+          "nfpnfFNFPCnf",
+          "nfpNFPpcNFPC",
+          "NfPpFfnfNpFp",
+          "NFnfpPFPCnfp",
+          "NFPnfpNfPpcc",
+          "NFPNFPnfpCPc",
+          "NnffPFPFPCnf",
+          "fnCn.FNpPCp.",
+          "nffFPCnppcNF",
+          "NFPNFnfpNPFP",
+          "ncpCNnFFPCPP",
+          "NFpPFPCnfpcN"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "NFPnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFPNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "calibrated": {
+        "deck": [
+          "NfPpFfnfNpFp",
+          "fnCnFNpPCPpC",
+          "nfpNFPnNFpcP",
+          "NFPnfpNfPpcc",
+          "nfNFPNnpCCpC",
+          "NFPNFPnfpCPc",
+          "nfpNFPpcNFPC",
+          "NFPNFnfpNPFP",
+          "NnffPFPFPCnf",
+          "nffFPCnppcNP",
+          "NFPnCpNFPCpn",
+          "NFPNnfnfpccN",
+          "NFnfpPFPCnfp",
+          "nfpnfNFPNFpC"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "new-pocket-sheet-unfolds-desk-after-two-presses",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "new-pocket-sheet-unfolds-desk-after-two-presses": {
+            "trace": "nfpnfNFPNFp",
+            "step": 11,
+            "expected": "[\"work\",\"done\",0]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "NFPnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFPNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "NFPnCpNFPCpn",
+          "NFPNnfnfpccN",
+          "nfpnfFNFPCnf",
+          "nfpNFPpcNFPC",
+          "NfPpFfnfNpFp",
+          "NFnfpPFPCnfp",
+          "NFPnfpNfPpcc",
+          "NFPNFPnfpCPc",
+          "NnffPFPFPCnf",
+          "fnCnFNpPCPpC",
+          "nffFPCnppcNP",
+          "NFPNFnfpNPFP",
+          "ncpCNnFFPCFn",
+          "NFpPFPCnfpcN"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "final-fold-desk-also-folds-pocket",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "final-fold-desk-also-folds-pocket": {
+            "trace": "NFPNnfnfp",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"done\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "NFPnCpNFP",
+            "step": 9,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "NFPNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "nfNFPNnpCCpC",
+          "nNFnPpcPCCpF",
+          "nfpnNFnPpcPC",
+          "nfpNFPnNFpcP",
+          "nfpnfNFPNFpC",
+          "NFPnpNpCCpFc",
+          "nNfnpCCpCpFc",
+          "NnnpCCpFcCpF",
+          "NFPNFPNnfpCp",
+          "nfpnfpnNpnCp",
+          "nNPNcPCCpFcP",
+          "nfpNFnfpCCpF",
+          "nfpnfpNFPnFp",
+          "nNFfnpCCpFcC"
+        ],
+        "hits": [
+          "blocked-pocket-press-ticks-register",
+          "new-pocket-sheet-unfolds-desk-after-two-presses",
+          "pressing-desk-also-flattens-ready-pocket"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "new-pocket-sheet-unfolds-desk-after-two-presses": {
+            "trace": "nfpnfNFPNFp",
+            "step": 11,
+            "expected": "[\"work\",\"done\",0]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "blocked-pocket-press-ticks-register": {
+            "trace": "nfpnNFnP",
+            "step": 8,
+            "expected": "[\"work\",\"work\",1]",
+            "actual": "[\"work\",\"work\",2]"
+          },
+          "pressing-desk-also-flattens-ready-pocket": {
+            "trace": "nfpNFnfp",
+            "step": 8,
+            "expected": "[\"work\",\"done\",2]",
+            "actual": "[\"done\",\"done\",2]"
+          }
+        }
+      }
+    }
+  ]
+}
