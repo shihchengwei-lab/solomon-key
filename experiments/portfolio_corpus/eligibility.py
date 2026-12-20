@@ -30,3 +30,24 @@ def page_probes(pool, layout, workflow, seed):
     primary=spread(edge,seed)
     remaining=spread(other,seed)
     return primary[:2]+remaining[:1]+primary[2:]+remaining[1:]
+
+
+def snapshot_paths(pool, workflow, metadata, seed):
+    """Cross a past/rebuilt physical snapshot with the same public predicate."""
+    load,change,observe=workflow
+    ops=pool["commands"]
+    mode=metadata["execution"]["dimension"]
+    labels=metadata["selection"]["dimension"]
+    opts=ops[observe]
+    stable=[a for a in opts if a[mode] is False]
+    early=[a for a in opts if a[mode] is True]
+    changing=[]
+    normal=[]
+    for initial,pop,ch,left,right,rep in product(pool["init"],ops[load],ops[change],stable,early,ops["rewrite"]):
+        if left[labels] != right[labels]:
+            continue
+        stages=[(load,pop),(change,ch),(observe,left),(observe,right),
+                ("rewrite",rep),(observe,left),(observe,right)]
+        item=((left[labels],repr(pop)),row(initial,*stages))
+        (normal if left[labels]=="all" else changing).append(item)
+    return spread(changing,seed)[:2]+spread(normal,seed)[:1]
