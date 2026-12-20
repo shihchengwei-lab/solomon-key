@@ -1,5 +1,7 @@
 # The sixty-record portfolio trial
 
+This page records rounds 1–3. For the later [Orias admission and R4–R9 evidence](ORIAS.md), use the separate fixed-budget gate.
+
 The [pinned manifest](manifest.json) contains the 60 records that the portfolio
 marks directly confirmed or acted on, including observations that were accepted
 without a code change. Checkout base: Solomon's Key v1.2.0, with the previous
@@ -63,7 +65,7 @@ Vassago a test in which a captured thing changes representation before it is
 looked up again. Check it still refers to the original identity or explicitly
 rejects a stale reference. Bathin handles general state planning; Purson verifies
 retention of known evidence; Orias would deliberately place the change *between*
-capture and use. This is a provisional name for the experiment, not a registered
+capture and use. At the end of round three this was a provisional name, not a registered
 runtime pillar. The Iceberg and reader misses are still real. Same-request repeats
 are recorded separately; repeated delivery is not the same problem as a renamed
 object.
