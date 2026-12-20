@@ -2,7 +2,7 @@
 from copy import deepcopy
 from itertools import product
 from hypothesis import strategies as st
-from exam import HERE, load, machine, conjuration, SEEDS, TRIALS
+from exam import HERE, load, plans, SEEDS
 from round2 import contender as previous, measure
 
 def candidate(pool,n,seed):
