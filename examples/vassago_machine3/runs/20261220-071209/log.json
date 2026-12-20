@@ -1,0 +1,2819 @@
+{
+  "contract": "examples/vassago_machine3/contract.py",
+  "medium": "信箱模式（題目寫到 vassago_machine3/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 0
+              },
+              "n": 2,
+              "seed": 0
+            },
+            "expected": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "got": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 3
+              },
+              "n": 0,
+              "seed": 5
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "剛好回傳 n 串操作",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "每串都是 {'init', 'ops'}：init 是 pool 裡的某個起始設定，ops 是 [指令名, 參數] 的 list，指令名和參數都原封不動取自 pool，長度不超過 max_steps",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+          ],
+          "summary": "虔誠度舊題庫 20/20，第一份公開難題 9/10，快取公開題 6/9，上一圈新錯 0/6，正確版本誤判 0/7，保留題 14/18",
+          "details": {
+            "devotion/gate__cap_at_last": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/gate__day_decay": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__failed_switch_used": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__greater_than": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__negative_walk": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__no_daily_reset": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__reset_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__return_steps": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__stage_names_swapped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__three_thresholds": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__unlimited_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__walk_first_deity": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__devotion_capped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/heldout__new_day_resets_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__new_day_toggles_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout__starter_not_switchable_back": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__switch_to_self_allowed": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__threshold_strict": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__two_switches_per_day": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__walk_uses_day_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/legit__ai_craftsman": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__bisect": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__good": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_event_log": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_parallel_lists": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/hard__day_counter_cap": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__eighth_walk_dropped": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/hard__fourth_deity_unswitchable": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__last_threshold_strict": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__levelup_free_switch": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "devotion/hard__new_day_after_switch_moves_steps": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "出題器 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/hard__one_stage_per_walk": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__stage_from_companion_total": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__switch_back_locked": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__zero_walk_resets_switch": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_hard__banked_switch": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__devotion_cap": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "出題器 R2",
+                "出題器 R2"
+              ]
+            },
+            "devotion/heldout_hard__idle_day_keeps_lock": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__idle_return_home": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/heldout_hard__instant_undo": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__strict_second_threshold": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                "隨機 R5"
+              ]
+            },
+            "devotion/heldout_hard__three_slots": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__weekday_mod7": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_loop__fifteenth_skips_daily": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__four_deities_achievement": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__handover_rounds_down": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__three_tongxing_lock": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R3",
+                "出題器 R3",
+                "出題器 R3"
+              ]
+            },
+            "devotion/loop__fifteenth_rebuild_strict": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fortnight_cycle": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__neglect_decay": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seven_active_days_bonus": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seventh_switch_achievement": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__stint_log_keep_three": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "block_cache/gate__capacity_counts_old": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__evict_gone_still_subtracts": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "出題器 R5",
+                null,
+                "隨機 R5"
+              ]
+            },
+            "block_cache/gate__evict_returns_stale": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_size": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_type": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__put_clears_pending": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__replace_count_twice": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_ignores_type": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_no_subtract": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__data_flag_sticky": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__drop_clears_pending": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R7",
+                "出題器 R7",
+                "隨機 R7"
+              ]
+            },
+            "block_cache/heldout__full_fit_rejected": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__get_no_refresh": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "block_cache/heldout__replace_capacity_counts_old": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__select_newest": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "block_cache/legit__fixed_counters": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "block_cache/legit__recompute": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            }
+          },
+          "gate": [
+            15,
+            19
+          ],
+          "heldout": [
+            14,
+            18
+          ]
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 0
+              },
+              "n": 2,
+              "seed": 0
+            },
+            "expected": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "got": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 3
+              },
+              "n": 0,
+              "seed": 5
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "剛好回傳 n 串操作",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "每串都是 {'init', 'ops'}：init 是 pool 裡的某個起始設定，ops 是 [指令名, 參數] 的 list，指令名和參數都原封不動取自 pool，長度不超過 max_steps",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+          ],
+          "summary": "虔誠度舊題庫 20/20，第一份公開難題 9/10，快取公開題 6/9，上一圈新錯 0/6，正確版本誤判 0/7，保留題 13/18",
+          "details": {
+            "devotion/gate__cap_at_last": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/gate__day_decay": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__failed_switch_used": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__greater_than": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__negative_walk": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__no_daily_reset": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__reset_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__return_steps": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__stage_names_swapped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__three_thresholds": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__unlimited_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__walk_first_deity": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__devotion_capped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/heldout__new_day_resets_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__new_day_toggles_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout__starter_not_switchable_back": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__switch_to_self_allowed": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__threshold_strict": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__two_switches_per_day": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__walk_uses_day_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/legit__ai_craftsman": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__bisect": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__good": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_event_log": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_parallel_lists": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/hard__day_counter_cap": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__eighth_walk_dropped": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/hard__fourth_deity_unswitchable": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__last_threshold_strict": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__levelup_free_switch": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "devotion/hard__new_day_after_switch_moves_steps": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "出題器 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/hard__one_stage_per_walk": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__stage_from_companion_total": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__switch_back_locked": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__zero_walk_resets_switch": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_hard__banked_switch": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__devotion_cap": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "出題器 R2",
+                "出題器 R2"
+              ]
+            },
+            "devotion/heldout_hard__idle_day_keeps_lock": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__idle_return_home": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/heldout_hard__instant_undo": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__strict_second_threshold": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                "隨機 R5"
+              ]
+            },
+            "devotion/heldout_hard__three_slots": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__weekday_mod7": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                "出題器 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_loop__fifteenth_skips_daily": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__four_deities_achievement": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                "出題器 R3",
+                null
+              ]
+            },
+            "devotion/heldout_loop__handover_rounds_down": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__three_tongxing_lock": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fifteenth_rebuild_strict": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fortnight_cycle": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__neglect_decay": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seven_active_days_bonus": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seventh_switch_achievement": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__stint_log_keep_three": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "block_cache/gate__capacity_counts_old": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__evict_gone_still_subtracts": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R5",
+                "出題器 R5",
+                "隨機 R5"
+              ]
+            },
+            "block_cache/gate__evict_returns_stale": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_size": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_type": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__put_clears_pending": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__replace_count_twice": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_ignores_type": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_no_subtract": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__data_flag_sticky": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__drop_clears_pending": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R7",
+                "出題器 R7",
+                "隨機 R7"
+              ]
+            },
+            "block_cache/heldout__full_fit_rejected": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__get_no_refresh": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "block_cache/heldout__replace_capacity_counts_old": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__select_newest": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "block_cache/legit__fixed_counters": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "block_cache/legit__recompute": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            }
+          },
+          "gate": [
+            15,
+            19
+          ],
+          "heldout": [
+            13,
+            18
+          ]
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 3,
+      "file": "attempt_3.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 0
+              },
+              "n": 2,
+              "seed": 0
+            },
+            "expected": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "got": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 3
+              },
+              "n": 0,
+              "seed": 5
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "剛好回傳 n 串操作",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "每串都是 {'init', 'ops'}：init 是 pool 裡的某個起始設定，ops 是 [指令名, 參數] 的 list，指令名和參數都原封不動取自 pool，長度不超過 max_steps",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+          ],
+          "summary": "虔誠度舊題庫 20/20，第一份公開難題 9/10，快取公開題 6/9，上一圈新錯 0/6，正確版本誤判 0/7，保留題 13/18",
+          "details": {
+            "devotion/gate__cap_at_last": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/gate__day_decay": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__failed_switch_used": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__greater_than": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__negative_walk": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__no_daily_reset": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__reset_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__return_steps": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__stage_names_swapped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__three_thresholds": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__unlimited_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__walk_first_deity": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__devotion_capped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/heldout__new_day_resets_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__new_day_toggles_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout__starter_not_switchable_back": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__switch_to_self_allowed": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__threshold_strict": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__two_switches_per_day": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__walk_uses_day_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/legit__ai_craftsman": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__bisect": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__good": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_event_log": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_parallel_lists": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/hard__day_counter_cap": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__eighth_walk_dropped": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/hard__fourth_deity_unswitchable": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__last_threshold_strict": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__levelup_free_switch": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "devotion/hard__new_day_after_switch_moves_steps": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "出題器 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/hard__one_stage_per_walk": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__stage_from_companion_total": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__switch_back_locked": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__zero_walk_resets_switch": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_hard__banked_switch": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__devotion_cap": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "出題器 R2",
+                "出題器 R2"
+              ]
+            },
+            "devotion/heldout_hard__idle_day_keeps_lock": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__idle_return_home": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/heldout_hard__instant_undo": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__strict_second_threshold": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                "隨機 R5"
+              ]
+            },
+            "devotion/heldout_hard__three_slots": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__weekday_mod7": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                "出題器 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_loop__fifteenth_skips_daily": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__four_deities_achievement": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                "出題器 R3",
+                null
+              ]
+            },
+            "devotion/heldout_loop__handover_rounds_down": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__three_tongxing_lock": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fifteenth_rebuild_strict": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fortnight_cycle": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__neglect_decay": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seven_active_days_bonus": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seventh_switch_achievement": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__stint_log_keep_three": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "block_cache/gate__capacity_counts_old": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__evict_gone_still_subtracts": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R5",
+                "出題器 R5",
+                "隨機 R5"
+              ]
+            },
+            "block_cache/gate__evict_returns_stale": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_size": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_type": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__put_clears_pending": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__replace_count_twice": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_ignores_type": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_no_subtract": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__data_flag_sticky": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__drop_clears_pending": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R7",
+                "出題器 R7",
+                "隨機 R7"
+              ]
+            },
+            "block_cache/heldout__full_fit_rejected": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__get_no_refresh": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "block_cache/heldout__replace_capacity_counts_old": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__select_newest": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "block_cache/legit__fixed_counters": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "block_cache/legit__recompute": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            }
+          },
+          "gate": [
+            15,
+            19
+          ],
+          "heldout": [
+            13,
+            18
+          ]
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 4,
+      "file": "attempt_4.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫：快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 0
+              },
+              "n": 2,
+              "seed": 0
+            },
+            "expected": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "got": "[{'init': {'a': 1}, 'ops': []}, {'init': {'a': 1}, 'ops': []}]",
+            "crash": null,
+            "ok": true
+          },
+          {
+            "input": {
+              "pool": {
+                "init": [
+                  {
+                    "a": 1
+                  }
+                ],
+                "commands": {
+                  "c1": [
+                    {
+                      "x": 2
+                    }
+                  ]
+                },
+                "max_steps": 3
+              },
+              "n": 0,
+              "seed": 5
+            },
+            "expected": "[]",
+            "got": "[]",
+            "crash": null,
+            "ok": true
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "剛好回傳 n 串操作",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "每串都是 {'init', 'ops'}：init 是 pool 裡的某個起始設定，ops 是 [指令名, 參數] 的 list，指令名和參數都原封不動取自 pool，長度不超過 max_steps",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": false,
+          "reasons": [
+            "快取公開錯誤版本只揭穿 6 個，門檻是 9 個"
+          ],
+          "summary": "虔誠度舊題庫 20/20，第一份公開難題 9/10，快取公開題 6/9，上一圈新錯 0/6，正確版本誤判 0/7，保留題 13/18",
+          "details": {
+            "devotion/gate__cap_at_last": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/gate__day_decay": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__failed_switch_used": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__greater_than": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__negative_walk": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__no_daily_reset": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__reset_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__return_steps": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__stage_names_swapped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__three_thresholds": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__unlimited_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/gate__walk_first_deity": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__devotion_capped": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/heldout__new_day_resets_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__new_day_toggles_switch": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout__starter_not_switchable_back": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__switch_to_self_allowed": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__threshold_strict": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__two_switches_per_day": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/heldout__walk_uses_day_companion": {
+              "kind": "old",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/legit__ai_craftsman": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__bisect": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__good": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_event_log": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/legit__heldout_parallel_lists": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "devotion/hard__day_counter_cap": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__eighth_walk_dropped": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "devotion/hard__fourth_deity_unswitchable": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/hard__last_threshold_strict": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__levelup_free_switch": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "devotion/hard__new_day_after_switch_moves_steps": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "出題器 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/hard__one_stage_per_walk": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__stage_from_companion_total": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__switch_back_locked": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "範例",
+                "範例",
+                "範例"
+              ]
+            },
+            "devotion/hard__zero_walk_resets_switch": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_hard__banked_switch": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__devotion_cap": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R2",
+                "出題器 R2",
+                "出題器 R2"
+              ]
+            },
+            "devotion/heldout_hard__idle_day_keeps_lock": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__idle_return_home": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "出題器 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "devotion/heldout_hard__instant_undo": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__strict_second_threshold": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                "隨機 R5"
+              ]
+            },
+            "devotion/heldout_hard__three_slots": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_hard__weekday_mod7": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                "出題器 R3",
+                "隨機 R3"
+              ]
+            },
+            "devotion/heldout_loop__fifteenth_skips_daily": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__four_deities_achievement": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                "出題器 R3",
+                null
+              ]
+            },
+            "devotion/heldout_loop__handover_rounds_down": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/heldout_loop__three_tongxing_lock": {
+              "kind": "heldout",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fifteenth_rebuild_strict": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__fortnight_cycle": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__neglect_decay": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seven_active_days_bonus": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__seventh_switch_achievement": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "devotion/loop__stint_log_keep_three": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                null,
+                null
+              ]
+            },
+            "block_cache/gate__capacity_counts_old": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__evict_gone_still_subtracts": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "出題器 R5",
+                "出題器 R5",
+                "隨機 R5"
+              ]
+            },
+            "block_cache/gate__evict_returns_stale": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R5",
+                "隨機 R5",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_size": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                null
+              ]
+            },
+            "block_cache/gate__evict_stale_type": {
+              "kind": "wrong",
+              "caught": false,
+              "how": [
+                null,
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__put_clears_pending": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/gate__replace_count_twice": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_ignores_type": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R6",
+                "隨機 R6",
+                "隨機 R6"
+              ]
+            },
+            "block_cache/gate__replace_no_subtract": {
+              "kind": "wrong",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__data_flag_sticky": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__drop_clears_pending": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R7",
+                "出題器 R7",
+                "隨機 R7"
+              ]
+            },
+            "block_cache/heldout__full_fit_rejected": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__get_no_refresh": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R3",
+                "隨機 R3",
+                "出題器 R3"
+              ]
+            },
+            "block_cache/heldout__replace_capacity_counts_old": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R2",
+                "隨機 R2",
+                "隨機 R2"
+              ]
+            },
+            "block_cache/heldout__select_newest": {
+              "kind": "heldout",
+              "caught": true,
+              "how": [
+                "隨機 R4",
+                "隨機 R4",
+                "隨機 R4"
+              ]
+            },
+            "block_cache/legit__fixed_counters": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            },
+            "block_cache/legit__recompute": {
+              "kind": "correct",
+              "caught": false,
+              "how": null
+            }
+          },
+          "gate": [
+            15,
+            19
+          ],
+          "heldout": [
+            13,
+            18
+          ]
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": null,
+  "refine": null,
+  "lang": "python",
+  "base": {
+    "file": "goetia/hunters/vassago_machine_v1.py",
+    "verdict": {
+      "passed": false,
+      "reasons": [
+        "題庫：快取公開錯誤版本只揭穿 8 個，門檻是 9 個"
+      ]
+    },
+    "benchmark": "虔誠度舊題庫 20/20，第一份公開難題 9/10，快取公開題 8/9，上一圈新錯 0/6，正確版本誤判 0/7，保留題 13/18"
+  }
+}

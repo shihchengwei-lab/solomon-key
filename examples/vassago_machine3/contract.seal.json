@@ -1,0 +1,10 @@
+{
+  "contract": "examples/vassago_machine3/contract.py",
+  "sha256": "18c90b6e1e9de56a75e2719e6f35fbd4b56872f83dbabf419d7980338c17e81a",
+  "rules": [
+    "R1",
+    "R2"
+  ],
+  "sealed_at": "2026-12-20T07:12:02",
+  "sealed_by": "阿斯摩太（善良版）代封，待使用者回來審"
+}
