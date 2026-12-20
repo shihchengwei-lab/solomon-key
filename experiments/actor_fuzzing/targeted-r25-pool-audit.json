@@ -1,0 +1,28 @@
+[
+  {
+    "round": 23,
+    "workflow": "foam-printing-stamps",
+    "seed": 38431,
+    "new_exact_mutations": 0,
+    "pool_size": 362,
+    "required_mutations": 4973,
+    "forced_routes": 12,
+    "single_support_mutations": 2104,
+    "incumbent_routes": 14,
+    "possible_novel_mutations": 3671,
+    "swaps": 0
+  },
+  {
+    "round": 24,
+    "workflow": "museum-label-brackets",
+    "seed": 39727,
+    "new_exact_mutations": 0,
+    "pool_size": 364,
+    "required_mutations": 5201,
+    "forced_routes": 12,
+    "single_support_mutations": 2236,
+    "incumbent_routes": 14,
+    "possible_novel_mutations": 4607,
+    "swaps": 0
+  }
+]
