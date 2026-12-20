@@ -1,0 +1,15 @@
+{
+  "contract": "examples/block_cache_framed/contract.py",
+  "sha256": "ab2abeaffa90b6195963834118da7b1de4dd59cc068b1ad35390cb50079be357",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "sealed_at": "2026-12-20T07:53:59",
+  "sealed_by": "阿斯摩太（善良版）代封，待使用者回來審"
+}
