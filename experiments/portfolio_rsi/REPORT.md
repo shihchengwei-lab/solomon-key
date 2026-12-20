@@ -1,6 +1,6 @@
 # The portfolio trial: the signet, the judge, and the witnesses
 
-The signet fixed the rules. Vassago could change how it searched, not what counted as a failure. When a shorter trace disappeared inside a longer one, the witness keeper learned the hard part: appearing in the transcript is not the same as surviving the change in state.
+The signet fixed the rules. Vassago could change how it searched, not what counted as a failure. When a shorter trace disappeared inside a longer one, Purson learned the hard part: appearing in the transcript is not the same as surviving the change in state.
 
 ## Scope
 
@@ -25,7 +25,7 @@ D's output decks were also exactly equal to the incumbent on Devotion, HBase and
 
 ## Known behavior lane
 
-The experimental **Witness Keeper** packs reviewed traces and replays every original observation against the good and incorrect control before accepting a pack. On the catalog-ack card, the short route initially disappeared inside a longer route, which reached a more specific terminal and stopped testing the short route's distinct observation. Checking sequence containment alone missed it. The keeper restored a separate fresh-state run, and all **15/15** reviewed card observations survived packing; the largest card uses 2 of 14 routes and no route exceeds 7 of 12 steps. This is replay coverage using known evidence and is not part of the unaided 7/15 score.
+**Purson, the Witness Keeper**, packs reviewed traces and replays every original observation against the good and incorrect control before accepting a pack. On the catalog-ack card, the short route initially disappeared inside a longer route, which reached a more specific terminal and stopped testing the short route's distinct observation. Checking sequence containment alone missed it. The keeper restored a separate fresh-state run, and all **15/15** reviewed card observations survived packing; the largest card uses 2 of 14 routes and no route exceeds 7 of 12 steps. This is replay coverage using known evidence and is not part of the unaided 7/15 score. Vassago searches for counterexamples; Orobas decides what passes or fails; Purson verifies that rearranging or shortening the deck preserves each already observed failure from the required starting state.
 
 The Hudi cross-tenant control could not trigger inside the original pool: it did not contain the same nullable composite value for two tenants in one partition. A new direct control discriminates it after adding exactly that input. The original sealed exam was not changed; a separate expanded round measures the added dimension. The third-round planner covers different one-field changes from clean initial states and fixed the remaining expanded-pack miss (cross-partition collision under global indexing). The direct search also produced replayable witnesses for all 23 other Hudi/Paimon faults within four operations. Neither claiming a win on the unreachable case nor changing the original denominator is warranted.
 

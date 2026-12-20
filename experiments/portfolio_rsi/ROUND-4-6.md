@@ -1,6 +1,6 @@
 # The continuation: orders, routes, and verdicts
 
-The witness keeper stays an experimental role, without a named pillar. The next trial separated three types of evidence: finding an event order unaided, using information the contract author can actually supply, and having the judge certify that the chosen deck still catches what the old deck caught.
+After these rounds, the experimental witness role was formally named **Purson, the Witness Keeper**. The name is recorded here; its implementation remains part of this experiment. The next trial separated three types of evidence: finding an event order unaided, using information the contract author can actually supply, and having the judge certify that the chosen deck still catches what the old deck caught.
 
 ## Results
 
