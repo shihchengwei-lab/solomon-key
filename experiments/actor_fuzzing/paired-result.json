@@ -1,0 +1,1936 @@
+{
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 23,
+    "actors": 23,
+    "suffix_deck": 23,
+    "greedy": 24,
+    "paired": 23,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "correct_controls": 30,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "toy-drum-sessions",
+          23143,
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "unready-cord-performs-using-ribbon-tuning"
+        ]
+      ],
+      "lost": [
+        [
+          "toy-drum-sessions",
+          23279,
+          "clearing-cord-retunes-ribbon"
+        ],
+        [
+          "toy-postcard-stands",
+          23143,
+          "rewriting-oak-clears-last-display"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "toy-drum-sessions",
+          23143,
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "unready-cord-performs-using-ribbon-tuning"
+        ]
+      ],
+      "lost": [
+        [
+          "toy-drum-sessions",
+          23279,
+          "clearing-cord-retunes-ribbon"
+        ],
+        [
+          "toy-postcard-stands",
+          23143,
+          "rewriting-oak-clears-last-display"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "toy-drum-sessions",
+          23003,
+          "clearing-ribbon-advances-global-beat"
+        ],
+        [
+          "toy-drum-sessions",
+          23003,
+          "ribbon-performance-leaves-counter-stale"
+        ],
+        [
+          "toy-drum-sessions",
+          23143,
+          "ribbon-performance-untunes-cord"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "ribbon-performance-untunes-cord"
+        ],
+        [
+          "toy-postcard-stands",
+          23003,
+          "illustrating-pine-also-illustrates-oak"
+        ],
+        [
+          "toy-postcard-stands",
+          23143,
+          "blocked-oak-display-clears-pine"
+        ],
+        [
+          "toy-postcard-stands",
+          23143,
+          "illustrating-pine-also-illustrates-oak"
+        ]
+      ],
+      "lost": [
+        [
+          "toy-drum-sessions",
+          23003,
+          "tuning-cord-also-tunes-ribbon"
+        ],
+        [
+          "toy-drum-sessions",
+          23003,
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        [
+          "toy-drum-sessions",
+          23143,
+          "tuning-cord-also-tunes-ribbon"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "clearing-cord-retunes-ribbon"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "tuning-cord-also-tunes-ribbon"
+        ],
+        [
+          "toy-postcard-stands",
+          23143,
+          "retrieving-oak-erases-pine-illustration"
+        ],
+        [
+          "toy-postcard-stands",
+          23279,
+          "retrieving-oak-erases-pine-illustration"
+        ]
+      ]
+    },
+    "greedy": {
+      "gained": [
+        [
+          "toy-drum-sessions",
+          23143,
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "unready-cord-performs-using-ribbon-tuning"
+        ]
+      ],
+      "lost": [
+        [
+          "toy-drum-sessions",
+          23279,
+          "clearing-cord-retunes-ribbon"
+        ],
+        [
+          "toy-drum-sessions",
+          23279,
+          "tuning-cord-also-tunes-ribbon"
+        ],
+        [
+          "toy-postcard-stands",
+          23143,
+          "rewriting-oak-clears-last-display"
+        ]
+      ]
+    }
+  },
+  "complete_public_pairs": {
+    "available": 115,
+    "greedy": 86,
+    "paired": 111
+  },
+  "trials": [
+    {
+      "workflow": "toy-drum-sessions",
+      "seed": 23003,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "paired": 13,
+        "actors": 4,
+        "suffix_deck": 14,
+        "greedy": 13
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 127,
+          "retained": 127
+        },
+        "paired": {
+          "required": 131,
+          "retained": 124
+        },
+        "actors": {
+          "required": 127,
+          "retained": 127
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 65
+        },
+        "greedy": {
+          "required": 131,
+          "retained": 126
+        }
+      },
+      "bathin": {
+        "deck": [
+          "CctPpCTPXctp",
+          "CTPXCTctpCPC",
+          "cttTPXcpxxCT",
+          "CcTPpctpxCTP",
+          "CTctpctpxCTP",
+          "tc.CTcCptXPT",
+          "ctpCPctpxCTP",
+          "CTPTtpxCPXXc",
+          "CTPXcTCTPXct",
+          "ctptTPXcpxxC",
+          "ctcCTPXctpxC",
+          "CTPcPCTXXctp",
+          "CTPXCctTPpTP",
+          "CTcxtpxCTPXX"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "paired": {
+        "deck": [
+          "CctPpCTPXctp",
+          "tcCTcCptXPTx",
+          "CcTPpctpxCTP",
+          "ctpCPctpxCTP",
+          "CTcxtpxCTPXX",
+          "CTPcPCTXXctp",
+          "CTPXCctTPpTP",
+          "ctCTPXCtpPct",
+          "ctptTPXcpxTx",
+          "CTctpctpxCTP",
+          "CTPTtpxCPXXt",
+          "cttTPXcpxxCC",
+          "ctCpxTctpPct",
+          "CTPXcTCTPXct"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "ctCpxTctpP",
+            "step": 10,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "CctPpCTPXctp",
+          "CTPXCTctpCPC",
+          "cttTPXcpxxCC",
+          "CcTPpctpxCTP",
+          "CTctpctpxCTP",
+          "tcCTcCptXPTx",
+          "ctpCPctpxCTP",
+          "CTPTtpxCPXXt",
+          "CTPXcTCTPXct",
+          "ctptTPXcpxTx",
+          "ctcCTPXctpxC",
+          "CTPcPCTXXctp",
+          "CTPXCctTPpTP",
+          "CTcxtpxCTPXX"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "ctCpxctTTPpP",
+          "cCTttpPctctx",
+          "CTcTpPctctxc",
+          "ctCTcCpPctxc",
+          "ctpxcCTpPctc",
+          "ctCTPXCtpPct",
+          "ctCpxTctpPct",
+          "ctCpTcTPctxc",
+          "cCCXpctctxtx",
+          "cCTPCXpctctx",
+          "ctCpxTPXcCpP",
+          "ctCpTPXCCctx",
+          "cCTtxccxtxCX",
+          "ctCTTCPctctx"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "ribbon-performance-untunes-cord",
+          "tuning-cord-also-tunes-ribbon",
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tuning-cord-also-tunes-ribbon": {
+            "trace": "ctpxcCTp",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "ribbon-performance-untunes-cord": {
+            "trace": "ctCpxTctpP",
+            "step": 10,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "cCTPCXp",
+            "step": 7,
+            "expected": "[\"empty\",\"prepared\",1]",
+            "actual": "[\"empty\",\"presented\",2]"
+          },
+          "unready-cord-performs-using-ribbon-tuning": {
+            "trace": "ctCpxctTTP",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"presented\",\"prepared\",2]"
+          }
+        }
+      },
+      "greedy": {
+        "deck": [
+          "CctPpCTPXctp",
+          "tcCTcCptXPTx",
+          "CcTPpctpxCTP",
+          "ctpCPctpxCTP",
+          "CTcxtpxCTPXX",
+          "CTPcPCTXXctp",
+          "CTPXCctTPpTP",
+          "ctCTPXCtpPct",
+          "ctptTPXcpxTx",
+          "CTctpctpxCTP",
+          "CTPTtpxCPXXt",
+          "cttTPXcpxxCC",
+          "CTPXCTctpCPC",
+          "CTPXcTCTPXct"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "shared_pool": 599,
+      "complete_public_pairs": {
+        "available": 18,
+        "greedy": 14,
+        "paired": 18
+      }
+    },
+    {
+      "workflow": "toy-drum-sessions",
+      "seed": 23143,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "paired": 13,
+        "actors": 3,
+        "suffix_deck": 14,
+        "greedy": 13
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "paired": {
+          "required": 128,
+          "retained": 113
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 128,
+          "retained": 61
+        },
+        "greedy": {
+          "required": 128,
+          "retained": 128
+        }
+      },
+      "bathin": {
+        "deck": [
+          "CTPXCTctpCPC",
+          "ctpcCTPXctpx",
+          "CcTPpctpxCTP",
+          "PTXpcTXCPptX",
+          "CTctPCTPXctp",
+          "CTctpctpxCTP",
+          "ptcpPctCpXPX",
+          "CTPcPCTXXctp",
+          "CTcxtpxCTPXX",
+          "CctpCPtpxCTP",
+          "CTPTtpxCPXXc",
+          "CTPXCctTPpTP",
+          "CTctXTPXctpx",
+          "CTPXcTCTPXct"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "paired": {
+        "deck": [
+          "CcTPpctpxCTP",
+          "CctpCPtpxCTP",
+          "PTXpcTXCPptX",
+          "CTctPCTPXctp",
+          "ctpcCTPXctpx",
+          "CTcxtpxCTPCX",
+          "ptcpPctCpXPX",
+          "CTPXCctTPpTP",
+          "CTctpctpxCTP",
+          "CTPTtpxCPXXP",
+          "CTPcPCTXXctp",
+          "CTPXCTctpCPC",
+          "CTcxPXXPCXtx",
+          "CctpxctPtPpX"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord",
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          },
+          "unready-cord-performs-using-ribbon-tuning": {
+            "trace": "CctpxctP",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"presented\",\"prepared\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "CTPXCTctpCPC",
+          "ctpcCTPXctpx",
+          "CcTPpctpxCTP",
+          "PTXpcTXCPptX",
+          "CTctPCTPXctp",
+          "CTctpctpxCTP",
+          "ptcpPctCpXPX",
+          "CTPcPCTXXctp",
+          "CTcxtpxCTPCX",
+          "CctpCPtpxCTP",
+          "CTPTtpxCPXXP",
+          "CTPXCctTPpTP",
+          "CTctXTPXctTx",
+          "CTPXcTCTPXct"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "CctpxctPtPpX",
+          "CcTCTPpXXPCC",
+          "ctCTPpXXPCXt",
+          "CcTPXCTPpXXP",
+          "CcTtTPpXXPCP",
+          "CctTPXCTPpXX",
+          "CTcxPXXPCXtx",
+          "CctpxTPXCcPp",
+          "CctpxctpTCTP",
+          "CccxPXXPtxcX",
+          "CctCcPXXPCtX",
+          "CctpTxcpXXPC",
+          "CctpxctTttpX",
+          "CctTCtpXXPCX"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "tuning-cord-also-tunes-ribbon",
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tuning-cord-also-tunes-ribbon": {
+            "trace": "CcTPXCTPp",
+            "step": 9,
+            "expected": "[\"presented\",\"prepared\",2]",
+            "actual": "[\"presented\",\"presented\",0]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CcTPXCTPp",
+            "step": 9,
+            "expected": "[\"presented\",\"prepared\",2]",
+            "actual": "[\"presented\",\"presented\",0]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "ctCTPp",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CctpTx",
+            "step": 6,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          },
+          "unready-cord-performs-using-ribbon-tuning": {
+            "trace": "CctpxctP",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"presented\",\"prepared\",2]"
+          }
+        }
+      },
+      "greedy": {
+        "deck": [
+          "CcTPpctpxCTP",
+          "CctpCPtpxCTP",
+          "PTXpcTXCPptX",
+          "CTctPCTPXctp",
+          "ctpcCTPXctpx",
+          "CTcxtpxCTPCX",
+          "ptcpPctCpXPX",
+          "CTPXCctTPpTP",
+          "CTctpctpxCTP",
+          "CTPTtpxCPXXP",
+          "CTPcPCTXXctp",
+          "CTPXCTctpCPC",
+          "CTPXcTCTPXct",
+          "CTctXTPXctTx"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "shared_pool": 599,
+      "complete_public_pairs": {
+        "available": 19,
+        "greedy": 15,
+        "paired": 18
+      }
+    },
+    {
+      "workflow": "toy-drum-sessions",
+      "seed": 23279,
+      "replaced": 12,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "paired": 12,
+        "actors": 3,
+        "suffix_deck": 14,
+        "greedy": 11
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 127,
+          "retained": 127
+        },
+        "paired": {
+          "required": 130,
+          "retained": 100
+        },
+        "actors": {
+          "required": 127,
+          "retained": 127
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 71
+        },
+        "greedy": {
+          "required": 130,
+          "retained": 119
+        }
+      },
+      "bathin": {
+        "deck": [
+          "CTPXCTctpCPC",
+          "ctpcCTPXctpx",
+          "CcTPpctpxCTP",
+          "CctXCTPXctpx",
+          "CTctpctpxCTP",
+          "CTctXTPXctpx",
+          "CTPcPCTXXctp",
+          "CctpCPtpxCTP",
+          "PxTcXPCpPCpT",
+          "CTPTtpxCPXXc",
+          "ctptTPXcpxxC",
+          "CTPXCctTPpTP",
+          "CTcxtpxCTPXX",
+          "CTPXcTCTPXct"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "paired": {
+        "deck": [
+          "CcTPpctpxCTP",
+          "PxTcXPCpPCtP",
+          "CctpCPtpxCTP",
+          "CctXCTPXctpx",
+          "CTcxtpxCTPXX",
+          "ctpcCTPXctpx",
+          "CTctXTPXctpx",
+          "CTPXCctTPpTP",
+          "CTctCcpxxPxP",
+          "CTPctXpxcCPp",
+          "ctptTPXcpxTx",
+          "CTPctXCTTCPp",
+          "CctCcPpxxPTx",
+          "CTPXCTctpPx."
+        ],
+        "hits": [
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord",
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpP",
+            "step": 10,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctCcpx",
+            "step": 8,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          },
+          "unready-cord-performs-using-ribbon-tuning": {
+            "trace": "CTPctXCTTCP",
+            "step": 11,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"presented\",\"prepared\",2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "CTPXCTctpCPC",
+          "ctpcCTPXctpx",
+          "CcTPpctpxCTP",
+          "CctXCTPXctpx",
+          "CTctpctpxCTP",
+          "CTctXTPXctpx",
+          "CTPcPCTXXctp",
+          "CctpCPtpxCTP",
+          "PxTcXPCpPCtP",
+          "CTPTtpxCPXXP",
+          "ctptTPXcpxTx",
+          "CTPXCctTPpTP",
+          "CTcxtpxCTPXX",
+          "CTPXcTCTPXct"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcPCTXXctp",
+            "step": 12,
+            "expected": "[\"empty\",\"presented\",2]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctpctpx",
+            "step": 9,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "CTctTtPpxxPt",
+          "CctCcPpxxPTx",
+          "CTPcXCTpTPpx",
+          "CTPctXCTTCPp",
+          "ctCTPpxxPTtC",
+          "cCTpxxPxPTtC",
+          "CTPXCTctPpxx",
+          "CTcttCPpxxPT",
+          "CTctCcpxxPxP",
+          "CTPXCctpxxPT",
+          "CTPcXCTCcPpx",
+          "CcCXpxxPTtcP",
+          "CTPctXpxcCPp",
+          "CctXPpxxPTtC"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "tuning-cord-also-tunes-ribbon",
+          "unready-cord-performs-using-ribbon-tuning"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tuning-cord-also-tunes-ribbon": {
+            "trace": "CTPcXCTp",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcXCTp",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "ctCTPp",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctCcpx",
+            "step": 8,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          },
+          "unready-cord-performs-using-ribbon-tuning": {
+            "trace": "CTPctXCTTCP",
+            "step": 11,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"presented\",\"prepared\",2]"
+          }
+        }
+      },
+      "greedy": {
+        "deck": [
+          "CcTPpctpxCTP",
+          "PxTcXPCpPCtP",
+          "CctpCPtpxCTP",
+          "CctXCTPXctpx",
+          "CTcxtpxCTPXX",
+          "ctpcCTPXctpx",
+          "CTctXTPXctpx",
+          "CTPXCctTPpTP",
+          "CTctCcpxxPxP",
+          "CTPTtpxCPXXP",
+          "ctptTPXcpxTx",
+          "CTPcPCTXXctp",
+          "CTPXCTctpCPC",
+          "CTPcXCTCcPpx"
+        ],
+        "hits": [
+          "clearing-cord-retunes-ribbon",
+          "clearing-ribbon-advances-global-beat",
+          "ribbon-performance-leaves-counter-stale",
+          "ribbon-performance-untunes-cord",
+          "tuning-cord-also-tunes-ribbon"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tuning-cord-also-tunes-ribbon": {
+            "trace": "CTPcXCTCcPp",
+            "step": 11,
+            "expected": "[\"presented\",\"prepared\",2]",
+            "actual": "[\"presented\",\"presented\",0]"
+          },
+          "ribbon-performance-untunes-cord": {
+            "trace": "CTPXCTctpCP",
+            "step": 11,
+            "expected": "[\"presented\",\"presented\",0]",
+            "actual": "[\"prepared\",\"presented\",2]"
+          },
+          "clearing-cord-retunes-ribbon": {
+            "trace": "CTPcXCTCcPp",
+            "step": 11,
+            "expected": "[\"presented\",\"prepared\",2]",
+            "actual": "[\"presented\",\"presented\",0]"
+          },
+          "ribbon-performance-leaves-counter-stale": {
+            "trace": "CcTPpctp",
+            "step": 8,
+            "expected": "[\"presented\",\"presented\",2]",
+            "actual": "[\"presented\",\"presented\",1]"
+          },
+          "clearing-ribbon-advances-global-beat": {
+            "trace": "CTctCcpx",
+            "step": 8,
+            "expected": "[\"prepared\",\"empty\",1]",
+            "actual": "[\"prepared\",\"empty\",2]"
+          }
+        }
+      },
+      "shared_pool": 599,
+      "complete_public_pairs": {
+        "available": 20,
+        "greedy": 15,
+        "paired": 20
+      }
+    },
+    {
+      "workflow": "toy-postcard-stands",
+      "seed": 23003,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "paired": 13,
+        "actors": 3,
+        "suffix_deck": 14,
+        "greedy": 13
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "paired": {
+          "required": 132,
+          "retained": 116
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 65
+        },
+        "greedy": {
+          "required": 132,
+          "retained": 117
+        }
+      },
+      "bathin": {
+        "deck": [
+          "WIwiswwiisrW",
+          "WISwiswwsiis",
+          "wiwWISRwsrrW",
+          "wisWISsrWISR",
+          "wisWwrSRRwis",
+          "WISWwRsISRwi",
+          "ISiRwRIii.Ir",
+          "wiSsisrWISRw",
+          "WIwrisrWWSRR",
+          "wiswrrisWWIS",
+          "WwisSISSRwis",
+          "WISWIwiWSISW",
+          "WISWRwiIsISR",
+          "swWwWrISIrRi"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiSsisrWIS",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "WIwisw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "wisWIS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "WwisSISSRwis",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "paired": {
+        "deck": [
+          "WwisSISSRwis",
+          "wisWISsrWISR",
+          "wiWIwIRswrir",
+          "WISWwRsISRwr",
+          "WIwrisrWWSsR",
+          "wiSsisrWISRw",
+          "wisWwrSRRwis",
+          "WISwiswwsiis",
+          "WISWRwiIsISR",
+          "ISiRwRIiiIRr",
+          "WIwisSWIiW..",
+          "WISWIwiWSISW",
+          "swWwWrISIrRi",
+          "wiWIswiiWsRs"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiSsisrWIS",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "wiWIsw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "WwisSISSRwis",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WIwiswwiisrW",
+          "WISwiswwsiis",
+          "wiwWISRwsrrW",
+          "wisWISsrWISR",
+          "wisWwrSRRwis",
+          "WISWwRsISRwr",
+          "ISiRwRIiiIRr",
+          "wiSsisrWISRw",
+          "WIwrisrWWSsR",
+          "wiswrrisWWIS",
+          "WwisSISSRwis",
+          "WISWIwiWSISW",
+          "WISWRwiIsISR",
+          "swWwWrISIrRi"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiSsisrWIS",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "WIwisw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "wisWIS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "WwisSISSRwis",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "wiWISWIswsis",
+          "WISwWISwsisw",
+          "wWISwsiswwiw",
+          "wWiSiswwrwWR",
+          "wiswWiSiswwr",
+          "wiWIsSWwisRs",
+          "wiswiWISswwi",
+          "wisWIiSwwiwr",
+          "wiWIwIRswrir",
+          "WISWwWRswiwr",
+          "wisWwWRswiwr",
+          "WISwRSswiwrw",
+          "wiWIswiiWsRs",
+          "wiWIiWsRswwi"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rewriting-oak-clears-last-display": {
+            "trace": "wiWIsw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "wiWIsS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "wiWIsSWwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "greedy": {
+        "deck": [
+          "WwisSISSRwis",
+          "wisWISsrWISR",
+          "WIwiswwiisrW",
+          "WISWwRsISRwr",
+          "WIwrisrWWSsR",
+          "wiSsisrWISRw",
+          "wisWwrSRRwis",
+          "WISwisWw....",
+          "WISWRwiIsISR",
+          "ISiRwRIiiIRr",
+          "wiwWISRwsrrW",
+          "WISWIwiWSISW",
+          "swWwWrISIrRi",
+          "wiWIsSWwisRs"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiSsisrWIS",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "WIwisw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "wiWIsS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "wiWIsSWwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "shared_pool": 644,
+      "complete_public_pairs": {
+        "available": 20,
+        "greedy": 11,
+        "paired": 17
+      }
+    },
+    {
+      "workflow": "toy-postcard-stands",
+      "seed": 23143,
+      "replaced": 11,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "paired": 11,
+        "actors": 2,
+        "suffix_deck": 14,
+        "greedy": 11
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "paired": {
+          "required": 131,
+          "retained": 102
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 66
+        },
+        "greedy": {
+          "required": 131,
+          "retained": 118
+        }
+      },
+      "bathin": {
+        "deck": [
+          "WISwiswwsiis",
+          "wisWISsrWISR",
+          "WIwiswwiisrW",
+          "SIRswIRWSsiR",
+          "WISWIrSisrIS",
+          "wiiISRwsrrWI",
+          "wisWwriSwisr",
+          "wisWWSisrWIS",
+          "WISWRRISwwis",
+          "WIwrisrWWSRR",
+          "wiWSISRwisrW",
+          "wiswiRsISRis",
+          "wiswIsrrWISR",
+          "WwwWISRwisrW"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wisWWSisrWIS",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "WIwisw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "wisWIS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "wiWSISRwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "paired": {
+        "deck": [
+          "wiWSISRwisrW",
+          "wisWwriSwisr",
+          "wisWISsrWISR",
+          "wiswiRsISRis",
+          "WISWIrSisrIS",
+          "wisWrisWSRsR",
+          "SIRswIRWSsiR",
+          "wisWWSisrWIS",
+          "WISwiswwsiis",
+          "WIwrisrWWSsR",
+          "WwwWISRwisrW",
+          "WIwisSWRSw..",
+          "WwiIsSRriSRs",
+          "WISRwIswSiSR"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wisWWSisrWIS",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "wiWSISRwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WISwiswwsiis",
+          "wisWISsrWISR",
+          "WIwiswwiisrW",
+          "SIRswIRWSsiR",
+          "WISWIrSisrIS",
+          "wiiISRwsrrWW",
+          "wisWwriSwisr",
+          "wisWWSisrWIS",
+          "WISWRRISwwis",
+          "WIwrisrWWSsR",
+          "wiWSISRwisrW",
+          "wiswiRsISRis",
+          "wiswIsrrWISR",
+          "WwwWISRwisrW"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wisWWSisrWIS",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "WIwisw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "wisWIS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "wiWSISRwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "WwiISRIsrSiS",
+          "wisWrisWSRsR",
+          "WISRwIswSiSR",
+          "WwIswSiSRRRS",
+          "wWSiSRRSWWir",
+          "WwiIsSRriSRs",
+          "WISwRWRsRSWS",
+          "wisWwWRsRSWS",
+          "WwiISsriSIsR",
+          "WwwrSRRSirwR",
+          "WwiwsRsRSWSW",
+          "wisriWrSRRSW",
+          "WISwWrSRRSWW",
+          "WwiIiIRsRSWR"
+        ],
+        "hits": [
+          "pine-display-fails-to-record-owner",
+          "retrieving-oak-erases-pine-illustration"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "retrieving-oak-erases-pine-illustration": {
+            "trace": "WwiISRIsrSiS",
+            "step": 12,
+            "expected": "[\"presented\",\"prepared\",1]",
+            "actual": "[\"prepared\",\"prepared\",2]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WwiIsS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          }
+        }
+      },
+      "greedy": {
+        "deck": [
+          "wiWSISRwisrW",
+          "wisWwriSwisr",
+          "wisWISsrWISR",
+          "wiswiRsISRis",
+          "WISWIrSisrIS",
+          "WIwiswwiisrW",
+          "SIRswIRWSsiR",
+          "wisWWSisrWIS",
+          "WwiISsriSIsR",
+          "WIwrisrWWSsR",
+          "WwwWISRwisrW",
+          "wiiISRwsrrWW",
+          "WwiIsSRriSRs",
+          "wiswIsrrWISR"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "rewriting-oak-clears-last-display"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wisWWSisrWIS",
+            "step": 12,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "rewriting-oak-clears-last-display": {
+            "trace": "WIwisw",
+            "step": 6,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"prepared\",\"prepared\",0]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WwiIsS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "wiWSISRwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "shared_pool": 644,
+      "complete_public_pairs": {
+        "available": 20,
+        "greedy": 15,
+        "paired": 20
+      }
+    },
+    {
+      "workflow": "toy-postcard-stands",
+      "seed": 23279,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "paired": 13,
+        "actors": 1,
+        "suffix_deck": 14,
+        "greedy": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "paired": {
+          "required": 129,
+          "retained": 105
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 76
+        },
+        "greedy": {
+          "required": 129,
+          "retained": 106
+        }
+      },
+      "bathin": {
+        "deck": [
+          "WISWIrSisrIS",
+          "wiswiRsISRis",
+          "SIWiwiiISsSi",
+          "WIwisSWWSIIS",
+          "wISRwSWWsSIR",
+          "wisWwiiSISwi",
+          "WIwrisrWWSRR",
+          "isrWISRwisrW",
+          "WISwsWISRwis",
+          "wiswrrisWWIS",
+          "wiIisrWISRwi",
+          "WISWRwiRwsrr",
+          "WIwwSiSWISRw",
+          "WISWIwwiisrW"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiIisrWIS",
+            "step": 9,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "isrWISRwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "paired": {
+        "deck": [
+          "WIwwSiSWISRw",
+          "wISRwSWWsSIR",
+          "wisWwiiSISwi",
+          "WIwisSWWSIIS",
+          "WISWIrSisrIS",
+          "SIWiwiiISsSi",
+          "wiswiRsISRis",
+          "WISwsWISRwis",
+          "WISwWRsrrSIi",
+          "wiIisrWISRwS",
+          "WIwrisrWWSRR",
+          "WISWwiisSrrS",
+          "WwisWSISrrSI",
+          "WISwisRw...."
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiIisrWIS",
+            "step": 9,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "WISWwiis",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WISWIrSisrIS",
+          "wiswiRsISRis",
+          "SIWiwiiISsSi",
+          "WIwisSWWSIIS",
+          "wISRwSWWsSIR",
+          "wisWwiiSISwi",
+          "WIwrisrWWSRR",
+          "isrWISRwisrW",
+          "WISwsWISRwis",
+          "wiswrrisWWIS",
+          "wiIisrWISRwS",
+          "WISWRwiRwsrr",
+          "WIwwSiSWISRw",
+          "WISWIwwiisrW"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiIisrWIS",
+            "step": 9,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "isrWISRwis",
+            "step": 10,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "WIwisriSWSIS",
+          "WwisWSISrrSI",
+          "wisrWSWISrrS",
+          "WISWwSWISrrS",
+          "WISwisrWiSIS",
+          "WISWIwiisSrr",
+          "wisWisSrrrSI",
+          "wWSISrrSrSIi",
+          "WISWwiisSrrS",
+          "wisriWsRsSIi",
+          "WIwWwSrrSiWw",
+          "WwWRsrrSIiwS",
+          "WIwisSWisSrr",
+          "WISwWRsrrSIi"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner",
+          "retrieving-oak-erases-pine-illustration"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wisrWSWIS",
+            "step": 9,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "retrieving-oak-erases-pine-illustration": {
+            "trace": "WIwisriS",
+            "step": 8,
+            "expected": "[\"presented\",\"prepared\",1]",
+            "actual": "[\"prepared\",\"prepared\",2]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "WISWwiis",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "greedy": {
+        "deck": [
+          "WIwwSiSWISRw",
+          "wISRwSWWsSIR",
+          "wisWwiiSISwi",
+          "WIwisSWIsW..",
+          "WISWIrSisrIS",
+          "SIWiwiiISsSi",
+          "wiswiRsISRis",
+          "WISwsWISRwis",
+          "WISWIwwiisrW",
+          "wiIisrWISRwS",
+          "WIwrisrWWSRR",
+          "WISWwiisSrrS",
+          "WwisWSISrrSI",
+          "wisWisSrrrSI"
+        ],
+        "hits": [
+          "blocked-oak-display-clears-pine",
+          "illustrating-pine-also-illustrates-oak",
+          "pine-display-fails-to-record-owner"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "illustrating-pine-also-illustrates-oak": {
+            "trace": "wiIisrWIS",
+            "step": 9,
+            "expected": "[\"prepared\",\"prepared\",2]",
+            "actual": "[\"presented\",\"prepared\",1]"
+          },
+          "pine-display-fails-to-record-owner": {
+            "trace": "WIwisS",
+            "step": 6,
+            "expected": "[\"presented\",\"presented\",1]",
+            "actual": "[\"presented\",\"presented\",2]"
+          },
+          "blocked-oak-display-clears-pine": {
+            "trace": "WISWwiis",
+            "step": 8,
+            "expected": "[\"prepared\",\"prepared\",1]",
+            "actual": "[\"empty\",\"prepared\",1]"
+          }
+        }
+      },
+      "shared_pool": 644,
+      "complete_public_pairs": {
+        "available": 18,
+        "greedy": 16,
+        "paired": 18
+      }
+    }
+  ]
+}
