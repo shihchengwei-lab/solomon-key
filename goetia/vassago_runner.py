@@ -22,6 +22,52 @@ class Broken(Exception):
 
 
 mach = None
+machine_contract = None
+
+
+def machine_plans(hunters, n):
+    """有狀態契約：現行出題器（hunters/vassago_machine_v1.py）從契約素材排出 n 串操作。
+    指令名稱先換成代號再交給它，排出來的值必須原封不動取自素材，不合格的整串丟掉。"""
+    import os
+    f = os.path.join(hunters, "vassago_machine_v1.py")
+    if not os.path.exists(f):
+        return []
+    pool = mach.sample_pool(machine_contract)
+    names = {k: f"c{i}" for i, k in enumerate(pool["commands"], 1)}
+    back = {v: k for k, v in names.items()}
+    anon = {"init": pool["init"], "commands": {names[k]: v for k, v in pool["commands"].items()},
+            "max_steps": pool["max_steps"]}
+    plans = load(f, "vassago_machine_current").plan_sequences(copy.deepcopy(anon), n, 0)
+    out = []
+    for s in plans if isinstance(plans, list) else []:
+        try:
+            real = {"init": s["init"], "ops": [[back[op], arg] for op, arg in s["ops"]]}
+        except Exception:
+            continue
+        if mach.valid_plan(pool, real):
+            out.append(mach.as_input(real))
+    return out
+
+
+def shrink_ops(rule, call, inp, out, crash):
+    """出題器排的操作常常很長：一次拿掉一步，還是會違規就留著拿掉的版本，直到拿不動為止。"""
+    def fails(cand):
+        o, c = call(cand)
+        if c is not None:
+            return True, o, c
+        try:
+            return not rule["check"](copy.deepcopy(cand), copy.deepcopy(o)), o, None
+        except Exception as e:
+            return True, o, f"規則檢查時出錯 {type(e).__name__}: {e}"
+    changed = True
+    while changed:
+        changed = False
+        for k in range(len(inp["ops"]) - 1, -1, -1):
+            cand = {"init": inp["init"], "ops": inp["ops"][:k] + inp["ops"][k + 1:]}
+            bad, o, c = fails(cand)
+            if bad:
+                inp, out, crash, changed = cand, o, c, True
+    return inp, out, crash
 
 
 def main():
@@ -48,6 +94,8 @@ def main():
             missing = [n for n in mach.function_names(c) if not callable(getattr(cand, n, None))]
             if missing:
                 raise AttributeError(f"沒有定義函式 {', '.join(missing)}")
+            global machine_contract
+            machine_contract = c
             c = mach.Reduced(c, conj._type_check, {n: getattr(cand, n) for n in mach.function_names(c)})
             fn = c.call
         else:
@@ -171,6 +219,30 @@ def main():
                     except Exception as e:
                         crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
                 if bad:
+                    entry["ok"] = False
+                    entry["found_by"] = "v2"
+                    entry["counterexample"] = {"input": inp, "got": repr(out), "crash": crash}
+                    break
+    if machine_mod is not None and hunters:
+        # 有狀態的契約：隨機測試之後，再補跑現行出題器排的操作
+        try:
+            extra = machine_plans(hunters, n)
+        except Exception:
+            extra = []
+        result["machine_plans"] = len(extra)
+        for entry, rule in zip(result["rules"], rules):
+            if not entry["ok"]:
+                continue
+            for inp in extra:
+                out, crash = call(inp)
+                bad = crash is not None
+                if not bad:
+                    try:
+                        bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+                    except Exception as e:
+                        crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+                if bad:
+                    inp, out, crash = shrink_ops(rule, call, inp, out, crash)
                     entry["ok"] = False
                     entry["found_by"] = "v2"
                     entry["counterexample"] = {"input": inp, "got": repr(out), "crash": crash}

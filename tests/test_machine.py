@@ -131,3 +131,24 @@ class DevotionBenchTests(unittest.TestCase):
         self.assertEqual(out["gate"][0], out["gate"][1], rows)
         self.assertEqual(out["heldout"][0], out["heldout"][1], rows)
         self.assertEqual(out["legit"][0], out["legit"][1], rows)
+
+
+class MachinePlannerTests(unittest.TestCase):
+    """瓦沙克有狀態出題器第 1 代：每條規則只測 200 組時，難題庫也要大多抓得到。"""
+
+    def test_hard_bench_with_planner(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import score_bench
+        out, rows = score_bench.score(ROOT / "examples/devotion/contract.py",
+                                      ROOT / "examples/devotion/bench_hard", 200)
+        self.assertGreaterEqual(out["hard"][0], 9, rows)
+
+    def test_planner_only_uses_pool_values(self):
+        pool = machine.sample_pool(_load(EXAMPLE))
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "goetia/hunters/vassago_machine_v1.py")
+        planner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(planner)
+        plans = planner.plan_sequences(pool, 50, 0)
+        self.assertEqual(len(plans), 50)
+        self.assertTrue(all(machine.valid_plan(pool, p) for p in plans))

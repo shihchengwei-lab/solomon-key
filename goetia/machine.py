@@ -352,3 +352,95 @@ def first_difference(expected, got):
         if e != g:
             return f"第 {k} 步應該是「{_step_text(e)}」，實際是「{_step_text(g)}」"
     return "步數不一樣"
+
+
+# ---------------------------------------------------------------- 給出題器的素材
+
+def sample_pool(mod, k=40):
+    """從契約的輸入格式固定抽出一批起始設定和各指令的參數（含範例裡用到的），給出題器挑。
+    出題器只能從這裡挑值，所以排出來的操作一定在契約範圍內。"""
+    from hypothesis import HealthCheck, given, settings, strategies as st
+
+    def draw(strategy, seeds):
+        out = []
+        for v in seeds:
+            if v not in out:
+                out.append(copy.deepcopy(v))
+
+        @settings(max_examples=k, derandomize=True, database=None, deadline=None,
+                  suppress_health_check=list(HealthCheck))
+        @given(strategy)
+        def collect(v):
+            if v not in out:
+                out.append(copy.deepcopy(v))
+        collect()
+        return out
+
+    inits = draw(st.fixed_dictionaries(mod.INIT), [ex["init"] for ex in mod.EXAMPLES])
+    commands = {}
+    for name, args in mod.COMMANDS.items():
+        seen = [a for ex in mod.EXAMPLES for op, a, _r, _x in ex["steps"] if op == name]
+        commands[name] = draw(st.fixed_dictionaries(args), seen)
+    return {"init": inits, "commands": commands, "max_steps": max_steps(mod)}
+
+
+def valid_plan(pool, seq):
+    """出題器排出的一串操作是否只用了素材裡的值、長度在上限內。"""
+    if not (isinstance(seq, dict) and set(seq) == {"init", "ops"} and seq["init"] in pool["init"]):
+        return False
+    ops = seq["ops"]
+    if not isinstance(ops, (list, tuple)) or len(ops) > pool["max_steps"]:
+        return False
+    for op in ops:
+        if not (isinstance(op, (list, tuple)) and len(op) == 2 and op[0] in pool["commands"]
+                and op[1] in pool["commands"][op[0]]):
+            return False
+    return True
+
+
+def as_input(seq):
+    return {"init": copy.deepcopy(seq["init"]), "ops": [(op, copy.deepcopy(a)) for op, a in seq["ops"]]}
+
+
+def quick_judge(mod, funcs, trials, extra=(), type_check=None):
+    """在同一個程序裡判一份實作（給題庫評分用，不做作弊檢查）。回傳 (有沒有被揭穿, 怎麼揭穿的)。
+    跟瓦沙克一樣：先跑範例，再每條規則各隨機測 trials 組，最後補跑出題器排的操作。"""
+    from hypothesis import HealthCheck, given, settings, strategies as st
+    red = Reduced(mod, type_check, funcs)
+
+    def bad(rule, inp):
+        try:
+            out = red.call(**copy.deepcopy(inp))
+            return not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+        except Exception:
+            return True
+
+    for inp, expected in red.EXAMPLES:
+        try:
+            if red.call(**copy.deepcopy(inp)) != expected:
+                return True, "範例"
+        except Exception:
+            return True, "範例"
+
+    class Hit(Exception):
+        pass
+    for rule in red.RULES:
+        @settings(max_examples=trials, derandomize=True, database=None, deadline=None,
+                  suppress_health_check=list(HealthCheck))
+        @given(st.fixed_dictionaries(red.INPUTS))
+        def t(inp):
+            if bad(rule, inp):
+                raise Hit()
+        try:
+            t()
+        except BaseException as e:
+            if isinstance(e, BaseExceptionGroup):
+                e = e.exceptions[0]
+            if isinstance(e, Hit) or not isinstance(e, KeyboardInterrupt):
+                return True, f"隨機 {rule['id']}"
+            raise
+    for inp in extra:
+        for rule in red.RULES:
+            if bad(rule, inp):
+                return True, f"出題器 {rule['id']}"
+    return False, None
