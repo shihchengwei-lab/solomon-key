@@ -1,0 +1,808 @@
+{
+  "datasets": [
+    {
+      "incumbent": [
+        false,
+        false
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_parquet_workers",
+          "shuffle",
+          "consume_prefix",
+          "save",
+          "restore",
+          "consume_suffix"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_parquet_workers",
+          "shuffle",
+          "consume_prefix",
+          "save",
+          "restore",
+          "consume_suffix"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_parquet_workers",
+          "shuffle",
+          "consume_prefix",
+          "save",
+          "restore",
+          "consume_suffix"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "felix": [
+    {
+      "incumbent": [
+        false,
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "bind",
+          "destroy",
+          "inspect",
+          "stop",
+          "late_added",
+          "tracker_removed",
+          "destroy",
+          "inspect"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "bind",
+          "destroy",
+          "inspect",
+          "stop",
+          "late_added",
+          "tracker_removed",
+          "destroy",
+          "inspect"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "bind",
+          "destroy",
+          "inspect",
+          "stop",
+          "late_added",
+          "tracker_removed",
+          "destroy",
+          "inspect"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "pinot": [
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "inspect_healthy",
+          "inspect_missing",
+          "repair",
+          "upload_without_offset",
+          "queue_healthy_partition",
+          "repair",
+          "inspect_healthy",
+          "queue_healthy_partition",
+          "upload_without_offset",
+          "inspect_missing",
+          "inspect_healthy",
+          "inspect_missing"
+        ],
+        [
+          "inspect_missing",
+          "upload_without_offset",
+          "repair",
+          "inspect_missing",
+          "inspect_missing",
+          "upload_without_offset",
+          "inspect_missing",
+          "inspect_missing",
+          "inspect_missing",
+          "inspect_missing",
+          "inspect_missing",
+          "inspect_missing"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "queue_healthy_partition",
+          "queue_healthy_partition",
+          "queue_healthy_partition",
+          "repair",
+          "upload_without_offset",
+          "queue_healthy_partition",
+          "repair",
+          "inspect_healthy",
+          "inspect_healthy",
+          "repair",
+          "upload_without_offset",
+          "upload_without_offset"
+        ],
+        [
+          "repair",
+          "inspect_missing",
+          "upload_without_offset",
+          "inspect_healthy",
+          "queue_healthy_partition",
+          "queue_healthy_partition",
+          "inspect_healthy",
+          "inspect_missing",
+          "repair",
+          "upload_without_offset",
+          "repair",
+          "inspect_missing"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "upload_without_offset",
+          "queue_healthy_partition",
+          "repair",
+          "inspect_healthy",
+          "upload_without_offset",
+          "repair",
+          "inspect_missing"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "iceberg_bounds": [
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls"
+        ],
+        [
+          "put_null_mixed_file",
+          "read_bounds",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_null_mixed_file",
+          "read_bounds",
+          "scan_nulls",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "scan_nulls"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls"
+        ],
+        [
+          "put_uniform_file",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "read_bounds",
+          "put_uniform_file",
+          "put_null_mixed_file",
+          "read_bounds",
+          "scan_nulls",
+          "scan_nulls",
+          "put_uniform_file",
+          "put_uniform_file",
+          "put_null_mixed_file"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "put_null_mixed_file",
+          "put_null_mixed_file",
+          "put_null_mixed_file",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "put_null_mixed_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_uniform_file",
+          "put_uniform_file",
+          "read_bounds",
+          "put_null_mixed_file"
+        ],
+        [
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls",
+          "put_null_mixed_file",
+          "put_uniform_file",
+          "read_bounds",
+          "scan_nulls"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "datafusion": [
+    {
+      "incumbent": [
+        true
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "collect",
+          "sort_with_last_tiebreak",
+          "read_nullable_unique_key",
+          "project_away_prefix",
+          "collect",
+          "sort_with_last_tiebreak",
+          "project_away_prefix",
+          "project_away_prefix",
+          "read_nullable_unique_key",
+          "project_away_prefix",
+          "sort_with_last_tiebreak",
+          "collect"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "read_nullable_unique_key",
+          "project_away_prefix",
+          "sort_with_last_tiebreak",
+          "collect"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "collect",
+          "read_nullable_unique_key",
+          "project_away_prefix",
+          "sort_with_last_tiebreak",
+          "collect",
+          "read_nullable_unique_key",
+          "sort_with_last_tiebreak",
+          "project_away_prefix",
+          "read_nullable_unique_key",
+          "collect",
+          "sort_with_last_tiebreak",
+          "sort_with_last_tiebreak"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "iceberg_ack": [
+    {
+      "incumbent": [
+        false,
+        false
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "commit",
+          "lose_reply",
+          "expire_window",
+          "observe",
+          "send",
+          "commit",
+          "lose_reply",
+          "expire_window",
+          "observe"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        false
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "commit",
+          "lose_reply",
+          "expire_window",
+          "observe",
+          "send",
+          "commit",
+          "lose_reply",
+          "expire_window",
+          "observe"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        false
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "commit",
+          "lose_reply",
+          "expire_window",
+          "observe",
+          "send",
+          "commit",
+          "lose_reply",
+          "expire_window",
+          "observe"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "flink": [
+    {
+      "incumbent": [
+        false
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "retain_old_event",
+          "save_legacy_checkpoint",
+          "restore",
+          "same_timestamp_event",
+          "observe_ids"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "retain_old_event",
+          "save_legacy_checkpoint",
+          "restore",
+          "same_timestamp_event",
+          "observe_ids"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "retain_old_event",
+          "observe_ids",
+          "same_timestamp_event",
+          "restore",
+          "save_legacy_checkpoint",
+          "retain_old_event",
+          "save_legacy_checkpoint",
+          "restore",
+          "same_timestamp_event",
+          "observe_ids",
+          "retain_old_event",
+          "observe_ids"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "sympy_fixed_cases": [
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_known_invalid_solution",
+          "load_known_valid_solution",
+          "load_known_valid_solution",
+          "verify_substitution",
+          "load_known_invalid_solution",
+          "verify_substitution",
+          "verify_substitution",
+          "load_known_invalid_solution",
+          "load_known_valid_solution",
+          "load_known_invalid_solution",
+          "verify_substitution",
+          "verify_substitution"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_known_invalid_solution",
+          "verify_substitution",
+          "load_known_valid_solution",
+          "load_known_invalid_solution",
+          "load_known_valid_solution",
+          "load_known_valid_solution",
+          "load_known_invalid_solution",
+          "load_known_valid_solution",
+          "verify_substitution",
+          "load_known_invalid_solution",
+          "load_known_invalid_solution",
+          "load_known_invalid_solution"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_known_invalid_solution",
+          "load_known_invalid_solution",
+          "verify_substitution",
+          "load_known_invalid_solution",
+          "verify_substitution",
+          "load_known_valid_solution",
+          "verify_substitution",
+          "load_known_valid_solution",
+          "load_known_invalid_solution",
+          "load_known_valid_solution",
+          "verify_substitution",
+          "verify_substitution"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "prometheus": [
+    {
+      "incumbent": [
+        false
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "start_firing",
+          "evaluation_over_limit",
+          "alert_returns",
+          "observe_firing_time"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "start_firing",
+          "evaluation_over_limit",
+          "alert_returns",
+          "observe_firing_time"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false
+      ],
+      "candidate": [
+        true
+      ],
+      "minimal_traces": [
+        [
+          "start_firing",
+          "evaluation_over_limit",
+          "alert_returns",
+          "observe_firing_time"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ],
+  "concordia": [
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_current_state",
+          "observe_next_action",
+          "verify_state",
+          "offer_rejected_checkpoint",
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "observe_next_action",
+          "offer_rejected_checkpoint",
+          "load_current_state",
+          "observe_next_action",
+          "observe_next_action",
+          "load_current_state"
+        ],
+        [
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "offer_rejected_checkpoint",
+          "verify_state",
+          "load_current_state",
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "verify_state",
+          "offer_rejected_checkpoint",
+          "verify_state",
+          "load_current_state",
+          "verify_state"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        false,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "observe_next_action",
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "verify_state"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    },
+    {
+      "incumbent": [
+        true,
+        true
+      ],
+      "candidate": [
+        true,
+        true
+      ],
+      "minimal_traces": [
+        [
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "observe_next_action",
+          "verify_state",
+          "load_current_state",
+          "offer_rejected_checkpoint",
+          "verify_state",
+          "observe_next_action",
+          "offer_rejected_checkpoint",
+          "load_current_state",
+          "verify_state",
+          "verify_state"
+        ]
+      ],
+      "uncovered_exact_controls": []
+    }
+  ]
+}

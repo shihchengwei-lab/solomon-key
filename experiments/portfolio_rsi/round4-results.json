@@ -1,0 +1,469 @@
+{
+  "details": {
+    "datasets": {
+      "baseline": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          true,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    "felix": {
+      "baseline": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    "pinot": {
+      "baseline": [
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    "iceberg_bounds": {
+      "baseline": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    "datafusion": {
+      "baseline": [
+        [
+          true,
+          false,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    "iceberg_ack": {
+      "baseline": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "anonymous": [
+        [
+          false,
+          false,
+          true
+        ],
+        [
+          false,
+          true,
+          false
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    "flink": {
+      "baseline": [
+        [
+          false,
+          false,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          false,
+          false,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    },
+    "sympy_fixed_cases": {
+      "baseline": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "anonymous": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "guided_wide": [
+        [
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  "summary": {
+    "baseline": {
+      "score": 7,
+      "gains": [],
+      "losses": []
+    },
+    "anonymous": {
+      "score": 8,
+      "gains": [
+        [
+          "datafusion",
+          0
+        ]
+      ],
+      "losses": []
+    },
+    "guided": {
+      "score": 14,
+      "gains": [
+        [
+          "datasets",
+          0
+        ],
+        [
+          "datasets",
+          1
+        ],
+        [
+          "felix",
+          0
+        ],
+        [
+          "pinot",
+          0
+        ],
+        [
+          "datafusion",
+          0
+        ],
+        [
+          "iceberg_ack",
+          0
+        ],
+        [
+          "flink",
+          0
+        ]
+      ],
+      "losses": []
+    },
+    "guided_wide": {
+      "score": 14,
+      "gains": [
+        [
+          "datasets",
+          0
+        ],
+        [
+          "datasets",
+          1
+        ],
+        [
+          "felix",
+          0
+        ],
+        [
+          "pinot",
+          0
+        ],
+        [
+          "datafusion",
+          0
+        ],
+        [
+          "iceberg_ack",
+          0
+        ],
+        [
+          "flink",
+          0
+        ]
+      ],
+      "losses": []
+    }
+  }
+}
