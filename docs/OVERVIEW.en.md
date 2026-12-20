@@ -7,7 +7,7 @@ Solomon’s Key is a local Python CLI that tests AI-written implementations agai
 ## Install
 
 ```sh
-python3 -m pip install "solomon-key[all] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.0.0"
+python3 -m pip install "solomon-key[all] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.1.0"
 solomon --version
 ```
 
@@ -22,7 +22,7 @@ git clone https://github.com/shihchengwei-lab/solomon-key.git
 cd solomon-key
 python3 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
+python3 -m pip install .
 bash run_demo.sh
 ```
 
@@ -62,7 +62,7 @@ EXAMPLES = [({"total": 10, "temples": 3}, [4, 3, 3]), ...]
 
 A person only needs to read each rule's `text` and the `EXAMPLES`. If a `check` disagrees with an example, Caim reports the conflict and the contract cannot be sealed.
 
-These contracts are acceptance criteria, not Design by Contract. They describe what one function must return for a given input, checked from the outside before the code is accepted. They are not runtime pre- and post-conditions, and they do not describe a whole system's state. For a finite-state model, `solomon.py plan` (Bathin) plans event sequences separately.
+These contracts are acceptance criteria, not Design by Contract. They are checked from the outside before code is accepted, not as runtime pre- and post-conditions. Since v1.1.0, a stateful contract (`KIND = "machine"`) can test a sequence of operations and the state observed after each step. See the [stateful examples](../examples/README.md). Separately, for a finite-state model, `solomon.py plan` (Bathin) plans event sequences separately.
 
 ## The pipeline, step by step
 
@@ -117,7 +117,7 @@ Some modules (Vassago's input generator, Caim's proposals, Andromalius's second 
 - Old versions are kept in [`goetia/hunters/archive/`](../goetia/hunters/archive/); `python3 tools/score_file.py <contract> <file>` re-scores any version on any benchmark.
 - Prompts are never weakened to force failures, and benchmarks are not changed to make a version pass. When a module reaches the top of its benchmark, a new contract is written and sealed by a person first.
 
-The [development history](HISTORY.md) records every round, including the rounds that did not improve anything.
+See the [trial and archive index](TRIALS.md) for results and the [development history](HISTORY.md) for early rounds, including attempts that did not improve the tools.
 
 ## Rust mode
 
@@ -138,7 +138,7 @@ Each attempt calls `claude -p` once. The prompt goes in on standard input, all C
 
 Tests cover how the tool calls and reads `claude -p`, using a fake `claude` executable. A signed-in Claude Code was not available while this mode was built, so a live round has not been run by the project yet; the project's own measurements used inbox mode.
 
-Run the project's tests with `python3 -m pip install pytest` and `python3 -m pytest -q`. GitHub Actions runs them on every push and pull request (Python 3.12 and 3.13, plus a job with Rust and the wasm32 target).
+Run the project's tests with `python3 -m pip install pytest` and `python3 -m pytest -q`. GitHub Actions runs them on pushes to main and on pull requests (Python 3.12 and 3.13, plus a job with Rust and the wasm32 target).
 
 ## Check code from inside Claude Code (MCP)
 
@@ -165,13 +165,13 @@ There is no seal or unseal tool: only a person seals a contract, and `judge` ref
   - Caim: 18/19 with at most 20 proposals per answer; held-out 13/15.
   - Zagan: 24/24 public, held-out 10/12. The public cases are already full marks, so improving it needs a new contract first.
   - Vassago: 21/23 with only 20 inputs per rule; held-out 14/16.
-- Rules can only describe one function's inputs and outputs.
+- A function contract describes a single function; a bounded stateful contract checks a sequence of commands and queries. Neither proves the behavior of an entire system.
 - The direct Claude Code mode is tested with a fake executable; a live signed-in round has not been run by the project.
 - Contracts are Python files and are executed. Only seal contracts you have read.
 
 ## Records
 
-The raw prompts and answers from every AI round are kept in [`records/inbox/`](../records/inbox/). The top-level `inbox/` folder is ignored by git and is yours for running inbox mode.
+Historical prompts and answers are indexed in [Records](../records/README.md). The top-level `inbox/` folder is ignored by git and is yours for running inbox mode.
 
 ## What has been measured
 

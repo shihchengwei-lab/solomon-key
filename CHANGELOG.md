@@ -1,6 +1,6 @@
 # 更新紀錄
 
-版本號照 [語意化版本](https://semver.org/lang/zh-TW/)。每一輪的細節、分數和沒成功的嘗試都在 [`docs/HISTORY.md`](docs/HISTORY.md)。
+版本號照 [語意化版本](https://semver.org/lang/zh-TW/)。早期逐輪開發過程見[開發紀錄](docs/HISTORY.md)；實測分數與封存戰報見[實測索引](docs/TRIALS.md)。
 
 ## [Unreleased]
 
