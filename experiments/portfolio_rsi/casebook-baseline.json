@@ -1,0 +1,125 @@
+{
+  "datasets": {
+    "explicit_witnesses": 2,
+    "incumbent_each_seed": [
+      [
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false
+      ]
+    ],
+    "three_seed_hits": 0
+  },
+  "felix": {
+    "explicit_witnesses": 3,
+    "incumbent_each_seed": [
+      [
+        false,
+        false,
+        false
+      ],
+      [
+        true,
+        false,
+        false
+      ],
+      [
+        true,
+        true,
+        true
+      ]
+    ],
+    "three_seed_hits": 1
+  },
+  "pinot": {
+    "explicit_witnesses": 2,
+    "incumbent_each_seed": [
+      [
+        false,
+        true,
+        false
+      ],
+      [
+        true,
+        false,
+        true
+      ]
+    ],
+    "three_seed_hits": 0
+  },
+  "iceberg_bounds": {
+    "explicit_witnesses": 2,
+    "incumbent_each_seed": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ]
+    ],
+    "three_seed_hits": 2
+  },
+  "datafusion": {
+    "explicit_witnesses": 1,
+    "incumbent_each_seed": [
+      [
+        false,
+        false,
+        true
+      ]
+    ],
+    "three_seed_hits": 0
+  },
+  "iceberg_ack": {
+    "explicit_witnesses": 2,
+    "incumbent_each_seed": [
+      [
+        false,
+        false,
+        false
+      ],
+      [
+        false,
+        false,
+        false
+      ]
+    ],
+    "three_seed_hits": 0
+  },
+  "flink": {
+    "explicit_witnesses": 1,
+    "incumbent_each_seed": [
+      [
+        false,
+        false,
+        false
+      ]
+    ],
+    "three_seed_hits": 0
+  },
+  "sympy_fixed_cases": {
+    "explicit_witnesses": 2,
+    "incumbent_each_seed": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ]
+    ],
+    "three_seed_hits": 2
+  }
+}

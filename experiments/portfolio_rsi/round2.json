@@ -1,0 +1,539 @@
+{
+  "domains": {
+    "hudi": {
+      "a": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "null_skips_duplicate": [
+          true,
+          true,
+          true
+        ],
+        "ignored_rows_checked": [
+          true,
+          true,
+          true
+        ],
+        "empty_equals_null": [
+          true,
+          true,
+          true
+        ],
+        "always_local": [
+          true,
+          true,
+          true
+        ],
+        "always_global": [
+          true,
+          true,
+          true
+        ],
+        "partial_commit": [
+          true,
+          true,
+          true
+        ],
+        "collapse_batch": [
+          true,
+          true,
+          true
+        ],
+        "existing_overwrite": [
+          true,
+          true,
+          true
+        ],
+        "drop_keeps_row": [
+          true,
+          true,
+          true
+        ],
+        "first_clause_incorrect": [
+          true,
+          true,
+          true
+        ],
+        "cross_tenant_conflict": [
+          false,
+          false,
+          false
+        ],
+        "late_null_with_payload": [
+          true,
+          true,
+          true
+        ]
+      },
+      "b": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "null_skips_duplicate": [
+          true,
+          true,
+          true
+        ],
+        "ignored_rows_checked": [
+          true,
+          true,
+          true
+        ],
+        "empty_equals_null": [
+          true,
+          true,
+          true
+        ],
+        "always_local": [
+          true,
+          true,
+          true
+        ],
+        "always_global": [
+          true,
+          true,
+          true
+        ],
+        "partial_commit": [
+          true,
+          true,
+          true
+        ],
+        "collapse_batch": [
+          true,
+          true,
+          true
+        ],
+        "existing_overwrite": [
+          true,
+          true,
+          true
+        ],
+        "drop_keeps_row": [
+          true,
+          true,
+          true
+        ],
+        "first_clause_incorrect": [
+          true,
+          true,
+          true
+        ],
+        "cross_tenant_conflict": [
+          false,
+          false,
+          false
+        ],
+        "late_null_with_payload": [
+          true,
+          true,
+          true
+        ]
+      },
+      "gain": [],
+      "loss": [],
+      "board": [
+        11,
+        11
+      ]
+    },
+    "paimon": {
+      "a": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "delta_admits_evolution": [
+          true,
+          true,
+          true
+        ],
+        "patch_drops_id": [
+          true,
+          true,
+          true
+        ],
+        "patch_erases_other_field": [
+          true,
+          true,
+          true
+        ],
+        "compact_keeps_delta": [
+          true,
+          true,
+          true
+        ],
+        "delta_returns_full": [
+          true,
+          true,
+          true
+        ],
+        "patch_writes_on_ordinary": [
+          true,
+          true,
+          true
+        ],
+        "delta_reads_empty_as_unsupported": [
+          false,
+          true,
+          true
+        ],
+        "scan_clears_delta": [
+          true,
+          true,
+          true
+        ],
+        "append_duplicates": [
+          true,
+          true,
+          true
+        ],
+        "overwrite_after_patch": [
+          true,
+          true,
+          true
+        ],
+        "compact_drops_zero": [
+          true,
+          true,
+          true
+        ],
+        "remember_prior_append": [
+          true,
+          true,
+          true
+        ]
+      },
+      "b": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "delta_admits_evolution": [
+          true,
+          true,
+          true
+        ],
+        "patch_drops_id": [
+          true,
+          true,
+          true
+        ],
+        "patch_erases_other_field": [
+          true,
+          true,
+          true
+        ],
+        "compact_keeps_delta": [
+          true,
+          true,
+          true
+        ],
+        "delta_returns_full": [
+          true,
+          true,
+          true
+        ],
+        "patch_writes_on_ordinary": [
+          true,
+          true,
+          true
+        ],
+        "delta_reads_empty_as_unsupported": [
+          true,
+          true,
+          true
+        ],
+        "scan_clears_delta": [
+          true,
+          true,
+          true
+        ],
+        "append_duplicates": [
+          true,
+          true,
+          true
+        ],
+        "overwrite_after_patch": [
+          true,
+          true,
+          true
+        ],
+        "compact_drops_zero": [
+          true,
+          true,
+          true
+        ],
+        "remember_prior_append": [
+          true,
+          true,
+          true
+        ]
+      },
+      "gain": [
+        "delta_reads_empty_as_unsupported"
+      ],
+      "loss": [],
+      "board": [
+        11,
+        12
+      ]
+    },
+    "iceberg": {
+      "a": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "bounds_ignore_mixed_null": [
+          true,
+          true,
+          true
+        ],
+        "all_null_rejected": [
+          true,
+          true,
+          true
+        ],
+        "drop_keeps_old": [
+          true,
+          true,
+          true
+        ],
+        "duplicate_file_counted": [
+          true,
+          true,
+          true
+        ],
+        "reject_mutates": [
+          true,
+          true,
+          true
+        ],
+        "count_zero_when_metrics_none": [
+          true,
+          true,
+          true
+        ],
+        "replace_after_drop_bad": [
+          true,
+          true,
+          true
+        ],
+        "scan_skips_null_partition": [
+          true,
+          true,
+          true
+        ]
+      },
+      "b": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "bounds_ignore_mixed_null": [
+          true,
+          true,
+          true
+        ],
+        "all_null_rejected": [
+          true,
+          true,
+          true
+        ],
+        "drop_keeps_old": [
+          true,
+          true,
+          true
+        ],
+        "duplicate_file_counted": [
+          true,
+          true,
+          true
+        ],
+        "reject_mutates": [
+          true,
+          true,
+          true
+        ],
+        "count_zero_when_metrics_none": [
+          true,
+          true,
+          true
+        ],
+        "replace_after_drop_bad": [
+          true,
+          true,
+          true
+        ],
+        "scan_skips_null_partition": [
+          true,
+          true,
+          true
+        ]
+      },
+      "gain": [],
+      "loss": [],
+      "board": [
+        8,
+        8
+      ]
+    },
+    "hudi_expanded": {
+      "a": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "null_skips_duplicate": [
+          true,
+          true,
+          true
+        ],
+        "ignored_rows_checked": [
+          true,
+          true,
+          true
+        ],
+        "empty_equals_null": [
+          true,
+          true,
+          true
+        ],
+        "always_local": [
+          false,
+          false,
+          false
+        ],
+        "always_global": [
+          true,
+          true,
+          true
+        ],
+        "partial_commit": [
+          true,
+          true,
+          true
+        ],
+        "collapse_batch": [
+          true,
+          true,
+          true
+        ],
+        "existing_overwrite": [
+          true,
+          true,
+          true
+        ],
+        "drop_keeps_row": [
+          true,
+          true,
+          true
+        ],
+        "first_clause_incorrect": [
+          true,
+          true,
+          true
+        ],
+        "cross_tenant_conflict": [
+          true,
+          true,
+          true
+        ],
+        "late_null_with_payload": [
+          true,
+          true,
+          true
+        ]
+      },
+      "b": {
+        "None": [
+          false,
+          false,
+          false
+        ],
+        "null_skips_duplicate": [
+          true,
+          true,
+          true
+        ],
+        "ignored_rows_checked": [
+          true,
+          true,
+          true
+        ],
+        "empty_equals_null": [
+          true,
+          true,
+          true
+        ],
+        "always_local": [
+          false,
+          false,
+          false
+        ],
+        "always_global": [
+          true,
+          true,
+          true
+        ],
+        "partial_commit": [
+          true,
+          true,
+          true
+        ],
+        "collapse_batch": [
+          true,
+          true,
+          true
+        ],
+        "existing_overwrite": [
+          true,
+          true,
+          true
+        ],
+        "drop_keeps_row": [
+          true,
+          true,
+          true
+        ],
+        "first_clause_incorrect": [
+          true,
+          true,
+          true
+        ],
+        "cross_tenant_conflict": [
+          true,
+          true,
+          true
+        ],
+        "late_null_with_payload": [
+          true,
+          true,
+          true
+        ]
+      },
+      "gain": [],
+      "loss": [],
+      "board": [
+        11,
+        11
+      ]
+    }
+  },
+  "legacy": {
+    "devotion": true,
+    "block_cache": true,
+    "index_cache": true
+  }
+}

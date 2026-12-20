@@ -1,0 +1,14 @@
+{
+  "devotion": {
+    "native_steps": 20,
+    "deck_identity": true
+  },
+  "block_cache": {
+    "native_steps": 20,
+    "deck_identity": true
+  },
+  "index_cache": {
+    "native_steps": 20,
+    "deck_identity": true
+  }
+}

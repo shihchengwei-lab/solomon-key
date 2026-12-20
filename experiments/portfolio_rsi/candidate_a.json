@@ -1,0 +1,767 @@
+{
+  "passed": false,
+  "reasons": [
+    "no new three-seed training mechanism detected"
+  ],
+  "summary": "{'hudi': {'incumbent': 10, 'candidate': 10, 'total': 12}, 'paimon': {'incumbent': 9, 'candidate': 9, 'total': 12}}",
+  "legacy_equal": {
+    "devotion": true,
+    "block_cache": true,
+    "index_cache": true
+  },
+  "board": {
+    "hudi": {
+      "incumbent": 10,
+      "candidate": 10,
+      "total": 12
+    },
+    "paimon": {
+      "incumbent": 9,
+      "candidate": 9,
+      "total": 12
+    }
+  },
+  "losses": [],
+  "gains": [],
+  "false_positives": [],
+  "details": {
+    "hudi": {
+      "correct": [
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "null_skips_duplicate": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "ignored_rows_checked": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "empty_equals_null": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "always_local": [
+        [
+          true,
+          "出題器 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "always_global": [
+        [
+          true,
+          "出題器 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "partial_commit": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "collapse_batch": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "existing_overwrite": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "drop_keeps_row": [
+        [
+          true,
+          "出題器 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "出題器 A2"
+        ]
+      ],
+      "first_clause_incorrect": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "出題器 A2"
+        ]
+      ],
+      "cross_tenant_conflict": [
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "late_null_with_payload": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ]
+    },
+    "paimon": {
+      "correct": [
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "delta_admits_evolution": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "patch_drops_id": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "patch_erases_other_field": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "compact_keeps_delta": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "delta_returns_full": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "patch_writes_on_ordinary": [
+        [
+          false,
+          null
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "delta_reads_empty_as_unsupported": [
+        [
+          false,
+          null
+        ],
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "出題器 P2"
+        ]
+      ],
+      "scan_clears_delta": [
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "append_duplicates": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "overwrite_after_patch": [
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "出題器 P2"
+        ]
+      ],
+      "compact_drops_zero": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "remember_prior_append": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          true,
+          "出題器 P2"
+        ]
+      ]
+    }
+  },
+  "baseline_details": {
+    "hudi": {
+      "correct": [
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "null_skips_duplicate": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "ignored_rows_checked": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "empty_equals_null": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "always_local": [
+        [
+          true,
+          "出題器 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "always_global": [
+        [
+          true,
+          "出題器 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "partial_commit": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "collapse_batch": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "existing_overwrite": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ],
+      "drop_keeps_row": [
+        [
+          true,
+          "出題器 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "出題器 A2"
+        ]
+      ],
+      "first_clause_incorrect": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "出題器 A2"
+        ]
+      ],
+      "cross_tenant_conflict": [
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "late_null_with_payload": [
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ],
+        [
+          true,
+          "隨機 A2"
+        ]
+      ]
+    },
+    "paimon": {
+      "correct": [
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          false,
+          null
+        ]
+      ],
+      "delta_admits_evolution": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "patch_drops_id": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "patch_erases_other_field": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "compact_keeps_delta": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "delta_returns_full": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "patch_writes_on_ordinary": [
+        [
+          false,
+          null
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "delta_reads_empty_as_unsupported": [
+        [
+          false,
+          null
+        ],
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "出題器 P2"
+        ]
+      ],
+      "scan_clears_delta": [
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "append_duplicates": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "overwrite_after_patch": [
+        [
+          true,
+          "出題器 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "出題器 P2"
+        ]
+      ],
+      "compact_drops_zero": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          true,
+          "隨機 P2"
+        ]
+      ],
+      "remember_prior_append": [
+        [
+          true,
+          "隨機 P2"
+        ],
+        [
+          false,
+          null
+        ],
+        [
+          true,
+          "出題器 P2"
+        ]
+      ]
+    }
+  }
+}

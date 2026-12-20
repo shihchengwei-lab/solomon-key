@@ -1,0 +1,288 @@
+{
+  "original": {
+    "baseline": {
+      "None": [
+        false,
+        false,
+        false
+      ],
+      "null_skips_duplicate": [
+        true,
+        true,
+        true
+      ],
+      "ignored_rows_checked": [
+        true,
+        true,
+        true
+      ],
+      "empty_equals_null": [
+        true,
+        true,
+        true
+      ],
+      "always_local": [
+        true,
+        true,
+        true
+      ],
+      "always_global": [
+        true,
+        true,
+        true
+      ],
+      "partial_commit": [
+        true,
+        true,
+        true
+      ],
+      "collapse_batch": [
+        true,
+        true,
+        true
+      ],
+      "existing_overwrite": [
+        true,
+        true,
+        true
+      ],
+      "drop_keeps_row": [
+        true,
+        true,
+        true
+      ],
+      "first_clause_incorrect": [
+        true,
+        true,
+        true
+      ],
+      "cross_tenant_conflict": [
+        false,
+        false,
+        false
+      ],
+      "late_null_with_payload": [
+        true,
+        true,
+        true
+      ]
+    },
+    "candidate": {
+      "None": [
+        false,
+        false,
+        false
+      ],
+      "null_skips_duplicate": [
+        true,
+        true,
+        true
+      ],
+      "ignored_rows_checked": [
+        true,
+        true,
+        true
+      ],
+      "empty_equals_null": [
+        true,
+        true,
+        true
+      ],
+      "always_local": [
+        true,
+        true,
+        true
+      ],
+      "always_global": [
+        true,
+        true,
+        true
+      ],
+      "partial_commit": [
+        true,
+        true,
+        true
+      ],
+      "collapse_batch": [
+        true,
+        true,
+        true
+      ],
+      "existing_overwrite": [
+        true,
+        true,
+        true
+      ],
+      "drop_keeps_row": [
+        true,
+        true,
+        true
+      ],
+      "first_clause_incorrect": [
+        true,
+        true,
+        true
+      ],
+      "cross_tenant_conflict": [
+        false,
+        false,
+        false
+      ],
+      "late_null_with_payload": [
+        true,
+        true,
+        true
+      ]
+    },
+    "gains": [],
+    "losses": [],
+    "scores": [
+      11,
+      11
+    ]
+  },
+  "expanded": {
+    "baseline": {
+      "None": [
+        false,
+        false,
+        false
+      ],
+      "null_skips_duplicate": [
+        true,
+        true,
+        true
+      ],
+      "ignored_rows_checked": [
+        true,
+        true,
+        true
+      ],
+      "empty_equals_null": [
+        true,
+        true,
+        true
+      ],
+      "always_local": [
+        false,
+        false,
+        false
+      ],
+      "always_global": [
+        true,
+        true,
+        true
+      ],
+      "partial_commit": [
+        true,
+        true,
+        true
+      ],
+      "collapse_batch": [
+        true,
+        true,
+        true
+      ],
+      "existing_overwrite": [
+        true,
+        true,
+        true
+      ],
+      "drop_keeps_row": [
+        true,
+        true,
+        true
+      ],
+      "first_clause_incorrect": [
+        true,
+        true,
+        true
+      ],
+      "cross_tenant_conflict": [
+        true,
+        true,
+        true
+      ],
+      "late_null_with_payload": [
+        true,
+        true,
+        true
+      ]
+    },
+    "candidate": {
+      "None": [
+        false,
+        false,
+        false
+      ],
+      "null_skips_duplicate": [
+        true,
+        true,
+        true
+      ],
+      "ignored_rows_checked": [
+        true,
+        true,
+        true
+      ],
+      "empty_equals_null": [
+        true,
+        true,
+        true
+      ],
+      "always_local": [
+        true,
+        true,
+        true
+      ],
+      "always_global": [
+        true,
+        true,
+        true
+      ],
+      "partial_commit": [
+        true,
+        true,
+        true
+      ],
+      "collapse_batch": [
+        true,
+        true,
+        true
+      ],
+      "existing_overwrite": [
+        true,
+        true,
+        true
+      ],
+      "drop_keeps_row": [
+        true,
+        true,
+        true
+      ],
+      "first_clause_incorrect": [
+        true,
+        true,
+        true
+      ],
+      "cross_tenant_conflict": [
+        true,
+        true,
+        true
+      ],
+      "late_null_with_payload": [
+        true,
+        true,
+        true
+      ]
+    },
+    "gains": [
+      "always_local"
+    ],
+    "losses": [],
+    "scores": [
+      11,
+      12
+    ]
+  }
+}

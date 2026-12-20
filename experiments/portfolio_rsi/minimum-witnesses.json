@@ -1,0 +1,634 @@
+{
+  "hudi": {
+    "null_skips_duplicate": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "ignored_rows_checked": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                false
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "empty_equals_null": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "p",
+                "a",
+                "",
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "always_local": {
+      "status": "witness",
+      "init": {
+        "global_index": true
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "q",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "always_global": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "q",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "partial_commit": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "collapse_batch": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "existing_overwrite": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ],
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "drop_keeps_row": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ],
+        [
+          "drop",
+          {
+            "part": "p",
+            "tenant": "a",
+            "code": null
+          }
+        ]
+      ]
+    },
+    "first_clause_incorrect": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                false
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "cross_tenant_conflict": {
+      "status": "no_witness_within_bound"
+    },
+    "late_null_with_payload": {
+      "status": "witness",
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "b",
+                "1",
+                true
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "p",
+                "a",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "paimon": {
+    "delta_admits_evolution": {
+      "status": "witness",
+      "init": {
+        "evolution": true
+      },
+      "ops": [
+        [
+          "scan",
+          {
+            "delta": true
+          }
+        ]
+      ]
+    },
+    "patch_drops_id": {
+      "status": "witness",
+      "init": {
+        "evolution": true
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "patch",
+          {
+            "field": {
+              "id": 1,
+              "x": 0
+            }
+          }
+        ]
+      ]
+    },
+    "patch_erases_other_field": {
+      "status": "witness",
+      "init": {
+        "evolution": true
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "patch",
+          {
+            "field": {
+              "id": 1,
+              "x": 0
+            }
+          }
+        ]
+      ]
+    },
+    "compact_keeps_delta": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "compact",
+          {}
+        ]
+      ]
+    },
+    "delta_returns_full": {
+      "status": "witness",
+      "init": {
+        "evolution": true
+      },
+      "ops": [
+        [
+          "scan",
+          {
+            "delta": true
+          }
+        ]
+      ]
+    },
+    "patch_writes_on_ordinary": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "patch",
+          {
+            "field": {
+              "id": 1,
+              "x": 0
+            }
+          }
+        ]
+      ]
+    },
+    "delta_reads_empty_as_unsupported": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "scan",
+          {
+            "delta": true
+          }
+        ]
+      ]
+    },
+    "scan_clears_delta": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "scan",
+          {
+            "delta": true
+          }
+        ]
+      ]
+    },
+    "append_duplicates": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ]
+      ]
+    },
+    "overwrite_after_patch": {
+      "status": "witness",
+      "init": {
+        "evolution": true
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "patch",
+          {
+            "field": {
+              "id": 1,
+              "x": 0
+            }
+          }
+        ],
+        [
+          "append",
+          {
+            "row": {
+              "id": 2,
+              "x": 0,
+              "y": 8
+            }
+          }
+        ]
+      ]
+    },
+    "compact_drops_zero": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 2,
+              "x": 0,
+              "y": 8
+            }
+          }
+        ],
+        [
+          "compact",
+          {}
+        ]
+      ]
+    },
+    "remember_prior_append": {
+      "status": "witness",
+      "init": {
+        "evolution": false
+      },
+      "ops": [
+        [
+          "append",
+          {
+            "row": {
+              "id": 1,
+              "x": 5,
+              "y": 9
+            }
+          }
+        ],
+        [
+          "compact",
+          {}
+        ],
+        [
+          "scan",
+          {
+            "delta": true
+          }
+        ]
+      ]
+    }
+  },
+  "additional_direct_control": {
+    "fault": "hudi/cross_tenant_conflict",
+    "input": {
+      "init": {
+        "global_index": false
+      },
+      "ops": [
+        [
+          "merge",
+          {
+            "rows": [
+              [
+                "p",
+                "a",
+                null,
+                true
+              ],
+              [
+                "p",
+                "b",
+                null,
+                true
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}

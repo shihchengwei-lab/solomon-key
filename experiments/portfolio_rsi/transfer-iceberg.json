@@ -1,0 +1,96 @@
+{
+  "incumbent": {
+    "None": [
+      false,
+      false,
+      false
+    ],
+    "bounds_ignore_mixed_null": [
+      true,
+      true,
+      true
+    ],
+    "all_null_rejected": [
+      true,
+      true,
+      true
+    ],
+    "drop_keeps_old": [
+      true,
+      true,
+      true
+    ],
+    "duplicate_file_counted": [
+      true,
+      true,
+      true
+    ],
+    "reject_mutates": [
+      true,
+      true,
+      true
+    ],
+    "count_zero_when_metrics_none": [
+      true,
+      false,
+      true
+    ],
+    "replace_after_drop_bad": [
+      true,
+      true,
+      true
+    ],
+    "scan_skips_null_partition": [
+      true,
+      true,
+      true
+    ]
+  },
+  "finalist": {
+    "None": [
+      false,
+      false,
+      false
+    ],
+    "bounds_ignore_mixed_null": [
+      true,
+      true,
+      true
+    ],
+    "all_null_rejected": [
+      true,
+      true,
+      true
+    ],
+    "drop_keeps_old": [
+      true,
+      true,
+      true
+    ],
+    "duplicate_file_counted": [
+      true,
+      true,
+      true
+    ],
+    "reject_mutates": [
+      true,
+      true,
+      true
+    ],
+    "count_zero_when_metrics_none": [
+      true,
+      true,
+      true
+    ],
+    "replace_after_drop_bad": [
+      true,
+      true,
+      true
+    ],
+    "scan_skips_null_partition": [
+      true,
+      true,
+      true
+    ]
+  }
+}
