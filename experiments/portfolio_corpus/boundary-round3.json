@@ -1,0 +1,284 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    17,
+    29,
+    43
+  ],
+  "routes": 14,
+  "max_steps": 12,
+  "trained_temporal": {
+    "faults": {
+      "position_without_identity": {
+        "baseline": [
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          }
+        ]
+      }
+    },
+    "losses": []
+  },
+  "holdout_flink": {
+    "faults": {
+      "first_registered": {
+        "baseline": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 4
+          },
+          {
+            "routes": 4
+          },
+          {
+            "routes": 4
+          },
+          {
+            "routes": 6
+          },
+          {
+            "routes": 6
+          },
+          {
+            "routes": 5
+          }
+        ]
+      },
+      "stale_registry_slot": {
+        "baseline": [
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 3
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 2
+          }
+        ]
+      }
+    },
+    "losses": []
+  },
+  "holdout_rename": {
+    "faults": {
+      "resolve_old_label": {
+        "baseline": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ]
+      }
+    },
+    "losses": []
+  },
+  "holdout_reader": {
+    "faults": {
+      "resnapshot_after_rotation": {
+        "baseline": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 1
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 0
+          }
+        ]
+      },
+      "forget_delivered_on_rotation": {
+        "baseline": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          }
+        ]
+      }
+    },
+    "losses": []
+  }
+}

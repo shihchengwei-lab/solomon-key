@@ -1,0 +1,237 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    17,
+    29,
+    43
+  ],
+  "routes": 14,
+  "max_steps": 12,
+  "trained_temporal": {
+    "faults": {
+      "position_without_identity": {
+        "baseline": [
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          }
+        ]
+      }
+    },
+    "losses": []
+  },
+  "holdout_inventory": {
+    "faults": {
+      "stale_cleanup": {
+        "baseline": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 1
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 2
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 4
+          }
+        ]
+      }
+    },
+    "losses": []
+  },
+  "holdout_clear": {
+    "faults": {
+      "erase_arrival": {
+        "baseline": [
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 5
+          },
+          {
+            "routes": 5
+          },
+          {
+            "routes": 5
+          },
+          {
+            "routes": 5
+          },
+          {
+            "routes": 5
+          },
+          {
+            "routes": 5
+          }
+        ]
+      },
+      "omit_preserved": {
+        "baseline": [
+          {
+            "routes": 2
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 1
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 1
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 5
+          },
+          {
+            "routes": 6
+          },
+          {
+            "routes": 5
+          },
+          {
+            "routes": 6
+          },
+          {
+            "routes": 8
+          },
+          {
+            "routes": 6
+          }
+        ]
+      },
+      "publish_twice": {
+        "baseline": [
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          },
+          {
+            "routes": 0
+          }
+        ],
+        "candidate": [
+          {
+            "routes": 3
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 3
+          },
+          {
+            "routes": 3
+          }
+        ]
+      }
+    },
+    "losses": []
+  }
+}
