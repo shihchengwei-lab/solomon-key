@@ -254,7 +254,7 @@
       "source": "https://github.com/duckdb/duckdb/pull/29115",
       "portfolio_status": "Feedback adopted",
       "mode": "excluded",
-      "reason": "DuckDB omitted from this AI corpus at the user's request."
+      "reason": "DuckDB left out of this study to respect the project's contribution boundary."
     },
     {
       "id": 108,
@@ -336,7 +336,7 @@
       "source": "https://github.com/prometheus/prometheus/pull/20560",
       "portfolio_status": "Behavior confirmed",
       "mode": "excluded",
-      "reason": "Security-sensitive availability report; excluded from functional replay."
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 113,
@@ -677,7 +677,7 @@
       "source": "https://github.com/redis/mcp-redis/pull/221",
       "portfolio_status": "Feedback adopted",
       "mode": "excluded",
-      "reason": "Security-sensitive authentication case"
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 135,
@@ -685,7 +685,7 @@
       "source": "https://github.com/apache/dubbo/pull/16656",
       "portfolio_status": "Feedback adopted",
       "mode": "excluded",
-      "reason": "Security-sensitive validation case"
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 136,
@@ -729,7 +729,7 @@
       "source": "https://github.com/apache/trafficserver/pull/14265",
       "portfolio_status": "Feedback adopted",
       "mode": "excluded",
-      "reason": "Security-sensitive authorization/cache isolation case"
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 139,
@@ -737,7 +737,7 @@
       "source": "https://github.com/tensorflow/tensorflow/pull/131018",
       "portfolio_status": "Feedback adopted",
       "mode": "excluded",
-      "reason": "Security-sensitive; no executable case."
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 140,
@@ -745,7 +745,7 @@
       "source": "https://github.com/php/php-src/pull/26121",
       "portfolio_status": "Feedback adopted",
       "mode": "excluded",
-      "reason": "Security-sensitive; no executable case."
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 141,
@@ -789,7 +789,7 @@
       "source": "https://github.com/php/php-src/pull/26130",
       "portfolio_status": "Behavior confirmed",
       "mode": "excluded",
-      "reason": "Security-sensitive; no executable case."
+      "reason": "Outside benign functional-replay scope."
     },
     {
       "id": 144,

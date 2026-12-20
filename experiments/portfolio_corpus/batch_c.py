@@ -174,4 +174,4 @@ CASES = {
         reset),
 }
 
-EXCLUDED = {112: "Security-sensitive availability report; excluded from functional replay."}
+EXCLUDED = {112: "Outside benign functional-replay scope."}

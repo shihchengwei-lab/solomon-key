@@ -155,7 +155,7 @@ CASES = {
               reasons_reference, reasons),
 }
 
-EXCLUDED = {107: "DuckDB omitted from this AI corpus at the user's request."}
+EXCLUDED = {107: "DuckDB left out of this study to respect the project's contribution boundary."}
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 """Reduced local behavioral fixtures; not upstream reproductions."""
 
 EXCLUDED = {
-    139: "Security-sensitive; no executable case.",
-    140: "Security-sensitive; no executable case.",
-    143: "Security-sensitive; no executable case.",
+    139: "Outside benign functional-replay scope.",
+    140: "Outside benign functional-replay scope.",
+    143: "Outside benign functional-replay scope.",
     145: "The author confirmed this mode combination is outside the defined contract.",
 }
 

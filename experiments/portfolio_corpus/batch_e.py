@@ -151,7 +151,7 @@ CASES = {
 }
 
 EXCLUDED = {
-    134: "Security-sensitive authentication case",
-    135: "Security-sensitive validation case",
-    138: "Security-sensitive authorization/cache isolation case",
+    134: "Outside benign functional-replay scope.",
+    135: "Outside benign functional-replay scope.",
+    138: "Outside benign functional-replay scope.",
 }
