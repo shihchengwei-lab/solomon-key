@@ -7,6 +7,7 @@ from reuse import exact_status
 from cases import CASES as TRAIN_CASES, WITNESSES
 from exam import PLANS, TRIALS, conjuration, incumbent, machine
 from boundary import plan
+from neighborhood import plan_neighborhood
 
 SEEDS = (0, 1, 2, 17, 29, 43)
 MODULES = ("holdout_flink", "holdout_rename", "holdout_reader")
@@ -51,16 +52,24 @@ def main():
     p = ArgumentParser(description=__doc__)
     p.add_argument("--combined", action="store_true")
     p.add_argument("--train-only", action="store_true")
+    p.add_argument("--neighborhood", action="store_true")
+    p.add_argument("--new-holdouts", action="store_true")
     args = p.parse_args()
     t, impl, faults = TRAIN_CASES["temporal"]
     report = {"seeds": SEEDS, "routes": PLANS, "max_steps": 12,
               "trained_temporal": assess(t, impl, faults, ("interrupt", "reader", "resume"),
                                          WITNESSES["temporal"], combined=args.combined)}
     if not args.train_only:
-        for mod in MODULES:
+        seen_neighbors = {"holdout_rename": ("stage_rename",),
+                          "holdout_reader": ("append", "drain_one")}
+        modules = (("holdout_inventory", "holdout_clear") if args.new_holdouts else MODULES)
+        for mod in modules:
             m = importlib.import_module(mod)
+            hints = getattr(m, "NEIGHBORS", seen_neighbors.get(mod, ()))
+            def gen(p, n, seed, w, hints=hints):
+                return plan_neighborhood(p,n,seed,w,hints) if args.neighborhood else plan(p,n,seed,w)
             report[mod] = assess(m, m.implementation, m.FAULTS, m.WORKFLOW, m.DIRECT,
-                                 combined=args.combined)
+                                 gen=gen, combined=args.combined)
     print(json.dumps(report, indent=2))
 
 
