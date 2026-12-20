@@ -2,6 +2,13 @@
 
 版本號照 [語意化版本](https://semver.org/lang/zh-TW/)。每一輪的細節、分數和沒成功的嘗試都在 [`docs/HISTORY.md`](docs/HISTORY.md)。
 
+## [Unreleased]
+
+### 新增
+- 真實案例契約：HBase PR #8939 快取大小帳（`examples/block_cache`）、Kafka PR #24292 索引快取開關帳（`examples/index_cache`），各附框架版，都由使用者封印；AI 工匠都過關。
+- 考卷 `examples/vassago_machine3`（HBase，8 次改良都沒過）與 `examples/vassago_machine4`（加上 Kafka）。
+- **瓦沙克有狀態出題器第 2 代**（`goetia/hunters/vassago_machine_v2.py`）：第四份考卷第 3 次過關。Kafka 公開題 8/9→9/9、HBase 8/9、虔誠度舊題 20/20、難題 9/10、保留題 17→18/24；第 1 代移到 `hunters/archive`。
+
 ## [1.1.0] - 2026-12-20
 
 只有新增，舊用法都沒變：v1.0.0 的測試在這版照樣通過，27 份封印的指紋都對得上，函式契約的描述、挑漏洞、判題輸出和反例存檔跟 v1.0.0 逐字相同。

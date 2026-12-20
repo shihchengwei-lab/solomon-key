@@ -26,10 +26,10 @@ machine_contract = None
 
 
 def machine_plans(hunters, n):
-    """有狀態契約：現行出題器（hunters/vassago_machine_v1.py）從契約素材排出 n 串操作。
+    """有狀態契約：現行出題器（hunters/vassago_machine_v2.py）從契約素材排出 n 串操作。
     指令名稱先換成代號再交給它，排出來的值必須原封不動取自素材，不合格的整串丟掉。"""
     import os
-    f = os.path.join(hunters, "vassago_machine_v1.py")
+    f = os.path.join(hunters, "vassago_machine_v2.py")
     if not os.path.exists(f):
         return []
     pool = mach.sample_pool(machine_contract)

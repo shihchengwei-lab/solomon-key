@@ -146,7 +146,7 @@ class MachinePlannerTests(unittest.TestCase):
 
     def test_planner_only_uses_pool_values(self):
         pool = machine.sample_pool(_load(EXAMPLE))
-        spec = importlib.util.spec_from_file_location("planner", ROOT / "goetia/hunters/vassago_machine_v1.py")
+        spec = importlib.util.spec_from_file_location("planner", ROOT / "goetia/hunters/vassago_machine_v2.py")
         planner = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(planner)
         plans = planner.plan_sequences(pool, 50, 0)

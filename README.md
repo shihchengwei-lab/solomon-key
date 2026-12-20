@@ -134,8 +134,16 @@ stage(state)             -> 值                   # 查詢，不改狀態
 
 之後加了難題庫（`examples/devotion/bench_hard`，10 個只在長操作、跨日換隨行、剛好踩門檻時才露餡的錯；`bench_hard_heldout`，另一個 AI 只看規格寫的 8 個）。原本每條規則測 200 組時，公開難題漏 4 個、保留難題漏 4 個。
 這份題庫封成考卷（[`examples/vassago_machine`](examples/vassago_machine/contract.py)，使用者本人封印），讓 AI 寫「排操作的出題器」：它只拿到抽好的起始設定和參數，指令名稱換成代號，排出的操作補在隨機測試後面。
-第 1 代（`goetia/hunters/vassago_machine_v1.py`）第 1 次就過關。裝上後同樣每條規則測 200 組：公開難題 9/10、保留難題 7/8（原本 6/10、4/8），出題器抓到的反例會一步步拿掉多餘操作再回報。
+第 1 代（現在收在 `goetia/hunters/archive/vassago_machine_v1.py`）第 1 次就過關。裝上後同樣每條規則測 200 組：公開難題 9/10、保留難題 7/8（原本 6/10、4/8），出題器抓到的反例會一步步拿掉多餘操作再回報。
 還漏的是「走 0 步會歸還換隨行次數」和「換日次數用一週七天循環算」兩個；另有一個要累積超過 999 萬步才看得出來的錯，契約最多 20 步碰不到，不計分。
+
+### 真實案例：開源 PR 審查過的錯（1.1.0 之後）
+
+用使用者審查過的開源 PR 當題目，縮成 Python 小模型（驗的是縮版，不是原本的 Java）：
+- [`examples/block_cache`](examples/block_cache/README.md)：apache/hbase PR #8939，快取換區塊、淘汰時扣錯大小。框架版 [`examples/block_cache_framed`](examples/block_cache_framed/contract.py) 讓工匠只寫兩行。
+- [`examples/index_cache`](examples/index_cache/README.md)：apache/kafka PR #24292，還原失敗或關機後被淘汰的索引沒人關。框架版 [`examples/index_cache_framed`](examples/index_cache_framed/contract.py) 一樣只剩兩行。
+
+出題器第 2 代（`goetia/hunters/vassago_machine_v2.py`）由 AI 依第四份考卷 [`examples/vassago_machine4`](examples/vassago_machine4/contract.py) 寫成：第 1 代排的每一串都原樣保留，只在短串尾巴接補強操作、把重複串換成新結構題。拿掉範例只看裁判時，Kafka 公開題 8/9→9/9，HBase 8/9 不退步，保留題 17→18/24。第三份考卷（HBase）上 8 次改良都沒過，第四份考卷第 3 次才過。
 
 ### 附框架的有狀態契約（1.1.0 起）
 

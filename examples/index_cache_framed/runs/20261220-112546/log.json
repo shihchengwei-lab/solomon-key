@@ -1,0 +1,393 @@
+{
+  "contract": "examples/index_cache_framed/contract.py",
+  "medium": "信箱模式（題目寫到 index_cache_framed/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "init": {
+                "capacity": 1
+              },
+              "ops": [
+                [
+                  "restore",
+                  {
+                    "key": "a",
+                    "ok": true
+                  }
+                ],
+                [
+                  "restore",
+                  {
+                    "key": "b",
+                    "ok": true
+                  }
+                ],
+                [
+                  "restore",
+                  {
+                    "key": "c",
+                    "ok": false
+                  }
+                ],
+                [
+                  "tick",
+                  {}
+                ],
+                [
+                  "get",
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  "close",
+                  {}
+                ]
+              ]
+            },
+            "expected": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'restore', 'args': {'key': 'b', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['b'], 'pending': ['a'], 'open_handles': ['a', 'b'], 'deleted_files': ['a']}}, {'op': 'restore', 'args': {'key': 'c', 'ok': False}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'tick', 'args': {}, 'result': 0, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'get', 'args': {'key': 'a'}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}]}",
+            "got": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'restore', 'args': {'key': 'b', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['b'], 'pending': ['a'], 'open_handles': ['a', 'b'], 'deleted_files': ['a']}}, {'op': 'restore', 'args': {'key': 'c', 'ok': False}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'tick', 'args': {}, 'result': 0, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'get', 'args': {'key': 'a'}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(capacity=1) → restore(key='a', ok=True) → restore(key='b', ok=True) → restore(key='c', ok=False) → tick() → get(key='a') → close()"
+          },
+          {
+            "input": {
+              "init": {
+                "capacity": 2
+              },
+              "ops": [
+                [
+                  "restore",
+                  {
+                    "key": "a",
+                    "ok": true
+                  }
+                ],
+                [
+                  "finish_init",
+                  {}
+                ],
+                [
+                  "get",
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  "get",
+                  {
+                    "key": "a"
+                  }
+                ],
+                [
+                  "get",
+                  {
+                    "key": "c"
+                  }
+                ],
+                [
+                  "get",
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  "tick",
+                  {}
+                ],
+                [
+                  "get",
+                  {
+                    "key": "d"
+                  }
+                ],
+                [
+                  "close",
+                  {}
+                ],
+                [
+                  "restore",
+                  {
+                    "key": "a",
+                    "ok": true
+                  }
+                ]
+              ]
+            },
+            "expected": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'finish_init', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'running', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'b'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'a'}, 'result': True, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'a'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'c'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'c'], 'pending': ['b'], 'open_handles': ['a', 'b', 'c'], 'deleted_files': ['b']}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': ['a', 'b'], 'open_handles': ['a', 'b', 'b', 'c'], 'deleted_files': ['a', 'b']}}, {'op': 'tick', 'args': {}, 'result': 2, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': [], 'open_handles': ['b', 'c'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'd'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'd'], 'pending': ['c'], 'open_handles': ['b', 'c', 'd'], 'deleted_files': ['c']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}, {'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}]}",
+            "got": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'finish_init', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'running', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'b'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'a'}, 'result': True, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'a'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'c'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'c'], 'pending': ['b'], 'open_handles': ['a', 'b', 'c'], 'deleted_files': ['b']}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': ['a', 'b'], 'open_handles': ['a', 'b', 'b', 'c'], 'deleted_files': ['a', 'b']}}, {'op': 'tick', 'args': {}, 'result': 2, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': [], 'open_handles': ['b', 'c'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'd'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'd'], 'pending': ['c'], 'open_handles': ['b', 'c', 'd'], 'deleted_files': ['c']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}, {'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(capacity=2) → restore(key='a', ok=True) → finish_init() → get(key='b') → get(key='a') → get(key='c') → get(key='b') → tick() → get(key='d') → close() → restore(key='a', ok=True)"
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "一開始在 init，快取、等刪除的、開著的索引、待刪檔都是空的",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "還原：只能在 init。成功就把鍵載入（已在快取就移到最近用過），超過容量就淘汰最久沒用的，被淘汰的排刪除工作、檔案改名待刪；失敗就變成 failed，快取和等刪除的清空，待刪檔留著。其他階段丟出 ValueError，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "結束啟動：只能在 init，變成 running，其他都不變；其他階段丟出 ValueError，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "取用：只能在 running。在快取裡就移到最近用過、回傳 True；不在就載入（照樣可能淘汰）、回傳 False。其他階段丟出 ValueError，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "清理器跑一輪：在 init 或 running 時做完所有排好的刪除工作，回傳做了幾個，那些待刪檔刪掉、快取不變；在 failed 或 closed 時什麼都不做，回傳 0",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R6",
+            "text": "關機：在 init 或 running 時變成 closed，快取和等刪除的清空，待刪檔留著；在 failed 或 closed 時什麼都不做",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R7",
+            "text": "開關帳要對：做完每一步，開著的索引剛好是快取裡的條目加上等著刪除的條目，一個不多一個不少（所以 failed 和 closed 之後沒有開著的索引）；快取裡同一個鍵只有一個；還在 init 或 running 時，每個待刪檔都有排好的刪除工作",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M2",
+            "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M3",
+            "text": "回傳值的型別要跟函式簽名寫的一樣",
+            "trials": 500,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "machine_plans": 500,
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": null,
+  "refine": {
+    "file": "refined.py",
+    "before": 35,
+    "after": 35,
+    "accepted": false,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "init": {
+              "capacity": 1
+            },
+            "ops": [
+              [
+                "restore",
+                {
+                  "key": "a",
+                  "ok": true
+                }
+              ],
+              [
+                "restore",
+                {
+                  "key": "b",
+                  "ok": true
+                }
+              ],
+              [
+                "restore",
+                {
+                  "key": "c",
+                  "ok": false
+                }
+              ],
+              [
+                "tick",
+                {}
+              ],
+              [
+                "get",
+                {
+                  "key": "a"
+                }
+              ],
+              [
+                "close",
+                {}
+              ]
+            ]
+          },
+          "expected": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'restore', 'args': {'key': 'b', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['b'], 'pending': ['a'], 'open_handles': ['a', 'b'], 'deleted_files': ['a']}}, {'op': 'restore', 'args': {'key': 'c', 'ok': False}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'tick', 'args': {}, 'result': 0, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'get', 'args': {'key': 'a'}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}]}",
+          "got": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'restore', 'args': {'key': 'b', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['b'], 'pending': ['a'], 'open_handles': ['a', 'b'], 'deleted_files': ['a']}}, {'op': 'restore', 'args': {'key': 'c', 'ok': False}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'tick', 'args': {}, 'result': 0, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'get', 'args': {'key': 'a'}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'failed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['a']}}]}",
+          "crash": null,
+          "ok": true,
+          "shown": "start(capacity=1) → restore(key='a', ok=True) → restore(key='b', ok=True) → restore(key='c', ok=False) → tick() → get(key='a') → close()"
+        },
+        {
+          "input": {
+            "init": {
+              "capacity": 2
+            },
+            "ops": [
+              [
+                "restore",
+                {
+                  "key": "a",
+                  "ok": true
+                }
+              ],
+              [
+                "finish_init",
+                {}
+              ],
+              [
+                "get",
+                {
+                  "key": "b"
+                }
+              ],
+              [
+                "get",
+                {
+                  "key": "a"
+                }
+              ],
+              [
+                "get",
+                {
+                  "key": "c"
+                }
+              ],
+              [
+                "get",
+                {
+                  "key": "b"
+                }
+              ],
+              [
+                "tick",
+                {}
+              ],
+              [
+                "get",
+                {
+                  "key": "d"
+                }
+              ],
+              [
+                "close",
+                {}
+              ],
+              [
+                "restore",
+                {
+                  "key": "a",
+                  "ok": true
+                }
+              ]
+            ]
+          },
+          "expected": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'finish_init', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'running', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'b'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'a'}, 'result': True, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'a'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'c'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'c'], 'pending': ['b'], 'open_handles': ['a', 'b', 'c'], 'deleted_files': ['b']}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': ['a', 'b'], 'open_handles': ['a', 'b', 'b', 'c'], 'deleted_files': ['a', 'b']}}, {'op': 'tick', 'args': {}, 'result': 2, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': [], 'open_handles': ['b', 'c'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'd'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'd'], 'pending': ['c'], 'open_handles': ['b', 'c', 'd'], 'deleted_files': ['c']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}, {'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}]}",
+          "got": "{'start': {'phase': 'init', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': []}, 'steps': [{'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': None, 'after': {'phase': 'init', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'finish_init', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'running', 'cached': ['a'], 'pending': [], 'open_handles': ['a'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'b'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'a'}, 'result': True, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'a'], 'pending': [], 'open_handles': ['a', 'b'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'c'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['a', 'c'], 'pending': ['b'], 'open_handles': ['a', 'b', 'c'], 'deleted_files': ['b']}}, {'op': 'get', 'args': {'key': 'b'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': ['a', 'b'], 'open_handles': ['a', 'b', 'b', 'c'], 'deleted_files': ['a', 'b']}}, {'op': 'tick', 'args': {}, 'result': 2, 'error': None, 'after': {'phase': 'running', 'cached': ['c', 'b'], 'pending': [], 'open_handles': ['b', 'c'], 'deleted_files': []}}, {'op': 'get', 'args': {'key': 'd'}, 'result': False, 'error': None, 'after': {'phase': 'running', 'cached': ['b', 'd'], 'pending': ['c'], 'open_handles': ['b', 'c', 'd'], 'deleted_files': ['c']}}, {'op': 'close', 'args': {}, 'result': None, 'error': None, 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}, {'op': 'restore', 'args': {'key': 'a', 'ok': True}, 'result': None, 'error': 'ValueError', 'after': {'phase': 'closed', 'cached': [], 'pending': [], 'open_handles': [], 'deleted_files': ['c']}}]}",
+          "crash": null,
+          "ok": true,
+          "shown": "start(capacity=2) → restore(key='a', ok=True) → finish_init() → get(key='b') → get(key='a') → get(key='c') → get(key='b') → tick() → get(key='d') → close() → restore(key='a', ok=True)"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "一開始在 init，快取、等刪除的、開著的索引、待刪檔都是空的",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "還原：只能在 init。成功就把鍵載入（已在快取就移到最近用過），超過容量就淘汰最久沒用的，被淘汰的排刪除工作、檔案改名待刪；失敗就變成 failed，快取和等刪除的清空，待刪檔留著。其他階段丟出 ValueError，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "結束啟動：只能在 init，變成 running，其他都不變；其他階段丟出 ValueError，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "取用：只能在 running。在快取裡就移到最近用過、回傳 True；不在就載入（照樣可能淘汰）、回傳 False。其他階段丟出 ValueError，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R5",
+          "text": "清理器跑一輪：在 init 或 running 時做完所有排好的刪除工作，回傳做了幾個，那些待刪檔刪掉、快取不變；在 failed 或 closed 時什麼都不做，回傳 0",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R6",
+          "text": "關機：在 init 或 running 時變成 closed，快取和等刪除的清空，待刪檔留著；在 failed 或 closed 時什麼都不做",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R7",
+          "text": "開關帳要對：做完每一步，開著的索引剛好是快取裡的條目加上等著刪除的條目，一個不多一個不少（所以 failed 和 closed 之後沒有開著的索引）；快取裡同一個鍵只有一個；還在 init 或 running 時，每個待刪檔都有排好的刪除工作",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "M2",
+          "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "M3",
+          "text": "回傳值的型別要跟函式簽名寫的一樣",
+          "trials": 500,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "machine_plans": 500,
+      "archived": 0
+    }
+  },
+  "lang": "python",
+  "base": null
+}
