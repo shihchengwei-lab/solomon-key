@@ -9,7 +9,7 @@ from repeat_boundary import add_repeats
 
 
 def row(initial, *ops):
-    return {"init": initial, "ops": [(name, args) for name,args in ops]}
+    return {"init": initial, "ops": [[name, args] for name,args in ops]}
 
 
 def rotate(values, seed):
@@ -33,7 +33,7 @@ def spread(options, seed):
 
 def overlay(pool, n, seed, base, options, slots=3):
     """Protect earlier guided slots structurally; retention is measured separately."""
-    if not options or not n:
+    if not options or not n or slots < 1:
         return base
     old = plan_sequences(pool,n,seed)
     covered = Counter(w for r in base for w in windows(r["ops"]))

@@ -9,11 +9,13 @@ from repeat_boundary import add_repeats
 from semantic import (alias_reuse, insertion_contrasts, materialization_contrasts,
                       planned, reader_cutoff)
 from semantic_v2 import two_sided_reader, nested_projection, display_representations
+from paired_paths import index_paths, toggled_paths
 
 SEEDS = (0,1,2,17,29,43,3,5,7,61,73,89)
 OLD = ("holdout_rename","holdout_reader","holdout_flink","holdout_inventory","holdout_clear")
 FRESH = ("holdout_view","holdout_columns")
 LATER = ("holdout_projection","holdout_rendering")
+GATE = ("holdout_pagination",)
 
 
 def settings(name,m):
@@ -28,17 +30,21 @@ def contrasts(name,m,pool,seed,rev=4):
     if name == "holdout_rename":
         return alias_reuse(pool,lambda init:m.initial_names(init["schema"]),seed)
     if name == "holdout_reader":
-        if rev==5:
+        if rev>=5:
             return two_sided_reader(pool,seed) + reader_cutoff(pool,seed)
         return reader_cutoff(pool,seed)
     if name == "holdout_view":
         return insertion_contrasts(pool,m.SCHEMAS,seed)
     if name == "holdout_columns":
         return materialization_contrasts(pool,seed)
-    if rev==5 and name=="holdout_projection":
+    if rev>=5 and name=="holdout_projection":
         return nested_projection(pool,m.FIELDS,seed)
-    if rev==5 and name=="holdout_rendering":
+    if rev>=5 and name=="holdout_rendering":
+        if rev>=6:
+            return index_paths(pool,m.VALUES[:3],m.render,seed)
         return display_representations(pool,m.VALUES[:3],m.render,seed)
+    if rev>=6 and hasattr(m,"MODE_TOGGLE"):
+        return toggled_paths(pool,m.WORKFLOW,m.MODE_TOGGLE,seed)
     return []
 
 
@@ -88,11 +94,11 @@ def run(names, seeds=SEEDS, rev=4):
 
 def main():
     p=ArgumentParser(description=__doc__)
-    p.add_argument("--board",choices=("training","fresh","later","all"),default="training")
-    p.add_argument("--rev",type=int,choices=(4,5),default=4)
+    p.add_argument("--board",choices=("training","fresh","later","gate","all"),default="training")
+    p.add_argument("--rev",type=int,choices=(4,5,6),default=6)
     p.add_argument("--extra", type=int, default=0, help="also include fresh seeds starting at 100")
     a=p.parse_args()
-    boards={"training":OLD,"fresh":FRESH,"later":LATER,"all":OLD+FRESH+LATER}
+    boards={"training":OLD,"fresh":FRESH,"later":LATER,"gate":GATE,"all":OLD+FRESH+LATER+GATE}
     more=tuple(range(100,100+a.extra))
     print(json.dumps(run(boards[a.board],SEEDS+more,a.rev),indent=2))
 
