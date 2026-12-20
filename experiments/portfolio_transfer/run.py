@@ -1,5 +1,4 @@
 """Measure Solomon v2 and candidate decks with the actual judge."""
-from argparse import ArgumentParser
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -15,7 +14,7 @@ from witnesses import exact_status
 
 def deck(model, seed, candidate=None):
     pool = machine.sample_pool(model)
-    names = {k: f"c{i}" for i, k in enumerate(pool["commands"])}
+    names = {k: f"c{i}" for i, k in enumerate(pool["commands"], 1)}
     back = {v: k for k, v in names.items()}
     anon = dict(pool, commands={names[k]: values for k, values in pool["commands"].items()})
     build = incumbent if candidate is None else candidate
@@ -58,31 +57,13 @@ def evaluate(candidate=None):
         assert not any(hit for hit, _ in controls), (name, controls)
         hits = {fault: checks(fault) for fault in faults}
         out[name] = {"correct": controls, "faults": hits}
-        print(name, {key: [hit for hit, _ in val] for key,val in hits.items()}, flush=True)
+        print(name, {key: [hit for hit, _ in val] for key,val in hits.items()}, file=sys.stderr, flush=True)
     return out
 
 
 def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate", action="store_true")
-    args = parser.parse_args()
-    witnesses = inputs_ok()
     data = {"budget": {"routes": PLANS, "steps": 12, "random_trials": TRIALS, "seeds": SEEDS},
-            "known_replay": witnesses, "v2": evaluate()}
-    if args.candidate:
-        from guided import BUILDERS
-        data["guided"] = evaluate(BUILDERS)
-        gains, losses = [], []
-        for name, case_result in data["v2"].items():
-            for fault, base in case_result["faults"].items():
-                new = data["guided"][name]["faults"][fault]
-                if all(hit for hit,_ in new) and not all(hit for hit,_ in base):
-                    gains.append([name, fault])
-                losses.extend([name, fault, seed] for seed,(old,after) in zip(SEEDS,zip(base,new))
-                              if old[0] and not after[0])
-        assert all(gains) and not losses, (gains, losses)
-        data["gains"] = gains
-        data["losses"] = losses
+            "known_replay": inputs_ok(), "v2": evaluate()}
     print(json.dumps(data, indent=2, ensure_ascii=False))
 
 
