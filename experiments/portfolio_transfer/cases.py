@@ -184,6 +184,6 @@ WITNESSES = {
     "spark": {
         "calendar_alias": case({}, ("literal", {"day": CUTOVER[0], "fraction": 123456}),
                                ("literal", {"day": CUTOVER[1], "fraction": 123456})),
-        "truncated_fraction": case({}, ("literal", {"day": "2000-01-01", "fraction": 1})),
+        "truncated_fraction": case({}, ("literal", {"day": "2000-01-01", "fraction": 123456})),
     },
 }
