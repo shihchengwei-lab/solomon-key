@@ -1,0 +1,1628 @@
+{
+  "contract": "examples/bathin2/contract.py",
+  "medium": "信箱模式（題目寫到 rust_bathin5/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.rs",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "題庫公開題的分數 216 沒有比現行版本的 216 高；改良版要贏過現行版本才算數"
+        ]
+      },
+      "trial": {
+        "examples": [],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳 14 條字串，每條剛好 12 個字元",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "只能用 alphabet 裡的字元",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "走過的（狀態、事件）組合，不能比同一個 seed 的隨機題單少",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "比賽題抓到 216/228（門檻 216），保留題抓到 120/120",
+          "details": {
+            "match1/locker-fee/389": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/457": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/509": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/541": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/571": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/599": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/playback/389": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/457": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/509": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/541": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/571": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/599": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/reading-room/389": [
+              "capacity",
+              "closed-admission",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/reading-room/457": [
+              "capacity",
+              "closed-admission",
+              "reopen"
+            ],
+            "match1/reading-room/509": [
+              "capacity",
+              "closed-admission",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/reading-room/541": [
+              "capacity",
+              "closed-admission",
+              "entry-history"
+            ],
+            "match1/reading-room/571": [
+              "capacity",
+              "closed-admission",
+              "day-reset",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/reading-room/599": [
+              "capacity",
+              "closed-admission",
+              "day-reset",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/signed-quantization/389": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/457": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/509": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/541": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/571": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/599": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match2/elevator/613": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/701": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/787": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/809": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/823": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/857": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/parking-fee/613": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/701": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/787": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/809": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/823": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/857": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/temperature-band/613": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/701": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/787": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/809": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/823": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/857": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/vending/613": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/701": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/787": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/809": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/823": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/857": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "heldout/pinlock/101": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/211": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/307": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/401": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/433": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/463": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/shipping/101": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/211": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/307": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/401": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/433": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/463": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/traffic/101": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/211": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/307": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/401": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/433": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/463": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/turnstile/101": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/211": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/307": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/401": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/433": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/463": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ]
+          },
+          "score": {
+            "match1": [
+              102,
+              108
+            ],
+            "match2": [
+              114,
+              120
+            ],
+            "heldout": [
+              120,
+              120
+            ]
+          }
+        },
+        "archived": 0
+      }
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.rs",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳 14 條字串，每條剛好 12 個字元",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "只能用 alphabet 裡的字元",
+            "trials": 200,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "走過的（狀態、事件）組合，不能比同一個 seed 的隨機題單少",
+            "trials": 200,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "比賽題抓到 217/228（門檻 216），保留題抓到 120/120",
+          "details": {
+            "match1/locker-fee/389": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/457": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/509": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/541": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/571": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/locker-fee/599": [
+              "ceiling",
+              "membership",
+              "setup-fee",
+              "zero-items"
+            ],
+            "match1/playback/389": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/457": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/509": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/541": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/571": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/playback/599": [
+              "end-loop",
+              "loop-switch",
+              "paused-clock",
+              "resume",
+              "seek"
+            ],
+            "match1/reading-room/389": [
+              "capacity",
+              "closed-admission",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/reading-room/457": [
+              "capacity",
+              "closed-admission",
+              "day-reset",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/reading-room/509": [
+              "capacity"
+            ],
+            "match1/reading-room/541": [
+              "capacity",
+              "closed-admission",
+              "entry-history"
+            ],
+            "match1/reading-room/571": [
+              "capacity",
+              "closed-admission",
+              "day-reset",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/reading-room/599": [
+              "capacity",
+              "closed-admission",
+              "day-reset",
+              "entry-history",
+              "reopen"
+            ],
+            "match1/signed-quantization/389": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/457": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/509": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/541": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/571": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match1/signed-quantization/599": [
+              "clipping",
+              "positive-output",
+              "rounding-threshold",
+              "sign-rounding"
+            ],
+            "match2/elevator/613": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/701": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/787": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/809": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/823": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/elevator/857": [
+              "door-close",
+              "door-interlock",
+              "service-floor",
+              "service-lock",
+              "top-limit"
+            ],
+            "match2/parking-fee/613": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/701": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/787": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/809": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/823": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/parking-fee/857": [
+              "cap",
+              "first-hour",
+              "rounding",
+              "weekend",
+              "zero-hours"
+            ],
+            "match2/temperature-band/613": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/701": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/787": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/809": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/823": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/temperature-band/857": [
+              "low-boundary",
+              "mid-boundary",
+              "top-band",
+              "upper-boundary",
+              "zero"
+            ],
+            "match2/vending/613": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price",
+              "sold-out"
+            ],
+            "match2/vending/701": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/787": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/809": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "match2/vending/823": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price",
+              "sold-out"
+            ],
+            "match2/vending/857": [
+              "capacity",
+              "lock-insert",
+              "lock-refund",
+              "price"
+            ],
+            "heldout/pinlock/101": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/211": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/307": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/401": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/433": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/pinlock/463": [
+              "close",
+              "fail-reset",
+              "lockout",
+              "lockout-input",
+              "restart"
+            ],
+            "heldout/shipping/101": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/211": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/307": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/401": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/433": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/shipping/463": [
+              "boundary",
+              "cap",
+              "express",
+              "per-kg",
+              "zero"
+            ],
+            "heldout/traffic/101": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/211": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/307": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/401": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/433": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/traffic/463": [
+              "button-late",
+              "button-phase",
+              "cycle-order",
+              "emergency-exit",
+              "yellow"
+            ],
+            "heldout/turnstile/101": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/211": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/307": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/401": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/433": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ],
+            "heldout/turnstile/463": [
+              "alarm-coin",
+              "credit-cap",
+              "free-pass",
+              "pass-cap",
+              "reset"
+            ]
+          },
+          "score": {
+            "match1": [
+              101,
+              108
+            ],
+            "match2": [
+              116,
+              120
+            ],
+            "heldout": [
+              120,
+              120
+            ]
+          }
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": null,
+  "refine": {
+    "file": "refined.rs",
+    "before": 8590,
+    "after": 7933,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳 14 條字串，每條剛好 12 個字元",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "只能用 alphabet 裡的字元",
+          "trials": 200,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "走過的（狀態、事件）組合，不能比同一個 seed 的隨機題單少",
+          "trials": 200,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "比賽題抓到 217/228（門檻 216），保留題抓到 120/120",
+        "details": {
+          "match1/locker-fee/389": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "match1/locker-fee/457": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "match1/locker-fee/509": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "match1/locker-fee/541": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "match1/locker-fee/571": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "match1/locker-fee/599": [
+            "ceiling",
+            "membership",
+            "setup-fee",
+            "zero-items"
+          ],
+          "match1/playback/389": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "match1/playback/457": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "match1/playback/509": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "match1/playback/541": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "match1/playback/571": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "match1/playback/599": [
+            "end-loop",
+            "loop-switch",
+            "paused-clock",
+            "resume",
+            "seek"
+          ],
+          "match1/reading-room/389": [
+            "capacity",
+            "closed-admission",
+            "entry-history",
+            "reopen"
+          ],
+          "match1/reading-room/457": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "match1/reading-room/509": [
+            "capacity"
+          ],
+          "match1/reading-room/541": [
+            "capacity",
+            "closed-admission",
+            "entry-history"
+          ],
+          "match1/reading-room/571": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "match1/reading-room/599": [
+            "capacity",
+            "closed-admission",
+            "day-reset",
+            "entry-history",
+            "reopen"
+          ],
+          "match1/signed-quantization/389": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "match1/signed-quantization/457": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "match1/signed-quantization/509": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "match1/signed-quantization/541": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "match1/signed-quantization/571": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "match1/signed-quantization/599": [
+            "clipping",
+            "positive-output",
+            "rounding-threshold",
+            "sign-rounding"
+          ],
+          "match2/elevator/613": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "match2/elevator/701": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "match2/elevator/787": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "match2/elevator/809": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "match2/elevator/823": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "match2/elevator/857": [
+            "door-close",
+            "door-interlock",
+            "service-floor",
+            "service-lock",
+            "top-limit"
+          ],
+          "match2/parking-fee/613": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "match2/parking-fee/701": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "match2/parking-fee/787": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "match2/parking-fee/809": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "match2/parking-fee/823": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "match2/parking-fee/857": [
+            "cap",
+            "first-hour",
+            "rounding",
+            "weekend",
+            "zero-hours"
+          ],
+          "match2/temperature-band/613": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "match2/temperature-band/701": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "match2/temperature-band/787": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "match2/temperature-band/809": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "match2/temperature-band/823": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "match2/temperature-band/857": [
+            "low-boundary",
+            "mid-boundary",
+            "top-band",
+            "upper-boundary",
+            "zero"
+          ],
+          "match2/vending/613": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "match2/vending/701": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price"
+          ],
+          "match2/vending/787": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price"
+          ],
+          "match2/vending/809": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price"
+          ],
+          "match2/vending/823": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price",
+            "sold-out"
+          ],
+          "match2/vending/857": [
+            "capacity",
+            "lock-insert",
+            "lock-refund",
+            "price"
+          ],
+          "heldout/pinlock/101": [
+            "close",
+            "fail-reset",
+            "lockout",
+            "lockout-input",
+            "restart"
+          ],
+          "heldout/pinlock/211": [
+            "close",
+            "fail-reset",
+            "lockout",
+            "lockout-input",
+            "restart"
+          ],
+          "heldout/pinlock/307": [
+            "close",
+            "fail-reset",
+            "lockout",
+            "lockout-input",
+            "restart"
+          ],
+          "heldout/pinlock/401": [
+            "close",
+            "fail-reset",
+            "lockout",
+            "lockout-input",
+            "restart"
+          ],
+          "heldout/pinlock/433": [
+            "close",
+            "fail-reset",
+            "lockout",
+            "lockout-input",
+            "restart"
+          ],
+          "heldout/pinlock/463": [
+            "close",
+            "fail-reset",
+            "lockout",
+            "lockout-input",
+            "restart"
+          ],
+          "heldout/shipping/101": [
+            "boundary",
+            "cap",
+            "express",
+            "per-kg",
+            "zero"
+          ],
+          "heldout/shipping/211": [
+            "boundary",
+            "cap",
+            "express",
+            "per-kg",
+            "zero"
+          ],
+          "heldout/shipping/307": [
+            "boundary",
+            "cap",
+            "express",
+            "per-kg",
+            "zero"
+          ],
+          "heldout/shipping/401": [
+            "boundary",
+            "cap",
+            "express",
+            "per-kg",
+            "zero"
+          ],
+          "heldout/shipping/433": [
+            "boundary",
+            "cap",
+            "express",
+            "per-kg",
+            "zero"
+          ],
+          "heldout/shipping/463": [
+            "boundary",
+            "cap",
+            "express",
+            "per-kg",
+            "zero"
+          ],
+          "heldout/traffic/101": [
+            "button-late",
+            "button-phase",
+            "cycle-order",
+            "emergency-exit",
+            "yellow"
+          ],
+          "heldout/traffic/211": [
+            "button-late",
+            "button-phase",
+            "cycle-order",
+            "emergency-exit",
+            "yellow"
+          ],
+          "heldout/traffic/307": [
+            "button-late",
+            "button-phase",
+            "cycle-order",
+            "emergency-exit",
+            "yellow"
+          ],
+          "heldout/traffic/401": [
+            "button-late",
+            "button-phase",
+            "cycle-order",
+            "emergency-exit",
+            "yellow"
+          ],
+          "heldout/traffic/433": [
+            "button-late",
+            "button-phase",
+            "cycle-order",
+            "emergency-exit",
+            "yellow"
+          ],
+          "heldout/traffic/463": [
+            "button-late",
+            "button-phase",
+            "cycle-order",
+            "emergency-exit",
+            "yellow"
+          ],
+          "heldout/turnstile/101": [
+            "alarm-coin",
+            "credit-cap",
+            "free-pass",
+            "pass-cap",
+            "reset"
+          ],
+          "heldout/turnstile/211": [
+            "alarm-coin",
+            "credit-cap",
+            "free-pass",
+            "pass-cap",
+            "reset"
+          ],
+          "heldout/turnstile/307": [
+            "alarm-coin",
+            "credit-cap",
+            "free-pass",
+            "pass-cap",
+            "reset"
+          ],
+          "heldout/turnstile/401": [
+            "alarm-coin",
+            "credit-cap",
+            "free-pass",
+            "pass-cap",
+            "reset"
+          ],
+          "heldout/turnstile/433": [
+            "alarm-coin",
+            "credit-cap",
+            "free-pass",
+            "pass-cap",
+            "reset"
+          ],
+          "heldout/turnstile/463": [
+            "alarm-coin",
+            "credit-cap",
+            "free-pass",
+            "pass-cap",
+            "reset"
+          ]
+        },
+        "score": {
+          "match1": [
+            101,
+            108
+          ],
+          "match2": [
+            116,
+            120
+          ],
+          "heldout": [
+            120,
+            120
+          ]
+        }
+      },
+      "archived": 0
+    },
+    "unit": "詞"
+  },
+  "lang": "rust",
+  "base": {
+    "file": "goetia/hunters/bathin_v3.rs",
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "benchmark": "比賽題抓到 216/228（門檻 216），保留題抓到 120/120"
+  }
+}

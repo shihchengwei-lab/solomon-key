@@ -50,8 +50,11 @@ python3 solomon.py summon <契約.py> --medium inbox --inbox <資料夾> --lang 
 
 ## 工具自己用 Rust 版的魔神
 
-巴欽現在用第 3 代（`goetia/hunters/bathin_v3.rs`），是 AI 用 Rust 寫的（第 2 代留在 `goetia/hunters/archive/`）。有 Rust 工具的機器上，巴欽第一次用時由馬爾法斯編成 WebAssembly，存在 `goetia/hunters/build/`，安德雷斐斯驗過才在三角陣裡跑；沒有 Rust 工具時退回 Python 第 1 代。兩代排出的題單不一樣，`solomon.py plan` 會印出這次用的是哪一代。
+巴欽現在用第 4 代（`goetia/hunters/bathin_v4.rs`），是 AI 用 Rust 寫的（第 2、3 代留在 `goetia/hunters/archive/`）。有 Rust 工具的機器上，巴欽第一次用時由馬爾法斯編成 WebAssembly，存在 `goetia/hunters/build/`，安德雷斐斯驗過才在三角陣裡跑；沒有 Rust 工具時退回 Python 第 1 代。兩代排出的題單不一樣，`solomon.py plan` 會印出這次用的是哪一代。
 
 ## 需要的工具
 
-`rustc` 加上 `wasm32-unknown-unknown` 目標（`rustup target add wasm32-unknown-unknown`），以及 Python 的 `wasmtime`。沒有的話 `--lang rust` 會直接說蓋不了，巴欽退回 Python 版，Python 模式不受影響，相關測試會跳過。
+`rustc` 加上 `wasm32-unknown-unknown` 目標（`rustup target add wasm32-unknown-unknown`），以及 Python 的 `wasmtime`。
+
+已經裝好 [rustup](https://rustup.rs) 的話，跑一次 `bash tools/setup_rust.sh` 就會加上 wasm32 目標、裝好 `wasmtime`，最後確認 Rust 模式可以用。GitHub 的自動測試也用這個腳本準備環境。
+沒有的話 `--lang rust` 會直接說蓋不了，巴欽退回 Python 版，Python 模式不受影響，相關測試會跳過。
