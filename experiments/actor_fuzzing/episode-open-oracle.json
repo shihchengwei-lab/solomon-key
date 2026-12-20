@@ -1,0 +1,747 @@
+{
+  "opened_panel_only": true,
+  "uses_fault_labels_to_choose_routes": true,
+  "counts": {
+    "baseline": 14,
+    "compressed": 14,
+    "extended": 36,
+    "total": 36
+  },
+  "events": {
+    "original": 1008,
+    "compressed": 147,
+    "expanded": 261
+  },
+  "lost": 0,
+  "trials": [
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42101,
+      "original_events": 168,
+      "compressed_events": 19,
+      "expanded_events": 43,
+      "pairs": [
+        {
+          "original": "MBmlbslMBLmS",
+          "compressed": "M",
+          "extended": "MBmbslS",
+          "original_hits": []
+        },
+        {
+          "original": "MSbslMBSLmbs",
+          "compressed": "M",
+          "extended": "MmbsmBs",
+          "original_hits": []
+        },
+        {
+          "original": "MBSmbsmbsbsl",
+          "compressed": "M",
+          "extended": "MBSMBmbsS",
+          "original_hits": []
+        },
+        {
+          "original": "MmbmBSLmbslM",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBSMmbbSsmls",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBmbsSMBSBSL",
+          "compressed": "MBmbsS",
+          "extended": "MBmbsSmbsL",
+          "original_hits": [
+            "spinning-tern-leaves-gull-indicator"
+          ]
+        },
+        {
+          "original": "mbsmLBSmbbsl",
+          "compressed": "m",
+          "extended": "m",
+          "original_hits": []
+        },
+        {
+          "original": "MBmbLBSLmbsl",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "mbslMSbslMBS",
+          "compressed": "m",
+          "extended": "m",
+          "original_hits": []
+        },
+        {
+          "original": "LSLBmBMlBLbl",
+          "compressed": "L",
+          "extended": "L",
+          "original_hits": []
+        },
+        {
+          "original": "MBmmSsMBSLmS",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MmbslLBSLmbs",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "mbsSLBbMMmbB",
+          "compressed": "m",
+          "extended": "m",
+          "original_hits": []
+        },
+        {
+          "original": "MBSMBlSbslBS",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        }
+      ],
+      "baseline_hits": [
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "short_hits": [
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "extended_hits": [
+        "balancing-tern-also-balances-gull",
+        "lowering-gull-unbalances-tern",
+        "lowering-tern-also-lowers-gull",
+        "mounting-gull-erases-tern-indicator",
+        "spinning-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "gained": [
+        "balancing-tern-also-balances-gull",
+        "lowering-gull-unbalances-tern",
+        "lowering-tern-also-lowers-gull",
+        "mounting-gull-erases-tern-indicator",
+        "spinning-gull-unbalances-tern"
+      ],
+      "lost": [],
+      "correct_controls": 1
+    },
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42209,
+      "original_events": 168,
+      "compressed_events": 25,
+      "expanded_events": 43,
+      "pairs": [
+        {
+          "original": "mbsMSmbslMBS",
+          "compressed": "m",
+          "extended": "mMbsmBs",
+          "original_hits": []
+        },
+        {
+          "original": "mbsmbLsBSLbs",
+          "compressed": "m",
+          "extended": "mMBSMBbsS",
+          "original_hits": []
+        },
+        {
+          "original": "MBmbsmBSsMBS",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBSMBsblMBSL",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MmbSsMBSLmbs",
+          "compressed": "MmbsBS",
+          "extended": "MmbsBSmbsL",
+          "original_hits": [
+            "spinning-tern-leaves-gull-indicator"
+          ]
+        },
+        {
+          "original": "MBmbssbllMBS",
+          "compressed": "MBmbslS",
+          "extended": "MBmbslS",
+          "original_hits": [
+            "lowering-gull-unbalances-tern"
+          ]
+        },
+        {
+          "original": "MBSmbsmbsbsl",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBSMBSslBSLL",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "mbmMBSLmbslM",
+          "compressed": "m",
+          "extended": "m",
+          "original_hits": []
+        },
+        {
+          "original": "BsBmmBLSbLBl",
+          "compressed": "B",
+          "extended": "B",
+          "original_hits": []
+        },
+        {
+          "original": "mbslmsBSLmLM",
+          "compressed": "m",
+          "extended": "m",
+          "original_hits": []
+        },
+        {
+          "original": "MBSMmbbSsmls",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBmlbslMBSLL",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "lmMBmSMBmsSs",
+          "compressed": "l",
+          "extended": "l",
+          "original_hits": []
+        }
+      ],
+      "baseline_hits": [
+        "lowering-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "short_hits": [
+        "lowering-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "extended_hits": [
+        "balancing-tern-also-balances-gull",
+        "lowering-gull-unbalances-tern",
+        "lowering-tern-also-lowers-gull",
+        "mounting-gull-erases-tern-indicator",
+        "spinning-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "gained": [
+        "balancing-tern-also-balances-gull",
+        "lowering-tern-also-lowers-gull",
+        "mounting-gull-erases-tern-indicator",
+        "spinning-gull-unbalances-tern"
+      ],
+      "lost": [],
+      "correct_controls": 1
+    },
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42331,
+      "original_events": 168,
+      "compressed_events": 25,
+      "expanded_events": 43,
+      "pairs": [
+        {
+          "original": "mbslBslMBSLm",
+          "compressed": "m",
+          "extended": "mMbsmBs",
+          "original_hits": []
+        },
+        {
+          "original": "mbsmbLsBSLbs",
+          "compressed": "m",
+          "extended": "mMBSMBbsS",
+          "original_hits": []
+        },
+        {
+          "original": "MmbsmbbSsmls",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MmbLMBSLmbsl",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBmlbslMBSLL",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBSMBlSbslBS",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBSmbsmbsbsl",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBmbLBSLmbsl",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MBmbsmbslMBS",
+          "compressed": "MBmbslS",
+          "extended": "MBmbslS",
+          "original_hits": [
+            "lowering-gull-unbalances-tern"
+          ]
+        },
+        {
+          "original": "MBSMmbsSbslM",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "BmSmBMmLMsbl",
+          "compressed": "B",
+          "extended": "B",
+          "original_hits": []
+        },
+        {
+          "original": "MBmmSsMBSLmS",
+          "compressed": "M",
+          "extended": "M",
+          "original_hits": []
+        },
+        {
+          "original": "MmbSsMBSLmbs",
+          "compressed": "MmbsBS",
+          "extended": "MmbsBSmbsL",
+          "original_hits": [
+            "spinning-tern-leaves-gull-indicator"
+          ]
+        },
+        {
+          "original": "mbsmLBSmbbsl",
+          "compressed": "m",
+          "extended": "m",
+          "original_hits": []
+        }
+      ],
+      "baseline_hits": [
+        "lowering-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "short_hits": [
+        "lowering-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "extended_hits": [
+        "balancing-tern-also-balances-gull",
+        "lowering-gull-unbalances-tern",
+        "lowering-tern-also-lowers-gull",
+        "mounting-gull-erases-tern-indicator",
+        "spinning-gull-unbalances-tern",
+        "spinning-tern-leaves-gull-indicator"
+      ],
+      "gained": [
+        "balancing-tern-also-balances-gull",
+        "lowering-tern-also-lowers-gull",
+        "mounting-gull-erases-tern-indicator",
+        "spinning-gull-unbalances-tern"
+      ],
+      "lost": [],
+      "correct_controls": 1
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42101,
+      "original_events": 168,
+      "compressed_events": 26,
+      "expanded_events": 44,
+      "pairs": [
+        {
+          "original": "DTHETtdtheDT",
+          "compressed": "D",
+          "extended": "DdthTeH",
+          "original_hits": []
+        },
+        {
+          "original": "dthetEhTHEdt",
+          "compressed": "d",
+          "extended": "dDTHETthh",
+          "original_hits": []
+        },
+        {
+          "original": "dthtTHEdheeD",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "dDHhTHHEdthe",
+          "compressed": "dDTHEth",
+          "extended": "dDTHEthTetH",
+          "original_hits": [
+            "tracing-amber-also-traces-blue"
+          ]
+        },
+        {
+          "original": "hEeHdTHETHhe",
+          "compressed": "h",
+          "extended": "h",
+          "original_hits": []
+        },
+        {
+          "original": "DTHTtheDHEEd",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "dthDHdtheDTH",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "DTdtdHhTHEHE",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHdtHhDTHEd",
+          "compressed": "DTHdthE",
+          "extended": "DTHdthE",
+          "original_hits": [
+            "erasing-blue-also-removes-displayed-amber",
+            "hanging-amber-leaves-old-counter"
+          ]
+        },
+        {
+          "original": "DdthThHdtheD",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DDeHhteeTDEE",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHEdeHtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "dthetTDTHEdt",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "DTHETeHtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        }
+      ],
+      "baseline_hits": [
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "short_hits": [
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "extended_hits": [
+        "blocked-amber-hang-untraces-blue",
+        "blocked-blue-hang-ticks-counter",
+        "erasing-amber-untraces-blue",
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "gained": [
+        "blocked-amber-hang-untraces-blue",
+        "blocked-blue-hang-ticks-counter",
+        "erasing-amber-untraces-blue"
+      ],
+      "lost": [],
+      "correct_controls": 1
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42209,
+      "original_events": 168,
+      "compressed_events": 26,
+      "expanded_events": 44,
+      "pairs": [
+        {
+          "original": "DTHETtdtheDT",
+          "compressed": "D",
+          "extended": "DdthTeH",
+          "original_hits": []
+        },
+        {
+          "original": "dthetEhTHEdt",
+          "compressed": "d",
+          "extended": "dDTHETthh",
+          "original_hits": []
+        },
+        {
+          "original": "dthtTHEdheeD",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "dDHhTHHEdthe",
+          "compressed": "dDTHEth",
+          "extended": "dDTHEthTetH",
+          "original_hits": [
+            "tracing-amber-also-traces-blue"
+          ]
+        },
+        {
+          "original": "teTEhHDhtHTD",
+          "compressed": "t",
+          "extended": "t",
+          "original_hits": []
+        },
+        {
+          "original": "DTHTtheDHEEd",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "dthDHdtheDTH",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "DTdtdHhTHEHE",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHdtHhDTHEd",
+          "compressed": "DTHdthE",
+          "extended": "DTHdthE",
+          "original_hits": [
+            "erasing-blue-also-removes-displayed-amber",
+            "hanging-amber-leaves-old-counter"
+          ]
+        },
+        {
+          "original": "DdthThHdtheD",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHEdeHtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "dthetTDTHEdt",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "DTHETeHtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHETHddhtth",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        }
+      ],
+      "baseline_hits": [
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "short_hits": [
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "extended_hits": [
+        "blocked-amber-hang-untraces-blue",
+        "blocked-blue-hang-ticks-counter",
+        "erasing-amber-untraces-blue",
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "gained": [
+        "blocked-amber-hang-untraces-blue",
+        "blocked-blue-hang-ticks-counter",
+        "erasing-amber-untraces-blue"
+      ],
+      "lost": [],
+      "correct_controls": 1
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42331,
+      "original_events": 168,
+      "compressed_events": 26,
+      "expanded_events": 44,
+      "pairs": [
+        {
+          "original": "dthetEhTHEdt",
+          "compressed": "d",
+          "extended": "dDthTeH",
+          "original_hits": []
+        },
+        {
+          "original": "DTdtDHhTHtee",
+          "compressed": "D",
+          "extended": "DTHETdthh",
+          "original_hits": []
+        },
+        {
+          "original": "dthtTHEdheeD",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        },
+        {
+          "original": "DTHEdeHtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DdEheeTHEddH",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DdthThHdtheD",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHdtTDHEEdt",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHETtdtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "dDHhTHHEdthe",
+          "compressed": "dDTHEth",
+          "extended": "dDTHEthTetH",
+          "original_hits": [
+            "tracing-amber-also-traces-blue"
+          ]
+        },
+        {
+          "original": "DTHdtdhHEdth",
+          "compressed": "DTHdthE",
+          "extended": "DTHdthE",
+          "original_hits": [
+            "erasing-blue-also-removes-displayed-amber",
+            "hanging-amber-leaves-old-counter"
+          ]
+        },
+        {
+          "original": "tdEtEDHetDdD",
+          "compressed": "t",
+          "extended": "t",
+          "original_hits": []
+        },
+        {
+          "original": "DTHTtheDHEEd",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "DTHETeHtheDT",
+          "compressed": "D",
+          "extended": "D",
+          "original_hits": []
+        },
+        {
+          "original": "dthDHdtheDTH",
+          "compressed": "d",
+          "extended": "d",
+          "original_hits": []
+        }
+      ],
+      "baseline_hits": [
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "short_hits": [
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "extended_hits": [
+        "blocked-amber-hang-untraces-blue",
+        "blocked-blue-hang-ticks-counter",
+        "erasing-amber-untraces-blue",
+        "erasing-blue-also-removes-displayed-amber",
+        "hanging-amber-leaves-old-counter",
+        "tracing-amber-also-traces-blue"
+      ],
+      "gained": [
+        "blocked-amber-hang-untraces-blue",
+        "blocked-blue-hang-ticks-counter",
+        "erasing-amber-untraces-blue"
+      ],
+      "lost": [],
+      "correct_controls": 1
+    }
+  ]
+}

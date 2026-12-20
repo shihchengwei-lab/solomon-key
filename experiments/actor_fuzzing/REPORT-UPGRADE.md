@@ -47,3 +47,5 @@ python -m experiments.actor_fuzzing.upgrade_trial --round 24 --method global_exa
 第 25 輪已完成[公開題前測](REPORT-TARGETED-PREFLIGHT.md)：12 組題單完全未變，沒有繼續送新盲題。
 
 [第 26 輪：保留可觀察行為類別](REPORT-INVARIANT.md) 在新盲題拿 14/36；相較第一輪增三次、漏三次。
+
+[第 27 輪前測](REPORT-EPISODE-PREFLIGHT.md)：知道故障時，公開題可在原預算捕捉 36/36；不看故障的出題器仍為 14/36，未開新題。
