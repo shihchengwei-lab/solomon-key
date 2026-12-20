@@ -1,5 +1,6 @@
 """Read-only comparison of older and revised decks; only artificial local models."""
 from argparse import ArgumentParser
+from copy import deepcopy
 import importlib
 import json
 
@@ -71,8 +72,14 @@ def check(name, seeds, rev=4):
         neighbors, repeat = settings(name,m)
         base = incumbent(pool,PLANS,seed)
         old = add_repeats(pool,PLANS,seed,m.WORKFLOW,neighbors,repeat)
-        new = planned(pool,PLANS,seed,m.WORKFLOW,neighbors,repeat,
-                      contrasts(name,m,pool,seed,rev))
+        snapshot = deepcopy(pool)
+        proposals = contrasts(name,m,pool,seed,rev)
+        new = planned(pool,PLANS,seed,m.WORKFLOW,neighbors,repeat,proposals)
+        assert pool == snapshot
+        assert new == planned(deepcopy(pool),PLANS,seed,m.WORKFLOW,neighbors,repeat,
+                              deepcopy(proposals))
+        if not proposals:
+            assert new==old
         assert len(base)==len(old)==len(new)==PLANS
         notes["differences"].append(sum(a!=b for a,b in zip(old,new)))
         for key, deck in (("v2",base),("r3",old),("candidate",new)):
@@ -95,7 +102,7 @@ def run(names, seeds=SEEDS, rev=4):
 def main():
     p=ArgumentParser(description=__doc__)
     p.add_argument("--board",choices=("training","fresh","later","gate","all"),default="training")
-    p.add_argument("--rev",type=int,choices=(4,5,6),default=6)
+    p.add_argument("--rev",type=int,choices=(4,5,6,7),default=7)
     p.add_argument("--extra", type=int, default=0, help="also include fresh seeds starting at 100")
     a=p.parse_args()
     boards={"training":OLD,"fresh":FRESH,"later":LATER,"gate":GATE,"all":OLD+FRESH+LATER+GATE}

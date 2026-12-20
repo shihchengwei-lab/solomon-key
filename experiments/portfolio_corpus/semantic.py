@@ -42,6 +42,8 @@ def overlay(pool, n, seed, base, options, slots=3):
                                    len(windows(base[i]["ops"])),i))
     added = []
     for probe in options:
+        if len(probe["ops"]) > pool["max_steps"]:
+            continue
         if not valid_plan(pool,probe):
             raise ValueError("contrast is outside the frozen input pool")
         if probe not in base and probe not in added:

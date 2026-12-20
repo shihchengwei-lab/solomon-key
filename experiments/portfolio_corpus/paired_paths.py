@@ -11,6 +11,7 @@ def index_paths(pool, values, encode, seed):
     pair = []
     mutations = []
     fixed = []
+    modes = {bool(x["short"]):x for x in ops["set_format"]}
     for initial,build,fmt in product(pool["init"],ops["build"],ops["set_format"]):
         mode = bool(fmt["short"])
         if initial["populated"]:
@@ -21,12 +22,17 @@ def index_paths(pool, values, encode, seed):
                 query = ("lookup",lookups[after])
                 trace = row(initial,("set_format",fmt),query,("build",build),query)
                 (pair if before!=after else fixed).append(trace)
-        for change in ops["append"]:
-            after = encode(change["value"],mode)
-            if after in lookups:
-                query = ("lookup",lookups[after])
-                mutations.append(row(initial,("set_format",fmt),("build",build),query,
-                                     ("append",change),query))
+        # A write must be visible in the canonical and alternate views.
+        # Build in canonical mode; check both views after applying the same write.
+        if not mode and True in modes:
+            for change in ops["append"]:
+                canonical = encode(change["value"],False)
+                alternate = encode(change["value"],True)
+                if canonical in lookups and alternate in lookups:
+                    q = ("lookup",lookups[canonical])
+                    mutations.append(row(initial,("set_format",fmt),("build",build),q,
+                                         ("append",change),q,("set_format",modes[True]),
+                                         ("lookup",lookups[alternate])))
     # One paired path and one post-build change always precede extra controls.
     bands = [rotate(group,seed) for group in (pair,mutations,fixed)]
     return [data[i] for i in range(max(map(len,bands),default=0))
