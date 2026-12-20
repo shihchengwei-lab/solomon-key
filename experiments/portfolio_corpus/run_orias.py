@@ -8,10 +8,12 @@ from exam import PLANS, incumbent, machine
 from repeat_boundary import add_repeats
 from semantic import (alias_reuse, insertion_contrasts, materialization_contrasts,
                       planned, reader_cutoff)
+from semantic_v2 import two_sided_reader, nested_projection, display_representations
 
 SEEDS = (0,1,2,17,29,43,3,5,7,61,73,89)
 OLD = ("holdout_rename","holdout_reader","holdout_flink","holdout_inventory","holdout_clear")
 FRESH = ("holdout_view","holdout_columns")
+LATER = ("holdout_projection","holdout_rendering")
 
 
 def settings(name,m):
@@ -22,15 +24,21 @@ def settings(name,m):
     return getattr(m,"NEIGHBORS",neighbors), repeat
 
 
-def contrasts(name,m,pool,seed):
+def contrasts(name,m,pool,seed,rev=4):
     if name == "holdout_rename":
         return alias_reuse(pool,lambda init:m.initial_names(init["schema"]),seed)
     if name == "holdout_reader":
+        if rev==5:
+            return two_sided_reader(pool,seed) + reader_cutoff(pool,seed)
         return reader_cutoff(pool,seed)
     if name == "holdout_view":
         return insertion_contrasts(pool,m.SCHEMAS,seed)
     if name == "holdout_columns":
         return materialization_contrasts(pool,seed)
+    if rev==5 and name=="holdout_projection":
+        return nested_projection(pool,m.FIELDS,seed)
+    if rev==5 and name=="holdout_rendering":
+        return display_representations(pool,m.VALUES[:3],m.render,seed)
     return []
 
 
@@ -41,7 +49,7 @@ def direct(m, fault):
     return m.DIRECT[fault]
 
 
-def check(name, seeds, planner=None):
+def check(name, seeds, rev=4):
     m = importlib.import_module(name)
     pool = machine.sample_pool(m)
     assert not m.EXAMPLES
@@ -57,11 +65,8 @@ def check(name, seeds, planner=None):
         neighbors, repeat = settings(name,m)
         base = incumbent(pool,PLANS,seed)
         old = add_repeats(pool,PLANS,seed,m.WORKFLOW,neighbors,repeat)
-        if planner is None:
-            new = planned(pool,PLANS,seed,m.WORKFLOW,neighbors,repeat,
-                          contrasts(name,m,pool,seed))
-        else:
-            new = planner(name,m,pool,seed,neighbors,repeat)
+        new = planned(pool,PLANS,seed,m.WORKFLOW,neighbors,repeat,
+                      contrasts(name,m,pool,seed,rev))
         assert len(base)==len(old)==len(new)==PLANS
         notes["differences"].append(sum(a!=b for a,b in zip(old,new)))
         for key, deck in (("v2",base),("r3",old),("candidate",new)):
@@ -76,16 +81,20 @@ def check(name, seeds, planner=None):
     return {"faults": records, **notes}
 
 
-def run(names, seeds=SEEDS, planner=None):
+def run(names, seeds=SEEDS, rev=4):
     return {"seeds": seeds, "routes": PLANS, "max_steps": 12,
-            "models": {name:check(name,seeds,planner) for name in names}}
+            "revision": rev, "models": {name:check(name,seeds,rev) for name in names}}
 
 
 def main():
     p=ArgumentParser(description=__doc__)
-    p.add_argument("--fresh",action="store_true")
+    p.add_argument("--board",choices=("training","fresh","later","all"),default="training")
+    p.add_argument("--rev",type=int,choices=(4,5),default=4)
+    p.add_argument("--extra", type=int, default=0, help="also include fresh seeds starting at 100")
     a=p.parse_args()
-    print(json.dumps(run(FRESH if a.fresh else OLD),indent=2))
+    boards={"training":OLD,"fresh":FRESH,"later":LATER,"all":OLD+FRESH+LATER}
+    more=tuple(range(100,100+a.extra))
+    print(json.dumps(run(boards[a.board],SEEDS+more,a.rev),indent=2))
 
 
 if __name__=="__main__":
