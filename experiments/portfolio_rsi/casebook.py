@@ -73,8 +73,8 @@ def compile_card(card):
 
     names=card["events"]
     specs=["def start() -> list","def history(state: list) -> list"] + [f"def {k}(state: list) -> tuple[list, str]" for k in names]
-    model=SimpleNamespace(KIND="machine",NAME="portfolio_card",SIGNATURE="\n".join(specs),
-                          INIT={},COMMANDS={k:{} for k in names},QUERIES=["history"],
+    model=SimpleNamespace(KIND="machine",NAME="portfolio_card",DESCRIPTION="Finite portfolio event card",SIGNATURE="\n".join(specs),
+                          INIT={},COMMANDS={k:{} for k in sorted(names)},QUERIES=["history"],
                           ALLOWED_ERRORS={},EXAMPLES=[],MAX_STEPS=12,
                           RULES=[{"id":"card","text":"Observe the complete event sequence","check":check}])
     def impl(fault=None):
