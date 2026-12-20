@@ -70,7 +70,7 @@ def alias_reuse(pool, describe, seed):
             if src not in bindings:
                 continue
             original_label = bindings[src]
-            for bystander in bindings.keys() - {src}:
+            for bystander in sorted(bindings.keys() - {src}):
                 reuse = by_key.get((bystander,original_label))
                 if reuse is None:
                     continue
@@ -114,3 +114,50 @@ def reader_cutoff(pool, seed):
 def planned(pool,n,seed,workflow,neighbors=(),repeat=None,contrasts=()):
     base = add_repeats(pool,n,seed,workflow,neighbors,repeat)
     return overlay(pool,n,seed,base,contrasts)
+
+
+def insertion_contrasts(pool, schemas, seed):
+    """Compare name/ordinal collisions with unrelated insertions, using public rows."""
+    ops = pool["commands"]
+    out = []
+    for initial, capture, edit, read in product(pool["init"],ops["capture"],
+                                                ops["insert_column"],ops["resolve"]):
+        layout = schemas[initial["schema"]]
+        slot = capture["slot"]
+        if slot >= len(layout["base"]):
+            continue
+        source = layout["base"][slot]
+        incoming = layout["extensions"][edit["extension"]]
+        same_label = source[2] == incoming[2]
+        if same_label and edit["at"] == slot:
+            band = "same label at position"
+        elif same_label:
+            band = "same label at another position"
+        else:
+            band = "different label"
+        out.append((band,row(initial,("capture",capture),("insert_column",edit),
+                             ("resolve",read))))
+    return spread(out,seed)
+
+
+def materialization_contrasts(pool, seed):
+    """Cross legal projection shapes and retain a same-order comparison."""
+    ops = pool["commands"]
+    out = []
+    for initial, capture, edit, read in product(pool["init"],ops["stage"],
+                                                ops["alter"],ops["refresh"]):
+        before, after = initial["catalog"], edit["catalog"]
+        if before == after:
+            shape = "same"
+        elif set(after) < set(before):
+            shape = "shrink"
+        elif set(after) > set(before):
+            shape = "expand"
+        else:
+            shape = "rearrange"
+        pairs = capture["row"]
+        values = {v for _,v in pairs}
+        diversity = "distinct" if len(values)>1 else "equal"
+        out.append(((shape,diversity),row(initial,("stage",capture),("alter",edit),
+                                         ("refresh",read))))
+    return spread(out,seed)
