@@ -1,0 +1,415 @@
+{
+  "direct": {
+    "temporal": 1,
+    "handoff": 1,
+    "spark": 2
+  },
+  "planner_only": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "witnesses_per_seed": {
+      "temporal": {
+        "position_without_identity": {
+          "v2": [
+            1,
+            0,
+            0
+          ],
+          "guided": [
+            3,
+            3,
+            2
+          ]
+        }
+      },
+      "handoff": {
+        "forgot_wakeup": {
+          "v2": [
+            1,
+            1,
+            2
+          ],
+          "guided": [
+            1,
+            1,
+            2
+          ]
+        }
+      },
+      "spark": {
+        "calendar_alias": {
+          "v2": [
+            9,
+            8,
+            8
+          ],
+          "guided": [
+            9,
+            8,
+            8
+          ]
+        },
+        "truncated_fraction": {
+          "v2": [
+            11,
+            10,
+            12
+          ],
+          "guided": [
+            11,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    "losses": []
+  },
+  "additional_seeds_same_models": {
+    "seeds": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "witnesses_per_seed": {
+      "temporal": {
+        "position_without_identity": {
+          "v2": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "guided": [
+            4,
+            2,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ]
+        }
+      },
+      "handoff": {
+        "forgot_wakeup": {
+          "v2": [
+            1,
+            1,
+            2,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "guided": [
+            1,
+            1,
+            2,
+            1,
+            1,
+            2,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "spark": {
+        "calendar_alias": {
+          "v2": [
+            10,
+            11,
+            11,
+            8,
+            9,
+            9,
+            10,
+            10,
+            8
+          ],
+          "guided": [
+            10,
+            11,
+            11,
+            8,
+            9,
+            9,
+            10,
+            10,
+            8
+          ]
+        },
+        "truncated_fraction": {
+          "v2": [
+            11,
+            12,
+            12,
+            10,
+            12,
+            12,
+            11,
+            11,
+            10
+          ],
+          "guided": [
+            11,
+            12,
+            12,
+            10,
+            12,
+            12,
+            11,
+            11,
+            10
+          ]
+        }
+      }
+    },
+    "losses": []
+  },
+  "random_and_planner": {
+    "incumbent": {
+      "temporal": {
+        "correct": [
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ]
+        ],
+        "faults": {
+          "position_without_identity": [
+            [
+              true,
+              "出題器 successful_resume_covers_page"
+            ],
+            [
+              true,
+              "隨機 successful_resume_covers_page"
+            ],
+            [
+              true,
+              "隨機 successful_resume_covers_page"
+            ]
+          ]
+        }
+      },
+      "handoff": {
+        "correct": [
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ]
+        ],
+        "faults": {
+          "forgot_wakeup": [
+            [
+              true,
+              "隨機 settled_queue_has_worker"
+            ],
+            [
+              true,
+              "出題器 settled_queue_has_worker"
+            ],
+            [
+              true,
+              "出題器 settled_queue_has_worker"
+            ]
+          ]
+        }
+      },
+      "spark": {
+        "correct": [
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ]
+        ],
+        "faults": {
+          "calendar_alias": [
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ]
+          ],
+          "truncated_fraction": [
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ]
+          ]
+        }
+      }
+    },
+    "guided": {
+      "temporal": {
+        "correct": [
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ]
+        ],
+        "faults": {
+          "position_without_identity": [
+            [
+              true,
+              "出題器 successful_resume_covers_page"
+            ],
+            [
+              true,
+              "隨機 successful_resume_covers_page"
+            ],
+            [
+              true,
+              "隨機 successful_resume_covers_page"
+            ]
+          ]
+        }
+      },
+      "handoff": {
+        "correct": [
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ]
+        ],
+        "faults": {
+          "forgot_wakeup": [
+            [
+              true,
+              "隨機 settled_queue_has_worker"
+            ],
+            [
+              true,
+              "出題器 settled_queue_has_worker"
+            ],
+            [
+              true,
+              "出題器 settled_queue_has_worker"
+            ]
+          ]
+        }
+      },
+      "spark": {
+        "correct": [
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ],
+          [
+            false,
+            null
+          ]
+        ],
+        "faults": {
+          "calendar_alias": [
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ]
+          ],
+          "truncated_fraction": [
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ],
+            [
+              true,
+              "隨機 preserve_utc_microseconds"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
