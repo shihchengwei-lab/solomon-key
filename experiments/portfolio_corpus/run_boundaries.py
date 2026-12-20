@@ -15,6 +15,9 @@ MODULES = ("holdout_flink", "holdout_rename", "holdout_reader")
 
 def assess(model, impl, faults, workflow, witness, gen=plan, combined=False):
     assert not model.EXAMPLES
+    if {"init", "ops"} == set(witness) and len(faults) == 1:
+        witness = {faults[0]: witness}
+    assert set(witness) == set(faults)
     for f in faults:
         assert exact_status(model, impl(), witness[f]), (model.NAME, f)
         assert not exact_status(model, impl(f), witness[f]), (model.NAME, f)
