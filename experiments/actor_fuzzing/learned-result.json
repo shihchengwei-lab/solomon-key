@@ -1,0 +1,1389 @@
+{
+  "round": 17,
+  "method": "r17",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 16,
+    "actors": 17,
+    "suffix_deck": 20,
+    "r17": 18,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "fern-tray-arrangements",
+          30071,
+          "watering-ribbon-also-waters-fan"
+        ],
+        [
+          "fern-tray-arrangements",
+          30119,
+          "draining-fan-drains-ribbon-after-unveil"
+        ],
+        [
+          "fern-tray-arrangements",
+          30119,
+          "watering-ribbon-also-waters-fan"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "blocked-pier-stamp-validates-park"
+        ]
+      ],
+      "lost": [
+        [
+          "fern-tray-arrangements",
+          30203,
+          "planting-fan-erases-ribbon-label"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "clearing-park-also-clears-pier"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "fern-tray-arrangements",
+          30071,
+          "watering-ribbon-also-waters-fan"
+        ],
+        [
+          "fern-tray-arrangements",
+          30119,
+          "draining-fan-drains-ribbon-after-unveil"
+        ],
+        [
+          "fern-tray-arrangements",
+          30119,
+          "watering-ribbon-also-waters-fan"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "blocked-pier-stamp-validates-park"
+        ]
+      ],
+      "lost": [
+        [
+          "fern-tray-arrangements",
+          30119,
+          "planting-fan-erases-ribbon-label"
+        ],
+        [
+          "fern-tray-arrangements",
+          30203,
+          "planting-fan-erases-ribbon-label"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "clearing-park-also-clears-pier"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "fern-tray-arrangements",
+          30071,
+          "planting-fan-erases-ribbon-label"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "blocked-park-stamp-increments-counter"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "clearing-pier-invalidates-park"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30203,
+          "clearing-park-also-clears-pier"
+        ]
+      ],
+      "lost": [
+        [
+          "fern-tray-arrangements",
+          30119,
+          "unveiling-unwatered-ribbon-borrows-fan-readiness"
+        ],
+        [
+          "fern-tray-arrangements",
+          30203,
+          "watering-ribbon-also-waters-fan"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30071,
+          "validating-pier-validates-park"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "clearing-park-also-clears-pier"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30119,
+          "validating-pier-validates-park"
+        ],
+        [
+          "toy-train-ticket-sheets",
+          30203,
+          "validating-pier-validates-park"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "fern-tray-arrangements",
+      "seed": 30071,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r17": 14,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "r17": {
+          "required": 133,
+          "retained": 78
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 133,
+          "retained": 59
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PWUPPUwudWWU",
+          "pwupwDuWUDwu",
+          "PWPWUdwDWdwd",
+          "PpWUupwudPWU",
+          "wDduUPpuDpUP",
+          "PpwudwUDpwuP",
+          "PWUpPudPWUDp",
+          "pwpPWUDpwudP",
+          "pwduUDpdPdPW",
+          "PDUwudPWUDpw",
+          "PWUPpwUDpwuu",
+          "PpwupPUudWPW",
+          "PWUPWwpwudPW",
+          "PWpwuUPPUWWU"
+        ],
+        "hits": [
+          "planting-fan-erases-ribbon-label",
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "planting-fan-erases-ribbon-label": {
+            "trace": "PpWUup",
+            "step": 6,
+            "expected": "[3,1,1]",
+            "actual": "[3,1,0]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      },
+      "r17": {
+        "deck": [
+          "PWpwuUPWpPUu",
+          "PpwudwUDpwuP",
+          "PpWUupwudPWU",
+          "PWpwupwUPUuW",
+          "pwpPWUDpwudP",
+          "PWUpPudPWUDp",
+          "PWUPWwpwudPW",
+          "PpwupUWuWDDu",
+          "PWUpwupwuP..",
+          "PWUPpwUWWDDu",
+          "pwupPwUWWDDu",
+          "pPWuWDDUuwWW",
+          "PWpwuUDPp...",
+          "PWpwuUPWUp.."
+        ],
+        "hits": [
+          "planting-fan-erases-ribbon-label",
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness",
+          "watering-ribbon-also-waters-fan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-ribbon-also-waters-fan": {
+            "trace": "PpwupUWu",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "planting-fan-erases-ribbon-label": {
+            "trace": "PpWUup",
+            "step": 6,
+            "expected": "[3,1,1]",
+            "actual": "[3,1,0]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PWUPPUwudWWU",
+          "pwupwDuWUDwu",
+          "PWPWUdwDWdwU",
+          "PpWUupwudPWU",
+          "wDduUPpuDpUP",
+          "PpwudwUDpwuP",
+          "PWUpPudPWUDp",
+          "pwpPWUDpwudP",
+          "pwduUDpdPdWu",
+          "PDUwudPWUDpw",
+          "PWUPpwUDpwuu",
+          "PpwupPUudWPW",
+          "PWUPWwpwudPW",
+          "PWpwuUPPUWWU"
+        ],
+        "hits": [
+          "planting-fan-erases-ribbon-label",
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "planting-fan-erases-ribbon-label": {
+            "trace": "PpWUup",
+            "step": 6,
+            "expected": "[3,1,1]",
+            "actual": "[3,1,0]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "PpwupUWuWDDu",
+          "PWpwupwUPUuW",
+          "pPWuWDDUuwWW",
+          "PWUpPWuWDDUu",
+          "pwupPwUWWDDu",
+          "PWUPWpwPpUuW",
+          "PpWPUuWDWDUu",
+          "pwPPUuWWDDUu",
+          "PWUPpwUWWDDu",
+          "PpwWwUWDWDUu",
+          "PWpwuUPWpPUu",
+          "PWUpwupUpuWD",
+          "pdpWDUuwWDUu",
+          "PpwwpUWWDDuW"
+        ],
+        "hits": [
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness",
+          "watering-ribbon-also-waters-fan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-ribbon-also-waters-fan": {
+            "trace": "PpwupUWu",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "fern-tray-arrangements",
+      "seed": 30119,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r17": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "r17": {
+          "required": 130,
+          "retained": 71
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 67
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PWUDpwWuPWUD",
+          "PWpwudppwuPW",
+          "pwupUudPWUDp",
+          "pwpPWUDpwudP",
+          "PWUpwuppuwwu",
+          "PWUPWpudPWUU",
+          "PWUPWdUwudWU",
+          "PPWwduWudDuw",
+          "PpwupwpUuDwu",
+          "PpwudPUudWWU",
+          "pDWPPUWpUuWW",
+          "uWDwdpdPWwDU",
+          "PWUPpwdUudPW",
+          "pwupwDuWUDwu"
+        ],
+        "hits": [
+          "unveiling-ribbon-leaves-fan-label"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWUDpwWuPWU",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "r17": {
+        "deck": [
+          "pwPWUPupUuwu",
+          "PWpwuUPWpU..",
+          "PWUpwupwuP..",
+          "pwuPWdppuUuw",
+          "PpwudpW.....",
+          "pPWUPuWuUuwu",
+          "PWUPWpwUuuwD",
+          "pwupPWuwuUuw",
+          "PWUPpwdUudPW",
+          "PWpwuUDPp...",
+          "pwupwPWDUuUu",
+          "PWUpwudpP...",
+          "PWUpDuwuuwDW",
+          "pwpPWUDpwudP"
+        ],
+        "hits": [
+          "draining-fan-drains-ribbon-after-unveil",
+          "unveiling-ribbon-leaves-fan-label",
+          "watering-ribbon-also-waters-fan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-ribbon-also-waters-fan": {
+            "trace": "pwupPWu",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "draining-fan-drains-ribbon-after-unveil": {
+            "trace": "pwuPWdppuU",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PWUDpwWuPWUD",
+          "PWpwudppwuPW",
+          "pwupUudPWUDp",
+          "pwpPWUDpwudP",
+          "PWUpwuppuwwu",
+          "PWUPWpudPWUU",
+          "PWUPWdUwudWU",
+          "PPWwduWudDuw",
+          "PpwupwpUuDwu",
+          "PpwudPUudWWU",
+          "pDWPPUWpUWup",
+          "uWDwdpdPWwDU",
+          "PWUPpwdUudPW",
+          "pwupwDuWUDwu"
+        ],
+        "hits": [
+          "planting-fan-erases-ribbon-label",
+          "unveiling-ribbon-leaves-fan-label"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWUDpwWuPWU",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "planting-fan-erases-ribbon-label": {
+            "trace": "pDWPPUWpUWup",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[3,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "pPWUPuWuUuwu",
+          "pwPWUPupUuwu",
+          "PppUuwuuwDWu",
+          "pwupPWuwuUuw",
+          "PWUPWpwUuuwD",
+          "pwPWdWuwuuwD",
+          "pwupwPWDUuUu",
+          "pwuPWUPppUuw",
+          "pwPWUupWUuwu",
+          "pwPWUPWDpUuu",
+          "PWUpDuwuuwDW",
+          "pwuPPdUuwDWu",
+          "pwuPWdppuUuw",
+          "pwuPWUDPuUwD"
+        ],
+        "hits": [
+          "draining-fan-drains-ribbon-after-unveil",
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness",
+          "watering-ribbon-also-waters-fan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-ribbon-also-waters-fan": {
+            "trace": "pwupPWu",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "draining-fan-drains-ribbon-after-unveil": {
+            "trace": "pwuPWdppuU",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "pwuPWU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "pwPWUPWDpU",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "fern-tray-arrangements",
+      "seed": 30203,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r17": 13,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "r17": {
+          "required": 130,
+          "retained": 88
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 61
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PWUPPUwudWWU",
+          "pwupwDuWUDwu",
+          "PWWwudPUUDpw",
+          "PpWUupwudPWU",
+          "udppUuWuPpPU",
+          "PpwudwUDpwuP",
+          "PWUpPudPWUDp",
+          "DUPwdWDDUPdP",
+          "pwpPWUDpwudP",
+          "PWUPpwUDpwuu",
+          "PpwupPUudWPW",
+          "PWUPWwpwudPW",
+          "PWpwuUPPUWWU",
+          "PWUpwuppuwwu"
+        ],
+        "hits": [
+          "planting-fan-erases-ribbon-label",
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "planting-fan-erases-ribbon-label": {
+            "trace": "PpWUup",
+            "step": 6,
+            "expected": "[3,1,1]",
+            "actual": "[3,1,0]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      },
+      "r17": {
+        "deck": [
+          "PpWwuUPWPuUD",
+          "PpWUwupwPWuP",
+          "PpwudwUDpwuP",
+          "PpWUPWwdPUuD",
+          "pwpPWUDpwudP",
+          "PWUPWwpwudPW",
+          "PWpwupwdU...",
+          "PWUPpwUDpwuu",
+          "PWUpwudpP...",
+          "PpwupPUudWPW",
+          "pwuPWUPPDUup",
+          "udppUuWuPpPU",
+          "PpWwupwPpUuP",
+          "PWUpwuppuwwu"
+        ],
+        "hits": [
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PpWwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PWUPPUwudWWU",
+          "pwupwDuWUDwu",
+          "PWWwudPUUDpw",
+          "PpWUupwudPWU",
+          "udppUuWuPpPU",
+          "PpwudwUDpwuP",
+          "PWUpPudPWUDp",
+          "DUPwdWDDUPPp",
+          "pwpPWUDpwudP",
+          "PWUPpwUDpwuu",
+          "PpwupPUudWPW",
+          "PWUPWwpwudPW",
+          "PWpwuUPPUWWU",
+          "PWUpwuppuwwu"
+        ],
+        "hits": [
+          "planting-fan-erases-ribbon-label",
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PWpwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "planting-fan-erases-ribbon-label": {
+            "trace": "PpWUup",
+            "step": 6,
+            "expected": "[3,1,1]",
+            "actual": "[3,1,0]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "PpWPuUuPPDUu",
+          "PpwupwUdUPDu",
+          "PWpwUPPDUuPD",
+          "PpWwupwPpUuP",
+          "pwPdUPDupWPD",
+          "pwuPWUPPDUup",
+          "PpwpWPDPDUuP",
+          "PpWUPWwdPUuD",
+          "PpWUwupwPWuP",
+          "pwupwPpUPDuP",
+          "PpWwupDWuPUP",
+          "PWUPpwUuPDUu",
+          "PpWwuUPWPuUD",
+          "PpwudwdUPDup"
+        ],
+        "hits": [
+          "unveiling-ribbon-leaves-fan-label",
+          "unveiling-unwatered-ribbon-borrows-fan-readiness",
+          "watering-ribbon-also-waters-fan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "watering-ribbon-also-waters-fan": {
+            "trace": "PpWwupDWu",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "unveiling-ribbon-leaves-fan-label": {
+            "trace": "PpWwuU",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "unveiling-unwatered-ribbon-borrows-fan-readiness": {
+            "trace": "PWUPpwU",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-train-ticket-sheets",
+      "seed": 30071,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r17": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "r17": {
+          "required": 126,
+          "retained": 83
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "nvSsvscNVSCn",
+          "nvsNVSscNVSC",
+          "NVnvssSnvscN",
+          "NVSnvsNVSVSC",
+          "NnvSVSNVSCnv",
+          "NVSnNSVSvSvs",
+          "snvNNCnssccC",
+          "nvsnvvsCncsc",
+          "SSvnCnnNVNNC",
+          "NVSNVnccNSCC",
+          "NVncvscNNSCC",
+          "NnsSVSvSVSCn",
+          "NVSNnvnnsccN",
+          "NVSvVSCnvscN"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVSnNSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "r17": {
+        "deck": [
+          "NVnvssSnvscN",
+          "NnvSVSNVSCnv",
+          "NVSnvsNVSVSC",
+          "NVSNVnvsnScS",
+          "NVSNnvnnsccN",
+          "SSvnCnnNVNNC",
+          "nvsNVSscNVSC",
+          "NVSnNSVSvSvs",
+          "nvNsVSVCVCSs",
+          "nvsnvsnNVvSV",
+          "NVSNVSnvsNVn",
+          "NVnvNncSCVCS",
+          "nNnvSVVCVCSs",
+          "NVSnvsNnSvSV"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVSnNSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "nvSsvscNVSCn",
+          "nvsNVSscNVSC",
+          "NVnvssSnvscN",
+          "NVSnvsNVSVSC",
+          "NnvSVSNVSCnv",
+          "NVSnNSVSvSvs",
+          "snvNNCnssccC",
+          "nvsnvvsCncsc",
+          "SSvnCnnNVNNC",
+          "NVSNVnccNSCC",
+          "NVncvscNNSCC",
+          "NnsSVSvSVSCn",
+          "NVSNnvnnsccN",
+          "NVSvVSCnvscN"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVSnNSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "NVnvsnVSVSvS",
+          "NnvSvSVSvSVC",
+          "nvsnvsnNVvSV",
+          "NVSNnvSsVSVC",
+          "NVSnvsNnSvSV",
+          "NnsNVSVCVCSs",
+          "NVSNVSnvNsCs",
+          "nNnvSVVCVCSs",
+          "nvsNCNVVSsvN",
+          "NVSnVSsCVCSs",
+          "NVSNVnvsnScS",
+          "NVnnscSVCVCS",
+          "nvNsVSVCVCSs",
+          "NVnvNncSCVCS"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "stamping-pier-leaves-old-counter",
+          "validating-pier-validates-park"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "validating-pier-validates-park": {
+            "trace": "NVSNnvS",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVnvsnVSVS",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-train-ticket-sheets",
+      "seed": 30119,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r17": 14,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "r17": {
+          "required": 129,
+          "retained": 79
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 70
+        }
+      },
+      "bathin": {
+        "deck": [
+          "NVSNVSnvsCSV",
+          "NVSvVSCnvscN",
+          "NnvSVSNVSCnv",
+          "NNVvcsVscCsv",
+          "nCVNNSVnSsVV",
+          "NVSnvsNNSVVC",
+          "nvsCNVSCnvsc",
+          "NnCsccVSCnnv",
+          "NVSNnvnnsccN",
+          "NVnvscSvscNV",
+          "nvSsvscNVSCn",
+          "nvsnvvsCncsc",
+          "NVSNVnccNSCC",
+          "NVSnNSVSvSvs"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "clearing-park-also-clears-pier",
+          "clearing-pier-invalidates-park",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-pier-invalidates-park": {
+            "trace": "NVnvscS",
+            "step": 7,
+            "expected": "[3,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVSnNSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-park-also-clears-pier": {
+            "trace": "nvsCNVSC",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "r17": {
+        "deck": [
+          "NnvSVSNVSCns",
+          "nvsNVSnNVsvs",
+          "NVSnvsNNSVVC",
+          "NVSNVSnvsNnV",
+          "NVnvscSvscNV",
+          "NVSnNSVSvSvs",
+          "nNVsSVsvsvCs",
+          "NVSNnvnnsccN",
+          "NVSNVnvsSn..",
+          "nvsnvsNVnScS",
+          "nvsnvNVSNsVs",
+          "nvsnvsnNvSCs",
+          "NVSNVSNVnVcS",
+          "nNNncSsvCsvC"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "blocked-pier-stamp-validates-park",
+          "clearing-pier-invalidates-park",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-pier-invalidates-park": {
+            "trace": "NVnvscS",
+            "step": 7,
+            "expected": "[3,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-pier-stamp-validates-park": {
+            "trace": "nvsnvNVSNsVs",
+            "step": 12,
+            "expected": "[1,3,0]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVSnNSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "NVSNVSnvsCSV",
+          "NVSvVSCnvscN",
+          "NnvSVSNVSCns",
+          "NNVvcsVscCsv",
+          "nCVNNSVnSsVs",
+          "NVSnvsNNSVVC",
+          "nvsCNVSCnvsc",
+          "NnCsccVSCnnS",
+          "NVSNnvnnsccN",
+          "NVnvscSvscNV",
+          "nvSsvscNVSCn",
+          "nvsnvvsCncsc",
+          "NVSNVnccNSCC",
+          "NVSnNSVSvSvs"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "clearing-park-also-clears-pier",
+          "clearing-pier-invalidates-park",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-pier-invalidates-park": {
+            "trace": "NVnvscS",
+            "step": 7,
+            "expected": "[3,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NVSnNSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-park-also-clears-pier": {
+            "trace": "nvsCNVSC",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "nvNVSNvVsvss",
+          "nNVsSVsvsvCs",
+          "NVSNVnVsvsCs",
+          "nvsNVSnNVsvs",
+          "nvsnvNVSNsVs",
+          "NnSVsvssvCsv",
+          "NVSnVSsvssvC",
+          "nNNncSsvCsvC",
+          "nvsnNSncSsvC",
+          "NVSNVSnVsvss",
+          "nvsnvsnNvSCs",
+          "nvsnvsNVnScS",
+          "NVnncSsvCsvC",
+          "NVSNVSNVnVcS"
+        ],
+        "hits": [
+          "blocked-pier-stamp-validates-park",
+          "clearing-park-also-clears-pier",
+          "stamping-pier-leaves-old-counter",
+          "validating-pier-validates-park"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "validating-pier-validates-park": {
+            "trace": "NVSNVnVsvs",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-pier-stamp-validates-park": {
+            "trace": "nvsnvNVSNsVs",
+            "step": 12,
+            "expected": "[1,3,0]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnVSsvs",
+            "step": 9,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-park-also-clears-pier": {
+            "trace": "NVSnVSsvssvC",
+            "step": 12,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-train-ticket-sheets",
+      "seed": 30203,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r17": 13,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 122,
+          "retained": 122
+        },
+        "r17": {
+          "required": 124,
+          "retained": 77
+        },
+        "actors": {
+          "required": 122,
+          "retained": 122
+        },
+        "suffix_deck": {
+          "required": 124,
+          "retained": 67
+        }
+      },
+      "bathin": {
+        "deck": [
+          "NVSNVSnvsCSV",
+          "nvVsnvscNVSC",
+          "NnvSVSNVSCnv",
+          "nCVsNVSsccVC",
+          "NVnvsSCnvscV",
+          "NVSnvsNNSVVC",
+          "ncSCvscNNVSC",
+          "nvsNnSVSvSVS",
+          "NVSNnvnnsccN",
+          "nvSsvscNVSCn",
+          "nvsnvvsCncsc",
+          "NVSNVnccNSCC",
+          "NvcsNnnsNcNv",
+          "NVSNVSNnVSvS"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "clearing-park-also-clears-pier",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-park-stamp-increments-counter": {
+            "trace": "nvsNnSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-park-also-clears-pier": {
+            "trace": "NVnvsSC",
+            "step": 7,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "r17": {
+        "deck": [
+          "NnVvSsNnSvVS",
+          "NnvSVSNVSCnN",
+          "NVSNVSnvsNVn",
+          "NVnvsSCnvscV",
+          "nvsNnSVSvSVS",
+          "NVSnvsNNSVVC",
+          "NVSNnvnnsccN",
+          "NnVvSNVsnVcS",
+          "nCVsNVSsccVC",
+          "NVSNVSNVnvsN",
+          "NVSnsCNNCCSs",
+          "NVSNVnvsSn..",
+          "nvNNCCSsNNCC",
+          "NnVvSsnvvsNN"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "clearing-park-also-clears-pier",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-park-stamp-increments-counter": {
+            "trace": "nvsNnSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-park-also-clears-pier": {
+            "trace": "NVnvsSC",
+            "step": 7,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "NVSNVSnvsCSV",
+          "nvVsnvscNVSC",
+          "NnvSVSNVSCnN",
+          "nCVsNVSsccVC",
+          "NVnvsSCnvscV",
+          "NVSnvsNNSVVC",
+          "ncSCvscNNVSC",
+          "nvsNnSVSvSVS",
+          "NVSNnvnnsccN",
+          "nvSsvscNVSCn",
+          "nvsnvvsCncsc",
+          "NVSNVnccNSCC",
+          "NvcsNnnsNcVs",
+          "NVSNVSNnVSvS"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "clearing-park-also-clears-pier",
+          "stamping-pier-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-park-stamp-increments-counter": {
+            "trace": "nvsNnSVS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NVSnvs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-park-also-clears-pier": {
+            "trace": "NVnvsSC",
+            "step": 7,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "NnVvSNvSVSvS",
+          "nvsnvsnNVvSN",
+          "NVSNnsvVSNNC",
+          "NnvSvCsNNSsn",
+          "nvNsVSNNCNSs",
+          "NnVvSsNnSvVS",
+          "NnVvsnsVcSNC",
+          "NVSnsCNNCCSs",
+          "nvsNSVSNNCNS",
+          "NVSNVSNVnScS",
+          "NnVSVcSNCCSs",
+          "nvNNCCSsNNCC",
+          "NnVvSsnvvsNN",
+          "NnVvSNVsnVcS"
+        ],
+        "hits": [
+          "blocked-park-stamp-increments-counter",
+          "stamping-pier-leaves-old-counter",
+          "validating-pier-validates-park"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "validating-pier-validates-park": {
+            "trace": "NVSNnsvVS",
+            "step": 9,
+            "expected": "[3,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-park-stamp-increments-counter": {
+            "trace": "NnVvSNvSVS",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "stamping-pier-leaves-old-counter": {
+            "trace": "NnVvSs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    }
+  ]
+}

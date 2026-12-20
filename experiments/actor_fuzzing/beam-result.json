@@ -1,0 +1,1263 @@
+{
+  "round": 16,
+  "method": "beam_deck",
+  "weights": [
+    1,
+    6,
+    2,
+    2,
+    4
+  ],
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 14,
+    "actors": 14,
+    "suffix_deck": 16,
+    "beam_deck": 14,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [],
+      "lost": []
+    },
+    "actors": {
+      "gained": [],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "ceramic-glaze-swabs",
+          28807,
+          "coating-sap-also-uncoats-mist"
+        ],
+        [
+          "ceramic-glaze-swabs",
+          28909,
+          "measuring-mist-reads-sap"
+        ],
+        [
+          "ceramic-glaze-swabs",
+          28909,
+          "wiping-sap-also-wipes-mist"
+        ],
+        [
+          "ceramic-glaze-swabs",
+          29021,
+          "coating-sap-also-uncoats-mist"
+        ],
+        [
+          "ceramic-glaze-swabs",
+          29021,
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        [
+          "semaphore-miniatures",
+          28807,
+          "dropping-west-reverts-east-angle"
+        ],
+        [
+          "semaphore-miniatures",
+          28909,
+          "dropping-west-reverts-east-angle"
+        ]
+      ],
+      "lost": [
+        [
+          "ceramic-glaze-swabs",
+          28807,
+          "wiping-sap-also-wipes-mist"
+        ],
+        [
+          "ceramic-glaze-swabs",
+          28909,
+          "coating-sap-also-uncoats-mist"
+        ],
+        [
+          "semaphore-miniatures",
+          28807,
+          "blocked-east-send-changes-last-signal"
+        ],
+        [
+          "semaphore-miniatures",
+          28807,
+          "blocked-west-send-reverts-east-angle"
+        ],
+        [
+          "semaphore-miniatures",
+          28807,
+          "rotating-east-also-rotates-west"
+        ],
+        [
+          "semaphore-miniatures",
+          28909,
+          "blocked-east-send-changes-last-signal"
+        ],
+        [
+          "semaphore-miniatures",
+          28909,
+          "rotating-east-also-rotates-west"
+        ],
+        [
+          "semaphore-miniatures",
+          29021,
+          "blocked-east-send-changes-last-signal"
+        ],
+        [
+          "semaphore-miniatures",
+          29021,
+          "blocked-west-send-reverts-east-angle"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "ceramic-glaze-swabs",
+      "seed": 28807,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "beam_deck": 0,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 144,
+          "retained": 144
+        },
+        "beam_deck": {
+          "required": 145,
+          "retained": 145
+        },
+        "actors": {
+          "required": 144,
+          "retained": 144
+        },
+        "suffix_deck": {
+          "required": 145,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "cCMcdwmCDWMd",
+          "CDCcdmMMcdwm",
+          "CDCMCWcWDdWM",
+          "CcdcmcCDmmCD",
+          "cmdcWDmmCDWM",
+          "CMcdcWDmCDWM",
+          "CDcmdcwMdwmm",
+          "cdcMCDWMcdwm",
+          "CDMCWWDdCDWM",
+          "CMDCwMdMcdwm",
+          "CcWwmCDWMcdw",
+          "CDMcWDdmCDWM",
+          "cdWDmdwmCDWM",
+          "CDcdcmMMcdwm"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CcWwmCDWMcd",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdcmcCDmmCD",
+            "step": 12,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "beam_deck": {
+        "deck": [
+          "cCMcdwmCDWMm",
+          "CDCcdmMMcdwm",
+          "CDCMCWcWDdWM",
+          "CcdcmcCDmmCD",
+          "cmdcWDmmCDWM",
+          "CMcdcWDmCDWM",
+          "CDcmdcwMdwmm",
+          "cdcMCDWMcdwm",
+          "CDMCWWDdCDWM",
+          "CMDCwMdMcdwm",
+          "CcWwmCDWMcdw",
+          "CDMcWDdmCDWM",
+          "cdWDmdwmCDWM",
+          "CDcdcmMMcdwm"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CcWwmCDWMcd",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdcmcCDmmCD",
+            "step": 12,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "cCMcdwmCDWMm",
+          "CDCcdmMMcdwm",
+          "CDCMCWcWDdWM",
+          "CcdcmcCDmmCD",
+          "cmdcWDmmCDWM",
+          "CMcdcWDmCDWM",
+          "CDcmdcwMdwmm",
+          "cdcMCDWMcdwm",
+          "CDMCWWDdCDWM",
+          "CMDCwMdMcdwm",
+          "CcWwmCDWMcdw",
+          "CDMcWDdmCDWM",
+          "cdWDmdwmCDWM",
+          "CDcdcmMMcdwm"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CcWwmCDWMcd",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdcmcCDmmCD",
+            "step": 12,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "CDcdcCMmMdwd",
+          "cdcmcCDmMdwd",
+          "CMDcdcMdmMwd",
+          "CcdmDCmMdwdW",
+          "CDCcdccMmdwd",
+          "cmdcCDdwdwWd",
+          "CMCccdMdwWmM",
+          "CMDCcdcMCdwd",
+          "CDMcdcMWmdwd",
+          "CMcdcCDmMdwd",
+          "CDCMCcdMWdwd",
+          "cdmcdDwdwWCd",
+          "CcdcDDdwdwWd",
+          "CDMCcMcdMwWd"
+        ],
+        "hits": [
+          "dabbing-sap-incorrectly-changes-meter",
+          "wiping-sap-also-wipes-mist"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "wiping-sap-also-wipes-mist": {
+            "trace": "CDCMCcdMW",
+            "step": 9,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdmD",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "ceramic-glaze-swabs",
+      "seed": 28909,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "beam_deck": 0,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 145,
+          "retained": 145
+        },
+        "beam_deck": {
+          "required": 145,
+          "retained": 145
+        },
+        "actors": {
+          "required": 145,
+          "retained": 145
+        },
+        "suffix_deck": {
+          "required": 145,
+          "retained": 58
+        }
+      },
+      "bathin": {
+        "deck": [
+          "CDCMCWcWDdWM",
+          "CMDCwMdMcdwm",
+          "cdCDWMcdwmCD",
+          "wcDCMdmDcmwC",
+          "CDCcmdcWDmWM",
+          "CDcdcmMMcdwm",
+          "cdcmcwDdcdwm",
+          "CDMCWWDdCDWM",
+          "dCdWmwMcmCwM",
+          "CDMcWDdmCDWM",
+          "cdmcWDmmCDWM",
+          "CcdcmcWDmDWM",
+          "cmDdwmCDWMcd",
+          "CDcmdcwMdwmm"
+        ],
+        "hits": [
+          "dabbing-sap-incorrectly-changes-meter",
+          "measuring-mist-reads-sap",
+          "wiping-sap-also-wipes-mist"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "wiping-sap-also-wipes-mist": {
+            "trace": "CcdcmcWDmDW",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          },
+          "measuring-mist-reads-sap": {
+            "trace": "wcDCMdm",
+            "step": 7,
+            "expected": "[false,true,3]",
+            "actual": "[false,true,1]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "wcDCMdmD",
+            "step": 8,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "beam_deck": {
+        "deck": [
+          "CDCMCWcWDdWM",
+          "CMDCwMdMcdwm",
+          "cdCDWMcdwmCD",
+          "wcDCMdmDcmwC",
+          "CDCcmdcWDmWM",
+          "CDcdcmMMcdwm",
+          "cdcmcwDdcdwm",
+          "CDMCWWDdCDWM",
+          "dCdWmwMcmCwM",
+          "CDMcWDdmCDWM",
+          "cdmcWDmmCDWM",
+          "CcdcmcWDmDWM",
+          "cmDdwmCDWMcd",
+          "CDcmdcwMdwmm"
+        ],
+        "hits": [
+          "dabbing-sap-incorrectly-changes-meter",
+          "measuring-mist-reads-sap",
+          "wiping-sap-also-wipes-mist"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "wiping-sap-also-wipes-mist": {
+            "trace": "CcdcmcWDmDW",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          },
+          "measuring-mist-reads-sap": {
+            "trace": "wcDCMdm",
+            "step": 7,
+            "expected": "[false,true,3]",
+            "actual": "[false,true,1]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "wcDCMdmD",
+            "step": 8,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "CDCMCWcWDdWM",
+          "CMDCwMdMcdwm",
+          "cdCDWMcdwmCD",
+          "wcDCMdmDcmwC",
+          "CDCcmdcWDmWM",
+          "CDcdcmMMcdwm",
+          "cdcmcwDdcdwm",
+          "CDMCWWDdCDWM",
+          "dCdWmwMcmCwM",
+          "CDMcWDdmCDWM",
+          "cdmcWDmmCDWM",
+          "CcdcmcWDmDWM",
+          "cmDdwmCDWMcd",
+          "CDcmdcwMdwmm"
+        ],
+        "hits": [
+          "dabbing-sap-incorrectly-changes-meter",
+          "measuring-mist-reads-sap",
+          "wiping-sap-also-wipes-mist"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "wiping-sap-also-wipes-mist": {
+            "trace": "CcdcmcWDmDW",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          },
+          "measuring-mist-reads-sap": {
+            "trace": "wcDCMdm",
+            "step": 7,
+            "expected": "[false,true,3]",
+            "actual": "[false,true,1]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "wcDCMdmD",
+            "step": 8,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "CcdcDMCmCmMc",
+          "cCDdCCcCCcdm",
+          "cdcmccDCCdmM",
+          "CDCMCcdmMCCc",
+          "cmdcMwdDCCmM",
+          "CcdMDCccmMCC",
+          "CMCWdDCcCCcd",
+          "cdmcdcDCCdmM",
+          "CDMCWccdDCCm",
+          "CcdDCMcdmMCC",
+          "CcmDcCdCcCCd",
+          "CcDCMWccDCCd",
+          "CcdcMDccCCdm",
+          "CcdmDCcCmMCc"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CMCWdDCcCCcd",
+            "step": 12,
+            "expected": "[false,false,1]",
+            "actual": "[false,true,1]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdmD",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "ceramic-glaze-swabs",
+      "seed": 29021,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "beam_deck": 1,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 146,
+          "retained": 146
+        },
+        "beam_deck": {
+          "required": 146,
+          "retained": 136
+        },
+        "actors": {
+          "required": 146,
+          "retained": 146
+        },
+        "suffix_deck": {
+          "required": 146,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "cCDdWMcdwmCD",
+          "CcWwmCDWMcdw",
+          "cdcMCDWMcdwm",
+          "CcdcmcCDmmCD",
+          "CDMCWWDdCDWM",
+          "CDMcwMdMcdwm",
+          "cdmwWCDWMcdw",
+          "cMwWmCDCDCDW",
+          "cmdcWDmmCDWM",
+          "CMDCwMdMcdwm",
+          "CMcdWDmmCDWM",
+          "CDCMCWcWDdWM",
+          "CDcmdcMMcdwm",
+          "CDCcdmcWDmWM"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CcWwmCDWMcd",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdcmcCDmmCD",
+            "step": 12,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "beam_deck": {
+        "deck": [
+          "cCDdWMcdwmCD",
+          "CcWwmCDWMcdw",
+          "cdcMCDWMcdwm",
+          "CcdcmcCDmmCD",
+          "CDMCWWDdCDWM",
+          "CDMcwMdMcdwm",
+          "cdmwWCDWMcdw",
+          "cCDCdcDCMmDM",
+          "cmdcWDmmCDWM",
+          "CMDCwMdMcdwm",
+          "CMcdWDmmCDWM",
+          "CDCMCWcWDdWM",
+          "CDcmdcMMcdwm",
+          "CDCcdmcWDmWM"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CcWwmCDWMcd",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdcmcCDmmCD",
+            "step": 12,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "cCDdWMcdwmCD",
+          "CcWwmCDWMcdw",
+          "cdcMCDWMcdwm",
+          "CcdcmcCDmmCD",
+          "CDMCWWDdCDWM",
+          "CDMcwMdMcdwm",
+          "cdmwWCDWMcdw",
+          "cMwWmCDCDCDW",
+          "cmdcWDmmCDWM",
+          "CMDCwMdMcdwm",
+          "CMcdWDmmCDWM",
+          "CDCMCWcWDdWM",
+          "CDcmdcMMcdwm",
+          "CDCcdmcWDmWM"
+        ],
+        "hits": [
+          "coating-sap-also-uncoats-mist",
+          "dabbing-sap-incorrectly-changes-meter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "coating-sap-also-uncoats-mist": {
+            "trace": "CcWwmCDWMcd",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "dabbing-sap-incorrectly-changes-meter": {
+            "trace": "CcdcmcCDmmCD",
+            "step": 12,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "cCDdcmMCMmDM",
+          "CMDcdMmDMcDM",
+          "cmCDCdccMmDM",
+          "cdcmcmMDMWmD",
+          "CDCMCmDMmcDM",
+          "cCDCdcDCMmDM",
+          "cCdcmDWmMDDM",
+          "cmdcDwDmDMWm",
+          "cCDMCdcDWDmD",
+          "cmccWDmMDMcD",
+          "CcMmDDMDMcDM",
+          "CDMCDcMmDMDM",
+          "cCDCMdcdWDmM",
+          "CMDCccMmDMDM"
+        ],
+        "hits": [],
+        "false_control": false,
+        "first_divergence": {}
+      }
+    },
+    {
+      "workflow": "semaphore-miniatures",
+      "seed": 28807,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "beam_deck": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "beam_deck": {
+          "required": 128,
+          "retained": 110
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 128,
+          "retained": 68
+        }
+      },
+      "bathin": {
+        "deck": [
+          "ursdUSrsdURS",
+          "ursuURSDursd",
+          "UuRSursdURSD",
+          "UursduUSsRSd",
+          "URurDRSDursd",
+          "SddssuUsDSDs",
+          "URSDUSrsdURS",
+          "ursdusRSDurs",
+          "URSRrsdUSDDu",
+          "UurRSsRSrsdU",
+          "URudrsdURSDD",
+          "URSurSRDDurs",
+          "UursRdurRsSD",
+          "URSusURSDurs"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRdurRs",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,2]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSurs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "beam_deck": {
+        "deck": [
+          "URSurDUrsSrs",
+          "UursduUSsRSd",
+          "UursRdurRsSD",
+          "ursdUSrsdURS",
+          "SddssuUsDSDs",
+          "URSusURSDurs",
+          "UurRSsRSrsdU",
+          "ursURrsSrsSU",
+          "ursdusRSDurs",
+          "URSRrsdUSDDu",
+          "UuRSursdURSD",
+          "URSDUSrsdURS",
+          "URudrsdURSDD",
+          "UusSURurDUdS"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRdurRs",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,2]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSurs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ursdUSrsdURS",
+          "ursuURSDursd",
+          "UuRSursdURSD",
+          "UursduUSsRSd",
+          "URurDRSDurSd",
+          "SddssuUsDSDs",
+          "URSDUSrsdURS",
+          "ursdusRSDurs",
+          "URSRrsdUSDDu",
+          "UurRSsRSrsdU",
+          "URudrsdURSDD",
+          "URSurSRDDurs",
+          "UursRdurRsSD",
+          "URSusURSDurs"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRdurRs",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,2]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSurs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "UuRsrsSrSrrs",
+          "urUSrsSrsrsS",
+          "URSDUuRrsrsS",
+          "ursduURrSrsS",
+          "URSurDUrsSrs",
+          "UursduUrSrsS",
+          "ursURrsSrsSU",
+          "URuURdSrsUdD",
+          "URSursduSrrs",
+          "uUUDsrrSdrsS",
+          "UursdRurUsDs",
+          "URSDURuURdSr",
+          "UurURdSrsSUd",
+          "URSDuUUDsrrS"
+        ],
+        "hits": [
+          "blocked-east-send-changes-last-signal",
+          "blocked-west-send-reverts-east-angle",
+          "rotating-east-also-rotates-west",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rotating-east-also-rotates-west": {
+            "trace": "URSDUuRrsrsS",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-west-send-reverts-east-angle": {
+            "trace": "URSDUuRrsrsS",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-east-send-changes-last-signal": {
+            "trace": "ursduURrS",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "URSurs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "semaphore-miniatures",
+      "seed": 28909,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "beam_deck": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "beam_deck": {
+          "required": 130,
+          "retained": 116
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 60
+        }
+      },
+      "bathin": {
+        "deck": [
+          "ursdUSrsdURS",
+          "ursuURSDursd",
+          "UuRSursdURSD",
+          "UursduUSsRSd",
+          "URurDRSDursd",
+          "rSsRdurUrSuu",
+          "URudrsdURSDD",
+          "URSDUSrsdURS",
+          "ursdusRSDurs",
+          "URSRrsdUSDDu",
+          "UurRSsRSrsdU",
+          "URSurSRDDurs",
+          "UursRdurRsSD",
+          "URSusURSDurs"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRdurRs",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,2]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSurs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "beam_deck": {
+        "deck": [
+          "UursduUSsRSd",
+          "UuRSrDURSUrS",
+          "UursRdurRsSD",
+          "URurDRSDursd",
+          "ursdUSrsdURS",
+          "URSusURSDurs",
+          "UurRSsRSrsdU",
+          "ursuURSDursd",
+          "URSRrsdUSDDu",
+          "UuRSursdURSD",
+          "UuUusrSRDUdS",
+          "URSDUSrsdURS",
+          "ursdusRSDurs",
+          "URSurSRDDurs"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRdurRs",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,2]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSurs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ursdUSrsdURS",
+          "ursuURSDursd",
+          "UuRSursdURSD",
+          "UursduUSsRSd",
+          "URurDRSDursd",
+          "rSsRdurUrSUu",
+          "URudrsdURSDD",
+          "URSDUSrsdURS",
+          "ursdusRSDurs",
+          "URSRrsdUSDDu",
+          "UurRSsRSrsdU",
+          "URSurSRDDurs",
+          "UursRdurRsSD",
+          "URSusURSDurs"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRdurRs",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,2]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSurs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "UursdurRsSrS",
+          "UuRSrDURSUrS",
+          "URusrSsUurUu",
+          "urUSrSsUurUu",
+          "UuRSDURRsrsU",
+          "ursdurUSrSsU",
+          "UursRSDURURS",
+          "URSDUuSDsUUu",
+          "UursduRrRsUu",
+          "URSuUsurUurd",
+          "UuRSrsdurUrs",
+          "UurRRdSUrdRU",
+          "ursURUurdUuU",
+          "URSDURusrsUu"
+        ],
+        "hits": [
+          "blocked-east-send-changes-last-signal",
+          "rotating-east-also-rotates-west",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rotating-east-also-rotates-west": {
+            "trace": "UuRSDURRs",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-east-send-changes-last-signal": {
+            "trace": "UursdurRsS",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "UuRSrs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "semaphore-miniatures",
+      "seed": 29021,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "beam_deck": 2,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "beam_deck": {
+          "required": 131,
+          "retained": 117
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "ursUSursdURS",
+          "UursURSDursd",
+          "UurDURSDursd",
+          "URuUSursdURS",
+          "URursursdURS",
+          "URSDuUSsRSsd",
+          "URSRrsdUSDDu",
+          "ursrRSDusddU",
+          "URSDUSrsdURS",
+          "UursRduRSsRS",
+          "ursdusRSDurs",
+          "uUSsRSSDursd",
+          "URSurSRDDurs",
+          "SUUsdDRddSDr"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "rotating-east-also-rotates-west",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rotating-east-also-rotates-west": {
+            "trace": "URSDuUSsRS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRduRS",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "URuUSurs",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "beam_deck": {
+        "deck": [
+          "ursUSursdURS",
+          "uUrsRSDURRuS",
+          "UurDURSDursd",
+          "URuUSursdURS",
+          "URursursdURS",
+          "URSDuUSsRSsd",
+          "URSRrsdUSDDR",
+          "ursrRSDusddU",
+          "URSDUSrsdURS",
+          "UursRduRSsRS",
+          "ursdusRSDurs",
+          "uUSsRSSDurSs",
+          "URSurSRDDurs",
+          "uUuSUsrsSUdS"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "rotating-east-also-rotates-west",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rotating-east-also-rotates-west": {
+            "trace": "URSDuUSsRS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRduRS",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "URuUSurs",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ursUSursdURS",
+          "UursURSDursd",
+          "UurDURSDursd",
+          "URuUSursdURS",
+          "URursursdURS",
+          "URSDuUSsRSsd",
+          "URSRrsdUSDDR",
+          "ursrRSDusddU",
+          "URSDUSrsdURS",
+          "UursRduRSsRS",
+          "ursdusRSDurs",
+          "uUSsRSSDurSs",
+          "URSurSRDDurs",
+          "SUUsdDRdrsRD"
+        ],
+        "hits": [
+          "dropping-west-reverts-east-angle",
+          "rotating-east-also-rotates-west",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rotating-east-also-rotates-west": {
+            "trace": "URSDuUSsRS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "dropping-west-reverts-east-angle": {
+            "trace": "UursRduRS",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "URuUSurs",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "uURSDURrSsRs",
+          "uUrsRdursuRs",
+          "uUrsdurrSRSR",
+          "uUrDURSsRuSd",
+          "URSDURusRSsR",
+          "uURrrsRSsDRD",
+          "ursdurUSRSsR",
+          "uURSrsdurRrs",
+          "uURSDUrRrSRu",
+          "uUrsRSDURRuS",
+          "uUuUdSRRDRDS",
+          "uURruURsRRDR",
+          "URuudSRDRDuR",
+          "ursduUsdSRRD"
+        ],
+        "hits": [
+          "blocked-east-send-changes-last-signal",
+          "blocked-west-send-reverts-east-angle",
+          "dropping-west-reverts-east-angle",
+          "rotating-east-also-rotates-west",
+          "west-send-skips-indicator-refresh"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "rotating-east-also-rotates-west": {
+            "trace": "uURSDURrS",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          },
+          "dropping-west-reverts-east-angle": {
+            "trace": "uUrsRdurs",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-west-send-reverts-east-angle": {
+            "trace": "uURSDURrSsRs",
+            "step": 12,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-east-send-changes-last-signal": {
+            "trace": "ursdurUSRS",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "west-send-skips-indicator-refresh": {
+            "trace": "uURSrs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    }
+  ]
+}

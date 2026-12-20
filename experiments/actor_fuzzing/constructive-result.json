@@ -1,0 +1,1387 @@
+{
+  "round": 14,
+  "method": "constructive_deck",
+  "weights": [
+    1,
+    6,
+    2,
+    2,
+    4
+  ],
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 12,
+    "actors": 12,
+    "suffix_deck": 27,
+    "constructive_deck": 17,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "party-balloon-strings",
+          25913,
+          "clearing-heart-deflates-round"
+        ],
+        [
+          "tiled-picture-puzzles",
+          25913,
+          "resetting-oak-disturbs-whale-fit"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "blocked-oak-peek-changes-shared-tile"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "blocked-whale-peek-fits-oak"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "peeking-whale-reads-oak-piece"
+        ]
+      ],
+      "lost": []
+    },
+    "actors": {
+      "gained": [
+        [
+          "party-balloon-strings",
+          25913,
+          "clearing-heart-deflates-round"
+        ],
+        [
+          "tiled-picture-puzzles",
+          25913,
+          "resetting-oak-disturbs-whale-fit"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "blocked-oak-peek-changes-shared-tile"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "blocked-whale-peek-fits-oak"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "peeking-whale-reads-oak-piece"
+        ]
+      ],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "party-balloon-strings",
+          26003,
+          "clearing-heart-deflates-round"
+        ],
+        [
+          "party-balloon-strings",
+          26189,
+          "clearing-heart-deflates-round"
+        ],
+        [
+          "tiled-picture-puzzles",
+          25913,
+          "fitting-whale-also-fits-oak"
+        ]
+      ],
+      "lost": [
+        [
+          "party-balloon-strings",
+          25913,
+          "blowing-round-fills-heart"
+        ],
+        [
+          "party-balloon-strings",
+          25913,
+          "clearing-round-erases-heart-marker"
+        ],
+        [
+          "party-balloon-strings",
+          25913,
+          "tying-half-full-heart-borrows-round-air"
+        ],
+        [
+          "party-balloon-strings",
+          25913,
+          "tying-heart-deflates-round"
+        ],
+        [
+          "party-balloon-strings",
+          26003,
+          "blowing-round-fills-heart"
+        ],
+        [
+          "party-balloon-strings",
+          26003,
+          "tying-half-full-heart-borrows-round-air"
+        ],
+        [
+          "party-balloon-strings",
+          26003,
+          "tying-heart-deflates-round"
+        ],
+        [
+          "party-balloon-strings",
+          26189,
+          "blowing-round-fills-heart"
+        ],
+        [
+          "party-balloon-strings",
+          26189,
+          "tying-half-full-heart-borrows-round-air"
+        ],
+        [
+          "tiled-picture-puzzles",
+          25913,
+          "peeking-whale-reads-oak-piece"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26003,
+          "blocked-oak-peek-changes-shared-tile"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26003,
+          "resetting-oak-disturbs-whale-fit"
+        ],
+        [
+          "tiled-picture-puzzles",
+          26189,
+          "resetting-oak-disturbs-whale-fit"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "party-balloon-strings",
+      "seed": 25913,
+      "replaced": 12,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "constructive_deck": 12,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "constructive_deck": {
+          "required": 127,
+          "retained": 108
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 127,
+          "retained": 59
+        }
+      },
+      "bathin": {
+        "deck": [
+          "BBBTCbtlcBTL",
+          "BBTCBBbbLTtC",
+          "BBTbbTBLCCbt",
+          "bbtcbCtTLbbt",
+          "BBTCBbblTtlc",
+          "bbltTLCltlcB",
+          "BbbbTtBTLCbt",
+          "BBbLTtlcTLLC",
+          "BbbtcbblTtlc",
+          "BBbbttblccBT",
+          "BbbtbTLLCbtl",
+          "BbbBTtbtlcBT",
+          "bbtcTlcBTLCb",
+          "BBTbBtllcBTL"
+        ],
+        "hits": [
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tying-heart-keeps-round-marker": {
+            "trace": "BbbBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "constructive_deck": {
+        "deck": [
+          "BbbbTtBTLCbt",
+          "bbBBTtcbbLlt",
+          "BBbLTtlcTLLC",
+          "BbbtbTLLCbtl",
+          "BBTbBtllcBTL",
+          "bbltTLCltlcT",
+          "BbbtcbblTtlc",
+          "bbBBTCBBlLtL",
+          "BBTCBBbbLTtC",
+          "BBbbttblccBT",
+          "bbtcbCtTLbbt",
+          "bbtBBcbtLbbC",
+          "BBTCBbblTtlc",
+          "BBTbbTBLCCbt"
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "bbtBBcbtL",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "bbBBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "BBBTCbtlcBTL",
+          "BBTCBBbbLTtC",
+          "BBTbbTBLCCbt",
+          "bbtcbCtTLbbt",
+          "BBTCBbblTtlc",
+          "bbltTLCltlcT",
+          "BbbbTtBTLCbt",
+          "BBbLTtlcTLLC",
+          "BbbtcbblTtlc",
+          "BBbbttblccBT",
+          "BbbtbTLLCbtl",
+          "BbbBTtbtlcBT",
+          "bbtcTlcBTLlC",
+          "BBTbBtllcBTL"
+        ],
+        "hits": [
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tying-heart-keeps-round-marker": {
+            "trace": "BbbBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "bbBBTCBBlLtL",
+          "bBBTCBBtbtLb",
+          "bbtcbbBBLltL",
+          "BBbBtLbbCbCc",
+          "bbtBBcbtLbbC",
+          "bbBlTtLCcCct",
+          "bbtcbBBBTtbb",
+          "BBTCBbbtLbCc",
+          "bbtBBTCBBbLL",
+          "bbBBTtcbbLlt",
+          "bBBbBtbCbCcb",
+          "bbtcBBbbtLbC",
+          "bbtcbBTlLCct",
+          "bBBTCBTlLbbb"
+        ],
+        "hits": [
+          "blowing-round-fills-heart",
+          "clearing-heart-deflates-round",
+          "clearing-round-erases-heart-marker",
+          "tying-half-full-heart-borrows-round-air",
+          "tying-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blowing-round-fills-heart": {
+            "trace": "bbtcbBBBTt",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[3,3,2]"
+          },
+          "clearing-heart-deflates-round": {
+            "trace": "bbtBBcbtL",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-deflates-round": {
+            "trace": "bBBTCBBtbtL",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[0,3,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "bbBBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-round-erases-heart-marker": {
+            "trace": "bBBbBtbC",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,3,0]"
+          },
+          "tying-half-full-heart-borrows-round-air": {
+            "trace": "bBBTCBBt",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "party-balloon-strings",
+      "seed": 26003,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "constructive_deck": 13,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 127,
+          "retained": 127
+        },
+        "constructive_deck": {
+          "required": 127,
+          "retained": 93
+        },
+        "actors": {
+          "required": 127,
+          "retained": 127
+        },
+        "suffix_deck": {
+          "required": 127,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "BTLLCbtlcTtl",
+          "BBTLCbtlcBTL",
+          "bbtctLCbtlcB",
+          "bbtcbbLtTLCb",
+          "BBbbTtlcBTLC",
+          "BBTbbltltlcB",
+          "bBbBTCBtLtBl",
+          "BcbTbCbLBlBB",
+          "BbbbTtBTLCbt",
+          "BBbtTtTLCbtl",
+          "BBTCBbblTtlc",
+          "BBbbtcbLTtLC",
+          "BbbtccTtlBBT",
+          "BBTCBBtlcBTT"
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "BBbbtcbL",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "BBbbTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "constructive_deck": {
+        "deck": [
+          "bBbBTCBtLtBl",
+          "BBbbtcbLTtLC",
+          "BcbTbCbLBlBB",
+          "BBTbbltltlcB",
+          "BbbbTtBTLCbt",
+          "bbtcbbLtTLCb",
+          "bbBBTCBlTtbT",
+          "BbbtTbcTbTbT",
+          "bbBBTtcbbTlt",
+          "BBbtTtTLCbtl",
+          "BBTCBblTctlC",
+          "BBbbtTCBBcT.",
+          "bBBtLTtbTbcT",
+          "bbBlLtTcTctl"
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "BBbbtcbL",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "bbBBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "BTLLCbtlcTtl",
+          "BBTLCbtlcBTL",
+          "bbtctLCbtlcB",
+          "bbtcbbLtTLCb",
+          "BBbbTtlcBTLC",
+          "BBTbbltltlcB",
+          "bBbBTCBtLtBl",
+          "BcbTbCbLBlBB",
+          "BbbbTtBTLCbt",
+          "BBbtTtTLCbtl",
+          "BBTCBbblTtlc",
+          "BBbbtcbLTtLC",
+          "BbbtccTtlBBT",
+          "BBTCBBtlcBTT"
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "BBbbtcbL",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "BBbbTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "bBBtLTtbTbcT",
+          "bbBBTCBlTtbT",
+          "BbbtTbcTbTbT",
+          "bBBTCBBtbtTT",
+          "bbtcbBBtbTtT",
+          "BBTCBBbBTtTb",
+          "bbtcbbBBlLtT",
+          "bbtBBTCBBbLT",
+          "bBBbBtTTbcTb",
+          "bbBlLtTcTctl",
+          "bbBBTCBBbLTt",
+          "bbBBTtcbbTlt",
+          "bbBBblTTbTbc",
+          "BBTCBblTctlC"
+        ],
+        "hits": [
+          "blowing-round-fills-heart",
+          "tying-half-full-heart-borrows-round-air",
+          "tying-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blowing-round-fills-heart": {
+            "trace": "bbtcbBBt",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "tying-heart-deflates-round": {
+            "trace": "bBBTCBBtbtT",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[1,3,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "bbBBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "tying-half-full-heart-borrows-round-air": {
+            "trace": "bBBTCBBt",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "party-balloon-strings",
+      "seed": 26189,
+      "replaced": 12,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "constructive_deck": 12,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "constructive_deck": {
+          "required": 127,
+          "retained": 103
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 127,
+          "retained": 60
+        }
+      },
+      "bathin": {
+        "deck": [
+          "BbbtbTLLCbtl",
+          "BbbtcLTLCbtl",
+          "BBbbtcbbLTtC",
+          "BbbBTtbtlcBT",
+          "bbltTLCltlcB",
+          "bbtcBTtlcBTL",
+          "BbbtcbTtLCbt",
+          "BBTbBtllcBTL",
+          "BBTCBbBBTLCb",
+          "BBTbbTBLCCbt",
+          "BBbLTtlcTLLC",
+          "BBBTCbtlcBTL",
+          "BBTCBBbLTtLC",
+          "BbbbTtBTLCbt"
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "BBbbtcbbL",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "BbbBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "constructive_deck": {
+        "deck": [
+          "BbbtcbTtLCbt",
+          "bbBBTtcbbTll",
+          "BBbbtcbbLTtC",
+          "BbbbTtBTLCbt",
+          "BBTbBtllcBTL",
+          "BBbLTtlcTLLC",
+          "bbltTLCltlTc",
+          "BbbtbTLLCbtl",
+          "bbBBTCBBlLTl",
+          "bBBbBlccTcTb",
+          "bbtcBTtlcBTt",
+          "BBBTCbtlcBTL",
+          "BbbtcLTLCbtl",
+          "BBbbtTCBBcT."
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "BBbbtcbbL",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "bbBBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "BbbtbTLLCbtl",
+          "BbbtcLTLCbtl",
+          "BBbbtcbbLTtC",
+          "BbbBTtbtlcBT",
+          "bbltTLCltlTc",
+          "bbtcBTtlcBTt",
+          "BbbtcbTtLCbt",
+          "BBTbBtllcBTL",
+          "BBTCBbBBTLCb",
+          "BBTbbTBLCCbt",
+          "BBbLTtlcTLLC",
+          "BBBTCbtlcBTL",
+          "BBTCBBbLTtLC",
+          "BbbbTtBTLCbt"
+        ],
+        "hits": [
+          "clearing-heart-deflates-round",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clearing-heart-deflates-round": {
+            "trace": "BBbbtcbbL",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[0,1,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "BbbBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "bBtbTlccTbTl",
+          "bbBBTCBBlLTl",
+          "bBBTCBBtbTlc",
+          "BBTCBbbTlccT",
+          "bbtcbbBBlLTl",
+          "bbtcBbbTlccT",
+          "bbtBBTCBBbLT",
+          "bbtcbBBBtTlc",
+          "bBBbBlccTcTb",
+          "bbBBTtcbbTll",
+          "bbBbLlccTltC",
+          "bbtcBBbbccTc",
+          "BBTCBBbBlcTc",
+          "BBbtTccTbTbc"
+        ],
+        "hits": [
+          "blowing-round-fills-heart",
+          "tying-half-full-heart-borrows-round-air",
+          "tying-heart-keeps-round-marker"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blowing-round-fills-heart": {
+            "trace": "bbtcbBBBt",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "tying-heart-keeps-round-marker": {
+            "trace": "bbBBTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "tying-half-full-heart-borrows-round-air": {
+            "trace": "bBBTCBBt",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "tiled-picture-puzzles",
+      "seed": 25913,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "constructive_deck": 14,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "constructive_deck": {
+          "required": 129,
+          "retained": 102
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 76
+        }
+      },
+      "bathin": {
+        "deck": [
+          "fpnpFN.pffPn",
+          "NFPnfNPpFprr",
+          "NFPRNnnPpFpR",
+          "nfpNpnfrrNFP",
+          "NFnprfprNFPR",
+          "NPnfRFPRnfpr",
+          "NFnpffnpprNF",
+          "pRnRNnFPrNrf",
+          "NFPnPNFRRnfp",
+          "npfrRnprrNFP",
+          "NFPRnPpNFPRn",
+          "rpFNrPfpNPPR",
+          "nnPfFPnrPnFn",
+          "NnfnPNFPRnfp"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFPRnPpNFP",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "constructive_deck": {
+        "deck": [
+          "NnfnPNFPRnfp",
+          "nNFpnNPrPnnR",
+          "NFPnNfrPRnnR",
+          "NPnfRFPRnfpr",
+          "rpFNrPfpNPPR",
+          "NFnpffnpprNF",
+          "NFPRnPpNFPRn",
+          "NFPRNnnPpFpp",
+          "fpnpFN.pffPn",
+          "nfpNpnfrrNFP",
+          "nfNFPfNPRpnR",
+          "pRnRNnFPrNrf",
+          "nNnNPpRnRrRr",
+          "NPnfrFP....."
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "resetting-oak-disturbs-whale-fit",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFPRnPpNFP",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-oak-disturbs-whale-fit": {
+            "trace": "NFPnNfrP",
+            "step": 8,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "fpnpFN.pffPn",
+          "NFPnfNPpFrrf",
+          "NFPRNnnPpFpp",
+          "nfpNpnfrrNFP",
+          "NFnprfprNFpR",
+          "NPnfRFPRnfpr",
+          "NFnpffnpprNF",
+          "pRnRNnFPrNrf",
+          "NFPnPNFRRnfp",
+          "npfrRnprrNFP",
+          "NFPRnPpNFPRn",
+          "rpFNrPfpNPPR",
+          "nnPfFPnrPnPF",
+          "NnfnPNFPRnfp"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFPRnPpNFP",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "nNFpnNPrPnnR",
+          "nfNPFnPPpnRn",
+          "nfprnNnNPrPn",
+          "NFPnPpRpnRrn",
+          "nNnNPpRnRrRr",
+          "nfpNnNPnRnRr",
+          "nfNFPfNPRpnR",
+          "npNffrPnnRnR",
+          "nNffpnRnRrRr",
+          "NPFnfrPnnRnR",
+          "npfNNPRpnRrn",
+          "nNFNFPnRnRrR",
+          "nfprNnpRpnRr",
+          "NFPnNfrPRnnR"
+        ],
+        "hits": [
+          "peeking-whale-reads-oak-piece",
+          "resetting-oak-disturbs-whale-fit",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "resetting-oak-disturbs-whale-fit": {
+            "trace": "NFPnNfrP",
+            "step": 8,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNnNP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "nfNFPfNPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "tiled-picture-puzzles",
+      "seed": 26003,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "constructive_deck": 13,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "constructive_deck": {
+          "required": 129,
+          "retained": 121
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 80
+        }
+      },
+      "bathin": {
+        "deck": [
+          "NnfnPNFPRnfp",
+          "NFFfprNPPRnf",
+          "NFPRNfnfprNF",
+          "NFPnfnPpFpRR",
+          ".NPRnrPNFNnN",
+          "nfpNfPPRnfpr",
+          "NFnpfrPfprNF",
+          "nffFNrfppFRf",
+          "PnnPrpnfRnpP",
+          "NPnfrPfprNFF",
+          "rnNPpPNnRpFR",
+          "NFPRnNPpFppr",
+          "NFPnRpNFPRnf",
+          "NFnRNFPnffpr"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "peeking-whale-reads-oak-piece",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFPnRpNFP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNfP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "constructive_deck": {
+        "deck": [
+          "NnfnPNFPRnfp",
+          "rnNPpPNnRpFR",
+          "NFnpfrPfprNF",
+          "NFPRnNPpFppr",
+          "NFPnRpNFPRnf",
+          "NFnRNFPnffpr",
+          "nfpNfPPRnfpr",
+          "NPnfrPfprNFF",
+          "NFFfprNPPRnf",
+          "PnnPrpnfRnpP",
+          "nNfnpFFnrFnF",
+          "NFPRNfnfprNF",
+          "NFPnfnPpFRRF",
+          "nffFNrfppFRf"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "peeking-whale-reads-oak-piece",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFPnRpNFP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNfP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "NnfnPNFPRnfp",
+          "NFFfprNPPRnf",
+          "NFPRNfnfprNF",
+          "NFPnfnPpFRRF",
+          ".NPRnrPNFNnN",
+          "nfpNfPPRnfpr",
+          "NFnpfrPfprNF",
+          "nffFNrfppFRf",
+          "PnnPrpnfRnpP",
+          "NPnfrPfprNFF",
+          "rnNPpPNnRpFR",
+          "NFPRnNPpFppr",
+          "NFPnRpNFPRnf",
+          "NFnRNFPnffpr"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "peeking-whale-reads-oak-piece",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFPnRpNFP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNfP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "nfNPnPpFpFnr",
+          "nNFnpprPFnFn",
+          "nfprnNnPpFpF",
+          "NnnpPFFnrFnf",
+          "nfpNnpPFFnrF",
+          "npNFnRpFnrFn",
+          "NFPnfPprPFrf",
+          "nNfnpFFnrFnF",
+          "nfpNFNRpFnrF",
+          "nNNRFnrFrfpR",
+          "NPnnrPFFnFnr",
+          "nfNFfNpFnrFn",
+          "nfprNnfrPFFn",
+          "NFPnPNrPFrfp"
+        ],
+        "hits": [
+          "blocked-oak-peek-changes-shared-tile",
+          "fitting-whale-also-fits-oak",
+          "peeking-whale-reads-oak-piece",
+          "resetting-oak-disturbs-whale-fit",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "npNFnRp",
+            "step": 7,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          },
+          "resetting-oak-disturbs-whale-fit": {
+            "trace": "NFPnfPprP",
+            "step": 9,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-oak-peek-changes-shared-tile": {
+            "trace": "nfNPnPp",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNnpP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "nfpNFNR",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "tiled-picture-puzzles",
+      "seed": 26189,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "constructive_deck": 13,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "constructive_deck": {
+          "required": 131,
+          "retained": 102
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 74
+        }
+      },
+      "bathin": {
+        "deck": [
+          "fFRPnpRrRPnf",
+          "NPRFfprNFPRn",
+          "NPnfRFPRnfpr",
+          "NFPRNnNPpFpr",
+          "NnfnPNFPRnfp",
+          "NPnfrPfprNFF",
+          "NFnRNFPnffpr",
+          "NFnpRpNFPnff",
+          "nffnRNFRnrrN",
+          "FNprpRpnPFRn",
+          "NFPnPNFRRnfp",
+          "nfpNpnfrrNFP",
+          "NFPFPfprNRPR",
+          "NFPnfnPpFpRR"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFnpRpNFP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "constructive_deck": {
+        "deck": [
+          "NnfnPNFPRnFf",
+          "NFPRNnNPpFpr",
+          "npNFnPprPrFn",
+          "NFnRNFPnffpr",
+          "NPnfrPfprNFF",
+          "NFPnfnPpFpRR",
+          "nfpNpnfrrNfF",
+          "NFnpRpNFPnff",
+          "NPnfRFPRnfpr",
+          "nfpNnPpFprrF",
+          "nNpFPrrFnFnp",
+          "nNFfnrPrFnrp",
+          "nffnRNFRrFrF",
+          "FNprpRpnPFRn"
+        ],
+        "hits": [
+          "blocked-oak-peek-changes-shared-tile",
+          "blocked-whale-peek-fits-oak",
+          "fitting-whale-also-fits-oak",
+          "peeking-whale-reads-oak-piece",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "npNFnP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-whale-peek-fits-oak": {
+            "trace": "npNFnPp",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-oak-peek-changes-shared-tile": {
+            "trace": "nfpNnPp",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNnP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "fFRPnpRrRPnf",
+          "NPRFfprNFPRn",
+          "NPnfRFPRnfpr",
+          "NFPRNnNPpFpr",
+          "NnfnPNFPRnFf",
+          "NPnfrPfprNFF",
+          "NFnRNFPnffpr",
+          "NFnpRpNFPnff",
+          "nffnRNFRrFrF",
+          "FNprpRpnPFRn",
+          "NFPnPNFRRnfp",
+          "nfpNpnfrrNfF",
+          "NFPFPfprNRPR",
+          "NFPnfnPpFpRR"
+        ],
+        "hits": [
+          "fitting-whale-also-fits-oak",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "NFnpRpNFP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "NnfnPNFPR",
+            "step": 9,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "nNpFPrrFnFnp",
+          "nfpNnPpFprrF",
+          "NFPnRNpFprrF",
+          "npNFnPprPrFn",
+          "nfNFpRprrFnr",
+          "npfNFFPprPrF",
+          "NPFnRrrFnFnp",
+          "nfprNnnpPrrF",
+          "nfpNFnPFprrF",
+          "nfNnpPrrFrFn",
+          "nNFfnrPrFnrp",
+          "nNnNpPrrFrFn",
+          "nNfRrrFpfRPN",
+          "npNnprPrFrFn"
+        ],
+        "hits": [
+          "blocked-oak-peek-changes-shared-tile",
+          "blocked-whale-peek-fits-oak",
+          "fitting-whale-also-fits-oak",
+          "peeking-whale-reads-oak-piece",
+          "resetting-oak-disturbs-whale-fit",
+          "resetting-whale-erases-shared-picture"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fitting-whale-also-fits-oak": {
+            "trace": "npNFnP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-oak-disturbs-whale-fit": {
+            "trace": "npfNFFPprP",
+            "step": 10,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-whale-peek-fits-oak": {
+            "trace": "npNFnPp",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-oak-peek-changes-shared-tile": {
+            "trace": "nfpNnPp",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "peeking-whale-reads-oak-piece": {
+            "trace": "nfpNnP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "resetting-whale-erases-shared-picture": {
+            "trace": "nfNFpR",
+            "step": 6,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      }
+    }
+  ]
+}

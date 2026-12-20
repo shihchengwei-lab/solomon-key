@@ -1,0 +1,1349 @@
+{
+  "round": 15,
+  "method": "risk_deck",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 14,
+    "actors": 14,
+    "suffix_deck": 21,
+    "risk_deck": 18,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "lantern-puppet-stands",
+          27739,
+          "blocked-show-hare-moves-indicator"
+        ],
+        [
+          "lantern-puppet-stands",
+          27919,
+          "blocked-show-hare-moves-indicator"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27823,
+          "reinking-ochre-ticks-count"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27919,
+          "reinking-ochre-ticks-count"
+        ]
+      ],
+      "lost": []
+    },
+    "actors": {
+      "gained": [
+        [
+          "lantern-puppet-stands",
+          27739,
+          "blocked-show-hare-moves-indicator"
+        ],
+        [
+          "lantern-puppet-stands",
+          27919,
+          "blocked-show-hare-moves-indicator"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27823,
+          "reinking-ochre-ticks-count"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27919,
+          "reinking-ochre-ticks-count"
+        ]
+      ],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "lantern-puppet-stands",
+          27919,
+          "balancing-hare-balances-heron"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27739,
+          "printing-plum-leaves-count-stale"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27739,
+          "washing-plum-erases-ochre-print"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27919,
+          "printing-ochre-rewets-plum"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27919,
+          "washing-plum-erases-ochre-print"
+        ]
+      ],
+      "lost": [
+        [
+          "lantern-puppet-stands",
+          27739,
+          "blocked-show-heron-unbalances-hare"
+        ],
+        [
+          "lantern-puppet-stands",
+          27823,
+          "blocked-show-hare-moves-indicator"
+        ],
+        [
+          "lantern-puppet-stands",
+          27823,
+          "blocked-show-heron-unbalances-hare"
+        ],
+        [
+          "lantern-puppet-stands",
+          27919,
+          "taking-down-heron-unbalances-hare"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27739,
+          "drying-plum-also-dries-ochre"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27739,
+          "reinking-ochre-ticks-count"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27823,
+          "drying-plum-also-dries-ochre"
+        ],
+        [
+          "miniature-stamp-pad-desk",
+          27919,
+          "drying-plum-also-dries-ochre"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "lantern-puppet-stands",
+      "seed": 27739,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "risk_deck": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "risk_deck": {
+          "required": 131,
+          "retained": 110
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "hbsHShbstHBS",
+          "hbstbTsBSThb",
+          "HBSTBHSstHBS",
+          "HBhhSHBSThbs",
+          "HBhtbstHBSTT",
+          "HBhbTBSThbst",
+          "HBSTTTBShhbs",
+          "hbsttHSstHBS",
+          "HhbsBSTBSBSh",
+          "HBSThHSsBSst",
+          "HBShbSBTThbs",
+          "HhbBSsBSbstH",
+          "BsbhTTHTBhsB",
+          "HhBShbstHBST"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "risk_deck": {
+        "deck": [
+          "HhbBSsBSbstH",
+          "HBhhSHBSThbs",
+          "hbsHShbstHBS",
+          "HhBShbstHBST",
+          "HhbsBSTBSBSh",
+          "HBSThHSsBSst",
+          "HBhbTBSThbst",
+          "HBShbSBTThbs",
+          "hbstHhSstSst",
+          "HBhtbstHBSTT",
+          "hbstbTsBSThb",
+          "hHbstBbSsBSs",
+          "HBSTBHSstHBS",
+          "hHbhHtSsthSs"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "blocked-show-hare-moves-indicator",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-show-hare-moves-indicator": {
+            "trace": "hHbstBbS",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "hbsHShbstHBS",
+          "hbstbTsBSThb",
+          "HBSTBHSstHBS",
+          "HBhhSHBSThbs",
+          "HBhtbstHBSTT",
+          "HBhbTBSThbst",
+          "HBSTTTBShhbs",
+          "hbsttHSstHBS",
+          "HhbsBSTBSBSh",
+          "HBSThHSsBSst",
+          "HBShbSBTThbs",
+          "HhbBSsBSbstH",
+          "BsbhTTHTBThS",
+          "HhBShbstHBST"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "hHBSTBbSsBSs",
+          "hHbstBbSsBSs",
+          "HBSTBhsBSstS",
+          "hHBbbsBSstSs",
+          "hbHBBSsSstSs",
+          "hHbstbBbsSSs",
+          "hHBSbstbTbTs",
+          "hHbsBSTBthtS",
+          "hHBbhHsStSSs",
+          "hbstHhSstSst",
+          "hHBSTbBbSSst",
+          "hHhHTsStSstT",
+          "hHBSTTbHhTsS",
+          "hHbhHtSsthSs"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "blocked-show-hare-moves-indicator",
+          "blocked-show-heron-unbalances-hare",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "hHBSTBbS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          },
+          "blocked-show-heron-unbalances-hare": {
+            "trace": "hHBSTBbSsBSs",
+            "step": 12,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-show-hare-moves-indicator": {
+            "trace": "hHbstBbS",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "hHBSbs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "lantern-puppet-stands",
+      "seed": 27823,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "risk_deck": 13,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "risk_deck": {
+          "required": 132,
+          "retained": 114
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 69
+        }
+      },
+      "bathin": {
+        "deck": [
+          "HhBShbstHBST",
+          "HBSTBHSstHBS",
+          "HhbsBSTBSBSh",
+          "HBShbSBTThbs",
+          "HBSTTTBShhbs",
+          "HBSThHSsBSst",
+          "HBhbTBSThbst",
+          "bhhbHhHBhsbt",
+          "hbstbTsBSThb",
+          "hbsHShbstHBS",
+          "HstTstSBHBBB",
+          "hbsttHSstHBS",
+          "HBhhSHBSThbs",
+          "hHSsHbtBtHTT"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "risk_deck": {
+        "deck": [
+          "HhBShbstHBST",
+          "hbHHSbsShbhs",
+          "HBSThHSsBSst",
+          "hbsHShbstHBS",
+          "HBhhSHBSThbs",
+          "HhbsBSTBSBSh",
+          "hHBHsbsShbhS",
+          "hbstbTsBSThb",
+          "HBShbSBTThbs",
+          "HBhbTBSThbst",
+          "hbstbHBBSbsS",
+          "HBSTBHSstHBS",
+          "hbsttHSstHBS",
+          "HstTstSBHBsB"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "HhBShbstHBST",
+          "HBSTBHSstHBS",
+          "HhbsBSTBSBSh",
+          "HBShbSBTThbs",
+          "HBSTTTBShhbs",
+          "HBSThHSsBSst",
+          "HBhbTBSThbst",
+          "bhhbHhHBhsbt",
+          "hbstbTsBSThb",
+          "hbsHShbstHBS",
+          "HstTstSBHBsB",
+          "hbsttHSstHBS",
+          "HBhhSHBSThbs",
+          "hHSsHbtBtHTT"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "hHBHsbsShbhS",
+          "hbHHSbsShbhs",
+          "HBSThBshbhbS",
+          "hbstHBbSbshS",
+          "hHBSbTbsbShs",
+          "hbsHthbshbsS",
+          "hbstbHBBSbsS",
+          "hbsHBSTBtBtS",
+          "HBhShbhbsSTh",
+          "hHBSbsthbhbs",
+          "hbHBBThbhsST",
+          "hHBSbTBsStSh",
+          "hHBSTHSTshbh",
+          "hbsttHBhBtSh"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "blocked-show-hare-moves-indicator",
+          "blocked-show-heron-unbalances-hare",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThBshbhbS",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-show-heron-unbalances-hare": {
+            "trace": "hHBSbTBsStS",
+            "step": 11,
+            "expected": "[3,0,1]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-show-hare-moves-indicator": {
+            "trace": "hbstHBbS",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "hHBSbs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "lantern-puppet-stands",
+      "seed": 27919,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "risk_deck": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "risk_deck": {
+          "required": 131,
+          "retained": 108
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 56
+        }
+      },
+      "bathin": {
+        "deck": [
+          "hbsHShbstHBS",
+          "hbstbTsBSThb",
+          "HBSTBHSstHBS",
+          "HBhhSHBSThbs",
+          "HBhbtbstHBST",
+          "HBhbTBSThbst",
+          "HBSTTTBShhbs",
+          "hbsttHSstHBS",
+          "HhbsBSTBSBSh",
+          "HBSThHSsBSst",
+          "HBShbSBTThbs",
+          "HhbBSsBSbstH",
+          "SStsThSHHTTs",
+          "HhBShbstHBST"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "risk_deck": {
+        "deck": [
+          "HhbBSsBSbstH",
+          "HBhhSHBSThbs",
+          "hbsHShbstHBS",
+          "HhBShbstHBST",
+          "HhbsBSTBSBSh",
+          "HBSThHSsBSst",
+          "HBhbtbstHBST",
+          "hbstbTsBSThb",
+          "HBShbSBTThbs",
+          "hHbstsSbShHs",
+          "HBhbTBSThbht",
+          "SStsThSHHTTs",
+          "hbstbHBShHsb",
+          "HBSTBhbbshHS"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "blocked-show-hare-moves-indicator",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-show-hare-moves-indicator": {
+            "trace": "hbstbHBS",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "hbsHShbstHBS",
+          "hbstbTsBSThb",
+          "HBSTBHSstHBS",
+          "HBhhSHBSThbs",
+          "HBhbtbstHBST",
+          "HBhbTBSThbht",
+          "HBSTTTBShhbs",
+          "hbsttHSstHBS",
+          "HhbsBSTBSBSh",
+          "HBSThHSsBSst",
+          "HBShbSBTThbs",
+          "HhbBSsBSbstH",
+          "SStsThSHHTTs",
+          "HhBShbstHBST"
+        ],
+        "hits": [
+          "balancing-hare-balances-heron",
+          "showing-heron-leaves-hare-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-hare-balances-heron": {
+            "trace": "HBSThHSsBS",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "HhBShbs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "hHbstsSbShHs",
+          "HhBhHsbhHsbS",
+          "HBShThHsbhHs",
+          "hbHShHshHsbS",
+          "hHBSbTBhSbSh",
+          "hHbsBtbbshHS",
+          "hHbBBtShhHsS",
+          "hbstbHBShHsb",
+          "HBSTBhbbshHS",
+          "hHbsBSTBtBtS",
+          "HBhShHsbhHsh",
+          "hHbstBBtShhH",
+          "hHBSbstbTbTs",
+          "hbsHBhHsbShH"
+        ],
+        "hits": [
+          "blocked-show-hare-moves-indicator",
+          "showing-heron-leaves-hare-indicator",
+          "taking-down-heron-unbalances-hare"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "taking-down-heron-unbalances-hare": {
+            "trace": "hHbsBtbbshHS",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-show-hare-moves-indicator": {
+            "trace": "hbstbHBS",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "showing-heron-leaves-hare-indicator": {
+            "trace": "hHBSbs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-stamp-pad-desk",
+      "seed": 27739,
+      "replaced": 12,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "risk_deck": 12,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "risk_deck": {
+          "required": 127,
+          "retained": 106
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 127,
+          "retained": 66
+        }
+      },
+      "bathin": {
+        "deck": [
+          "IWdpwDPWiidp",
+          "idPpdpwIDPWi",
+          "IiDPpidpwIDP",
+          "IDidppPidpwI",
+          "IDPIidpIPDDP",
+          "IidpiPpDPWid",
+          "IIdpIwwPDIpW",
+          "IDPWipDPWidp",
+          "idiIDPWidpwI",
+          "IDPidDIDPWid",
+          "IDPIDidpiPpd",
+          "iddpIDPWidpw",
+          "Iiddp.pP.WDP",
+          "iIipiIdiPwiP"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "washing-plum-erases-ochre-print"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidppP",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "washing-plum-erases-ochre-print": {
+            "trace": "iddpIDPW",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "risk_deck": {
+        "deck": [
+          "iIipiIdiPwiP",
+          "IDidppPidpwI",
+          "IDPIidpIPDDP",
+          "IiDPpidpwIDP",
+          "IidpiPpDPWiP",
+          "idpidpiIDPPp",
+          "IiddppPWDdPi",
+          "IDPidDIDPWid",
+          "IIdpIwwPDIpW",
+          "idIDPPpPpwPp",
+          "IDPIDidpiPpd",
+          "iddpIDPWidpw",
+          "IDPWipDPWipd",
+          "iIDiIpPPpwPp"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "washing-plum-erases-ochre-print"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidppP",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "washing-plum-erases-ochre-print": {
+            "trace": "iddpIDPW",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "IWdpwDPWiidp",
+          "idPpdpwIDPWi",
+          "IiDPpidpwIDP",
+          "IDidppPidpwI",
+          "IDPIidpIPDDP",
+          "IidpiPpDPWiP",
+          "IIdpIwwPDIpW",
+          "IDPWipDPWipd",
+          "idiIDPWidpwI",
+          "IDPidDIDPWid",
+          "IDPIDidpiPpd",
+          "iddpIDPWidpw",
+          "IiddppPWDdPi",
+          "iIipiIdiPwiP"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "washing-plum-erases-ochre-print"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidppP",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "washing-plum-erases-ochre-print": {
+            "trace": "iddpIDPW",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "iIDPIDPIpdPp",
+          "iIdpidPpPpwP",
+          "IDPIiiPpwPpw",
+          "iIDdpidPPpPp",
+          "iIiIPpwPpwiW",
+          "idIDPPpPpwPp",
+          "iIDiIpPPpwPp",
+          "idpidpiIDPPp",
+          "iIdiIPpPpwPp",
+          "IDPIDiipPPpw",
+          "iIDPdIDpPPpw",
+          "IDPIDPIDidpP",
+          "iIDPIDPdIDPp",
+          "iIDDWPpwPpwW"
+        ],
+        "hits": [
+          "drying-plum-also-dries-ochre",
+          "printing-ochre-rewets-plum",
+          "reinking-ochre-ticks-count"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "drying-plum-also-dries-ochre": {
+            "trace": "iIDPIDPIp",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,0]"
+          },
+          "printing-ochre-rewets-plum": {
+            "trace": "iIDPdIDpP",
+            "step": 9,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "reinking-ochre-ticks-count": {
+            "trace": "iIDdpi",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-stamp-pad-desk",
+      "seed": 27823,
+      "replaced": 12,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "risk_deck": 12,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "risk_deck": {
+          "required": 131,
+          "retained": 109
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 58
+        }
+      },
+      "bathin": {
+        "deck": [
+          "IidpDPpwIDPW",
+          "iWdpIPdipWWp",
+          "idpidPDWidpp",
+          "IDPIDPiipddp",
+          "IDPIDidpiPpd",
+          "IDPidPpIDPWi",
+          "IDpPDPWidpwI",
+          "diidIiIDipdw",
+          "IDPIidpdPpww",
+          "iddDPWippwID",
+          "IDidPIDPWidp",
+          "IDiiPpIDPWid",
+          "IpwWpwPDIDDD",
+          "iIPpIdwDwIWW"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IidpDP",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "risk_deck": {
+        "deck": [
+          "IiIpPididpii",
+          "idIDiIpPiidi",
+          "IDiiPpIDPWid",
+          "IDPIidpdPpww",
+          "iWdpIPdipWWp",
+          "IDPidPpIDPWi",
+          "IDPIDidpiPpd",
+          "IDidPIDPWidp",
+          "iddDPWippwId",
+          "IidpDPpwIDPW",
+          "idpidPDWidpp",
+          "iIDiIpPididp",
+          "IpwWpwPDIDDd",
+          "idpIDiDpidid"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "reinking-ochre-ticks-count"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IidpDP",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "reinking-ochre-ticks-count": {
+            "trace": "idpIDi",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "IidpDPpwIDPW",
+          "iWdpIPdipWWp",
+          "idpidPDWidpp",
+          "IDPIDPiipddp",
+          "IDPIDidpiPpd",
+          "IDPidPpIDPWi",
+          "IDpPDPWidpwI",
+          "diidIiIDipdw",
+          "IDPIidpdPpww",
+          "iddDPWippwId",
+          "IDidPIDPWidp",
+          "IDiiPpIDPWid",
+          "IpwWpwPDIDDd",
+          "iIPpIdwDwIWW"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IidpDP",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "iIDPIipPdidp",
+          "idIDiIpPiidi",
+          "IiIpPididpii",
+          "idpiIDPIipPd",
+          "IDPIDidpPiid",
+          "idpidIDPIipP",
+          "iIDiIpPididp",
+          "idpidpiIDipP",
+          "idpIDiDpidid",
+          "idpidpIDidpP",
+          "idIDPIPpPiid",
+          "IDPIiwdpPWii",
+          "idpidpidIDPp",
+          "IDPIDPIiwdpP"
+        ],
+        "hits": [
+          "drying-plum-also-dries-ochre",
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "reinking-ochre-ticks-count"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "drying-plum-also-dries-ochre": {
+            "trace": "idpiIDPIip",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,0]"
+          },
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpP",
+            "step": 9,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "idIDiIpP",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "reinking-ochre-ticks-count": {
+            "trace": "idpIDi",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-stamp-pad-desk",
+      "seed": 27919,
+      "replaced": 13,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "risk_deck": 13,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 127,
+          "retained": 127
+        },
+        "risk_deck": {
+          "required": 131,
+          "retained": 117
+        },
+        "actors": {
+          "required": 127,
+          "retained": 127
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 56
+        }
+      },
+      "bathin": {
+        "deck": [
+          "PPwpWiPIIWWp",
+          "IDPIDPWdpwII",
+          "IiDPpidpwIDP",
+          "IDidppPidpwI",
+          "IidWIDPWidpw",
+          "IDPIidpIPDDP",
+          ".IwidPipIwdI",
+          "IDPiWpIDPWid",
+          "idpidDIDPWid",
+          "IDPIDidpiPpd",
+          "iDwIpIDPpdIW",
+          "IDDdpwIPPWid",
+          "iddDPWippwID",
+          "idpWIDPWidpw"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "washing-plum-erases-ochre-print"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidppP",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "washing-plum-erases-ochre-print": {
+            "trace": "idpWIDPW",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "risk_deck": {
+        "deck": [
+          "IwidPipIwdIw",
+          "IDidppPidpwI",
+          "iIDiIpPiIiIp",
+          "IDPIidpIPDDP",
+          "idIDiIpiiIpd",
+          "idpidDIDPWid",
+          "IDPiWpIDPWiI",
+          "IDPIDidpiPpd",
+          "iddDPWippwIp",
+          "IiDPpidpwIDP",
+          "idpWIDPWidpw",
+          "IDDdpwIPPWii",
+          "PPwpWiPIIWWp",
+          "iDwIpIDPpdIW"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "reinking-ochre-ticks-count",
+          "washing-plum-erases-ochre-print"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidppP",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "washing-plum-erases-ochre-print": {
+            "trace": "idpWIDPW",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          },
+          "reinking-ochre-ticks-count": {
+            "trace": "idIDiIpi",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "PPwpWiPIIWWp",
+          "IDPIDPWdpwII",
+          "IiDPpidpwIDP",
+          "IDidppPidpwI",
+          "IidWIDPWidpw",
+          "IDPIidpIPDDP",
+          "IwidPipIwdIw",
+          "IDPiWpIDPWiI",
+          "idpidDIDPWid",
+          "IDPIDidpiPpd",
+          "iDwIpIDPpdIW",
+          "IDDdpwIPPWii",
+          "iddDPWippwIp",
+          "idpWIDPWidpw"
+        ],
+        "hits": [
+          "printing-ochre-rewets-plum",
+          "printing-plum-leaves-count-stale",
+          "washing-plum-erases-ochre-print"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "printing-ochre-rewets-plum": {
+            "trace": "IDPIDidpiP",
+            "step": 10,
+            "expected": "[3,1,0]",
+            "actual": "[1,1,2]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidppP",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "washing-plum-erases-ochre-print": {
+            "trace": "idpWIDPW",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "iIDiIpPiIiIp",
+          "iIdpidpiPDpP",
+          "IDidpPiiIiIp",
+          "idIDiIpiiIpd",
+          "iIdiwPiiIpPD",
+          "iIdDPIDiIpii",
+          "IDPIDPIidpPi",
+          "idpidpidIDpP",
+          "iIdpiDPpdpii",
+          "idpidIdPiIpi",
+          "iIdpDidPiIiI",
+          "iIWPipdiIiIp",
+          "IDPIiwIpdPDi",
+          "IDPIDPIDidPi"
+        ],
+        "hits": [
+          "drying-plum-also-dries-ochre",
+          "printing-plum-leaves-count-stale",
+          "reinking-ochre-ticks-count"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "drying-plum-also-dries-ochre": {
+            "trace": "iIdpiDPp",
+            "step": 8,
+            "expected": "[3,1,2]",
+            "actual": "[3,3,0]"
+          },
+          "printing-plum-leaves-count-stale": {
+            "trace": "IDidpP",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "reinking-ochre-ticks-count": {
+            "trace": "iIdpDi",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          }
+        }
+      }
+    }
+  ]
+}

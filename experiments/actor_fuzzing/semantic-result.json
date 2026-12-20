@@ -1,0 +1,1527 @@
+{
+  "round": 13,
+  "method": "semantic_deck",
+  "weights": [
+    1,
+    6,
+    2,
+    2,
+    4
+  ],
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 22,
+    "actors": 22,
+    "suffix_deck": 28,
+    "semantic_deck": 22,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [],
+      "lost": []
+    },
+    "actors": {
+      "gained": [],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "mini-loom-swatches",
+          24223,
+          "folding-fern-erases-last-weave-marker"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24107,
+          "parading-jade-unbalances-opal"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24223,
+          "docking-jade-unbalances-opal"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24223,
+          "parading-jade-unbalances-opal"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24421,
+          "parading-jade-leaves-old-register"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24421,
+          "parading-jade-unbalances-opal"
+        ]
+      ],
+      "lost": [
+        [
+          "mini-loom-swatches",
+          24107,
+          "evening-fern-also-evens-wave"
+        ],
+        [
+          "mini-loom-swatches",
+          24107,
+          "weaving-unready-wave-borrows-fern-tension"
+        ],
+        [
+          "mini-loom-swatches",
+          24107,
+          "weaving-wave-creases-ready-fern"
+        ],
+        [
+          "mini-loom-swatches",
+          24223,
+          "evening-fern-also-evens-wave"
+        ],
+        [
+          "mini-loom-swatches",
+          24223,
+          "weaving-unready-wave-borrows-fern-tension"
+        ],
+        [
+          "mini-loom-swatches",
+          24421,
+          "evening-fern-also-evens-wave"
+        ],
+        [
+          "mini-loom-swatches",
+          24421,
+          "weaving-wave-creases-ready-fern"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24107,
+          "balancing-opal-also-balances-jade"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24107,
+          "idle-opal-parade-ticks-register"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24223,
+          "balancing-opal-also-balances-jade"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24223,
+          "idle-opal-parade-ticks-register"
+        ],
+        [
+          "miniature-trolley-tokens",
+          24421,
+          "balancing-opal-also-balances-jade"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "mini-loom-swatches",
+      "seed": 24107,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "semantic_deck": 0,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "semantic_deck": {
+          "required": 134,
+          "retained": 134
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 134,
+          "retained": 60
+        }
+      },
+      "bathin": {
+        "deck": [
+          "SEWFESWwfSEW",
+          "sewfeFwEWFse",
+          "SEWFFsSSEWFs",
+          "EwsWESEwFwfF",
+          "SsesWwSEWFse",
+          "sesSEWFsewfS",
+          "SEWsWSEFFsew",
+          "sewffSWwfSEW",
+          "SEsfewfSEWFF",
+          "SEWFseWFFsew",
+          "SsEWwsewfSEW",
+          "sewSWsewfSEW",
+          "FfWeSwfSe.sw",
+          "SEsewsewfSEW"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsesWwSEW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "semantic_deck": {
+        "deck": [
+          "SEWFESWwfSEW",
+          "sewfeFwEWFse",
+          "SEWFFsSSEWFs",
+          "EwsWESEwFwFf",
+          "SsesWwSEWFse",
+          "sesSEWFsewfS",
+          "SEWsWSEFFsew",
+          "sewffSWwfSEW",
+          "SEsfewfSEWwF",
+          "SEWFseWFFsew",
+          "SsEWwsewfSEW",
+          "sewSWsewfSEW",
+          "FfWeSwfSesWw",
+          "SEsewsewfSEW"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsesWwSEW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "SEWFESWwfSEW",
+          "sewfeFwEWFse",
+          "SEWFFsSSEWFs",
+          "EwsWESEwFwFf",
+          "SsesWwSEWFse",
+          "sesSEWFsewfS",
+          "SEWsWSEFFsew",
+          "sewffSWwfSEW",
+          "SEsfewfSEWwF",
+          "SEWFseWFFsew",
+          "SsEWwsewfSEW",
+          "sewSWsewfSEW",
+          "FfWeSwfSesWw",
+          "SEsewsewfSEW"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsesWwSEW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "SseEWFEeEwSW",
+          "SsEeEWwSWfSW",
+          "seSeWwSfSWfe",
+          "SsEWFESswWSW",
+          "SsewfeESewSW",
+          "SEWFEsewSWSW",
+          "SsewEfeWwSWf",
+          "sewfeSsSWfSW",
+          "SEWFseSWfSWf",
+          "SEsswSWSWfSW",
+          "SsewfEsEwSWf",
+          "SsewEWFESESW",
+          "SseEWwfeSewS",
+          "SseEWFEsSWSW"
+        ],
+        "hits": [
+          "evening-fern-also-evens-wave",
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave",
+          "weaving-unready-wave-borrows-fern-tension",
+          "weaving-wave-creases-ready-fern"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "evening-fern-also-evens-wave": {
+            "trace": "SsewfEsEw",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "folding-wave-crinkles-fern": {
+            "trace": "SsewEfeW",
+            "step": 8,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "weaving-wave-creases-ready-fern": {
+            "trace": "SEWFEsewSW",
+            "step": 10,
+            "expected": "[3,3,1]",
+            "actual": "[1,3,2]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsewEW",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "SseEWF",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "weaving-unready-wave-borrows-fern-tension": {
+            "trace": "SsEWFESsw",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "mini-loom-swatches",
+      "seed": 24223,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "semantic_deck": 0,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "semantic_deck": {
+          "required": 132,
+          "retained": 132
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 67
+        }
+      },
+      "bathin": {
+        "deck": [
+          "SEWFESWwfSEW",
+          "sewfeFwEWFse",
+          "SEWFFsSSEWFs",
+          "SsesWwSEWFse",
+          "fweESSfSwsws",
+          "sesSEWFsewfS",
+          "SEWsWSEFFsew",
+          "SsEWwsewfSEW",
+          "sewffSWwfSEW",
+          "SEWFseWFFsew",
+          "sewSWsewfSEW",
+          "sEfsswsWSwSf",
+          "SEsfewfSEWFF",
+          "SEsewsewfSEW"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsesWwSEW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "semantic_deck": {
+        "deck": [
+          "SEWFESWwfSEW",
+          "sewfeFwEWFse",
+          "SEWFFsSSEWFs",
+          "SsesWwSEWFse",
+          "fweESSfSwsws",
+          "sesSEWFsewfS",
+          "SEWsWSEFFsew",
+          "SsEWwsewfSEW",
+          "sewffSWwfSEW",
+          "SEWFseWFFsew",
+          "sewSWsewfSEW",
+          "sEfsswsWSwSf",
+          "SEsfewfSEWFF",
+          "SEsewsewfSEW"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsesWwSEW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "SEWFESWwfSEW",
+          "sewfeFwEWFse",
+          "SEWFFsSSEWFs",
+          "SsesWwSEWFse",
+          "fweESSfSwsws",
+          "sesSEWFsewfS",
+          "SEWsWSEFFsew",
+          "SsEWwsewfSEW",
+          "sewffSWwfSEW",
+          "SEWFseWFFsew",
+          "sewSWsewfSEW",
+          "sEfsswsWSwSf",
+          "SEsfewfSEWFF",
+          "SEsewsewfSEW"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsesWwSEW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "sSewfeEEWwWE",
+          "sSEWFEeewWwf",
+          "sSEewfeeEWwf",
+          "SEWFEsEWwffW",
+          "seSeWwffWEfW",
+          "sewfSEwffWfW",
+          "sSeWEWwfffWE",
+          "sSEewWFfeWwf",
+          "sSEWewfeWEwW",
+          "SEsswffWfWEs",
+          "sewfeSewffWE",
+          "sSEWFFeSEffW",
+          "SsFffWEsWEsw",
+          "sSEewfesSwWf"
+        ],
+        "hits": [
+          "evening-fern-also-evens-wave",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave",
+          "weaving-unready-wave-borrows-fern-tension"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "evening-fern-also-evens-wave": {
+            "trace": "sewfSEw",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "folding-wave-crinkles-fern": {
+            "trace": "sSEewfeeEW",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "sSEewW",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "weaving-unready-wave-borrows-fern-tension": {
+            "trace": "sSEWFEeew",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "mini-loom-swatches",
+      "seed": 24421,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "semantic_deck": 0,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "semantic_deck": {
+          "required": 133,
+          "retained": 133
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 133,
+          "retained": 52
+        }
+      },
+      "bathin": {
+        "deck": [
+          "SEWFEswffSEW",
+          "SEsewsewfSEW",
+          "SEsfewfSEWFF",
+          "sesSEWFsewfS",
+          "SEWFFFEWssew",
+          "sewsSEWFsewf",
+          "SsEWwsewfSEW",
+          "SsewfeWFFsew",
+          "fweWsFwsSSFs",
+          "SEWFseWFFsew",
+          "SEWsfewfSEWF",
+          "seWwewfSEWFs",
+          "sewffSWwfSEW",
+          "sewffFEWssew"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave",
+          "weaving-unready-wave-borrows-fern-tension"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "sewsSEW",
+            "step": 7,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "weaving-unready-wave-borrows-fern-tension": {
+            "trace": "SEWFEsw",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      },
+      "semantic_deck": {
+        "deck": [
+          "SEWFEswffSEW",
+          "SEsewsewfSEW",
+          "SEsfewfSEWFF",
+          "sesSEWFsewfS",
+          "SEWFFFEWssew",
+          "sewsSEWFsewf",
+          "SsEWwsewfSEW",
+          "SsewfeWFFsew",
+          "fweWsFwsSSFW",
+          "SEWFseWFFsew",
+          "SEWsfewfSEeW",
+          "seWwewfSEWFs",
+          "sewffSWwfSEW",
+          "sewffFEWssew"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave",
+          "weaving-unready-wave-borrows-fern-tension"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "sewsSEW",
+            "step": 7,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "weaving-unready-wave-borrows-fern-tension": {
+            "trace": "SEWFEsw",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "SEWFEswffSEW",
+          "SEsewsewfSEW",
+          "SEsfewfSEWFF",
+          "sesSEWFsewfS",
+          "SEWFFFEWssew",
+          "sewsSEWFsewf",
+          "SsEWwsewfSEW",
+          "SsewfeWFFsew",
+          "fweWsFwsSSFW",
+          "SEWFseWFFsew",
+          "SEWsfewfSEeW",
+          "seWwewfSEWFs",
+          "sewffSWwfSEW",
+          "sewffFEWssew"
+        ],
+        "hits": [
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave",
+          "weaving-unready-wave-borrows-fern-tension"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "folding-wave-crinkles-fern": {
+            "trace": "SEsewsewfSEW",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "sewsSEW",
+            "step": 7,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "sesSEWF",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "weaving-unready-wave-borrows-fern-tension": {
+            "trace": "SEWFEsw",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "SsEWFEwEwWSs",
+          "SsewfeWewWSs",
+          "SsEewfeSewWS",
+          "sSSwWsFsFEwf",
+          "SEWFEsewWSsF",
+          "sewfeSSwWSsF",
+          "SsEWeFEWSsEw",
+          "SseEEWSsFSwS",
+          "SsEWewfeFEwS",
+          "SsEWFFSeWSsF",
+          "SsEeSewSsFSS",
+          "SsEWFESWSsEw",
+          "SsEewWFESEWS",
+          "sewfSEwSsFsF"
+        ],
+        "hits": [
+          "evening-fern-also-evens-wave",
+          "folding-fern-erases-last-weave-marker",
+          "folding-wave-crinkles-fern",
+          "weaving-fern-leaves-display-at-wave",
+          "weaving-unready-wave-borrows-fern-tension",
+          "weaving-wave-creases-ready-fern"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "evening-fern-also-evens-wave": {
+            "trace": "sewfSEw",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "folding-wave-crinkles-fern": {
+            "trace": "SsEewfeSewW",
+            "step": 11,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "weaving-wave-creases-ready-fern": {
+            "trace": "SEWFEsewW",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[1,3,2]"
+          },
+          "weaving-fern-leaves-display-at-wave": {
+            "trace": "SsEewW",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "folding-fern-erases-last-weave-marker": {
+            "trace": "SsEWeF",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "weaving-unready-wave-borrows-fern-tension": {
+            "trace": "SsEWFEw",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-trolley-tokens",
+      "seed": 24107,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "semantic_deck": 0,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "semantic_deck": {
+          "required": 125,
+          "retained": 125
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 125,
+          "retained": 61
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LBPBbpdLPDDl",
+          "lbpLDBPDlbpd",
+          "LBldbpdLBPDD",
+          "LlbLPBPlbpdL",
+          "LBPDLBlbpPdL",
+          "LBPlbpPDlbpd",
+          "bBPllDPdPdLd",
+          "LBlbplbpdLBP",
+          "lLPBPbPPDlbp",
+          "LBPlPLBDDlbp",
+          "lbpLPlbpdLBP",
+          "LBPDLlbpPBPp",
+          "LBlbDBPDlbpd",
+          "lbpLBPpdLBPD"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LBPlbp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "LBPlbpPD",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "semantic_deck": {
+        "deck": [
+          "LBPBbpdLPDDl",
+          "lbpLDBPDlbpd",
+          "LBldbpdLBPDD",
+          "LlbLPBPlbpBd",
+          "LBPDLBlbpPdL",
+          "LBPlbpPDlbpd",
+          "bBPllDPdPdLd",
+          "LBlbplbpdLBP",
+          "lLPBPbPPDlbp",
+          "LBPlPLBDDlbp",
+          "lbpLPlbpdLBP",
+          "LBPDLlbpPBPp",
+          "LBlbDBPDlbDp",
+          "lbpLBPpdLBPD"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LBPlbp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "LBPlbpPD",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LBPBbpdLPDDl",
+          "lbpLDBPDlbpd",
+          "LBldbpdLBPDD",
+          "LlbLPBPlbpBd",
+          "LBPDLBlbpPdL",
+          "LBPlbpPDlbpd",
+          "bBPllDPdPdLd",
+          "LBlbplbpdLBP",
+          "lLPBPbPPDlbp",
+          "LBPlPLBDDlbp",
+          "lbpLPlbpdLBP",
+          "LBPDLlbpPBPp",
+          "LBlbDBPDlbDp",
+          "lbpLBPpdLBPD"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LBPlbp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "LBPlbpPD",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LlbBPDLBbPbP",
+          "lbpLdlPbPDpL",
+          "LlBdlLPbLPLP",
+          "LlplDpLLPdLP",
+          "LBPlDLBpdPLP",
+          "LlbBpBBLPLPd",
+          "LlBpbBPLdLPd",
+          "lbLpDpLLPdLP",
+          "LBPlbbpLPdLP",
+          "LlbBPpDLBBLP",
+          "LlbBpdlLbLPL",
+          "LBPlDLLpDpPd",
+          "LlbBPpdlbPbp",
+          "LBPDLlldPLdb"
+        ],
+        "hits": [
+          "balancing-opal-also-balances-jade",
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "idle-opal-parade-ticks-register",
+          "parading-jade-leaves-old-register"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-opal-also-balances-jade": {
+            "trace": "LBPlDLBp",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "docking-jade-unbalances-opal": {
+            "trace": "LlbBpdlLbLP",
+            "step": 11,
+            "expected": "[3,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "idle-opal-parade-ticks-register": {
+            "trace": "LlbBPDLBbP",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlbBPp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "LlbBPpD",
+            "step": 7,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-trolley-tokens",
+      "seed": 24223,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "semantic_deck": 0,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "semantic_deck": {
+          "required": 126,
+          "retained": 126
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 65
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LBPBbpdLPDDl",
+          "LBPDLlbpPBPp",
+          "LlbLPBPlbpdL",
+          "LBPlPLBDDlbp",
+          "LBlbDBPDlbpd",
+          "lbpbBPDlpddL",
+          "LBldbpdLBPDD",
+          "LlPBPbPpdLBP",
+          "LBPlbPBDDlbp",
+          "lbpLdbpdLBPD",
+          "lbpLlPBPDlbp",
+          "LBPDLBlbpPdL",
+          "LBlbplbpdLBP",
+          "dpbBLLdLplpl"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlPBPbPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLlPBPD",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "semantic_deck": {
+        "deck": [
+          "LBPBbpdLPDDl",
+          "LBPDLlbpPBPp",
+          "LlbLPBPlbpBd",
+          "LBPlPLBDDlbp",
+          "LBlbDBPDlbpd",
+          "lbpbBPDlpddP",
+          "LBldbpdLBPDD",
+          "LlPBPbPpdLBP",
+          "LBPlbPBDDlbp",
+          "lbpLdbpdLBPD",
+          "lbpLlPBPDlbp",
+          "LBPDLBlbpPdL",
+          "LBlbplbpdLBP",
+          "dpbBLLdLplpl"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlPBPbPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLlPBPD",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LBPBbpdLPDDl",
+          "LBPDLlbpPBPp",
+          "LlbLPBPlbpBd",
+          "LBPlPLBDDlbp",
+          "LBlbDBPDlbpd",
+          "lbpbBPDlpddP",
+          "LBldbpdLBPDD",
+          "LlPBPbPpdLBP",
+          "LBPlbPBDDlbp",
+          "lbpLdbpdLBPD",
+          "lbpLlPBPDlbp",
+          "LBPDLBlbpPdL",
+          "LBlbplbpdLBP",
+          "dpbBLLdLplpl"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlPBPbPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLlPBPD",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "lLBbPDLBbPbP",
+          "LlPbPddPBdPd",
+          "lbpdlLlPBPdP",
+          "lbpLdlbPddPB",
+          "lLblBbPddPdP",
+          "lLBbpdlBpDpd",
+          "lLlpDpddPBpD",
+          "lLBbPpdlbPbp",
+          "LBPldlPBlpDd",
+          "lLBbPpDLBBlP",
+          "lLBbBpDpddPB",
+          "lLBlpBPddPBd",
+          "lLBbpBBPddPB",
+          "lLBbPDLlpDpd"
+        ],
+        "hits": [
+          "balancing-opal-also-balances-jade",
+          "docking-opal-also-docks-jade",
+          "idle-opal-parade-ticks-register",
+          "parading-jade-leaves-old-register"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-opal-also-balances-jade": {
+            "trace": "lbpdlLlPBP",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "idle-opal-parade-ticks-register": {
+            "trace": "lLBbPDLBbP",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "lLBbPp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lLBbPpD",
+            "step": 7,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-trolley-tokens",
+      "seed": 24421,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "semantic_deck": 0,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 124,
+          "retained": 124
+        },
+        "semantic_deck": {
+          "required": 126,
+          "retained": 126
+        },
+        "actors": {
+          "required": 124,
+          "retained": 124
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LBPlPLBDDlbp",
+          "lbpdLBPDlbpd",
+          "LlPBPbPpdLBP",
+          "dpbPlDplLLDl",
+          "lbpLlPBPDlbp",
+          "LlbLPBPlbpdL",
+          "LBlbpDBPDlbp",
+          "LBPlbPBDDlbp",
+          "LBPDLlbpPBPp",
+          "LBldbpdLBPDD",
+          "LBlbDBPDlbpd",
+          "LBlbplbpdLBP",
+          "LBPBbpdLPDDl",
+          "LBPDLBlbpPdL"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlPBPbPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLlPBPD",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "semantic_deck": {
+        "deck": [
+          "LBPlPLBDDlbp",
+          "lbpdLBPDlbpd",
+          "LlPBPbPpdLBP",
+          "dpbPlDplLLDP",
+          "lbpLlPBPDlbp",
+          "LlbLPBPlbpBd",
+          "LBlbpDBPDlbp",
+          "LBPlbPBDDlbp",
+          "LBPDLlbpPBPp",
+          "LBldbpdLBPDD",
+          "LBlbDBPDlbBd",
+          "LBlbplbpdLBP",
+          "LBPBbpdLPDDl",
+          "LBPDLBlbpPdL"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlPBPbPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLlPBPD",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LBPlPLBDDlbp",
+          "lbpdLBPDlbpd",
+          "LlPBPbPpdLBP",
+          "dpbPlDplLLDP",
+          "lbpLlPBPDlbp",
+          "LlbLPBPlbpBd",
+          "LBlbpDBPDlbp",
+          "LBPlbPBDDlbp",
+          "LBPDLlbpPBPp",
+          "LBldbpdLBPDD",
+          "LBlbDBPDlbBd",
+          "LBlbplbpdLBP",
+          "LBPBbpdLPDDl",
+          "LBPDLBlbpPdL"
+        ],
+        "hits": [
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade",
+          "parading-jade-leaves-old-register",
+          "parading-jade-unbalances-opal"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "docking-jade-unbalances-opal": {
+            "trace": "LBlbplbpdLBP",
+            "step": 12,
+            "expected": "[1,0,1]",
+            "actual": "[3,0,2]"
+          },
+          "parading-jade-unbalances-opal": {
+            "trace": "LBPDLBlbpP",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parading-jade-leaves-old-register": {
+            "trace": "LlPBPbPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLlPBPD",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LlBbpdlbBpBp",
+          "LBPlDLLpBpdP",
+          "lLbBpLlDLLlD",
+          "lbLPpLlDlDBp",
+          "lLPpLlDlDBpd",
+          "LlBbPDLLPDpL",
+          "LBlBpBpdPLlL",
+          "lbpLBpPLlDLL",
+          "LBPDLlbBpLlD",
+          "LlBbLlbpLlDL",
+          "lbpLdBPLlLlD",
+          "LlBbBbdPLDlL",
+          "LBPlDLlPDplD",
+          "LlBbpdlLBdPL"
+        ],
+        "hits": [
+          "balancing-opal-also-balances-jade",
+          "docking-jade-unbalances-opal",
+          "docking-opal-also-docks-jade"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-opal-also-balances-jade": {
+            "trace": "LBPlDLLpBp",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "docking-jade-unbalances-opal": {
+            "trace": "LlBbpdlbBp",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "docking-opal-also-docks-jade": {
+            "trace": "lbpLBpPLlD",
+            "step": 10,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      }
+    }
+  ]
+}
