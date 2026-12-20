@@ -8,6 +8,7 @@ from cases import CASES as TRAIN_CASES, WITNESSES
 from exam import PLANS, TRIALS, conjuration, incumbent, machine
 from boundary import plan
 from neighborhood import plan_neighborhood
+from repeat_boundary import add_repeats
 
 SEEDS = (0, 1, 2, 17, 29, 43)
 MODULES = ("holdout_flink", "holdout_rename", "holdout_reader")
@@ -57,6 +58,7 @@ def main():
     p.add_argument("--train-only", action="store_true")
     p.add_argument("--neighborhood", action="store_true")
     p.add_argument("--new-holdouts", action="store_true")
+    p.add_argument("--repeat", action="store_true")
     args = p.parse_args()
     t, impl, faults = TRAIN_CASES["temporal"]
     report = {"seeds": SEEDS, "routes": PLANS, "max_steps": 12,
@@ -69,7 +71,11 @@ def main():
         for mod in modules:
             m = importlib.import_module(mod)
             hints = getattr(m, "NEIGHBORS", seen_neighbors.get(mod, ()))
-            def gen(p, n, seed, w, hints=hints):
+            repetition = {"holdout_reader": ("resume", "straddle"),
+                          "holdout_clear": ("enqueue", "within")}.get(mod)
+            def gen(p, n, seed, w, hints=hints, repeat=repetition):
+                if args.repeat:
+                    return add_repeats(p,n,seed,w,hints,repeat)
                 return plan_neighborhood(p,n,seed,w,hints) if args.neighborhood else plan(p,n,seed,w)
             report[mod] = assess(m, m.implementation, m.FAULTS, m.WORKFLOW, m.DIRECT,
                                  gen=gen, combined=args.combined)
