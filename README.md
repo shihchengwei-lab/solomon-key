@@ -137,12 +137,12 @@ stage(state)             -> 值                   # 查詢，不改狀態
 第 1 代（`goetia/hunters/vassago_machine_v1.py`）第 1 次就過關。裝上後同樣每條規則測 200 組：公開難題 9/10、保留難題 7/8（原本 6/10、4/8），出題器抓到的反例會一步步拿掉多餘操作再回報。
 還漏的是「走 0 步會歸還換隨行次數」和「換日次數用一週七天循環算」兩個；另有一個要累積超過 999 萬步才看得出來的錯，契約最多 20 步碰不到，不計分。
 
-### 附框架的有狀態契約（還沒發布）
+### 附框架的有狀態契約（1.1.0 起）
 
 有狀態的契約可以附一段框架（`FRAME`，契約檔裡的程式碼字串，跟契約一起封印）和一張「框架已經保證的事」（`FRAME_TEXT`）。
 工匠只寫 `HOOKS` 列的小函式；判題時把小函式和框架接成一份實作，照契約原本的規則和範例判。
 小函式必須是純函式：安德雷斐斯會擋下函式外面放會變的東西（list、dict、呼叫的結果）、非常數的預設參數、類別和改屬性，這樣小函式沒辦法在呼叫之間偷記東西。
-五階段的試驗（[`examples/devotion/frame`](examples/devotion/frame/README.md)）：38 個錯誤版本有 29 個在框架下寫不出來；剩下的裡面，2 個偷記狀態的被安德雷斐斯擋下，其餘被裁判抓到。草稿契約在 [`examples/devotion_framed`](examples/devotion_framed/contract.py)。
+五階段的試驗（[`examples/devotion/frame`](examples/devotion/frame/README.md)）：38 個錯誤版本有 29 個在框架下寫不出來；剩下的裡面，2 個偷記狀態的被安德雷斐斯擋下，其餘被裁判抓到。框架版契約在 [`examples/devotion_framed`](examples/devotion_framed/contract.py)（使用者本人封印），AI 工匠第 1 次就交出能過的小函式。
 
 ### 反例存檔
 
