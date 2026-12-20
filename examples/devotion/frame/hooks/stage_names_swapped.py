@@ -1,5 +1,5 @@
 # 錯誤版本（改寫自 bench/gate__stage_names_swapped）：聞願和收契的名稱對調
-NAMES = ["初應", "收契", "聞願", "虔信", "同行"]
+NAMES = ("初應", "收契", "聞願", "虔信", "同行")
 
 
 def credit(steps):

@@ -1,5 +1,5 @@
 # 錯誤版本（改寫自 bench/gate__greater_than）：門檻用「大於」比
-NAMES = ["初應", "聞願", "收契", "虔信", "同行"]
+NAMES = ("初應", "聞願", "收契", "虔信", "同行")
 
 
 def credit(steps):

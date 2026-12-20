@@ -35,6 +35,32 @@ def is_machine(mod):
     return getattr(mod, "KIND", None) == "machine"
 
 
+# ---------------------------------------------------------------- 框架契約
+# 有狀態的契約可以附一段框架（FRAME，契約檔裡的一段程式碼字串，跟契約一起封印）。
+# 框架負責的規則由框架保證，工匠只寫 HOOKS 列的小函式；判題時把小函式和框架接成一份實作，
+# 再照契約的規則和範例判。小函式必須是純函式（安德雷斐斯另外檢查）。
+
+FRAMED_FIELDS = ("FRAME", "HOOKS", "FRAME_TEXT")
+
+
+def is_framed(mod):
+    return is_machine(mod) and getattr(mod, "FRAME", None) is not None
+
+
+def hook_names(mod):
+    names = []
+    for line in mod.HOOKS.splitlines():
+        line = line.strip()
+        if line.startswith("def "):
+            names.append(line[4:].split("(")[0].strip())
+    return names
+
+
+def compose(mod, hook_code):
+    """工匠的小函式在前，契約附的框架在後：框架的名稱一定是框架自己的版本。"""
+    return hook_code.rstrip() + "\n\n\n# ---- 以下是契約附的框架（跟契約一起封印）----\n" + mod.FRAME.strip() + "\n"
+
+
 def function_names(mod):
     return [START] + list(mod.COMMANDS) + list(mod.QUERIES)
 
@@ -218,6 +244,8 @@ class Reduced:
 # ---------------------------------------------------------------- 給人和工匠看的文字
 
 def public_view(mod):
+    if is_framed(mod):
+        return _framed_view(mod)
     lines = [
         "這是一份有狀態的契約：要寫的是一組函式，狀態用一般資料（dict、list、數字等）傳進傳出。",
         "函式簽名：", *("  " + l.strip() for l in mod.SIGNATURE.strip().splitlines()),
@@ -238,6 +266,30 @@ def public_view(mod):
         lines.append(f"  {r['id']}. {r['text']}")
     lines.append("固定條款（每份有狀態的契約都有）：" + "；".join(f"{c} {t}" for c, t in CLAUSES))
     lines.append("範例（照順序做，每一步的回傳值和做完後各查詢看到的值）：")
+    for n, ex in enumerate(mod.EXAMPLES, 1):
+        lines.append(f"  範例 {n}：start({_args(ex['init'])}) 之後 {ex['start']}")
+        for op, args, result, after in ex["steps"]:
+            res = f"丟出 {result['raises']}" if isinstance(result, dict) and set(result) == {"raises"} \
+                else f"回傳 {result!r}"
+            lines.append(f"    {op}({_args(args)}) → {res}，之後 {after}")
+    return "\n".join(lines)
+
+
+def _framed_view(mod):
+    lines = [
+        "這是一份附框架的有狀態契約：狀態怎麼存、操作怎麼接，都由契約附的框架負責；你只要寫下面這幾個小函式。",
+        "要寫的小函式：", *("  " + l.strip() for l in mod.HOOKS.strip().splitlines()),
+        f"用途：{getattr(mod, 'HOOK_DESCRIPTION', mod.DESCRIPTION)}",
+        "框架已經保證的事（你不用、也改不到）：", *(f"  - {t}" for t in mod.FRAME_TEXT),
+        "小函式必須是純函式：同樣的參數永遠同樣的答案。函式外面只能放 import、函式定義和不會變的常數"
+        "（數字、字串、tuple），預設參數只能是常數，不能定義類別，也不能改任何東西的屬性。",
+        f"整套程式（框架接上你的小函式）對外的樣子：{mod.DESCRIPTION}",
+    ]
+    lines.append("整套程式必須遵守的規則（每一步做完都檢查）：")
+    for r in mod.RULES:
+        lines.append(f"  {r['id']}. {r['text']}")
+    lines.append("固定條款：" + "；".join(f"{c} {t}" for c, t in CLAUSES))
+    lines.append("範例（整套程式照順序做，每一步的回傳值和做完後各查詢看到的值）：")
     for n, ex in enumerate(mod.EXAMPLES, 1):
         lines.append(f"  範例 {n}：start({_args(ex['init'])}) 之後 {ex['start']}")
         for op, args, result, after in ex["steps"]:

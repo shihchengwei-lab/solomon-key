@@ -12,7 +12,12 @@ from .grimoire import tag
 
 def _examine(contract_path, mod, code, cand_path, trials):
     seal_p = andromalius.check_seal(contract_path)
-    if machine.is_machine(mod):
+    trial_code = code
+    if machine.is_framed(mod):
+        # 框架契約：工匠只交小函式，要是純函式；試煉時接上契約附的框架
+        scan_p = andromalius.scan_machine(code, machine.hook_names(mod)) + andromalius.scan_pure(code)
+        trial_code = machine.compose(mod, code)
+    elif machine.is_machine(mod):
         scan_p = andromalius.scan_machine(code, machine.function_names(mod))
     else:
         scan_p = andromalius.scan_code(code, mod.NAME)
@@ -28,7 +33,7 @@ def _examine(contract_path, mod, code, cand_path, trials):
                 seal_p = ["契約複本和封印指紋不符"]
             else:
                 k_copy = Path(tmp) / "candidate.py"
-                k_copy.write_text(code, encoding="utf-8")
+                k_copy.write_text(trial_code, encoding="utf-8")
                 replay = Path(contract_path).with_name("counterexamples.json")
                 trial = vassago.trial(c_copy, k_copy, trials, timeout=getattr(mod, 'TRIAL_TIMEOUT', 120),
                                       replay_file=replay)

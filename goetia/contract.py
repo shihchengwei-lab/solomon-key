@@ -13,7 +13,7 @@ def load(path):
     spec.loader.exec_module(mod)
     if getattr(mod, "KIND", None) == "machine":
         from . import machine
-        fields = machine.FIELDS
+        fields = machine.FIELDS + (machine.FRAMED_FIELDS if getattr(mod, "FRAME", None) is not None else ())
     else:
         fields = ("NAME", "SIGNATURE", "DESCRIPTION", "RULES", "INPUTS", "EXAMPLES")
     for field in fields:

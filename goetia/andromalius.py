@@ -71,6 +71,55 @@ def scan_machine(code: str, names):
     return problems + [f"沒有定義函式 {n}" for n in names[1:] if n not in top]
 
 
+def _immutable(node):
+    """只由常數、負號和 tuple 組成的值。"""
+    if isinstance(node, ast.Constant):
+        return True
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        return _immutable(node.operand)
+    if isinstance(node, ast.Tuple):
+        return all(_immutable(e) for e in node.elts)
+    return False
+
+
+def scan_pure(code: str):
+    """框架契約的小函式必須是純函式：同樣的參數永遠同樣的答案，不能在呼叫之間偷記東西。
+    所以函式外面只准放 import、函式定義和不會變的常數（數字、字串、tuple），
+    預設參數也只能是這種常數，不准定義類別，也不准改任何東西的屬性。"""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return []
+    problems = []
+    for node in tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom, ast.FunctionDef)):
+            continue
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+            continue   # 說明文字
+        if isinstance(node, ast.Assign) and all(isinstance(t, ast.Name) for t in node.targets) \
+                and _immutable(node.value):
+            continue
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) \
+                and node.value is not None and _immutable(node.value):
+            continue
+        problems.append(f"第 {node.lineno} 行在函式外面放了會變的東西（只准放常數、tuple、import 和函式）")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef):
+            problems.append(f"第 {node.lineno} 行定義了類別（小函式不准帶狀態）")
+        elif isinstance(node, (ast.FunctionDef, ast.Lambda)):
+            for d in node.args.defaults + [d for d in node.args.kw_defaults if d is not None]:
+                if not _immutable(d):
+                    problems.append(f"第 {node.lineno} 行的預設參數不是常數（會在呼叫之間留下狀態）")
+        elif isinstance(node, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Delete)):
+            targets = node.targets if isinstance(node, (ast.Assign, ast.Delete)) else [node.target]
+            for t in targets:
+                for sub in ast.walk(t):
+                    if isinstance(sub, ast.Attribute):
+                        problems.append(f"第 {node.lineno} 行改了某個東西的屬性（小函式不准改外面的東西）")
+                        break
+    return problems
+
+
 def _v2_problems(code, func_name, already):
     """新安德雷斐斯（第二代檢查）：題庫評分通過後換上，和舊檢查一起用，兩邊任一擋下就擋下。"""
     import importlib.util

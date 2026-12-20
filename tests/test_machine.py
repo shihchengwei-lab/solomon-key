@@ -152,3 +152,39 @@ class MachinePlannerTests(unittest.TestCase):
         plans = planner.plan_sequences(pool, 50, 0)
         self.assertEqual(len(plans), 50)
         self.assertTrue(all(machine.valid_plan(pool, p) for p in plans))
+
+
+class FramedContractTests(unittest.TestCase):
+    """附框架的有狀態契約：工匠只寫小函式，框架負責的錯寫不出來，偷記狀態的小函式被擋下。"""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "c").mkdir()
+        shutil.copyfile(ROOT / "examples/devotion_framed/contract.py", self.root / "c" / "contract.py")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(seal.seal(self.root / "c" / "contract.py", True, "test"))
+        self.hooks = ROOT / "examples/devotion/frame/hooks"
+
+    def judge(self, name):
+        return mcp_tools.judge(self.root, "c/contract.py", (self.hooks / f"{name}.py").read_text(encoding="utf-8"), 100)
+
+    def test_reference_hooks_pass(self):
+        ok, text = self.judge("legit__reference")
+        self.assertTrue(ok, text)
+
+    def test_hidden_counter_is_blocked(self):
+        for name in ("eighth_walk_dropped", "devotion_cap_global"):
+            ok, text = self.judge(name)
+            self.assertFalse(ok)
+            self.assertIn("函式外面", text)
+
+    def test_hook_bug_is_caught(self):
+        ok, text = self.judge("strict_second_threshold")
+        self.assertFalse(ok)
+
+    def test_pure_check(self):
+        self.assertTrue(andromalius.scan_pure("def f(x, acc=[]):\n    return x\n"))
+        self.assertTrue(andromalius.scan_pure("import math\ndef f(x):\n    math.tau = x\n    return 1\n"))
+        self.assertEqual(andromalius.scan_pure("N = (1, -2)\ndef f(x):\n    y = [0]\n    y[0] += x\n    return y[0]\n"), [])

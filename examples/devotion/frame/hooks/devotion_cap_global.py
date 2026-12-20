@@ -1,5 +1,5 @@
 # 錯誤版本（改寫自 bench_hard_heldout/heldout_hard__devotion_cap）：用模組層級的 list 偷記累積步數，累積到 50 萬就不再加
-NAMES = ["初應", "聞願", "收契", "虔信", "同行"]
+NAMES = ("初應", "聞願", "收契", "虔信", "同行")
 TOTAL = [0]
 
 

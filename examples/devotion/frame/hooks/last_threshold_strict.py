@@ -1,5 +1,5 @@
 # 錯誤版本（改寫自 bench_hard/hard__last_threshold_strict）：只有同行的門檻用「大於」比
-NAMES = ["初應", "聞願", "收契", "虔信", "同行"]
+NAMES = ("初應", "聞願", "收契", "虔信", "同行")
 
 
 def credit(steps):

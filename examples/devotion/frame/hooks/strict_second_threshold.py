@@ -1,5 +1,5 @@
 # 錯誤版本（改寫自 bench_hard_heldout/heldout_hard__strict_second_threshold）：只有收契的門檻用「大於」比
-NAMES = ["初應", "聞願", "收契", "虔信", "同行"]
+NAMES = ("初應", "聞願", "收契", "虔信", "同行")
 
 
 def credit(steps):
