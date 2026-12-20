@@ -1,0 +1,15 @@
+{
+  "contract": "examples/index_cache/contract.py",
+  "sha256": "5eed66ed0e8ae851727776e08b6bb68f8e254b7ecd92f7857474a62ddbb2b2d6",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "sealed_at": "2026-12-20T11:14:27",
+  "sealed_by": "使用者本人"
+}
