@@ -11,7 +11,12 @@ def load(path):
     spec = importlib.util.spec_from_file_location(f"contract_{path.stem}", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    for field in ("NAME", "SIGNATURE", "DESCRIPTION", "RULES", "INPUTS", "EXAMPLES"):
+    if getattr(mod, "KIND", None) == "machine":
+        from . import machine
+        fields = machine.FIELDS
+    else:
+        fields = ("NAME", "SIGNATURE", "DESCRIPTION", "RULES", "INPUTS", "EXAMPLES")
+    for field in fields:
         if not hasattr(mod, field):
             raise ValueError(f"契約缺少欄位 {field}")
     return mod
@@ -35,6 +40,9 @@ def read_seal(path):
 
 def public_view(mod) -> str:
     """給工匠看的契約：只有文字，沒有檢查程式。"""
+    if getattr(mod, "KIND", None) == "machine":
+        from . import machine
+        return machine.public_view(mod)
     lines = [f"函式簽名：{mod.SIGNATURE}", f"用途：{mod.DESCRIPTION}", "必須遵守的規則："]
     for r in mod.RULES:
         lines.append(f"  {r['id']}. {r['text']}")

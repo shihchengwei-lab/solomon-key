@@ -62,7 +62,8 @@ def describe(root, path):
         state = "封印後被改過，指紋對不上（judge 不收）"
     else:
         state = f"已封印，指紋 {seal['sha256'][:16]}…，由 {seal.get('sealed_by', '?')} 封印"
-    return f"封印狀態：{state}\n函式名稱：{mod.NAME}\n{contract.public_view(mod)}"
+    label = "有狀態的契約" if getattr(mod, "KIND", None) == "machine" else "函式名稱"
+    return f"封印狀態：{state}\n{label}：{mod.NAME}\n{contract.public_view(mod)}"
 
 
 def judge(root, path, code, trials=200):
@@ -88,9 +89,15 @@ def audit(root, path, limit=10):
     with contextlib.redirect_stdout(sys.stderr):
         conflicts, gaps = caim.audit(mod)
     lines = []
-    for inp, exp, broken in conflicts:
+    if getattr(mod, "KIND", None) == "machine":
+        for where, _exp, broken in conflicts:
+            lines.append(f"矛盾：{where} 違反了規則 {', '.join(broken)}。範例和規則至少有一個寫錯了。")
+        for where, exp, m in gaps[:limit]:
+            lines.append(f"漏洞：{where}，契約說是 {exp}，但改成 {m} 也能通過全部規則。"
+                         "如果這個不能接受，就少了一條規則。")
+    for inp, exp, broken in ([] if getattr(mod, "KIND", None) == "machine" else conflicts):
         lines.append(f"矛盾：範例 {inp} → {exp!r} 違反了規則 {', '.join(broken)}。範例和規則至少有一個寫錯了。")
-    for inp, exp, m in gaps[:limit]:
+    for inp, exp, m in ([] if getattr(mod, "KIND", None) == "machine" else gaps[:limit]):
         lines.append(f"漏洞：輸入 {inp}，契約說答案是 {exp!r}，但 {m!r} 也能通過全部規則。"
                      "如果這個答案不能接受，就少了一條規則。")
     if len(gaps) > limit:

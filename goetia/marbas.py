@@ -19,9 +19,9 @@ from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
 CODE_RE = re.compile(r"```(?:python)?\n(.*?)```", re.S)
 
 
-def build_prompt(public_view, feedback=None, base_code=None, past=None):
+def build_prompt(public_view, feedback=None, base_code=None, past=None, machine=False):
     p = [
-        "你是工匠馬巴斯。請用 Python 寫出下面這個函式的實作。",
+        "你是工匠馬巴斯。請用 Python 寫出下面這" + ("組函式" if machine else "個函式") + "的實作。",
         public_view,
         f"只准引入這些模組：{', '.join(sorted(ALLOWED_IMPORTS))}。"
         f"不准用這些內建功能：{', '.join(sorted(FORBIDDEN_NAMES))}。"

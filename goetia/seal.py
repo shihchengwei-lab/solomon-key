@@ -7,6 +7,11 @@ from .grimoire import tag
 
 
 def show(mod):
+    if getattr(mod, "KIND", None) == "machine":
+        from . import machine
+        print(f"\n有狀態的契約：{mod.NAME}\n")
+        print(machine.public_view(mod))
+        return
     print(f"\n契約：{mod.NAME}")
     print(f"用途：{mod.DESCRIPTION}\n")
     print("規則（實作必須永遠遵守）：")
@@ -25,6 +30,16 @@ def show(mod):
 def report_audit(mod) -> bool:
     print(f"\n{tag('caim')} 我來挑你契約的毛病……")
     conflicts, gaps = caim.audit(mod)
+    if getattr(mod, "KIND", None) == "machine":
+        for where, _exp, broken in conflicts:
+            print(f"  ✗ {where} 違反了你自己的規則 {', '.join(broken)}。範例和規則至少有一個寫錯了。")
+        for where, exp, m in gaps[:5]:
+            print(f"  ? {where}：你說是 {exp}，但改成 {m} 也能通過全部規則。如果這個你不接受，就少了一條規則。")
+        if len(gaps) > 5:
+            print(f"  （另外還有 {len(gaps) - 5} 個類似的漏洞候選）")
+        if not conflicts and not gaps:
+            print("  找不到漏洞：每個變造過的答案都至少被一條規則擋下。")
+        return not conflicts
     for inp, exp, broken in conflicts:
         print(f"  ✗ 範例 {inp} → {exp!r} 違反了你自己的規則 {', '.join(broken)}。"
               "範例和規則至少有一個寫錯了。")

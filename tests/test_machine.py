@@ -1,0 +1,120 @@
+"""有狀態的契約：一連串操作的判題、挑漏洞和作弊檢查。"""
+import contextlib
+import importlib.util
+import io
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from goetia import andromalius, caim, conjuration, contract, machine, mcp_tools, seal
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = ROOT / "examples/incense_stage/contract.py"
+SCRIPTED = ROOT / "examples/incense_stage/scripted"
+GOOD = (SCRIPTED / "attempt_3.py").read_text(encoding="utf-8")
+OFF_BY_ONE = (SCRIPTED / "attempt_1.py").read_text(encoding="utf-8")
+FIFTH_LOST = (SCRIPTED / "attempt_2.py").read_text(encoding="utf-8")
+GLOBAL_STATE = """TOTAL = [0]
+
+def start(thresholds):
+    return {"t": list(thresholds)}
+
+def offer(state, amount):
+    if amount < 1:
+        raise ValueError("x")
+    TOTAL[0] += amount
+    return state, TOTAL[0]
+
+def incense(state):
+    return TOTAL[0]
+
+def stage(state):
+    return sum(1 for t in state["t"] if TOTAL[0] >= t)
+"""
+
+
+def _load(path):
+    spec = importlib.util.spec_from_file_location("incense_contract", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class MachineContractTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "c").mkdir()
+        self.contract = self.root / "c" / "contract.py"
+        shutil.copyfile(EXAMPLE, self.contract)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(seal.seal(self.contract, True, "test"))
+
+    def judge(self, code):
+        return mcp_tools.judge(self.root, "c/contract.py", code, trials=100)
+
+    def test_loads_and_shows_commands_and_examples(self):
+        mod = contract.load(self.contract)
+        self.assertTrue(machine.is_machine(mod))
+        view = contract.public_view(mod)
+        self.assertIn("offer(amount=12) → 回傳 12", view)
+        self.assertIn("丟出 ValueError", view)
+        self.assertIn("M2", view)
+
+    def test_right_code_passes(self):
+        ok, text = self.judge(GOOD)
+        self.assertTrue(ok, text)
+
+    def test_wrong_threshold_fails_with_short_sequence(self):
+        ok, text = self.judge(OFF_BY_ONE)
+        self.assertFalse(ok)
+        self.assertIn("R4", text)
+        self.assertIn("start(thresholds=", text)
+
+    def test_bug_that_needs_five_steps_is_caught(self):
+        ok, text = self.judge(FIFTH_LOST)
+        self.assertFalse(ok)
+        self.assertIn("R2", text)
+        self.assertEqual(text.split("R2")[1].split("做")[0].count("offer("), 5)
+
+    def test_hidden_module_state_breaks_repeatability(self):
+        ok, text = self.judge(GLOBAL_STATE)
+        self.assertFalse(ok)
+        self.assertIn("M2", text)
+
+    def test_missing_query_is_blocked_before_trial(self):
+        code = GOOD.replace("def stage(state):", "def level(state):")
+        self.assertIn("沒有定義函式 stage", andromalius.scan_machine(code, machine.function_names(_load(EXAMPLE))))
+
+    def test_unlisted_error_counts_as_failure(self):
+        ok, text = self.judge(GOOD.replace("raise ValueError", "raise KeyError"))
+        self.assertFalse(ok)
+        self.assertIn("KeyError", text)
+
+
+class MachineAuditTests(unittest.TestCase):
+    def audit(self, mod):
+        return machine.audit(mod, lambda v: caim._mutants(v) + caim._v2_proposals(v), caim._passes,
+                             conjuration._type_check)
+
+    def test_example_contract_has_no_gaps(self):
+        self.assertEqual(self.audit(_load(EXAMPLE)), ([], []))
+
+    def test_dropping_the_stage_rule_leaves_a_gap(self):
+        mod = _load(EXAMPLE)
+        mod.RULES = [r for r in mod.RULES if r["id"] != "R4"]
+        conflicts, gaps = self.audit(mod)
+        self.assertEqual(conflicts, [])
+        self.assertTrue(any("查詢 stage" in where for where, _e, _m in gaps))
+
+    def test_example_that_breaks_a_rule_is_a_conflict(self):
+        mod = _load(EXAMPLE)
+        mod.EXAMPLES = [dict(mod.EXAMPLES[0], start={"incense": 0, "stage": 1})]
+        conflicts, _gaps = self.audit(mod)
+        self.assertEqual(conflicts[0][2], ["R1"])
+
+
+if __name__ == "__main__":
+    unittest.main()

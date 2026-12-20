@@ -21,6 +21,9 @@ class Broken(Exception):
         self.inp, self.out, self.crash = inp, out, crash
 
 
+mach = None
+
+
 def main():
     contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
     c = load(contract_path, "sealed_contract")
@@ -34,6 +37,19 @@ def main():
             params = [a.arg for a in sig.args.args]
             tri = load(os.path.join(os.environ["SOLOMON_HOME"], "goetia", "triangle.py"), "triangle")
             fn = tri.summon(cand_path, params)
+        elif getattr(c, "KIND", None) == "machine":
+            # 有狀態的契約：工匠交一組函式，包成「輸入一串操作、輸出整條軌跡」的單一函式來審
+            import os
+            home = os.environ["SOLOMON_HOME"]
+            global mach
+            mach = load(os.path.join(home, "goetia", "machine.py"), "machine")
+            conj = load(os.path.join(home, "goetia", "conjuration.py"), "conjuration")
+            cand = load(cand_path, "candidate")
+            missing = [n for n in mach.function_names(c) if not callable(getattr(cand, n, None))]
+            if missing:
+                raise AttributeError(f"沒有定義函式 {', '.join(missing)}")
+            c = mach.Reduced(c, conj._type_check, {n: getattr(cand, n) for n in mach.function_names(c)})
+            fn = c.call
         else:
             cand = load(cand_path, "candidate")
             fn = getattr(cand, c.NAME)
@@ -51,12 +67,16 @@ def main():
         except Exception as e:
             return None, f"{type(e).__name__}: {e}"
 
+    machine_mod = mach   # 只有有狀態的契約才會載入
     for inp, expected in c.EXAMPLES:
         out, crash = call(inp)
-        result["examples"].append({
-            "input": inp, "expected": repr(expected), "got": repr(out),
-            "crash": crash, "ok": crash is None and out == expected,
-        })
+        entry = {"input": inp, "expected": repr(expected), "got": repr(out),
+                 "crash": crash, "ok": crash is None and out == expected}
+        if machine_mod is not None:
+            entry["shown"] = machine_mod.show_ops(inp["init"], inp["ops"])
+            if not entry["ok"] and crash is None:
+                entry["difference"] = machine_mod.first_difference(expected, out)
+        result["examples"].append(entry)
 
     from hypothesis import HealthCheck, given, settings, strategies as st
 
@@ -155,6 +175,18 @@ def main():
                     entry["found_by"] = "v2"
                     entry["counterexample"] = {"input": inp, "got": repr(out), "crash": crash}
                     break
+    if machine_mod is not None:
+        # 有狀態的契約：反例改寫成人看得懂的操作順序和每一步的結果
+        for entry in result["rules"]:
+            ce = entry.get("counterexample") or {}
+            if ce.get("input") is None:
+                continue
+            ce["shown"] = machine_mod.show_ops(ce["input"]["init"], ce["input"]["ops"])
+            if not ce.get("crash"):
+                try:
+                    ce["trace"] = machine_mod.describe_trace(fn(**copy.deepcopy(ce["input"])))
+                except Exception:
+                    pass
     bench = getattr(c, "BENCHMARK", None)
     if bench is not None:
         try:

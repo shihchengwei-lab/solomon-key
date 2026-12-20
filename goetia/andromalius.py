@@ -60,6 +60,17 @@ def scan_code(code: str, func_name: str):
     return problems + _v2_problems(code, func_name, problems)
 
 
+def scan_machine(code: str, names):
+    """有狀態的契約：工匠交一組函式。用 start 跑完整套檢查，再確認其他函式都定義在最外層。"""
+    problems = scan_code(code, names[0])
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return problems
+    top = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
+    return problems + [f"沒有定義函式 {n}" for n in names[1:] if n not in top]
+
+
 def _v2_problems(code, func_name, already):
     """新安德雷斐斯（第二代檢查）：題庫評分通過後換上，和舊檢查一起用，兩邊任一擋下就擋下。"""
     import importlib.util

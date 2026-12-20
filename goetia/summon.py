@@ -6,13 +6,16 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import andromalius, contract, crocell, malphas, marbas, orobas, vassago, zagan
+from . import andromalius, contract, crocell, machine, malphas, marbas, orobas, vassago, zagan
 from .grimoire import tag
 
 
 def _examine(contract_path, mod, code, cand_path, trials):
     seal_p = andromalius.check_seal(contract_path)
-    scan_p = andromalius.scan_code(code, mod.NAME)
+    if machine.is_machine(mod):
+        scan_p = andromalius.scan_machine(code, machine.function_names(mod))
+    else:
+        scan_p = andromalius.scan_code(code, mod.NAME)
     trial = None
     if not seal_p and not scan_p:
         cand_path.write_text(code, encoding="utf-8")
@@ -125,8 +128,12 @@ def _say_verdict(seal_p, scan_p, trial, verdict):
                 print(f"     ✓ {r['id']} {r['text']}")
             else:
                 ce = r["counterexample"]
-                what = f"出錯 {ce['crash']}" if ce["crash"] else f"回傳 {ce['got']}"
                 src = {"replay": "（存檔反例）", "v2": "（新瓦沙克）"}.get(r.get("found_by"), "")
+                if ce.get("shown"):
+                    what = f"出錯 {ce['crash']}" if ce["crash"] else ce.get("trace", ce["got"])
+                    print(f"     ✗ {r['id']} {r['text']}\n        反例{src}：{ce['shown']}\n        結果：{what}")
+                    continue
+                what = f"出錯 {ce['crash']}" if ce["crash"] else f"回傳 {ce['got']}"
                 print(f"     ✗ {r['id']} {r['text']}　反例{src}：{ce['input']} → {what}")
     b = (trial or {}).get("benchmark")
     if b is not None:
@@ -178,6 +185,9 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         return None
     mod = contract.load(contract_path)
     _CURRENT_MOD["mod"] = mod
+    if lang == "rust" and machine.is_machine(mod):
+        print(f"{tag('malphas')} 有狀態的契約目前只收 Python 工匠，Rust 還不支援。")
+        return None
     view = contract.public_view(mod)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_root or contract_path.parent / "runs") / stamp
@@ -228,7 +238,8 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             cand = run_dir / f"attempt_{n}.rs"
             seal_p, scan_p, trial, verdict = _examine_rust(contract_path, mod, code, cand, trials)
         else:
-            code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code, past)))
+            code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code, past,
+                                                                        machine.is_machine(mod))))
             cand = run_dir / f"attempt_{n}.py"
             cand.write_text(code, encoding="utf-8")
             seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)

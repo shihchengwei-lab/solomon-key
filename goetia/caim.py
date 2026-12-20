@@ -118,6 +118,9 @@ def _rules(mod):
 
 def audit(mod):
     """回傳 (矛盾清單, 漏洞清單)。"""
+    if getattr(mod, "KIND", None) == "machine":
+        from . import conjuration, machine
+        return machine.audit(mod, lambda v: _mutants(v) + _v2_proposals(v), _passes, conjuration._type_check)
     conflicts, gaps = [], []
     for inp, expected in mod.EXAMPLES:
         broken = [r["id"] for r in _rules(mod) if not _passes(r, inp, expected)]

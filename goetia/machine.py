@@ -1,0 +1,319 @@
+"""有狀態的契約（KIND = "machine"）：驗一連串操作，而不只是一次呼叫。
+
+工匠寫的不是一個類別，而是一組函式，狀態用一般資料（dict、list、數字）傳進傳出：
+
+    start(<起始設定>)            -> 狀態
+    <指令>(狀態, <指令參數>)     -> (新狀態, 回傳值)     例如 offer(state, amount)
+    <查詢>(狀態)                -> 值                   例如 stage(state)
+
+裁判每次把狀態的複本交給函式，所以函式改不到裁判手上的狀態；指令丟出契約允許的錯時，
+狀態就留在原地。每做一步，裁判用全部查詢看一次狀態，契約的規則就檢查這一步：
+做之前看到什麼、做了什麼、回傳什麼、做之後看到什麼。
+
+這支檔案不用相對引入：瓦沙克的子程序直接用檔案路徑載入它。
+"""
+import ast
+import copy
+
+FIELDS = ("NAME", "SIGNATURE", "DESCRIPTION", "RULES", "INIT", "COMMANDS", "QUERIES", "EXAMPLES")
+START = "start"
+DEFAULT_MAX_STEPS = 20
+
+# 固定條款：每份有狀態的契約都有，不用逐份寫
+CLAUSES = [
+    ("M1", "指令只准丟契約列出的錯；查詢和 start 不准出錯"),
+    ("M2", "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣"),
+    ("M3", "回傳值的型別要跟函式簽名寫的一樣"),
+]
+
+
+class Broken(Exception):
+    """實作違反了操作的基本格式（不是規則問題）。訊息會原樣出現在反例裡。"""
+
+
+def is_machine(mod):
+    return getattr(mod, "KIND", None) == "machine"
+
+
+def function_names(mod):
+    return [START] + list(mod.COMMANDS) + list(mod.QUERIES)
+
+
+def allowed_errors(mod, op):
+    return tuple(getattr(mod, "ALLOWED_ERRORS", {}).get(op, ()))
+
+
+def max_steps(mod):
+    return int(getattr(mod, "MAX_STEPS", DEFAULT_MAX_STEPS))
+
+
+# ---------------------------------------------------------------- 執行一串操作
+
+def make_runner(mod, funcs):
+    """funcs：名稱 → 工匠的函式。回傳 run(init, ops) → 軌跡。"""
+    queries = list(mod.QUERIES)
+
+    def observe(state, where):
+        seen = {}
+        for q in queries:
+            try:
+                seen[q] = funcs[q](copy.deepcopy(state))
+            except Exception as e:
+                raise Broken(f"{where}查詢 {q} 出錯 {type(e).__name__}: {e}")
+        return seen
+
+    def run(init, ops):
+        try:
+            state = funcs[START](**copy.deepcopy(init))
+        except Exception as e:
+            raise Broken(f"start 出錯 {type(e).__name__}: {e}")
+        trace = {"start": observe(state, "start 之後"), "steps": []}
+        for k, (op, args) in enumerate(ops, 1):
+            where = f"第 {k} 步 {op} 之後"
+            error = None
+            try:
+                answer = funcs[op](copy.deepcopy(state), **copy.deepcopy(args))
+            except Exception as e:
+                if type(e).__name__ not in allowed_errors(mod, op):
+                    raise Broken(f"第 {k} 步 {op}({_args(args)}) 出錯 {type(e).__name__}: {e}")
+                error, result = type(e).__name__, None
+            else:
+                if not (isinstance(answer, tuple) and len(answer) == 2):
+                    raise Broken(f"第 {k} 步 {op} 沒有回傳 (新狀態, 回傳值) 這樣的兩個值")
+                state, result = answer
+            trace["steps"].append({"op": op, "args": args, "result": result, "error": error,
+                                   "after": observe(state, where)})
+        return trace
+
+    return run
+
+
+def steps_of(init, trace):
+    """把軌跡攤成規則看的每一步：index、op、args、result、error、before、after、init。"""
+    before = trace["start"]
+    out = []
+    for k, s in enumerate(trace["steps"], 1):
+        out.append({"index": k, "op": s["op"], "args": s["args"], "result": s["result"],
+                    "error": s["error"], "before": before, "after": s["after"], "init": init})
+        before = s["after"]
+    return out
+
+
+def _args(args):
+    return ", ".join(f"{k}={v!r}" for k, v in args.items())
+
+
+def show_ops(init, ops):
+    return f"start({_args(init)})" + "".join(f" → {op}({_args(a)})" for op, a in ops)
+
+
+# ---------------------------------------------------------------- 範例
+
+def example_input(ex):
+    return {"init": ex["init"], "ops": [(op, args) for op, args, _r, _a in ex["steps"]]}
+
+
+def example_trace(ex):
+    steps = []
+    for op, args, result, after in ex["steps"]:
+        raised = isinstance(result, dict) and set(result) == {"raises"}
+        steps.append({"op": op, "args": args, "result": None if raised else result,
+                      "error": result["raises"] if raised else None, "after": after})
+    return {"start": ex["start"], "steps": steps}
+
+
+# ---------------------------------------------------------------- 規則
+
+def _signatures(mod):
+    """從 SIGNATURE 讀出每個函式的回傳型別標註（看不懂就略過）。"""
+    out = {}
+    for line in mod.SIGNATURE.splitlines():
+        line = line.strip()
+        if not line.startswith("def "):
+            continue
+        try:
+            node = ast.parse(line.rstrip(":") + ": pass").body[0]
+        except SyntaxError:
+            continue
+        out[node.name] = node.returns
+    return out
+
+
+def type_checks(mod, type_check):
+    """名稱 → 回傳值的型別檢查。指令的簽名寫成 tuple[狀態, 回傳型別] 時，只檢查回傳型別那一半。"""
+    checks = {}
+    if type_check is None:
+        return checks
+    for name, ann in _signatures(mod).items():
+        if ann is None:
+            continue
+        if name in mod.COMMANDS:
+            if isinstance(ann, ast.Subscript) and isinstance(ann.slice, ast.Tuple) and len(ann.slice.elts) == 2:
+                ann = ann.slice.elts[1]
+            else:
+                continue
+        elif name not in mod.QUERIES:
+            continue
+        c = type_check(ann)
+        if c is not None:
+            checks[name] = c
+    return checks
+
+
+def rules(mod, type_check=None, run=None):
+    """把契約的規則變成「一整串操作」層級的規則：check(input, trace)。
+    一般規則看每一步：check(step)。scope 寫 "trace" 的規則看整串：check(init, start 之後看到的, 每一步)。
+    run 為 None 時（凱姆審契約，沒有實作）不放需要實作的固定條款 M2。"""
+    out = []
+    for r in mod.RULES:
+        if r.get("scope") == "trace":
+            def check(i, t, f=r["check"]):
+                return bool(f(i["init"], t["start"], steps_of(i["init"], t)))
+        else:
+            def check(i, t, f=r["check"]):
+                return all(f(s) for s in steps_of(i["init"], t))
+        out.append({"id": r["id"], "text": r["text"], "check": check})
+
+    if run is not None:
+        def same_again(i, t):
+            return run(copy.deepcopy(i["init"]), copy.deepcopy(i["ops"])) == t
+        out.append({"id": "M2", "text": CLAUSES[1][1], "check": same_again})
+
+    checks = type_checks(mod, type_check)
+    if checks:
+        def typed(i, t):
+            for q, v in t["start"].items():
+                if q in checks and not checks[q](v):
+                    return False
+            for s in t["steps"]:
+                if s["error"] is None and s["op"] in checks and not checks[s["op"]](s["result"]):
+                    return False
+                if any(q in checks and not checks[q](v) for q, v in s["after"].items()):
+                    return False
+            return True
+        out.append({"id": "M3", "text": CLAUSES[2][1], "check": typed})
+    return out
+
+
+class Reduced:
+    """把有狀態的契約包成瓦沙克認得的「單一函式契約」：輸入是 {init, ops}，輸出是軌跡。"""
+
+    def __init__(self, mod, type_check=None, funcs=None):
+        from hypothesis import strategies as st
+        self.NAME = mod.NAME
+        self.SIGNATURE = mod.SIGNATURE
+        self.DESCRIPTION = mod.DESCRIPTION
+        self.CONJURATION = False
+        cmds = [st.tuples(st.just(name), st.fixed_dictionaries(args)) for name, args in mod.COMMANDS.items()]
+        self.INPUTS = {"init": st.fixed_dictionaries(mod.INIT),
+                       "ops": st.lists(st.one_of(cmds), max_size=max_steps(mod))}
+        self.EXAMPLES = [(example_input(ex), example_trace(ex)) for ex in mod.EXAMPLES]
+        self.run = make_runner(mod, funcs) if funcs is not None else None
+        self.RULES = rules(mod, type_check, self.run)
+
+    def call(self, init, ops):
+        return self.run(init, ops)
+
+
+# ---------------------------------------------------------------- 給人和工匠看的文字
+
+def public_view(mod):
+    lines = [
+        "這是一份有狀態的契約：要寫的是一組函式，狀態用一般資料（dict、list、數字等）傳進傳出。",
+        "函式簽名：", *("  " + l.strip() for l in mod.SIGNATURE.strip().splitlines()),
+        f"用途：{mod.DESCRIPTION}",
+        "寫法：",
+        f"  {START}(起始設定) 回傳起始狀態。",
+        "  每個指令收 (狀態, 參數)，回傳 (新狀態, 回傳值) 兩個值。",
+        "  每個查詢收 (狀態)，回傳一個值，不改狀態。",
+        "  裁判每次都把狀態的複本交給你，改不到裁判手上的那份；不要用模組層級的變數記東西。",
+        f"指令：{'、'.join(mod.COMMANDS)}　查詢：{'、'.join(mod.QUERIES)}",
+    ]
+    errs = getattr(mod, "ALLOWED_ERRORS", {})
+    if errs:
+        lines.append("允許丟的錯（丟了狀態就維持原樣）：" +
+                     "；".join(f"{op} 可以丟 {'、'.join(e)}" for op, e in errs.items()))
+    lines.append("必須遵守的規則（每一步做完都檢查）：")
+    for r in mod.RULES:
+        lines.append(f"  {r['id']}. {r['text']}")
+    lines.append("固定條款（每份有狀態的契約都有）：" + "；".join(f"{c} {t}" for c, t in CLAUSES))
+    lines.append("範例（照順序做，每一步的回傳值和做完後各查詢看到的值）：")
+    for n, ex in enumerate(mod.EXAMPLES, 1):
+        lines.append(f"  範例 {n}：start({_args(ex['init'])}) 之後 {ex['start']}")
+        for op, args, result, after in ex["steps"]:
+            res = f"丟出 {result['raises']}" if isinstance(result, dict) and set(result) == {"raises"} \
+                else f"回傳 {result!r}"
+            lines.append(f"    {op}({_args(args)}) → {res}，之後 {after}")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- 凱姆：替有狀態的契約挑漏洞
+
+def _with(trace, path, value):
+    t = copy.deepcopy(trace)
+    if path[0] == "start":
+        t["start"][path[1]] = value
+    elif path[0] == "result":
+        t["steps"][path[1]]["result"] = value
+    else:
+        t["steps"][path[1]]["after"][path[2]] = value
+    return t
+
+
+def audit(mod, mutate, passes, type_check=None, per_spot=40):
+    """回傳 (矛盾清單, 漏洞清單)，每一筆是 (哪裡, 契約說的, 別的答案)，都是給人看的字串。
+    mutate(value) 給出「很像但不一樣」的值；passes(rule, input, trace) 檢查一條規則。"""
+    rs = rules(mod, type_check)
+    conflicts, gaps = [], []
+    for n, ex in enumerate(mod.EXAMPLES, 1):
+        inp, trace = example_input(ex), example_trace(ex)
+        broken = [r["id"] for r in rs if not passes(r, inp, trace)]
+        if broken:
+            conflicts.append((f"範例 {n}（{show_ops(inp['init'], inp['ops'])}）", "照範例做", broken))
+            continue
+        spots = [(("start", q), f"範例 {n} 的 start 之後，查詢 {q}") for q in trace["start"]]
+        for k, s in enumerate(trace["steps"]):
+            label = f"範例 {n} 第 {k + 1} 步 {s['op']}({_args(s['args'])})"
+            if s["error"] is None:
+                spots.append((("result", k), f"{label} 的回傳值"))
+            spots += [(("after", k, q), f"{label} 之後，查詢 {q}") for q in s["after"]]
+        for path, label in spots:
+            if path[0] == "start":
+                old = trace["start"][path[1]]
+            elif path[0] == "result":
+                old = trace["steps"][path[1]]["result"]
+            else:
+                old = trace["steps"][path[1]]["after"][path[2]]
+            tried = 0
+            for m in mutate(old):
+                if m == old:
+                    continue
+                tried += 1
+                if tried > per_spot:
+                    break
+                if all(passes(r, inp, _with(trace, path, m)) for r in rs):
+                    gaps.append((label, repr(old), repr(m)))
+                    break   # 同一個位置只回報一個
+    return conflicts, gaps
+
+
+# ---------------------------------------------------------------- 給人看的反例
+
+def _step_text(s):
+    res = f"丟出 {s['error']}" if s["error"] else f"回傳 {s['result']!r}"
+    return f"{s['op']}({_args(s['args'])}) {res}，之後 {s['after']}"
+
+
+def describe_trace(trace):
+    return "；".join([f"start 之後 {trace['start']}"] + [f"第 {k} 步 {_step_text(s)}"
+                                                       for k, s in enumerate(trace["steps"], 1)])
+
+
+def first_difference(expected, got):
+    """範例沒過時，指出第一個不一樣的地方。"""
+    if expected["start"] != got["start"]:
+        return f"start 之後應該是 {expected['start']}，實際是 {got['start']}"
+    for k, (e, g) in enumerate(zip(expected["steps"], got["steps"]), 1):
+        if e != g:
+            return f"第 {k} 步應該是「{_step_text(e)}」，實際是「{_step_text(g)}」"
+    return "步數不一樣"
