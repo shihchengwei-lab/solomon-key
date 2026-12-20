@@ -1,0 +1,14 @@
+{
+  "contract": "examples/devotion_framed/contract.py",
+  "sha256": "9bcb79d7064a61aede1b08de5f636c197a9cf6761570274c0e61190950cb93e9",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "sealed_at": "2026-12-20T04:48:26",
+  "sealed_by": "使用者本人"
+}
