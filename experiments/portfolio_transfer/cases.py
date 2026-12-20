@@ -95,10 +95,10 @@ def snapshot(state: dict) -> dict""",
 
 def handoff(fault=None):
     def start():
-        return {"running": True, "pending": 0, "prepared": False}
+        return {"running": True, "pending": 0, "prepared": None}
 
     def prepare(s):
-        s["prepared"] = True
+        s["prepared"] = s["running"]
         return s, True
 
     def retire(s):
@@ -107,9 +107,12 @@ def handoff(fault=None):
         return s, True
 
     def publish(s):
-        if s["prepared"]:
-            s["prepared"] = False
+        if s["prepared"] is not None:
+            saw_worker = s["prepared"]
+            s["prepared"] = None
             s["pending"] += 1
+            if not saw_worker:
+                s["running"] = True
         return s, True
 
     def settle(s):
