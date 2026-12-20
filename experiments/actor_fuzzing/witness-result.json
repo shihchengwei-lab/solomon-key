@@ -1,0 +1,1527 @@
+{
+  "round": 20,
+  "method": "witness_deck",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 23,
+    "actors": 23,
+    "suffix_deck": 28,
+    "witness_deck": 23,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [],
+      "lost": []
+    },
+    "actors": {
+      "gained": [],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "paired-pattern-sleeves",
+          34589,
+          "blocked-view-star-removes-wave-insert"
+        ],
+        [
+          "wind-up-shop-displays",
+          34449,
+          "parking-otter-removes-swan"
+        ],
+        [
+          "wind-up-shop-displays",
+          34449,
+          "parking-otter-unwinds-swan"
+        ],
+        [
+          "wind-up-shop-displays",
+          34449,
+          "spinning-otter-omits-counter-update"
+        ],
+        [
+          "wind-up-shop-displays",
+          34589,
+          "parking-otter-removes-swan"
+        ]
+      ],
+      "lost": [
+        [
+          "paired-pattern-sleeves",
+          34303,
+          "blocked-view-wave-changes-shared-card"
+        ],
+        [
+          "paired-pattern-sleeves",
+          34303,
+          "emptying-wave-clears-star-insert"
+        ],
+        [
+          "paired-pattern-sleeves",
+          34449,
+          "blocked-view-star-removes-wave-insert"
+        ],
+        [
+          "paired-pattern-sleeves",
+          34449,
+          "emptying-wave-clears-star-insert"
+        ],
+        [
+          "paired-pattern-sleeves",
+          34589,
+          "emptying-wave-clears-star-insert"
+        ],
+        [
+          "paired-pattern-sleeves",
+          34589,
+          "inserting-star-also-fills-wave"
+        ],
+        [
+          "wind-up-shop-displays",
+          34303,
+          "winding-swan-winds-otter"
+        ],
+        [
+          "wind-up-shop-displays",
+          34449,
+          "winding-swan-winds-otter"
+        ],
+        [
+          "wind-up-shop-displays",
+          34589,
+          "spinning-otter-unwinds-swan"
+        ],
+        [
+          "wind-up-shop-displays",
+          34589,
+          "winding-swan-winds-otter"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "paired-pattern-sleeves",
+      "seed": 34303,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "witness_deck": 0,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "witness_deck": {
+          "required": 133,
+          "retained": 133
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 133,
+          "retained": 74
+        }
+      },
+      "bathin": {
+        "deck": [
+          "OIVXOoVVvIVI",
+          "OVIivxOIVXoi",
+          "xVoIiOVIVxOi",
+          "IoixXOovIovX",
+          "OIVooVXvIVXo",
+          "oivivIVXoxvx",
+          "ooIvvoOivIXO",
+          "oOoIIXVxioOO",
+          "xOvxVVXXVxiv",
+          "OoivOVxVivxO",
+          "oviOvoivxOIV",
+          "OIoioVvIXXoi",
+          "OVoiVOIVXoiv",
+          "OVIoixVivxOI"
+        ],
+        "hits": [
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OIVooVX",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "witness_deck": {
+        "deck": [
+          "OIVXOoVVvIVI",
+          "OVIivxOIVXoi",
+          "xVoIiOVIVxOi",
+          "IoixXOovIovX",
+          "OIVooVXvIVXx",
+          "oivivIVXoxvx",
+          "ooIvvoOivIXO",
+          "oOoIIXVxioOO",
+          "xOvxVVXXVxiv",
+          "OoivOVxVivxO",
+          "oviOvoivxOIV",
+          "OIoioVvIXXoi",
+          "OVoiVOIVXoiv",
+          "OVIoixVivxOI"
+        ],
+        "hits": [
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OIVooVX",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "OIVXOoVVvIVI",
+          "OVIivxOIVXoi",
+          "xVoIiOVIVxOi",
+          "IoixXOovIovX",
+          "OIVooVXvIVXx",
+          "oivivIVXoxvx",
+          "ooIvvoOivIXO",
+          "oOoIIXVxioOO",
+          "xOvxVVXXVxiv",
+          "OoivOVxVivxO",
+          "oviOvoivxOIV",
+          "OIoioVvIXXoi",
+          "OVoiVOIVXoiv",
+          "OVIoixVivxOI"
+        ],
+        "hits": [
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OIVooVX",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "OoivxoVIvVVi",
+          "OoIVXOvivViO",
+          "oviOIVivOXVi",
+          "OIoivViOXViO",
+          "OVoOovViViOX",
+          "OoiXOViOxVVi",
+          "oivOoXvViXxV",
+          "OoIOovVViViO",
+          "OoivIovxViOX",
+          "OoOVVXvViViO",
+          "OovxViOXViOx",
+          "OoiIIoVviOXV",
+          "OVIoOivViOXV",
+          "OIVoOxViOXVi"
+        ],
+        "hits": [
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "emptying-wave-clears-star-insert",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-wave-clears-star-insert": {
+            "trace": "OoivIovxV",
+            "step": 9,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVIoOiv",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "OoIVXOviv",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OoIVX",
+            "step": 5,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paired-pattern-sleeves",
+      "seed": 34449,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "witness_deck": 0,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "witness_deck": {
+          "required": 133,
+          "retained": 133
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 133,
+          "retained": 83
+        }
+      },
+      "bathin": {
+        "deck": [
+          "OIVXOoXvVXoi",
+          "OVIovoivxOIV",
+          "oviOvoivxOIV",
+          "ioIXOvvxIxio",
+          "OoivOVxVivxO",
+          "XIvIoViVOxxi",
+          "OVooVvIVOIVX",
+          "OIIivxOVVXoi",
+          "VIooOIIIo.xo",
+          "OIVoiiovxxOI",
+          "OIoioVvIXXoi",
+          "xOxOVxvXovxV",
+          "oivivIVXoxvx",
+          "OVoiVOIVXoiv"
+        ],
+        "hits": [
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVIovoiv",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OVooVvIVOIVX",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "witness_deck": {
+        "deck": [
+          "OIVXOoXvVXoI",
+          "OVIovoivxOIV",
+          "oviOvoivxOIi",
+          "ioIXOvvxIxio",
+          "OoivOVxViOOV",
+          "XIvIoViVOxxi",
+          "OVooVvIVOIVX",
+          "OIIivxOVVXoi",
+          "VIooOIIIoxOv",
+          "OIVoiiovxxOI",
+          "OIoioVvIXXoi",
+          "xOxOVxvXovxV",
+          "oivivIVXoxvx",
+          "OVoiVOIVXoiv"
+        ],
+        "hits": [
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVIovoiv",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OVooVvIVOIVX",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "OIVXOoXvVXoI",
+          "OVIovoivxOIV",
+          "oviOvoivxOIi",
+          "ioIXOvvxIxio",
+          "OoivOVxViOOV",
+          "XIvIoViVOxxi",
+          "OVooVvIVOIVX",
+          "OIIivxOVVXoi",
+          "VIooOIIIoxOv",
+          "OIVoiiovxxOI",
+          "OIoioVvIXXoi",
+          "xOxOVxvXovxV",
+          "oivivIVXoxvx",
+          "OVoiVOIVXoiv"
+        ],
+        "hits": [
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVIovoiv",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OVooVvIVOIVX",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "oOIVxovoIVXv",
+          "OoiVvvxvxovv",
+          "oiOIoVvxvxov",
+          "oviOIoVvIVxv",
+          "ovOIIxvxovoV",
+          "oivxoOoVvxVv",
+          "oivOIvoXvxvx",
+          "ovOVXvxvxooI",
+          "OIVoixVvxIXv",
+          "oOoOvvxvxooI",
+          "oOIOxvxovoIV",
+          "oviOoOVvvxvx",
+          "ooxvxIVXiOvx",
+          "oivxoOioXvoI"
+        ],
+        "hits": [
+          "blocked-view-star-removes-wave-insert",
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "emptying-wave-clears-star-insert",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "emptying-wave-clears-star-insert": {
+            "trace": "OIVoixV",
+            "step": 7,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-view-star-removes-wave-insert": {
+            "trace": "oviOIoVvIV",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "oviOIoVv",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOoOVv",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "oOIVxovoIVX",
+            "step": 11,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "paired-pattern-sleeves",
+      "seed": 34589,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "witness_deck": 0,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "witness_deck": {
+          "required": 135,
+          "retained": 135
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 135,
+          "retained": 83
+        }
+      },
+      "bathin": {
+        "deck": [
+          "XVoIXVxOXIxv",
+          "OVXIivxOIVXo",
+          "ovioIVXivvxO",
+          "OiIxioVxxiOV",
+          "OoivOVxVivxO",
+          "OIVooVXvIVXo",
+          "oOvVXOxIiIov",
+          "OVoiIVvIVxxO",
+          "OIoioVvIXXoi",
+          "OoVVvIVivxOI",
+          "oivivIVXoxvx",
+          "OvvoiXIOiIxx",
+          "oviOvoivxOIV",
+          "ivOxoIoIOOii"
+        ],
+        "hits": [
+          "blocked-view-star-removes-wave-insert",
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-view-star-removes-wave-insert": {
+            "trace": "OVoiIVvIV",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVoiIVv",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OIVooVX",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "witness_deck": {
+        "deck": [
+          "XVoIXVxIxOOX",
+          "OVXIivxOIVXo",
+          "ovioIVXivvxO",
+          "OiIxioVxxioO",
+          "OoivOVxVivxO",
+          "OIVooVXvIVXo",
+          "oOvVXOxIiIov",
+          "OVoiIVvIVxxO",
+          "OIoioVvIXXoi",
+          "OoVVvIVivxOI",
+          "oivivIVXoxvx",
+          "OvvoiXIOiIIx",
+          "oviOvoivxOIV",
+          "ivOxoIoIOiiO"
+        ],
+        "hits": [
+          "blocked-view-star-removes-wave-insert",
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-view-star-removes-wave-insert": {
+            "trace": "OVoiIVvIV",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVoiIVv",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OIVooVX",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "XVoIXVxIxOOX",
+          "OVXIivxOIVXo",
+          "ovioIVXivvxO",
+          "OiIxioVxxioO",
+          "OoivOVxVivxO",
+          "OIVooVXvIVXo",
+          "oOvVXOxIiIov",
+          "OVoiIVvIVxxO",
+          "OIoioVvIXXoi",
+          "OoVVvIVivxOI",
+          "oivivIVXoxvx",
+          "OvvoiXIOiIIx",
+          "oviOvoivxOIV",
+          "ivOxoIoIOiiO"
+        ],
+        "hits": [
+          "blocked-view-star-removes-wave-insert",
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-view-star-removes-wave-insert": {
+            "trace": "OVoiIVvIV",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVoiIVv",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "OIVooVX",
+            "step": 7,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "OoiOVvOXOVIO",
+          "OVoOvVXvOIOX",
+          "OIoiOoVvXOOX",
+          "OVIoiOvVxVOX",
+          "oOIVOXOOXXVI",
+          "oviOvVxVOXOV",
+          "OIVoiVvxVOXO",
+          "OIoIovOXOOXX",
+          "OoViVOXOIOXX",
+          "OIVXOoIvVXvO",
+          "oivOIXvXVIxO",
+          "OooxOXXVIxvo",
+          "OovoxVOXOIOX",
+          "OVIoIVxVOXOO"
+        ],
+        "hits": [
+          "blocked-view-wave-changes-shared-card",
+          "emptying-star-clears-shared-visible-card",
+          "emptying-wave-clears-star-insert",
+          "inserting-star-also-fills-wave",
+          "view-wave-keeps-old-shared-card"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "inserting-star-also-fills-wave": {
+            "trace": "OIVXOoIvVXv",
+            "step": 11,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          },
+          "emptying-wave-clears-star-insert": {
+            "trace": "OIVoiVvxV",
+            "step": 9,
+            "expected": "[1,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-view-wave-changes-shared-card": {
+            "trace": "OVIoiOv",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "view-wave-keeps-old-shared-card": {
+            "trace": "oviOv",
+            "step": 5,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "emptying-star-clears-shared-visible-card": {
+            "trace": "oOIVOX",
+            "step": 6,
+            "expected": "[0,1,2]",
+            "actual": "[0,1,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "wind-up-shop-displays",
+      "seed": 34303,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "witness_deck": 0,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "witness_deck": {
+          "required": 132,
+          "retained": 132
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 69
+        }
+      },
+      "bathin": {
+        "deck": [
+          "MWSPWMSspMWS",
+          "mwspwPsWSPmw",
+          "MmwmSsMWSPmw",
+          "MWmwsmwspMWS",
+          "PSpsWMPmSsmp",
+          "MWmMSsmwspMW",
+          "mwmMWSPmwspM",
+          "MWSmWSPmwspM",
+          "MWSWwspMSPPm",
+          "mwswWSPmsppM",
+          "mwsMSmwspMWS",
+          "MmsSWspWSmpp",
+          "MWSPWmwsMSWS",
+          "MWSPmPsWSPmw"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwsMS",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWmMSsmws",
+            "step": 9,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MWmMSsmwsp",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "witness_deck": {
+        "deck": [
+          "MWSPWMSspMWS",
+          "mwspwPsWSPmw",
+          "MmwmSsMWSPmw",
+          "MWmwsmwspMWS",
+          "PSpsWMPmSsmp",
+          "MWmMSsmwspMW",
+          "mwmMWSPmwspM",
+          "MWSmWSPmwspM",
+          "MWSWwspMSPPm",
+          "mwswWSPmsppM",
+          "mwsMSmwspMWS",
+          "MmsSWspWSmpp",
+          "MWSPWmwsMSWS",
+          "MWSPmPsWSPmM"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwsMS",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWmMSsmws",
+            "step": 9,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MWmMSsmwsp",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "MWSPWMSspMWS",
+          "mwspwPsWSPmw",
+          "MmwmSsMWSPmw",
+          "MWmwsmwspMWS",
+          "PSpsWMPmSsmp",
+          "MWmMSsmwspMW",
+          "mwmMWSPmwspM",
+          "MWSmWSPmwspM",
+          "MWSWwspMSPPm",
+          "mwswWSPmsppM",
+          "mwsMSmwspMWS",
+          "MmsSWspWSmpp",
+          "MWSPWmwsMSWS",
+          "MWSPmPsWSPmM"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwsMS",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWmMSsmws",
+            "step": 9,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MWmMSsmwsp",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "MmwWSPspwwSs",
+          "MmWSPMSswSwP",
+          "mwMMSsSwMPSw",
+          "MWmwsSSwMPSw",
+          "MWSPmWsSSwSw",
+          "MmPMSswSwMpS",
+          "mwspwMWsSSwM",
+          "MmWMmsSSwSwM",
+          "MmwWSspPWsSS",
+          "MWSPWSPWmwsS",
+          "mwspwspwMMSs",
+          "MmwWspwMSsSw",
+          "MmwspmpSwMPS",
+          "MmwmpSwMPSwP"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan",
+          "winding-swan-winds-otter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-swan-winds-otter": {
+            "trace": "MWSPmWs",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "parking-otter-unwinds-swan": {
+            "trace": "MmwWspwMS",
+            "step": 9,
+            "expected": "[3,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "mwspwMWsS",
+            "step": 9,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MmwWSs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "MmwWSP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmwWSsp",
+            "step": 7,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "wind-up-shop-displays",
+      "seed": 34449,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "witness_deck": 0,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "witness_deck": {
+          "required": 133,
+          "retained": 133
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 133,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "MWSPWMSspMWS",
+          "mwspwPsWSPmw",
+          "MmwmSsMWSPmw",
+          "MWmwsmwspMWS",
+          "MmWSsmwspMWS",
+          ".wSWmMsSP.pp",
+          "mwmMWSPmwspM",
+          "MWSmWSPmwspM",
+          "MWSWwspMSPPm",
+          "mwswWSPmsppM",
+          "MWmpwspMWSPP",
+          "mwsMSmwspMWS",
+          "MWSPWmwsMSWS",
+          "MWSPmPsWSPmw"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwsMS",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MmWSsmws",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmWSsmwsp",
+            "step": 9,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "witness_deck": {
+        "deck": [
+          "MWSPWMSspMWS",
+          "mwspwPsWSPmw",
+          "MmwmSsMWSPmw",
+          "MWmwsmwspMWS",
+          "MmWSsmwspMWS",
+          "wSWmMsSPpwsp",
+          "mwmMWSPmwspM",
+          "MWSmWSPmwspM",
+          "MWSWwspMSPPm",
+          "mwswWSPmsppM",
+          "MWmpwspMWSPP",
+          "mwsMSmwspMWS",
+          "MWSPWmwsMSWS",
+          "MWSPmPsWSPmM"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwsMS",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MmWSsmws",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmWSsmwsp",
+            "step": 9,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "MWSPWMSspMWS",
+          "mwspwPsWSPmw",
+          "MmwmSsMWSPmw",
+          "MWmwsmwspMWS",
+          "MmWSsmwspMWS",
+          "wSWmMsSPpwsp",
+          "mwmMWSPmwspM",
+          "MWSmWSPmwspM",
+          "MWSWwspMSPPm",
+          "mwswWSPmsppM",
+          "MWmpwspMWSPP",
+          "mwsMSmwspMWS",
+          "MWSPWmwsMSWS",
+          "MWSPmPsWSPmM"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwsMS",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MmWSsmws",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmWSsmwsp",
+            "step": 9,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "mMWSPwSsspsp",
+          "mwspMWwwsSsp",
+          "mwMWmWSsspsp",
+          "MWSPWSPmWsSs",
+          "mwspwMWmMsSs",
+          "mMWsWspspmmS",
+          "mwspwspMmwSs",
+          "MWmwsspspspm",
+          "mwsMWSPWspsp",
+          "mMWmMSspspmm",
+          "mwMWSPwSspsp",
+          "mMMPspspWSPw",
+          "mwspwMWSPWSs",
+          "MWSPWSPWmwsS"
+        ],
+        "hits": [
+          "parking-swan-changes-counter",
+          "spinning-otter-unwinds-swan",
+          "winding-swan-winds-otter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-swan-winds-otter": {
+            "trace": "mwspMWwws",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "mwspwMWmMsS",
+            "step": 11,
+            "expected": "[3,3,0]",
+            "actual": "[1,3,2]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwMWSP",
+            "step": 6,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "wind-up-shop-displays",
+      "seed": 34589,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "witness_deck": 0,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "witness_deck": {
+          "required": 131,
+          "retained": 131
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 59
+        }
+      },
+      "bathin": {
+        "deck": [
+          "WwMMspSwWSsM",
+          "mwspwPsWSPmw",
+          "mwsMSmwspMWS",
+          "MmwsWSspMWSP",
+          "mwwsMWSPmwsp",
+          "MWSPmPsWSPmw",
+          "MWSmwSsMWSPm",
+          "PSmWPSpMPWps",
+          "mwswWSPmsppM",
+          "mwmMWSPmwspM",
+          "MWSPWmwSsmws",
+          "MWSPWswpMWSP",
+          "MWmwsmwspMWS",
+          "MWSPWSPWMSWS"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWSmwSs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmwsWSsp",
+            "step": 8,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "witness_deck": {
+        "deck": [
+          "WwMMspSwWSsM",
+          "mwspwPsWSPmw",
+          "mwsMSmwspMWS",
+          "MmwsWSspMWSP",
+          "mwwsMWSPmwsp",
+          "MWSPmPsWSPmM",
+          "MWSmwSsMWSPm",
+          "PSmWPSpMPWps",
+          "mwswWSPmsppM",
+          "mwmMWSPmwspM",
+          "MWSPWmwSsmws",
+          "MWSPWswpMWSP",
+          "MWmwsmwspMWS",
+          "MWSPWSPWMSWS"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWSmwSs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmwsWSsp",
+            "step": 8,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "WwMMspSwWSsM",
+          "mwspwPsWSPmw",
+          "mwsMSmwspMWS",
+          "MmwsWSspMWSP",
+          "mwwsMWSPmwsp",
+          "MWSPmPsWSPmM",
+          "MWSmwSsMWSPm",
+          "PSmWPSpMPWps",
+          "mwswWSPmsppM",
+          "mwmMWSPmwspM",
+          "MWSPWmwSsmws",
+          "MWSPWswpMWSP",
+          "MWmwsmwspMWS",
+          "MWSPWSPWMSWS"
+        ],
+        "hits": [
+          "parking-otter-removes-swan",
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwsmwspMWS",
+            "step": 12,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWSmwSs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "mwmMWSP",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          },
+          "parking-otter-removes-swan": {
+            "trace": "MmwsWSsp",
+            "step": 8,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "MmwWWSsMPMSW",
+          "MWmwMwSsMPMP",
+          "mwMwSsMPMWMP",
+          "MWSPmwWWSsMP",
+          "MWSPWmwspWSs",
+          "mwspMWSsMPMP",
+          "MWSmwsPWSMPM",
+          "MWSPWSPmwMSs",
+          "mwspwspMWSsM",
+          "MWSPWSmwPWSs",
+          "MWmwmSMPMPMS",
+          "MWmwspWSsMPM",
+          "MmmpSMPPSWps",
+          "MWSPWSPWmwsS"
+        ],
+        "hits": [
+          "parking-otter-unwinds-swan",
+          "parking-swan-changes-counter",
+          "spinning-otter-omits-counter-update",
+          "spinning-otter-unwinds-swan",
+          "winding-swan-winds-otter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-swan-winds-otter": {
+            "trace": "mwspMWSs",
+            "step": 8,
+            "expected": "[3,1,2]",
+            "actual": "[3,3,0]"
+          },
+          "parking-otter-unwinds-swan": {
+            "trace": "MWmwspWS",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "spinning-otter-unwinds-swan": {
+            "trace": "MWSPWmwspWS",
+            "step": 11,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,0]"
+          },
+          "spinning-otter-omits-counter-update": {
+            "trace": "MWSmws",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-swan-changes-counter": {
+            "trace": "MWmwmSMP",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,0]"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1409 @@
+{
+  "round": 19,
+  "method": "r19",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 16,
+    "actors": 17,
+    "suffix_deck": 24,
+    "r19": 20,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "model-shop-display",
+          32999,
+          "finishing-station-finishes-garden"
+        ],
+        [
+          "model-shop-display",
+          33191,
+          "taking-down-garden-unfinishes-station"
+        ],
+        [
+          "toy-leaf-presses",
+          33191,
+          "pressing-elm-changes-ash-vent"
+        ],
+        [
+          "toy-leaf-presses",
+          33191,
+          "venting-elm-also-vents-ash"
+        ]
+      ],
+      "lost": []
+    },
+    "actors": {
+      "gained": [
+        [
+          "model-shop-display",
+          32999,
+          "finishing-station-finishes-garden"
+        ],
+        [
+          "model-shop-display",
+          33191,
+          "taking-down-garden-unfinishes-station"
+        ],
+        [
+          "toy-leaf-presses",
+          33191,
+          "pressing-elm-changes-ash-vent"
+        ]
+      ],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "model-shop-display",
+          32887,
+          "blocked-garden-show-moves-marker"
+        ],
+        [
+          "model-shop-display",
+          33191,
+          "blocked-garden-show-moves-marker"
+        ],
+        [
+          "toy-leaf-presses",
+          32999,
+          "pressing-ash-omits-counter-increment"
+        ],
+        [
+          "toy-leaf-presses",
+          33191,
+          "clearing-elm-advances-counter"
+        ]
+      ],
+      "lost": [
+        [
+          "model-shop-display",
+          32887,
+          "finishing-station-finishes-garden"
+        ],
+        [
+          "model-shop-display",
+          32999,
+          "taking-down-garden-unfinishes-station"
+        ],
+        [
+          "model-shop-display",
+          33191,
+          "finishing-station-finishes-garden"
+        ],
+        [
+          "toy-leaf-presses",
+          32887,
+          "clearing-elm-advances-counter"
+        ],
+        [
+          "toy-leaf-presses",
+          32887,
+          "loading-ash-collapses-pressed-elm"
+        ],
+        [
+          "toy-leaf-presses",
+          32999,
+          "clearing-elm-advances-counter"
+        ],
+        [
+          "toy-leaf-presses",
+          32999,
+          "loading-ash-collapses-pressed-elm"
+        ],
+        [
+          "toy-leaf-presses",
+          32999,
+          "venting-elm-also-vents-ash"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "model-shop-display",
+      "seed": 32887,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r19": 1,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "r19": {
+          "required": 131,
+          "retained": 127
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 73
+        }
+      },
+      "bathin": {
+        "deck": [
+          "ofoOFSTofstO",
+          "ofstOFSTofst",
+          "OFofsttofsOF",
+          "OFSTooTsSTof",
+          "OoffTsFSTofs",
+          "OFSFfstOSTTo",
+          "OFSofsfosttO",
+          "OFSTFoOTttOS",
+          "OFoFTtfstOST",
+          "ofsOttTSTofs",
+          "SoTOsSsTtTtf",
+          "OFtTofstOFST",
+          "ofsOoSFSTofs",
+          "ofstttfsOOFS"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "r19": {
+        "deck": [
+          "ofoOFSTofstO",
+          "ofstOFSTofst",
+          "OFofsttofsOF",
+          "OFSTooTsSTof",
+          "OoffTsFSTofs",
+          "OFSFfstOSTTo",
+          "OFSofsfosttO",
+          "OFSTFoOTttOS",
+          "OFoFTtfstOST",
+          "ofsOttTSTofs",
+          "oOSTsFSTtsFS",
+          "OFtTofstOFSs",
+          "ofsOoSFSTofs",
+          "ofstttfsOOFS"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "ofoOFSTofstO",
+          "ofstOFSTofst",
+          "OFofsttofsOF",
+          "OFSTooTsSTof",
+          "OoffTsFSTofs",
+          "OFSFfstOSTTo",
+          "OFSofsfosttO",
+          "OFSTFoOTttOS",
+          "OFoFTtfstOST",
+          "ofsOttTSTofs",
+          "SoTOsSsTtTtf",
+          "OFtTofstOFSs",
+          "ofsOoSFSTofs",
+          "ofstttfsOOFS"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "OofsStsFsFST",
+          "OFofstfOTsFs",
+          "ofstOFsTsSTs",
+          "OFSTofSOsFss",
+          "OFSoTSsFsFST",
+          "OFSTFofTttsS",
+          "oOSTsFSTtsFS",
+          "OFSofstfTSTs",
+          "ofOOsFssFSsF",
+          "ofsOFTsSTsFS",
+          "OFoOoTtsSTsF",
+          "ofstOfttSsFs",
+          "OFSTToOOTsFS",
+          "OFofsSTFTsST"
+        ],
+        "hits": [
+          "finishing-station-finishes-garden",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "finishing-station-finishes-garden": {
+            "trace": "OFSTofS",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofst",
+            "step": 7,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "model-shop-display",
+      "seed": 32999,
+      "replaced": 4,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r19": 4,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "r19": {
+          "required": 131,
+          "retained": 110
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 68
+        }
+      },
+      "bathin": {
+        "deck": [
+          "OFSTooTsSTof",
+          "OofStOFSTost",
+          "ofoOFSTofstO",
+          "OoffTsFSTofs",
+          "ofsOttTSTofs",
+          "STttFfoOTtso",
+          "OFSTFoOTttOS",
+          "ofstOFSTofst",
+          "ofstttfsOOFS",
+          "OfStSFftsTOs",
+          "ofsOoSFSTofs",
+          "OFSFfstOSTTo",
+          "OFSofsfosttO",
+          "OFofsttofsOF"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "r19": {
+        "deck": [
+          "ofOFSstfToTs",
+          "OofStOFSTost",
+          "ofOftTSoTsOS",
+          "OoffTsFSTofs",
+          "OFSToftSoTSo",
+          "STttFfoOTtso",
+          "OFSTFoOTttOS",
+          "ofstOFSTofst",
+          "ofstttfsOOFS",
+          "OfStSFftsTOs",
+          "ofsOoSFSTofs",
+          "OFSFfstOSTTo",
+          "OFSoTFsfTSoT",
+          "OFofsttofsOF"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "finishing-station-finishes-garden",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "finishing-station-finishes-garden": {
+            "trace": "OFSToftSoT",
+            "step": 10,
+            "expected": "[0,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "ofOFSs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "ofOFSst",
+            "step": 7,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "OFSTooTsSTof",
+          "OofStOFSTost",
+          "ofoOFSTofstO",
+          "OoffTsFSTofs",
+          "ofsOttTSTofs",
+          "STttFfoOTtso",
+          "OFSTFoOTttOS",
+          "ofstOFSTofst",
+          "ofstttfsOOFS",
+          "OfStSFftsTOs",
+          "ofsOoSFSTofs",
+          "OFSFfstOSTTo",
+          "OFSofsfosttO",
+          "OFofsttofsOF"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "oOFsftSoTSoT",
+          "ofOFSTFotSoT",
+          "OFSoTFsfTSoT",
+          "ofsOtfSFtSoT",
+          "ofsOFtfTtSoT",
+          "OFSToftSoTSo",
+          "OofSoTSoTfsS",
+          "oOFfsSSoTSoT",
+          "OFSofsSoTSoT",
+          "ofstOFtSSoSo",
+          "ofOFSstfToTs",
+          "ofOftTSoTsOS",
+          "ofsOFtsOTtSo",
+          "OFSTFoOTtSoS"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "finishing-station-finishes-garden",
+          "station-show-keeps-garden-marker",
+          "taking-down-garden-unfinishes-station",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "finishing-station-finishes-garden": {
+            "trace": "OFSToftSoT",
+            "step": 10,
+            "expected": "[0,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "taking-down-garden-unfinishes-station": {
+            "trace": "ofOFSTFot",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofsOtfSFtS",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "ofOFSst",
+            "step": 7,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "model-shop-display",
+      "seed": 33191,
+      "replaced": 3,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r19": 3,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "r19": {
+          "required": 130,
+          "retained": 113
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 68
+        }
+      },
+      "bathin": {
+        "deck": [
+          "OFoSTtstOSTT",
+          "OoffTsFSTofs",
+          "ofoOFSTofstO",
+          "OFSFfstOSTTo",
+          "ofstOFSTofst",
+          "OFSofsfosttO",
+          "ofsOttTSTofs",
+          "oftsSTotstOF",
+          "OFSTFoOTttOS",
+          "ofTFSOOSoSst",
+          "ofsOoSFSTofs",
+          "OFSTooTsSTof",
+          "ofstttfsOOFS",
+          "OFofsttofsOF"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "r19": {
+        "deck": [
+          "OFoSTtstOSTT",
+          "OoffTsFSTofs",
+          "OofFFtststTs",
+          "OFSFfstOSTTo",
+          "ofstOFSTofst",
+          "OFSosfsststs",
+          "ofsOttTSTofs",
+          "oftsSTotstOO",
+          "OFSTFoOTttOS",
+          "ofTFSOOSosts",
+          "OFofSTFFOtst",
+          "OFSTooTsSTof",
+          "ofstttfsOOFS",
+          "OFofsttofsOF"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-garden-unfinishes-station",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "taking-down-garden-unfinishes-station": {
+            "trace": "OFofSTFFOt",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSosfs",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSosfsst",
+            "step": 9,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "OFoSTtstOSTT",
+          "OoffTsFSTofs",
+          "ofoOFSTofstO",
+          "OFSFfstOSTTo",
+          "ofstOFSTofst",
+          "OFSofsfosttO",
+          "ofsOttTSTofs",
+          "oftsSTotstOO",
+          "OFSTFoOTttOS",
+          "ofTFSOOSosts",
+          "ofsOoSFSTofs",
+          "OFSTooTsSTof",
+          "ofstttfsOOFS",
+          "OFofsttofsOF"
+        ],
+        "hits": [
+          "blocked-garden-show-moves-marker",
+          "station-show-keeps-garden-marker",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-garden-show-moves-marker": {
+            "trace": "ofstOFS",
+            "step": 7,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFSofs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFSofsfost",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "OFofstfOoTst",
+          "OofOostststT",
+          "ofstOfSFtsts",
+          "OFSToFfTstst",
+          "OFofSTFFOtst",
+          "ofsOtFTststT",
+          "OofFFtststTs",
+          "OFSTFoTOTsts",
+          "OFSosfsststs",
+          "OoFTTststTFo",
+          "ofstfOOtTsts",
+          "OFofsSTtfTss",
+          "OFofstfFfssT",
+          "OFofSstfToTs"
+        ],
+        "hits": [
+          "finishing-station-finishes-garden",
+          "station-show-keeps-garden-marker",
+          "taking-down-garden-unfinishes-station",
+          "taking-down-station-also-removes-garden"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "finishing-station-finishes-garden": {
+            "trace": "OFofsSTtfT",
+            "step": 10,
+            "expected": "[0,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "taking-down-garden-unfinishes-station": {
+            "trace": "OFofSTFFOt",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,0,1]"
+          },
+          "station-show-keeps-garden-marker": {
+            "trace": "OFofSs",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "taking-down-station-also-removes-garden": {
+            "trace": "OFofSst",
+            "step": 7,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-leaf-presses",
+      "seed": 32887,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r19": 5,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "r19": {
+          "required": 130,
+          "retained": 110
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 66
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LVPCCVPllvpc",
+          "LVlvppvccLVP",
+          "lvvVPClpccLV",
+          "LVPLlvpLPVVC",
+          "LlvpVPpcLVPC",
+          "LVPLVPlvpCPV",
+          "LVPlvpPVCClv",
+          "lvplPLVPClvp",
+          "vLPvlVPVLpCV",
+          "PlLLllvPpPLv",
+          "LVlvPLVPClvp",
+          "LVlcvpcLVPCC",
+          "LVPLVlvpLPVP",
+          "lvlLVPClvpcL"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "lvplPLVPClvp",
+            "step": 12,
+            "expected": "[0,3,0]",
+            "actual": "[0,1,2]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVPClvp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "r19": {
+        "deck": [
+          "LVPCCVPllvpc",
+          "LVlvppvccLVP",
+          "lvvVPClpccLL",
+          "LVPlvpLpVpVP",
+          "LlvpVPpcLVPC",
+          "LVPLVPlvLVPp",
+          "LVPLlvplPpVp",
+          "lvplPLVPClvp",
+          "vLPvlVPVLpCV",
+          "PlLLllvPpPLv",
+          "LVlvPLVPClvp",
+          "LVlLcpVpPCpV",
+          "LVPLVlvplLPp",
+          "lvlLVPClvpcL"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "lvplPLVPClvp",
+            "step": 12,
+            "expected": "[0,3,0]",
+            "actual": "[0,1,2]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVPClvp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LVPCCVPllvpc",
+          "LVlvppvccLVP",
+          "lvvVPClpccLL",
+          "LVPLlvpLPVVC",
+          "LlvpVPpcLVPC",
+          "LVPLVPlvpCPV",
+          "LVPlvpPVCClV",
+          "lvplPLVPClvp",
+          "vLPvlVPVLpCV",
+          "PlLLllvPpPLv",
+          "LVlvPLVPClvp",
+          "LVlcvpcLVPCC",
+          "LVPLVlvpLPVP",
+          "lvlLVPClvpcL"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "lvplPLVPClvp",
+            "step": 12,
+            "expected": "[0,3,0]",
+            "actual": "[0,1,2]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVPClvp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LlvPvpVpVPCp",
+          "LVlvplVPpVpP",
+          "LVPLlvplPpVp",
+          "lvLLppVpVPCp",
+          "LVPLVlvVVPpp",
+          "LlvVvPpVPCpV",
+          "LVPlvpLpVpVP",
+          "lvplvplLvPpp",
+          "LVlvLlPppVPC",
+          "LVPLVPlvLVPp",
+          "LVlvpPlpVPCp",
+          "LVlLcpVpPCpV",
+          "LVPLVPLVlvpP",
+          "LVPLVlvplLPp"
+        ],
+        "hits": [
+          "clearing-elm-advances-counter",
+          "loading-ash-collapses-pressed-elm",
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "LVlvplVPpVp",
+            "step": 11,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVPLVlvVVPp",
+            "step": 11,
+            "expected": "[3,3,0]",
+            "actual": "[3,1,2]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-elm-advances-counter": {
+            "trace": "LlvVvPpVPC",
+            "step": 10,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          },
+          "loading-ash-collapses-pressed-elm": {
+            "trace": "LVlvpPl",
+            "step": 7,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-leaf-presses",
+      "seed": 32999,
+      "replaced": 1,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r19": 1,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 128,
+          "retained": 128
+        },
+        "r19": {
+          "required": 129,
+          "retained": 123
+        },
+        "actors": {
+          "required": 128,
+          "retained": 128
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 60
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LVPCCVPllvpc",
+          "LVlvppvccLVP",
+          "LVllPpLVPClv",
+          "LlvpVPpcLVPC",
+          "LVPlvpPClvpc",
+          "pCvlVPvPpVLl",
+          "lvlLVPClvpcL",
+          "LVlvPLVPClvp",
+          "clCLvvPLpVCp",
+          "lvplLpcLVPCl",
+          "LVPLVPlvpCPV",
+          "LVPLVlvpLPVP",
+          "LVPLlvpLPVVC",
+          "LlvcvpcLVVPC"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVPClvp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "r19": {
+        "deck": [
+          "LVPCCVPllvpc",
+          "LVlvppvccLVP",
+          "LVllPpLVPClP",
+          "LlvpVPpcLVPC",
+          "LVPlvpPClvpc",
+          "pCvlVPvPpVLl",
+          "lvlLVPClvpcL",
+          "LVlvPLVPClvp",
+          "clCLvvPLpVCp",
+          "lvplLpcLVPCl",
+          "lvplvpLVlvPp",
+          "LVPLVlvpLPVP",
+          "LVPLlvpLPVVC",
+          "LlvcvpcLVVPC"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVPClvp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LVPCCVPllvpc",
+          "LVlvppvccLVP",
+          "LVllPpLVPClP",
+          "LlvpVPpcLVPC",
+          "LVPlvpPClvpc",
+          "pCvlVPvPpVLl",
+          "lvlLVPClvpcL",
+          "LVlvPLVPClvp",
+          "clCLvvPLpVCp",
+          "lvplLpcLVPCl",
+          "LVPLVPlvpCPV",
+          "LVPLVlvpLPVP",
+          "LVPLlvpLPVVC",
+          "LlvcvpcLVVPC"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVPClvp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVPlvp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "lLVvVPpPlPlC",
+          "lvLVPLlPpPlP",
+          "lvplLVPLvPpP",
+          "LVPLVlvpPPlP",
+          "lvLvlpPCPlCp",
+          "lvplvLVPLVpP",
+          "LVllpPPlCPlC",
+          "lvpLVllpPPlC",
+          "lvplvplLVlpP",
+          "lvplvpLVlvPp",
+          "lvLVlLpPPlPl",
+          "lLVVvPlCPlCv",
+          "LVPLVPLVlVpP",
+          "lLVPpvPlCPlC"
+        ],
+        "hits": [
+          "clearing-elm-advances-counter",
+          "loading-ash-collapses-pressed-elm",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "lvplLVPLvPp",
+            "step": 11,
+            "expected": "[1,3,0]",
+            "actual": "[1,1,2]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "lvplvLVPLVp",
+            "step": 11,
+            "expected": "[1,3,0]",
+            "actual": "[1,1,2]"
+          },
+          "clearing-elm-advances-counter": {
+            "trace": "LVllpPPlC",
+            "step": 9,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          },
+          "loading-ash-collapses-pressed-elm": {
+            "trace": "lvLVlLpPPl",
+            "step": 10,
+            "expected": "[3,1,2]",
+            "actual": "[0,1,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-leaf-presses",
+      "seed": 33191,
+      "replaced": 2,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "r19": 2,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "r19": {
+          "required": 133,
+          "retained": 123
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 133,
+          "retained": 53
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LVPLVlvpLPVP",
+          "LVlcvpcLVPCC",
+          "LVPLlvpLPVVC",
+          "PLvVP.VCCvcL",
+          "LVPlCVPClvpc",
+          "LlVPplvpcLVP",
+          "LVPLVPlvpCPV",
+          "lvpCLVPClvpc",
+          "LlvplPpVPClv",
+          "lvplvVLVPClv",
+          "LVlvppvccLVP",
+          "cplCVLlLPcLV",
+          "LlvCLVPClvpc",
+          "LVlvCVPClvpc"
+        ],
+        "hits": [
+          "clearing-elm-advances-counter",
+          "pressing-ash-omits-counter-increment"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LlVPplvp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-elm-advances-counter": {
+            "trace": "LVPlC",
+            "step": 5,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "r19": {
+        "deck": [
+          "LVPLVlvpLPVP",
+          "LVlcvpcLVPCC",
+          "LVPLlvpLPVVC",
+          "PLvVPVCCvcLp",
+          "LVPlCVPClvpc",
+          "LlVPplvpcLVP",
+          "LVlvPLVLPppc",
+          "lvpCLVPClvpc",
+          "LlvplPpVPClp",
+          "lvplvLLPppcp",
+          "LVlvppvccLVP",
+          "cplCVLlLPcLp",
+          "LlvCLVPClvpc",
+          "LVlvCVPClvpc"
+        ],
+        "hits": [
+          "clearing-elm-advances-counter",
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "LlvplPpVPClp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVLPp",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[3,1,2]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LlVPplvp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-elm-advances-counter": {
+            "trace": "LVPlC",
+            "step": 5,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LVPLVlvpLPVP",
+          "LVlcvpcLVPCC",
+          "LVPLlvpLPVVC",
+          "PLvVPVCCvcLp",
+          "LVPlCVPClvpc",
+          "LlVPplvpcLVP",
+          "LVPLVPlvpCPV",
+          "lvpCLVPClvpc",
+          "LlvplPpVPClp",
+          "lvplvVLVPClv",
+          "LVlvppvccLVP",
+          "cplCVLlLPcLp",
+          "LlvCLVPClvpc",
+          "LVlvCVPClvpc"
+        ],
+        "hits": [
+          "clearing-elm-advances-counter",
+          "pressing-ash-omits-counter-increment",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "LlvplPpVPClp",
+            "step": 12,
+            "expected": "[0,1,2]",
+            "actual": "[0,3,0]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LlVPplvp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "clearing-elm-advances-counter": {
+            "trace": "LVPlC",
+            "step": 5,
+            "expected": "[0,1,1]",
+            "actual": "[0,1,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LVlvplPLVVpP",
+          "LlvVvpPpcpcC",
+          "lvplvLLPppcp",
+          "LVlvPLVLPppc",
+          "LVPLVPLlvPpp",
+          "LVlPLVVPpcpc",
+          "LlVVPpcpcCpc",
+          "LVlvpPLVlpPp",
+          "lvLLPppcpcCp",
+          "LVlvplvlvpPp",
+          "lvplvplvLVPp",
+          "LVlvLlPppcpc",
+          "LVPLVPLVlvpP",
+          "LlvplvpPpcpc"
+        ],
+        "hits": [
+          "pressing-ash-omits-counter-increment",
+          "pressing-elm-changes-ash-vent",
+          "venting-elm-also-vents-ash"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "venting-elm-also-vents-ash": {
+            "trace": "LVlPLVVPp",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "pressing-elm-changes-ash-vent": {
+            "trace": "LVlvPLVLPp",
+            "step": 10,
+            "expected": "[3,3,0]",
+            "actual": "[3,1,2]"
+          },
+          "pressing-ash-omits-counter-increment": {
+            "trace": "LVlvLlPp",
+            "step": 8,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    }
+  ]
+}

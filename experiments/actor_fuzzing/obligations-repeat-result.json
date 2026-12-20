@@ -1,0 +1,1405 @@
+{
+  "round": 22,
+  "method": "contract_deck",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 11,
+    "actors": 11,
+    "suffix_deck": 21,
+    "contract_deck": 16,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "bead-strand-mirrors",
+          37201,
+          "mirror-square-reads-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "clip-round-removes-both-beads"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "clip-square-unstrings-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "mirror-square-reads-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37423,
+          "clip-round-removes-both-beads"
+        ],
+        [
+          "miniature-paper-reels",
+          37201,
+          "blocked-brook-play-moves-pointer"
+        ],
+        [
+          "miniature-paper-reels",
+          37201,
+          "blocked-grove-play-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37201,
+          "returning-grove-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "blocked-brook-play-moves-pointer"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "returning-grove-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "unthreading-brook-clears-grove-pointer"
+        ]
+      ],
+      "lost": [
+        [
+          "bead-strand-mirrors",
+          37201,
+          "clip-round-removes-both-beads"
+        ],
+        [
+          "bead-strand-mirrors",
+          37201,
+          "tie-square-replaces-visible-mirror"
+        ],
+        [
+          "bead-strand-mirrors",
+          37423,
+          "string-round-unstrings-square"
+        ],
+        [
+          "bead-strand-mirrors",
+          37423,
+          "tie-square-replaces-visible-mirror"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "winding-brook-winds-grove"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "winding-brook-winds-grove"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "bead-strand-mirrors",
+          37201,
+          "mirror-square-reads-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "clip-round-removes-both-beads"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "clip-square-unstrings-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "mirror-square-reads-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37423,
+          "clip-round-removes-both-beads"
+        ],
+        [
+          "miniature-paper-reels",
+          37201,
+          "blocked-brook-play-moves-pointer"
+        ],
+        [
+          "miniature-paper-reels",
+          37201,
+          "blocked-grove-play-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37201,
+          "returning-grove-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "blocked-brook-play-moves-pointer"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "returning-grove-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "unthreading-brook-clears-grove-pointer"
+        ]
+      ],
+      "lost": [
+        [
+          "bead-strand-mirrors",
+          37201,
+          "clip-round-removes-both-beads"
+        ],
+        [
+          "bead-strand-mirrors",
+          37201,
+          "tie-square-replaces-visible-mirror"
+        ],
+        [
+          "bead-strand-mirrors",
+          37423,
+          "string-round-unstrings-square"
+        ],
+        [
+          "bead-strand-mirrors",
+          37423,
+          "tie-square-replaces-visible-mirror"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "winding-brook-winds-grove"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "winding-brook-winds-grove"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "bead-strand-mirrors",
+          37201,
+          "mirror-square-reads-round"
+        ],
+        [
+          "bead-strand-mirrors",
+          37307,
+          "mirror-square-reads-round"
+        ]
+      ],
+      "lost": [
+        [
+          "bead-strand-mirrors",
+          37201,
+          "tie-square-replaces-visible-mirror"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "blocked-grove-play-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37307,
+          "winding-brook-winds-grove"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "blocked-brook-play-moves-pointer"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "blocked-grove-play-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "returning-grove-unwinds-brook"
+        ],
+        [
+          "miniature-paper-reels",
+          37423,
+          "winding-brook-winds-grove"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "bead-strand-mirrors",
+      "seed": 37201,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "contract_deck": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 144,
+          "retained": 144
+        },
+        "contract_deck": {
+          "required": 144,
+          "retained": 59
+        },
+        "actors": {
+          "required": 144,
+          "retained": 144
+        },
+        "suffix_deck": {
+          "required": 144,
+          "retained": 65
+        }
+      },
+      "bathin": {
+        "deck": [
+          "STSstmsCTmCM",
+          "CMccSMScsTSm",
+          "SMsTcmSTCMst",
+          "STMCcTtMstcm",
+          "SstsmscTttcm",
+          "stSTmMstcmST",
+          "STMSsmcmSTCM",
+          "smtsCTmmSTCM",
+          "STSMSsTCCMst",
+          "STsmtCTmSTCM",
+          "sSTtCMstcmST",
+          "stmcCTtmSTCM",
+          "stsmscTtstcm",
+          "SMTScMtMstcm"
+        ],
+        "hits": [
+          "clip-round-removes-both-beads",
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STMCcTtMst",
+            "step": 10,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          },
+          "clip-round-removes-both-beads": {
+            "trace": "stmcCTtmSTC",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          }
+        }
+      },
+      "contract_deck": {
+        "deck": [
+          "sStmstsm....",
+          "STMSstmMssTm",
+          "sSTStsMTM...",
+          "stsSSTmssTmM",
+          "SMTScMtMstcm",
+          "SsmmssTssTmM",
+          "sStMCm......",
+          "sStssSTmssTm",
+          "STSMsMmssTmM",
+          "sSTStSCTssTm",
+          "smtsmcTssmTm",
+          "SmTssTmMssTm",
+          "sSTSmCm.....",
+          "smSTStsTMmMs"
+        ],
+        "hits": [
+          "mirror-square-reads-round"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "mirror-square-reads-round": {
+            "trace": "sStMCm",
+            "step": 6,
+            "expected": "[false,true,3]",
+            "actual": "[false,true,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "STSstmsCTmCM",
+          "CMccSMScsTSm",
+          "SMsTcmSTCMst",
+          "STMCcTtMstcm",
+          "SstsmscTttcm",
+          "stSTmMstcmST",
+          "STMSsmcmSTCM",
+          "smtsCTmmSTCM",
+          "STSMSsTCCMst",
+          "STsmtCTmSTCM",
+          "sSTtCMstcmST",
+          "stmcCTtmSTCM",
+          "stsmscTtstcm",
+          "SMTScMtMstcm"
+        ],
+        "hits": [
+          "clip-round-removes-both-beads",
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STMCcTtMst",
+            "step": 10,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          },
+          "clip-round-removes-both-beads": {
+            "trace": "stmcCTtmSTC",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "sSTtmsmMsTmM",
+          "STMSstmMssTm",
+          "smStTsmssTmM",
+          "stsSSTmssTmM",
+          "SMTSTMmssTmM",
+          "SsmmssTssTmM",
+          "smsSSsTmMsTm",
+          "sStssSTmssTm",
+          "STSMsMmssTmM",
+          "sSTStSCTssTm",
+          "smtsmcTssmTm",
+          "SmTssTmMssTm",
+          "sSTMtsMSssTm",
+          "smSTStsTMmMs"
+        ],
+        "hits": [
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tie-square-replaces-visible-mirror": {
+            "trace": "sSTMt",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "bead-strand-mirrors",
+      "seed": 37307,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "contract_deck": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 144,
+          "retained": 144
+        },
+        "contract_deck": {
+          "required": 144,
+          "retained": 66
+        },
+        "actors": {
+          "required": 144,
+          "retained": 144
+        },
+        "suffix_deck": {
+          "required": 144,
+          "retained": 64
+        }
+      },
+      "bathin": {
+        "deck": [
+          "stmsCTmmSTCM",
+          "SCtcmSTCMstc",
+          "SMstCTmmSTCM",
+          "stsMSTCMstcm",
+          "STSMSCsSTtST",
+          "smCTttcmSTCM",
+          "smMSSTCMstcm",
+          "STSsmtsCTmCM",
+          "SstsmsSTmmST",
+          "SstmstTmMstc",
+          "STMSsTSTCMst",
+          "STsmcMtMstcm",
+          "SscTtTCMstcm",
+          "SMTScMtMstcm"
+        ],
+        "hits": [
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STsmcMt",
+            "step": 7,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          }
+        }
+      },
+      "contract_deck": {
+        "deck": [
+          "STMstSSMTmCT",
+          "stsSTmMTSTSm",
+          "SstsmTCm....",
+          "SMTScMtMstcm",
+          "SMstsMm.....",
+          "sTSTmTSTSmCT",
+          "smTtTSTTSTSm",
+          "TMm.........",
+          "SstMCm......",
+          "stmsSMTTSTSm",
+          "SMTSsmMTSTSm",
+          "STMSCCtTSTTm",
+          "STSsmtsMtmMT",
+          "STstmcMTSTSm"
+        ],
+        "hits": [
+          "clip-round-removes-both-beads",
+          "clip-square-unstrings-round",
+          "mirror-square-reads-round",
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clip-square-unstrings-round": {
+            "trace": "STstmcM",
+            "step": 7,
+            "expected": "[true,false,3]",
+            "actual": "[true,false,2]"
+          },
+          "mirror-square-reads-round": {
+            "trace": "SstMCm",
+            "step": 6,
+            "expected": "[false,true,3]",
+            "actual": "[false,true,1]"
+          },
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STMst",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          },
+          "clip-round-removes-both-beads": {
+            "trace": "STMstSSMTmC",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "stmsCTmmSTCM",
+          "SCtcmSTCMstc",
+          "SMstCTmmSTCM",
+          "stsMSTCMstcm",
+          "STSMSCsSTtST",
+          "smCTttcmSTCM",
+          "smMSSTCMstcm",
+          "STSsmtsCTmCM",
+          "SstsmsSTmmST",
+          "SstmstTmMstc",
+          "STMSsTSTCMst",
+          "STsmcMtMstcm",
+          "SscTtTCMstcm",
+          "SMTScMtMstcm"
+        ],
+        "hits": [
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STsmcMt",
+            "step": 7,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "STMstSSMTmCT",
+          "stsSTmMTSTSm",
+          "SstTSmMTSTSm",
+          "SMstTsmTSTSm",
+          "STSstsMCTmST",
+          "sTSTmTSTSmCT",
+          "smTtTSTTSTSm",
+          "STsCsSTmCcMt",
+          "STSMstssCTmT",
+          "stmsSMTTSTSm",
+          "SMTSsmMTSTSm",
+          "STMSCCtTSTTm",
+          "STSsmtsMtmMT",
+          "STstmcMTSTSm"
+        ],
+        "hits": [
+          "clip-round-removes-both-beads",
+          "clip-square-unstrings-round",
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clip-square-unstrings-round": {
+            "trace": "STstmcM",
+            "step": 7,
+            "expected": "[true,false,3]",
+            "actual": "[true,false,2]"
+          },
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STMst",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          },
+          "clip-round-removes-both-beads": {
+            "trace": "STMstSSMTmC",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "bead-strand-mirrors",
+      "seed": 37423,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "contract_deck": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 146,
+          "retained": 146
+        },
+        "contract_deck": {
+          "required": 146,
+          "retained": 80
+        },
+        "actors": {
+          "required": 146,
+          "retained": 146
+        },
+        "suffix_deck": {
+          "required": 146,
+          "retained": 59
+        }
+      },
+      "bathin": {
+        "deck": [
+          "SsCcmSTCMstc",
+          "CstTSSMCcCTc",
+          "STsmtsMMstcm",
+          "SMTScstcmSTC",
+          "sSTtCMstcmST",
+          "SstsmsSTmmST",
+          "STMstsCTmTCM",
+          "stsMSTCMstcm",
+          "STSMSCsSTtST",
+          "STSstmsCTmCM",
+          "STMScMtMstcm",
+          "smtsmTmstcmS",
+          "stmcCSTCMstc",
+          "SMstCTmmSTCM"
+        ],
+        "hits": [
+          "string-round-unstrings-square",
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "string-round-unstrings-square": {
+            "trace": "SsCcmSTCMst",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STMst",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          }
+        }
+      },
+      "contract_deck": {
+        "deck": [
+          "stsSTmStm...",
+          "STMScMtMstcm",
+          "sSTSMStSMmCC",
+          "stsMSTCMstcm",
+          "SMTStCTCsCst",
+          "smtsmTmstcmS",
+          "stSMTSSmMmCC",
+          "stmcsctTCsCt",
+          "SSsTCsCtTMmc",
+          "stsSMTSsctMC",
+          "STSMSCmCsCst",
+          "SMSSTCCsCstM",
+          "STsmtsMMstcm",
+          "stsSTSMSmMCC"
+        ],
+        "hits": [
+          "clip-round-removes-both-beads"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clip-round-removes-both-beads": {
+            "trace": "stSMTSSmMmC",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "SsCcmSTCMstc",
+          "CstTSSMCcCTc",
+          "STsmtsMMstcm",
+          "SMTScstcmSTC",
+          "sSTtCMstcmST",
+          "SstsmsSTmmST",
+          "STMstsCTmTCM",
+          "stsMSTCMstcm",
+          "STSMSCsSTtST",
+          "STSstmsCTmCM",
+          "STMScMtMstcm",
+          "smtsmTmstcmS",
+          "stmcCSTCMstc",
+          "SMstCTmmSTCM"
+        ],
+        "hits": [
+          "string-round-unstrings-square",
+          "tie-square-replaces-visible-mirror"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "string-round-unstrings-square": {
+            "trace": "SsCcmSTCMst",
+            "step": 11,
+            "expected": "[false,false,0]",
+            "actual": "[false,true,0]"
+          },
+          "tie-square-replaces-visible-mirror": {
+            "trace": "STMst",
+            "step": 5,
+            "expected": "[true,true,3]",
+            "actual": "[true,true,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "stsSTmssSMmC",
+          "STMCsstTsCCt",
+          "sSTSMStSMmCC",
+          "stSTSmsSMmCC",
+          "SMTStCTCsCst",
+          "smtsmcTCsCst",
+          "stSMTSSmMmCC",
+          "stmcsctTCsCt",
+          "SSsTCsCtTMmc",
+          "stsSMTSsctMC",
+          "STSMSCmCsCst",
+          "SMSSTCCsCstM",
+          "stsmscTStTCC",
+          "stsSTSMSmMCC"
+        ],
+        "hits": [
+          "clip-round-removes-both-beads"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "clip-round-removes-both-beads": {
+            "trace": "stSMTSSmMmC",
+            "step": 11,
+            "expected": "[false,true,3]",
+            "actual": "[false,false,3]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-paper-reels",
+      "seed": 37201,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "contract_deck": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "contract_deck": {
+          "required": 130,
+          "retained": 53
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "TWPUUUWPttwp",
+          "TWPtwpuwpwpT",
+          "twpUTWPUtwpu",
+          "TWPtwuwpuTWP",
+          "twpuuUWPttwp",
+          "tTPpWPPUtwpu",
+          "wUPTTpuwtUWu",
+          "TWPUWtpuuTWP",
+          "TWPUtTPpWPpu",
+          "twTpUtwpuTWP",
+          "TWtwuwpuTWPU",
+          "TtwpuuwPtwpT",
+          "twpuwuwpuTWP",
+          "TWtwPTWPUtwp"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPUtTPpWP",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TWPtwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "contract_deck": {
+        "deck": [
+          "tTWPUWwpPWpt",
+          "tTwpuwwPWPtW",
+          "twTPWpPtWtut",
+          "TWPUWtpP....",
+          "tTwpWuwWPWpP",
+          "tTwpWuuuwP..",
+          "tTWPwpuuuPp.",
+          "tTWwTwUptWuW",
+          "tTwpWPUWutuP",
+          "twpuTpWptWtu",
+          "tTWPwpuwtPp.",
+          "tTWPUUwTTUpt",
+          "twpuwTTptWtW",
+          "twpuwWtp...."
+        ],
+        "hits": [
+          "blocked-brook-play-moves-pointer",
+          "blocked-grove-play-unwinds-brook",
+          "grove-play-keeps-brook-pointer",
+          "returning-grove-unwinds-brook",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "tTWPUWwpP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          },
+          "returning-grove-unwinds-brook": {
+            "trace": "tTwpWuuuwP",
+            "step": 10,
+            "expected": "[3,0,1]",
+            "actual": "[1,0,2]"
+          },
+          "blocked-grove-play-unwinds-brook": {
+            "trace": "tTWPUWwpPWp",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-brook-play-moves-pointer": {
+            "trace": "tTwpWuwWPWpP",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "tTWPwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "TWPUUUWPttwp",
+          "TWPtwpuwpwpT",
+          "twpUTWPUtwpu",
+          "TWPtwuwpuTWP",
+          "twpuuUWPttwp",
+          "tTPpWPPUtwpt",
+          "wUPTTpuwtUWu",
+          "TWPUWtpuuTWP",
+          "TWPUtTPpWPpu",
+          "twTpUtwpuTWP",
+          "TWtwuwpuTWPU",
+          "TtwpuuwPtwpT",
+          "twpuwuwpuTWP",
+          "TWtwPTWPUtwp"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPUtTPpWP",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TWPtwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "tTWPUWwpPWpt",
+          "tTwpuwwPWPtW",
+          "twTPWpPtWtut",
+          "TWtpWpPtWtuW",
+          "tTwpWuwWPWpP",
+          "TWPUWtpWpPtW",
+          "tTWPwpuwUtUp",
+          "tTWwTwUptWuW",
+          "tTwpWPUWutuP",
+          "twpuTpWptWtu",
+          "tTWPUwtPWpPt",
+          "tTWPUUwTTUpt",
+          "twpuwTTptWtW",
+          "TWPUtTWPtWut"
+        ],
+        "hits": [
+          "blocked-brook-play-moves-pointer",
+          "blocked-grove-play-unwinds-brook",
+          "grove-play-keeps-brook-pointer",
+          "returning-grove-unwinds-brook",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPUtTWP",
+            "step": 8,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "returning-grove-unwinds-brook": {
+            "trace": "tTwpWuwWPWp",
+            "step": 11,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-grove-play-unwinds-brook": {
+            "trace": "tTWPUWwpPWp",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-brook-play-moves-pointer": {
+            "trace": "tTwpWuwWPWpP",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "tTWPwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-paper-reels",
+      "seed": 37307,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "contract_deck": 14,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "contract_deck": {
+          "required": 130,
+          "retained": 63
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "TtwpWPUWPWPt",
+          "TWPUUUWPttwp",
+          "wtTPUPTTwWtw",
+          "twpuuTPpuTWP",
+          "TtWPtwpuTWPU",
+          "TWtuwpuTWPUU",
+          "twpuwUpWPUtw",
+          "TWPtUPpWPTWP",
+          "TWPUtwWPpWPT",
+          "TWtwUWPUtwpu",
+          "WPpTTptTpwUu",
+          "twpTPtwpuTWP",
+          "TWPtwPWUUtwp",
+          "TWPUWTPpuTWP"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPtUPpWP",
+            "step": 9,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TtWPtwp",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "contract_deck": {
+        "deck": [
+          "TtwpWuwTpWpT",
+          "TWtutWPpWTPW",
+          "TWPtwpuwUwWP",
+          "twTPWPpWTuWW",
+          "TtwpWPUWpPp.",
+          "TWPUWtwwpWPp",
+          "TtwpuwWPuPWT",
+          "twPpP.......",
+          "TWtPtP......",
+          "TWtwWwuPTupU",
+          "TWPUUtwTwUpW",
+          "TWtptUpWTWWT",
+          "twpuwUpWPUtw",
+          "TWPUWTwP...."
+        ],
+        "hits": [
+          "blocked-brook-play-moves-pointer",
+          "grove-play-keeps-brook-pointer",
+          "returning-grove-unwinds-brook"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "returning-grove-unwinds-brook": {
+            "trace": "TtwpWuwTp",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-brook-play-moves-pointer": {
+            "trace": "TtwpuwWP",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TWPtwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "TtwpWPUWPWPt",
+          "TWPUUUWPttwp",
+          "wtTPUPTTwWtw",
+          "twpuuTPpuTWP",
+          "TtWPtwpuTWPU",
+          "TWtuwpuTWPUU",
+          "twpuwUpWPUtw",
+          "TWPtUPpWPTWP",
+          "TWPUtwWPpWPT",
+          "TWtwUWPUtwpu",
+          "WPpTTptTpwUu",
+          "twpTPtwpuTWP",
+          "TWPtwPWUUtwp",
+          "TWPUWTPpuTWP"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPtUPpWP",
+            "step": 9,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TtWPtwp",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "TtwpWuwTpWpT",
+          "TWtutWPpWTPW",
+          "TWPtwpuwUwWP",
+          "twTPWPpWTuWW",
+          "TWPUtwWpWpWW",
+          "TWPUWtwwpWPp",
+          "TtwpuwWPuPWT",
+          "TtwpWPUWWuWP",
+          "twpuTtPpWWTu",
+          "TWtwWwuPTupU",
+          "TWPUUtwTwUpW",
+          "TWtptUpWTWWT",
+          "twpuwTTuPWWT",
+          "TWPtUTuPWWTu"
+        ],
+        "hits": [
+          "blocked-brook-play-moves-pointer",
+          "blocked-grove-play-unwinds-brook",
+          "grove-play-keeps-brook-pointer",
+          "returning-grove-unwinds-brook",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TtwpWPUWWuWP",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "returning-grove-unwinds-brook": {
+            "trace": "TtwpWuwTp",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-grove-play-unwinds-brook": {
+            "trace": "TWPUtwWpWp",
+            "step": 10,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-brook-play-moves-pointer": {
+            "trace": "TtwpuwWP",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TWPtwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "miniature-paper-reels",
+      "seed": 37423,
+      "replaced": 14,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "contract_deck": 14,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 130,
+          "retained": 130
+        },
+        "contract_deck": {
+          "required": 131,
+          "retained": 73
+        },
+        "actors": {
+          "required": 130,
+          "retained": 130
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "TWPUWTPpuTWP",
+          "twpuuTPpuTWP",
+          "TtWPtwpuTWPU",
+          "TWPUUUWPttwp",
+          "twpuwUpWPUtw",
+          "uPtUTPPtU.Pp",
+          "TWPtwPWUUtwp",
+          "TtwpWPUWPWPt",
+          "TWPUtTPpWPpu",
+          "TWttPTWPUtwp",
+          "TWtuwpuTWPUU",
+          "TWtwUWPUtwpu",
+          "TtwWPpWPwpuT",
+          "twpTPtwpuTWP"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPUtTPpWP",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TtWPtwp",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "contract_deck": {
+        "deck": [
+          "TPTp........",
+          "twTpuuWuP...",
+          "TWtpwpPtwPPt",
+          "TttpPwPtwTWP",
+          "TWPUWTPpuTWP",
+          "twpuwtPp....",
+          "TWPUWtWpPtwP",
+          "twTpWPUWutpP",
+          "tTWPwpuwwUwp",
+          "twTWTWpPtwTW",
+          "twpuwUpWPUtw",
+          "tTWtTUpPtwPt",
+          "TWPUtTuPwTWP",
+          "TWPtwpPtwTWU"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "unthreading-brook-clears-grove-pointer"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TWPtwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "unthreading-brook-clears-grove-pointer": {
+            "trace": "TWPtwpPtwTWU",
+            "step": 12,
+            "expected": "[1,3,2]",
+            "actual": "[1,3,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "TWPUWTPpuTWP",
+          "twpuuTPpuTWP",
+          "TtWPtwpuTWPU",
+          "TWPUUUWPttwp",
+          "twpuwUpWPUtw",
+          "uPtUTPPtUPUt",
+          "TWPtwPWUUtwp",
+          "TtwpWPUWPWPt",
+          "TWPUtTPpWPpu",
+          "TWttPTWPUtwp",
+          "TWtuwpuTWPUU",
+          "TWtwUWPUtwpu",
+          "TtwWPpWPwpuT",
+          "twpTPtwpuTWP"
+        ],
+        "hits": [
+          "grove-play-keeps-brook-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "TWPUtTPpWP",
+            "step": 10,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TtWPtwp",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "tTWPUWwpPtwP",
+          "twTpuWwpPtwP",
+          "TWtpwpPtwPPt",
+          "TttpPwPtwTWP",
+          "tTWPwUWWwwpP",
+          "twpuwTwpPtwP",
+          "TWPUWtWpPtwP",
+          "twTpWPUWutpP",
+          "tTWPwpuwwUwp",
+          "twTWTWpPtwTW",
+          "twTpWuutWuPt",
+          "tTWtTUpPtwPt",
+          "TWPUtTuPwTWP",
+          "TWPtwpPtwTWU"
+        ],
+        "hits": [
+          "blocked-brook-play-moves-pointer",
+          "blocked-grove-play-unwinds-brook",
+          "grove-play-keeps-brook-pointer",
+          "returning-grove-unwinds-brook",
+          "unthreading-brook-clears-grove-pointer",
+          "winding-brook-winds-grove"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "winding-brook-winds-grove": {
+            "trace": "tTWPUWwpP",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,1]"
+          },
+          "returning-grove-unwinds-brook": {
+            "trace": "twTpWuutWuP",
+            "step": 11,
+            "expected": "[1,0,2]",
+            "actual": "[3,0,1]"
+          },
+          "blocked-grove-play-unwinds-brook": {
+            "trace": "tTWPUWwpPtwP",
+            "step": 12,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-brook-play-moves-pointer": {
+            "trace": "twTpuWwpP",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "grove-play-keeps-brook-pointer": {
+            "trace": "TWPtwp",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "unthreading-brook-clears-grove-pointer": {
+            "trace": "TWPtwpPtwTWU",
+            "step": 12,
+            "expected": "[1,3,2]",
+            "actual": "[1,3,0]"
+          }
+        }
+      }
+    }
+  ]
+}
