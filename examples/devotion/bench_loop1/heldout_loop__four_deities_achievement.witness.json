@@ -1,0 +1,1 @@
+{"init": {"thresholds": [100, 200, 300, 400], "deities": ["甲", "乙", "丙", "丁"]}, "ops": [["switch", {"deity": "乙"}], ["new_day", {}], ["switch", {"deity": "丙"}], ["new_day", {}], ["switch", {"deity": "丁"}], ["switch", {"deity": "甲"}]]}

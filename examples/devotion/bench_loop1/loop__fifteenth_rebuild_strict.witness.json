@@ -1,0 +1,1 @@
+{"init": {"thresholds": [100, 200, 300, 400], "deities": ["甲"]}, "ops": [["walk", {"steps": 100}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}], ["new_day", {}]]}

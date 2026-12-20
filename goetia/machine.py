@@ -454,7 +454,7 @@ def as_input(seq):
     return {"init": copy.deepcopy(seq["init"]), "ops": [(op, copy.deepcopy(a)) for op, a in seq["ops"]]}
 
 
-def quick_judge(mod, funcs, trials, extra=(), type_check=None):
+def quick_judge(mod, funcs, trials, extra=(), type_check=None, seed=None):
     """在同一個程序裡判一份實作（給題庫評分用，不做作弊檢查）。回傳 (有沒有被揭穿, 怎麼揭穿的)。
     跟瓦沙克一樣：先跑範例，再每條規則各隨機測 trials 組，最後補跑出題器排的操作。"""
     from hypothesis import HealthCheck, given, settings, strategies as st
@@ -477,12 +477,15 @@ def quick_judge(mod, funcs, trials, extra=(), type_check=None):
     class Hit(Exception):
         pass
     for rule in red.RULES:
-        @settings(max_examples=trials, derandomize=True, database=None, deadline=None,
+        @settings(max_examples=trials, derandomize=seed is None, database=None, deadline=None,
                   suppress_health_check=list(HealthCheck))
         @given(st.fixed_dictionaries(red.INPUTS))
         def t(inp):
             if bad(rule, inp):
                 raise Hit()
+        if seed is not None:
+            from hypothesis import seed as fix_seed
+            t = fix_seed(seed)(t)
         try:
             t()
         except BaseException as e:

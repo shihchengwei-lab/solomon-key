@@ -1,0 +1,10 @@
+{
+  "contract": "examples/vassago_machine2/contract.py",
+  "sha256": "cd3f1ada91b19ece779d52f4fe6aa4ddcaabca8097e49ad91a0723a34c09b22f",
+  "rules": [
+    "R1",
+    "R2"
+  ],
+  "sealed_at": "2026-12-20T05:23:18",
+  "sealed_by": "使用者本人"
+}
