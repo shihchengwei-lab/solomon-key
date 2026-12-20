@@ -144,6 +144,8 @@ stage(state)             -> 值                   # 查詢，不改狀態
 小函式必須是純函式：安德雷斐斯會擋下函式外面放會變的東西（list、dict、呼叫的結果）、非常數的預設參數、類別和改屬性，這樣小函式沒辦法在呼叫之間偷記東西。
 五階段的試驗（[`examples/devotion/frame`](examples/devotion/frame/README.md)）：38 個錯誤版本有 29 個在框架下寫不出來；剩下的裡面，2 個偷記狀態的被安德雷斐斯擋下，其餘被裁判抓到。框架版契約在 [`examples/devotion_framed`](examples/devotion_framed/contract.py)（使用者本人封印），AI 工匠第 1 次就交出能過的小函式。
 
+框架還可以收得更多：[`examples/devotion_reached`](examples/devotion_reached/contract.py)（使用者本人封印）的框架另外負責步數怎麼加、五個階段名稱和四個門檻怎麼數，工匠只寫 `reached(門檻, 虔誠度)`，AI 工匠交出一行就過。框架收得越多，工匠能寫錯的越少，但框架的對錯全靠封印前有人看過；推到最後，框架就是整份實作。小函式也不准用 `dict`、`type` 這類內建名稱當名字，免得框架呼叫內建時跑到工匠的程式。設計過程在 [`records/frame_round1`](records/frame_round1/README.md)。
+
 ### 反例存檔
 
 瓦沙克抓到的反例會存進契約旁的 `counterexamples.json`。之後每次試煉，先把存檔裡的反例全部重跑一遍，再做隨機測試。
