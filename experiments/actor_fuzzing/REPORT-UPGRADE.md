@@ -45,3 +45,5 @@ python -m experiments.actor_fuzzing.upgrade_trial --round 24 --method global_exa
 下一個可獨立驗證的改動：找出只靠一條舊路線維持的辨識能力，針對該能力**直接合成可替代路線**，讓同一條新路可以保住舊反例，順路觸發新的行為。先用已開封題做可行性測量，只有出現真正的新路線才送另一份封存盲題，避免重複用不同盲題試同一種會卡死的選牌。
 
 第 25 輪已完成[公開題前測](REPORT-TARGETED-PREFLIGHT.md)：12 組題單完全未變，沒有繼續送新盲題。
+
+[第 26 輪：保留可觀察行為類別](REPORT-INVARIANT.md) 在新盲題拿 14/36；相較第一輪增三次、漏三次。

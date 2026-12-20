@@ -1,0 +1,1321 @@
+{
+  "round": 26,
+  "method": "invariant_deck",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 14,
+    "actors": 14,
+    "suffix_deck": 20,
+    "invariant_deck": 14,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": false,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [
+        [
+          "tabletop-weather-vanes",
+          42101,
+          "balancing-tern-also-balances-gull"
+        ],
+        [
+          "toy-chalk-signs",
+          42101,
+          "erasing-amber-untraces-blue"
+        ],
+        [
+          "toy-chalk-signs",
+          42331,
+          "blocked-blue-hang-ticks-counter"
+        ]
+      ],
+      "lost": [
+        [
+          "tabletop-weather-vanes",
+          42209,
+          "lowering-gull-unbalances-tern"
+        ],
+        [
+          "tabletop-weather-vanes",
+          42331,
+          "lowering-gull-unbalances-tern"
+        ],
+        [
+          "toy-chalk-signs",
+          42101,
+          "tracing-amber-also-traces-blue"
+        ]
+      ]
+    },
+    "actors": {
+      "gained": [
+        [
+          "tabletop-weather-vanes",
+          42101,
+          "balancing-tern-also-balances-gull"
+        ],
+        [
+          "toy-chalk-signs",
+          42101,
+          "erasing-amber-untraces-blue"
+        ],
+        [
+          "toy-chalk-signs",
+          42331,
+          "blocked-blue-hang-ticks-counter"
+        ]
+      ],
+      "lost": [
+        [
+          "tabletop-weather-vanes",
+          42209,
+          "lowering-gull-unbalances-tern"
+        ],
+        [
+          "tabletop-weather-vanes",
+          42331,
+          "lowering-gull-unbalances-tern"
+        ],
+        [
+          "toy-chalk-signs",
+          42101,
+          "tracing-amber-also-traces-blue"
+        ]
+      ]
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "toy-chalk-signs",
+          42209,
+          "tracing-amber-also-traces-blue"
+        ],
+        [
+          "toy-chalk-signs",
+          42331,
+          "erasing-blue-also-removes-displayed-amber"
+        ]
+      ],
+      "lost": [
+        [
+          "tabletop-weather-vanes",
+          42101,
+          "lowering-gull-unbalances-tern"
+        ],
+        [
+          "tabletop-weather-vanes",
+          42101,
+          "lowering-tern-also-lowers-gull"
+        ],
+        [
+          "toy-chalk-signs",
+          42101,
+          "blocked-blue-hang-ticks-counter"
+        ],
+        [
+          "toy-chalk-signs",
+          42101,
+          "tracing-amber-also-traces-blue"
+        ],
+        [
+          "toy-chalk-signs",
+          42209,
+          "blocked-blue-hang-ticks-counter"
+        ],
+        [
+          "toy-chalk-signs",
+          42209,
+          "erasing-amber-untraces-blue"
+        ],
+        [
+          "toy-chalk-signs",
+          42331,
+          "blocked-amber-hang-untraces-blue"
+        ],
+        [
+          "toy-chalk-signs",
+          42331,
+          "erasing-amber-untraces-blue"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42101,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "invariant_deck": 5,
+        "actors": 2,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "invariant_deck": {
+          "required": 131,
+          "retained": 96
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 58
+        }
+      },
+      "bathin": {
+        "deck": [
+          "MBmlbslMBSLL",
+          "MSbslMBSLmbs",
+          "MBSmbsmbsbsl",
+          "MmbmBSLmbslM",
+          "MBSMmbbSsmls",
+          "MBmbsSMBSBSL",
+          "mbsmLBSmbbsl",
+          "MBmbLBSLmbsl",
+          "mbslMSbslMBS",
+          "LSLBmBMlBLbl",
+          "MBmmSsMBSLmb",
+          "MmbslLBSLmbs",
+          "mbsSLBbMMmbB",
+          "MBSMBlSbslBS"
+        ],
+        "hits": [
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MBmbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "invariant_deck": {
+        "deck": [
+          "MBmlbslMBLmS",
+          "MmbsmbMb....",
+          "mMBSbsmMBsSS",
+          "MmbmBSLmbslM",
+          "MBSMmbbSsmls",
+          "mMBbsmbSMSsS",
+          "MmMsSLSLmBMm",
+          "MBmbsSMBLm..",
+          "mbslMSbslMBS",
+          "LSLBmBMlBLbl",
+          "MBmmSsMBSLmS",
+          "MmbslLBSLmbs",
+          "mbsSLBbMMmbB",
+          "MBSMBlSbslBS"
+        ],
+        "hits": [
+          "balancing-tern-also-balances-gull",
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-tern-also-balances-gull": {
+            "trace": "mMBSbsmMBs",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MBmbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "MBmlbslMBLmS",
+          "MSbslMBSLmbs",
+          "MBSmbsmbsbsl",
+          "MmbmBSLmbslM",
+          "MBSMmbbSsmls",
+          "MBmbsSMBSBSL",
+          "mbsmLBSmbbsl",
+          "MBmbLBSLmbsl",
+          "mbslMSbslMBS",
+          "LSLBmBMlBLbl",
+          "MBmmSsMBSLmS",
+          "MmbslLBSLmbs",
+          "mbsSLBbMMmbB",
+          "MBSMBlSbslBS"
+        ],
+        "hits": [
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MBmbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "mMBbsmbSMSsS",
+          "mMbsmbSBsSSL",
+          "mMBSMBbbsSsS",
+          "MBSMBmBsSLSL",
+          "mbsmbMbsSLSL",
+          "mMbLMSmBSSLS",
+          "MmMsSLSLmBMm",
+          "mMBSMbmBSsSL",
+          "mMBSbsmMBsSS",
+          "mMBbsSMBBMSL",
+          "mMBSLbMMsSLS",
+          "mMbslmlSLSLm",
+          "mMBSbsmbMmsS",
+          "mMbsBlSSLSLm"
+        ],
+        "hits": [
+          "balancing-tern-also-balances-gull",
+          "lowering-gull-unbalances-tern",
+          "lowering-tern-also-lowers-gull",
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "balancing-tern-also-balances-gull": {
+            "trace": "mMBSbsmMBs",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "lowering-gull-unbalances-tern": {
+            "trace": "mMbsBlS",
+            "step": 7,
+            "expected": "[3,0,1]",
+            "actual": "[1,0,2]"
+          },
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "mMBbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "lowering-tern-also-lowers-gull": {
+            "trace": "mMBSMbmBSsSL",
+            "step": 12,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42209,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "invariant_deck": 5,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "invariant_deck": {
+          "required": 132,
+          "retained": 104
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 71
+        }
+      },
+      "bathin": {
+        "deck": [
+          "mbsMSmbslMBS",
+          "mbsmbLsBSLbs",
+          "MBmbsmBSsMBS",
+          "MBSMBsblMBSL",
+          "MmbSsMBSLmbs",
+          "MBmbssbllMBS",
+          "MBSmbsmbsbsl",
+          "MBSMBSslBSLL",
+          "mbmMBSLmbslM",
+          "BsBmmBLSbLBl",
+          "mbslmsBSLmbs",
+          "MBSMmbbSsmls",
+          "MBmlbslMBSLL",
+          "lmMBmSMBmsSs"
+        ],
+        "hits": [
+          "lowering-gull-unbalances-tern",
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-gull-unbalances-tern": {
+            "trace": "MBmbssbllMBS",
+            "step": 12,
+            "expected": "[1,0,2]",
+            "actual": "[3,0,1]"
+          },
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MmbSsMBS",
+            "step": 8,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "invariant_deck": {
+        "deck": [
+          "mbsMSmbslMBS",
+          "mbsmbLsBSLbs",
+          "MBmbsmBSsMBS",
+          "MBmbsSMBlB..",
+          "MmbSsMBSLmbs",
+          "MBSmbsmLb...",
+          "mMBSbsmbMbsS",
+          "mMBbMbsllsBl",
+          "mbmMBSLmbslM",
+          "BsBmmBLSbLBl",
+          "mbslmsBSLmLM",
+          "MBSMBmBSllsS",
+          "MBmlbslMBSLL",
+          "lmMBmSMBmsSs"
+        ],
+        "hits": [
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MBmbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "mbsMSmbslMBS",
+          "mbsmbLsBSLbs",
+          "MBmbsmBSsMBS",
+          "MBSMBsblMBSL",
+          "MmbSsMBSLmbs",
+          "MBmbssbllMBS",
+          "MBSmbsmbsbsl",
+          "MBSMBSslBSLL",
+          "mbmMBSLmbslM",
+          "BsBmmBLSbLBl",
+          "mbslmsBSLmLM",
+          "MBSMmbbSsmls",
+          "MBmlbslMBSLL",
+          "lmMBmSMBmsSs"
+        ],
+        "hits": [
+          "lowering-gull-unbalances-tern",
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-gull-unbalances-tern": {
+            "trace": "MBmbssbllMBS",
+            "step": 12,
+            "expected": "[1,0,2]",
+            "actual": "[3,0,1]"
+          },
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MmbSsMBS",
+            "step": 8,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "mMBbsmbBSsSl",
+          "mMBSMBbBbsSl",
+          "mMbsmbBbsSll",
+          "MBmBsSllsSmB",
+          "mMBSbsmbMbsS",
+          "mMBbsSMBmmsS",
+          "mbsmbMLsllsB",
+          "mMBSMbSBslls",
+          "MBSMBmBSllsS",
+          "mMbBmSllsBSm",
+          "mMBbMbsllsBl",
+          "mMBSLMLsllsB",
+          "MmLsllsBSmBS",
+          "mMbsmBBSllsB"
+        ],
+        "hits": [
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "mMBbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42331,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "invariant_deck": 5,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 129,
+          "retained": 129
+        },
+        "invariant_deck": {
+          "required": 130,
+          "retained": 97
+        },
+        "actors": {
+          "required": 129,
+          "retained": 129
+        },
+        "suffix_deck": {
+          "required": 130,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "mbslBslMBSLm",
+          "mbsmbLsBSLbs",
+          "MmbsmbbSsmls",
+          "MmbLMBSLmbsl",
+          "MBmlbslMBSLL",
+          "MBSMBlSbslBS",
+          "MBSmbsmbsbsl",
+          "MBmbLBSLmbsl",
+          "MBmbsmbslMBS",
+          "MBSMmbsSbslM",
+          "BmSmBMmLMsbl",
+          "MBmmSsMBSLmb",
+          "MmbSsMBSLmbs",
+          "mbsmLBSmbbsl"
+        ],
+        "hits": [
+          "lowering-gull-unbalances-tern",
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-gull-unbalances-tern": {
+            "trace": "MBmbsmbslMBS",
+            "step": 12,
+            "expected": "[1,0,2]",
+            "actual": "[3,0,1]"
+          },
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MmbSsMBS",
+            "step": 8,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "invariant_deck": {
+        "deck": [
+          "MmmsSllsSLls",
+          "mbsmbLsBSLbs",
+          "MmbsmbbSsmls",
+          "mMBSLbMBslls",
+          "MBmlbslMBSLL",
+          "MBSMBlSbslBS",
+          "MBSmbsmMb...",
+          "MBmbLBSLmbsl",
+          "mMBbsmbmMsSl",
+          "MBSMmbsSbslM",
+          "BmSmBMmLMsbl",
+          "MBmmSsMBSLmS",
+          "MmbSsMBSLmbs",
+          "mMbsmbBbsSll"
+        ],
+        "hits": [
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MmbSsMBS",
+            "step": 8,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "mbslBslMBSLm",
+          "mbsmbLsBSLbs",
+          "MmbsmbbSsmls",
+          "MmbLMBSLmbsl",
+          "MBmlbslMBSLL",
+          "MBSMBlSbslBS",
+          "MBSmbsmbsbsl",
+          "MBmbLBSLmbsl",
+          "MBmbsmbslMBS",
+          "MBSMmbsSbslM",
+          "BmSmBMmLMsbl",
+          "MBmmSsMBSLmS",
+          "MmbSsMBSLmbs",
+          "mbsmLBSmbbsl"
+        ],
+        "hits": [
+          "lowering-gull-unbalances-tern",
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "lowering-gull-unbalances-tern": {
+            "trace": "MBmbsmbslMBS",
+            "step": 12,
+            "expected": "[1,0,2]",
+            "actual": "[3,0,1]"
+          },
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "MmbSsMBS",
+            "step": 8,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "mMBbsmbBSsSl",
+          "mMBSMBbBbsSl",
+          "mMbsmbBbsSll",
+          "MmmsSllsSLls",
+          "mbsmMmsllsmS",
+          "MBSMmbSllsSL",
+          "mMBSbsmbmbsl",
+          "mMbBbsllsmmS",
+          "mMBbsSMBmmsS",
+          "mMBSLbMBslls",
+          "MBSMBmMsllsS",
+          "mMbSLsllsmlS",
+          "mMBbmMSllsml",
+          "mMBbsmbmMsSl"
+        ],
+        "hits": [
+          "spinning-tern-leaves-gull-indicator"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "spinning-tern-leaves-gull-indicator": {
+            "trace": "mMBbsS",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42101,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "invariant_deck": 5,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 126,
+          "retained": 126
+        },
+        "invariant_deck": {
+          "required": 126,
+          "retained": 95
+        },
+        "actors": {
+          "required": 126,
+          "retained": 126
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 56
+        }
+      },
+      "bathin": {
+        "deck": [
+          "DTHETtdtheDT",
+          "dthetEhTHEdt",
+          "dthtTHEdheeD",
+          "dDHhTHHEdthe",
+          "hEeHdTHETHhe",
+          "DTHTtheDHEEd",
+          "dthDHdtheDTH",
+          "DTdtdHhTHEHE",
+          "DTHdtHhDTHEd",
+          "DdthThHdtheD",
+          "DDeHhteeTDEE",
+          "DTHEdeHtheDT",
+          "dthetTDTHEdt",
+          "DTHETeHtheDT"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtHh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtHhDTHE",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "invariant_deck": {
+        "deck": [
+          "DTHETtdtheDT",
+          "dthetEhTHEdt",
+          "dDthTetHthEH",
+          "dthetheDhthH",
+          "hEeHdTHETHhe",
+          "dDTHEtEDHdTH",
+          "dthDHdtheDTH",
+          "DTdtdHhTHEHE",
+          "DTHdtHhDTHEd",
+          "DdthThHdtheD",
+          "DDeHhteeTDEE",
+          "dDTHthEeHEhH",
+          "DTHETHETdteH",
+          "DTHETeHtheDT"
+        ],
+        "hits": [
+          "erasing-amber-untraces-blue",
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "erasing-amber-untraces-blue": {
+            "trace": "dDthTetHth",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "dDTHth",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "dDTHthE",
+            "step": 7,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "DTHETtdtheDT",
+          "dthetEhTHEdt",
+          "dthtTHEdheeD",
+          "dDHhTHHEdthe",
+          "hEeHdTHETHhe",
+          "DTHTtheDHEEd",
+          "dthDHdtheDTH",
+          "DTdtdHhTHEHE",
+          "DTHdtHhDTHEd",
+          "DdthThHdtheD",
+          "DDeHhteeTDEE",
+          "DTHEdeHtheDT",
+          "dthetTDTHEdt",
+          "DTHETeHtheDT"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtHh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtHhDTHE",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "dDTHETHETdhH",
+          "dDthTetHthEH",
+          "DTHEdhthHEHE",
+          "dthetheDhthH",
+          "dDTtdDHthEHE",
+          "DdDHEhHEdTDd",
+          "DTddhHHEHEHE",
+          "dDTHthEeHEhH",
+          "dtDHthHEHEdT",
+          "DTHETHETdthH",
+          "dDTHEtEDHdTH",
+          "dDTHETdDhHHE",
+          "dDTHETHtEHEh",
+          "dDTHEthTeDHH"
+        ],
+        "hits": [
+          "blocked-blue-hang-ticks-counter",
+          "erasing-amber-untraces-blue",
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDTHEth",
+            "step": 7,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "erasing-amber-untraces-blue": {
+            "trace": "dDthTetHth",
+            "step": 10,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-blue-hang-ticks-counter": {
+            "trace": "DTHETHETdthH",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "dDTHth",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "dDTHthE",
+            "step": 7,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42209,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "invariant_deck": 5,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "invariant_deck": {
+          "required": 126,
+          "retained": 98
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 126,
+          "retained": 63
+        }
+      },
+      "bathin": {
+        "deck": [
+          "DTHETtdtheDT",
+          "dthetEhTHEdt",
+          "dthtTHEdheeD",
+          "dDHhTHHEdthe",
+          "teTEhHDhtHHT",
+          "DTHTtheDHEEd",
+          "dthDHdtheDTH",
+          "DTdtdHhTHEHE",
+          "DTHdtHhDTHEd",
+          "DdthThHdtheD",
+          "DTHEdeHtheDT",
+          "dthetTDTHEdt",
+          "DTHETeHtheDT",
+          "DTHETHddhtth"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtHh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtHhDTHE",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "invariant_deck": {
+        "deck": [
+          "DTHETtdtheDT",
+          "dthetEhTHEdt",
+          "DTHETHETdteH",
+          "dDHhTHHEdthe",
+          "teTEhHDhtHTD",
+          "DTHETHdthEe.",
+          "dtheDHTHeehT",
+          "DTdtdHhTHEHE",
+          "DTHdtHhDTHEd",
+          "DdthThHdtheD",
+          "dDTHEdDheHeh",
+          "dthetTDTHEdt",
+          "DTHETeHtheDT",
+          "dDTHtheEhHTH"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "dDTHth",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtHhDTHE",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "DTHETtdtheDT",
+          "dthetEhTHEdt",
+          "dthtTHEdheeD",
+          "dDHhTHHEdthe",
+          "teTEhHDhtHTD",
+          "DTHTtheDHEEd",
+          "dthDHdtheDTH",
+          "DTdtdHhTHEHE",
+          "DTHdtHhDTHEd",
+          "DdthThHdtheD",
+          "DTHEdeHtheDT",
+          "dthetTDTHEdt",
+          "DTHETeHtheDT",
+          "DTHETHddhtth"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtHh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtHhDTHE",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "dDTHtheEhHTH",
+          "dDthTethTHee",
+          "DTdthTHeehTH",
+          "dtheDHTHeehT",
+          "dDTHEdDheHeh",
+          "dDTHtEHdheee",
+          "DTHETHEdthee",
+          "DdHTHeehTHdh",
+          "dthethetDThH",
+          "dDTHthETeheH",
+          "dDdDheHehTeh",
+          "dDTHthetEHdh",
+          "dDThEheehTHD",
+          "dDtheEheehTH"
+        ],
+        "hits": [
+          "blocked-blue-hang-ticks-counter",
+          "erasing-amber-untraces-blue",
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "erasing-amber-untraces-blue": {
+            "trace": "dDthTeth",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-blue-hang-ticks-counter": {
+            "trace": "dthethetDThH",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "dDTHth",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "dDTHthE",
+            "step": 7,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42331,
+      "replaced": 5,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "invariant_deck": 5,
+        "actors": 1,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 127,
+          "retained": 127
+        },
+        "invariant_deck": {
+          "required": 128,
+          "retained": 93
+        },
+        "actors": {
+          "required": 127,
+          "retained": 127
+        },
+        "suffix_deck": {
+          "required": 128,
+          "retained": 62
+        }
+      },
+      "bathin": {
+        "deck": [
+          "dthetEhTHEdt",
+          "DTdtDHhTHtee",
+          "dthtTHEdheeD",
+          "DTHEdeHtheDT",
+          "DdEheeTHEddt",
+          "DdthThHdtheD",
+          "DTHdtTDHEEdt",
+          "DTHETtdtheDT",
+          "dDHhTHHEdthe",
+          "DTHdtdhHEdth",
+          "tdEtEDHetDdD",
+          "DTHTtheDHEEd",
+          "DTHETeHtheDT",
+          "dthDHdtheDTH"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtdh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtdhHE",
+            "step": 9,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "invariant_deck": {
+        "deck": [
+          "dthetEhTHEdt",
+          "DTdtDHhTHtee",
+          "dDTHETHEThdH",
+          "dDTHEthTethH",
+          "DdEheeTHEddH",
+          "DdthThHdtheD",
+          "DTHdtTDHEEdt",
+          "DTHETHEdthEe",
+          "dDHhTHHEdthe",
+          "DTHdtdhHEdth",
+          "tdEtEDHetDdD",
+          "DTHTtheDHEEd",
+          "dtDThHeehdeH",
+          "dDdDheHehdHE"
+        ],
+        "hits": [
+          "blocked-blue-hang-ticks-counter",
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDTHEth",
+            "step": 7,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-blue-hang-ticks-counter": {
+            "trace": "dDTHEthTethH",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtdh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtdhHE",
+            "step": 9,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "dthetEhTHEdt",
+          "DTdtDHhTHtee",
+          "dthtTHEdheeD",
+          "DTHEdeHtheDT",
+          "DdEheeTHEddH",
+          "DdthThHdtheD",
+          "DTHdtTDHEEdt",
+          "DTHETtdtheDT",
+          "dDHhTHHEdthe",
+          "DTHdtdhHEdth",
+          "tdEtEDHetDdD",
+          "DTHTtheDHEEd",
+          "DTHETeHtheDT",
+          "dthDHdtheDTH"
+        ],
+        "hits": [
+          "erasing-blue-also-removes-displayed-amber",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDHhTHHEdth",
+            "step": 11,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "DTHdtdh",
+            "step": 7,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "erasing-blue-also-removes-displayed-amber": {
+            "trace": "DTHdtdhHE",
+            "step": 9,
+            "expected": "[1,3,2]",
+            "actual": "[1,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "dDTHETHEThdH",
+          "DdtheeehdhdH",
+          "dtDThHeehdeH",
+          "dDdDheHehdHE",
+          "dDTHEthedheH",
+          "DTHETdtheehH",
+          "dDTtdDhEheee",
+          "dDThdHeehdhd",
+          "dDTHthetheee",
+          "dthethetDdhe",
+          "dDTTDEheehHE",
+          "dDthTehHeehd",
+          "dDTHEthTethH",
+          "DTHETHEdHEhe"
+        ],
+        "hits": [
+          "blocked-amber-hang-untraces-blue",
+          "blocked-blue-hang-ticks-counter",
+          "erasing-amber-untraces-blue",
+          "hanging-amber-leaves-old-counter",
+          "tracing-amber-also-traces-blue"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "tracing-amber-also-traces-blue": {
+            "trace": "dDTHEth",
+            "step": 7,
+            "expected": "[1,3,2]",
+            "actual": "[1,1,1]"
+          },
+          "erasing-amber-untraces-blue": {
+            "trace": "dDthTehH",
+            "step": 8,
+            "expected": "[3,1,2]",
+            "actual": "[1,1,1]"
+          },
+          "blocked-amber-hang-untraces-blue": {
+            "trace": "DTHETdtheehH",
+            "step": 12,
+            "expected": "[3,0,2]",
+            "actual": "[1,0,1]"
+          },
+          "blocked-blue-hang-ticks-counter": {
+            "trace": "dDTHEthTethH",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "hanging-amber-leaves-old-counter": {
+            "trace": "dDTHth",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    }
+  ]
+}
