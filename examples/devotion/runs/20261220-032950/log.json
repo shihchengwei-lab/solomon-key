@@ -1,0 +1,383 @@
+{
+  "contract": "examples/devotion/contract.py",
+  "medium": "信箱模式（題目寫到 devotion/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "init": {
+                "thresholds": [
+                  10000,
+                  50000,
+                  200000,
+                  500000
+                ],
+                "deities": [
+                  "甲",
+                  "乙"
+                ]
+              },
+              "ops": [
+                [
+                  "walk",
+                  {
+                    "steps": 9999
+                  }
+                ],
+                [
+                  "walk",
+                  {
+                    "steps": 1
+                  }
+                ],
+                [
+                  "switch",
+                  {
+                    "deity": "乙"
+                  }
+                ],
+                [
+                  "walk",
+                  {
+                    "steps": 3000
+                  }
+                ],
+                [
+                  "switch",
+                  {
+                    "deity": "甲"
+                  }
+                ],
+                [
+                  "new_day",
+                  {}
+                ],
+                [
+                  "switch",
+                  {
+                    "deity": "乙"
+                  }
+                ],
+                [
+                  "switch",
+                  {
+                    "deity": "甲"
+                  }
+                ],
+                [
+                  "walk",
+                  {
+                    "steps": 490000
+                  }
+                ],
+                [
+                  "walk",
+                  {
+                    "steps": -5
+                  }
+                ],
+                [
+                  "switch",
+                  {
+                    "deity": "丙"
+                  }
+                ]
+              ]
+            },
+            "expected": "{'start': {'companion': '甲', 'devotion': {'甲': 0, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 9999}, 'result': 9999, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 9999, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 1}, 'result': 10000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': '乙', 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 3000}, 'result': 3000, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'new_day', 'args': {}, 'result': None, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': '甲', 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 490000}, 'result': 500000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': -5}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '丙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}]}",
+            "got": "{'start': {'companion': '甲', 'devotion': {'甲': 0, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 9999}, 'result': 9999, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 9999, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 1}, 'result': 10000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': '乙', 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 3000}, 'result': 3000, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'new_day', 'args': {}, 'result': None, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': '甲', 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 490000}, 'result': 500000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': -5}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '丙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(thresholds=[10000, 50000, 200000, 500000], deities=['甲', '乙']) → walk(steps=9999) → walk(steps=1) → switch(deity='乙') → walk(steps=3000) → switch(deity='甲') → new_day() → switch(deity='乙') → switch(deity='甲') → walk(steps=490000) → walk(steps=-5) → switch(deity='丙')"
+          },
+          {
+            "input": {
+              "init": {
+                "thresholds": [
+                  10000,
+                  50000,
+                  200000,
+                  500000
+                ],
+                "deities": [
+                  "丙"
+                ]
+              },
+              "ops": [
+                [
+                  "walk",
+                  {
+                    "steps": 0
+                  }
+                ],
+                [
+                  "walk",
+                  {
+                    "steps": 200000
+                  }
+                ]
+              ]
+            },
+            "expected": "{'start': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 0}, 'result': 0, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}}, {'op': 'walk', 'args': {'steps': 200000}, 'result': 200000, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 200000}, 'stages': {'丙': '虔信'}}}]}",
+            "got": "{'start': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 0}, 'result': 0, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}}, {'op': 'walk', 'args': {'steps': 200000}, 'result': 200000, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 200000}, 'stages': {'丙': '虔信'}}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(thresholds=[10000, 50000, 200000, 500000], deities=['丙']) → walk(steps=0) → walk(steps=200000)"
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "一開始每位神明的虔誠度都是 0、都在初應，隨行是名單上第一位",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "走路的步數只加到當下的隨行神明，剛好加那麼多，其他神明和隨行都不變，回傳隨行神明加完後的虔誠度；步數小於 0 時丟出 ValueError，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "換隨行：換成名單上另一位、而且這一天還沒換過時成功，隨行變成那位，回傳那位，虔誠度不變；其他情況丟出 ValueError，什麼都不變。過了一天又可以換一次",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "過一天時隨行沿用前一天，虔誠度和階段都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "每位神明的階段，由虔誠度到達（大於或等於）幾個門檻決定：0 個初應、1 個聞願、2 個收契、3 個虔信、4 個同行",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R6",
+            "text": "虔誠度永久不衰減：做完任何一步，每位神明的虔誠度都不比做之前少",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M2",
+            "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M3",
+            "text": "回傳值的型別要跟函式簽名寫的一樣",
+            "trials": 500,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": null,
+  "refine": {
+    "file": "refined.py",
+    "before": 500,
+    "after": 451,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "init": {
+              "thresholds": [
+                10000,
+                50000,
+                200000,
+                500000
+              ],
+              "deities": [
+                "甲",
+                "乙"
+              ]
+            },
+            "ops": [
+              [
+                "walk",
+                {
+                  "steps": 9999
+                }
+              ],
+              [
+                "walk",
+                {
+                  "steps": 1
+                }
+              ],
+              [
+                "switch",
+                {
+                  "deity": "乙"
+                }
+              ],
+              [
+                "walk",
+                {
+                  "steps": 3000
+                }
+              ],
+              [
+                "switch",
+                {
+                  "deity": "甲"
+                }
+              ],
+              [
+                "new_day",
+                {}
+              ],
+              [
+                "switch",
+                {
+                  "deity": "乙"
+                }
+              ],
+              [
+                "switch",
+                {
+                  "deity": "甲"
+                }
+              ],
+              [
+                "walk",
+                {
+                  "steps": 490000
+                }
+              ],
+              [
+                "walk",
+                {
+                  "steps": -5
+                }
+              ],
+              [
+                "switch",
+                {
+                  "deity": "丙"
+                }
+              ]
+            ]
+          },
+          "expected": "{'start': {'companion': '甲', 'devotion': {'甲': 0, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 9999}, 'result': 9999, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 9999, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 1}, 'result': 10000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': '乙', 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 3000}, 'result': 3000, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'new_day', 'args': {}, 'result': None, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': '甲', 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 490000}, 'result': 500000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': -5}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '丙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}]}",
+          "got": "{'start': {'companion': '甲', 'devotion': {'甲': 0, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 9999}, 'result': 9999, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 9999, '乙': 0}, 'stages': {'甲': '初應', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 1}, 'result': 10000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': '乙', 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 0}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 3000}, 'result': 3000, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'new_day', 'args': {}, 'result': None, 'error': None, 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '乙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '乙', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '甲'}, 'result': '甲', 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 10000, '乙': 3000}, 'stages': {'甲': '聞願', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': 490000}, 'result': 500000, 'error': None, 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'walk', 'args': {'steps': -5}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}, {'op': 'switch', 'args': {'deity': '丙'}, 'result': None, 'error': 'ValueError', 'after': {'companion': '甲', 'devotion': {'甲': 500000, '乙': 3000}, 'stages': {'甲': '同行', '乙': '初應'}}}]}",
+          "crash": null,
+          "ok": true,
+          "shown": "start(thresholds=[10000, 50000, 200000, 500000], deities=['甲', '乙']) → walk(steps=9999) → walk(steps=1) → switch(deity='乙') → walk(steps=3000) → switch(deity='甲') → new_day() → switch(deity='乙') → switch(deity='甲') → walk(steps=490000) → walk(steps=-5) → switch(deity='丙')"
+        },
+        {
+          "input": {
+            "init": {
+              "thresholds": [
+                10000,
+                50000,
+                200000,
+                500000
+              ],
+              "deities": [
+                "丙"
+              ]
+            },
+            "ops": [
+              [
+                "walk",
+                {
+                  "steps": 0
+                }
+              ],
+              [
+                "walk",
+                {
+                  "steps": 200000
+                }
+              ]
+            ]
+          },
+          "expected": "{'start': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 0}, 'result': 0, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}}, {'op': 'walk', 'args': {'steps': 200000}, 'result': 200000, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 200000}, 'stages': {'丙': '虔信'}}}]}",
+          "got": "{'start': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}, 'steps': [{'op': 'walk', 'args': {'steps': 0}, 'result': 0, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 0}, 'stages': {'丙': '初應'}}}, {'op': 'walk', 'args': {'steps': 200000}, 'result': 200000, 'error': None, 'after': {'companion': '丙', 'devotion': {'丙': 200000}, 'stages': {'丙': '虔信'}}}]}",
+          "crash": null,
+          "ok": true,
+          "shown": "start(thresholds=[10000, 50000, 200000, 500000], deities=['丙']) → walk(steps=0) → walk(steps=200000)"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "一開始每位神明的虔誠度都是 0、都在初應，隨行是名單上第一位",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "走路的步數只加到當下的隨行神明，剛好加那麼多，其他神明和隨行都不變，回傳隨行神明加完後的虔誠度；步數小於 0 時丟出 ValueError，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "換隨行：換成名單上另一位、而且這一天還沒換過時成功，隨行變成那位，回傳那位，虔誠度不變；其他情況丟出 ValueError，什麼都不變。過了一天又可以換一次",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "過一天時隨行沿用前一天，虔誠度和階段都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R5",
+          "text": "每位神明的階段，由虔誠度到達（大於或等於）幾個門檻決定：0 個初應、1 個聞願、2 個收契、3 個虔信、4 個同行",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R6",
+          "text": "虔誠度永久不衰減：做完任何一步，每位神明的虔誠度都不比做之前少",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "M2",
+          "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "M3",
+          "text": "回傳值的型別要跟函式簽名寫的一樣",
+          "trials": 500,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 0,
+      "archived": 0
+    }
+  },
+  "lang": "python",
+  "base": null
+}

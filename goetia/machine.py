@@ -260,7 +260,38 @@ def _with(trace, path, value):
     return t
 
 
-def audit(mod, mutate, passes, type_check=None, per_spot=40):
+def _peers(mod):
+    """每個查詢在範例裡出現過的單一值（dict 會拆開看裡面的值），變造時拿來互換：
+    例如把「聞願」換成範例裡別處出現過的「收契」。"""
+    seen = {}
+
+    def add(q, v):
+        vals = seen.setdefault(q, [])
+        for x in (v.values() if isinstance(v, dict) else [v]):
+            if not isinstance(x, (dict, list)) and x not in vals:
+                vals.append(x)
+    for ex in mod.EXAMPLES:
+        for q, v in ex["start"].items():
+            add(q, v)
+        for _op, _a, result, after in ex["steps"]:
+            for q, v in after.items():
+                add(q, v)
+    return seen
+
+
+def _alternatives(value, mutate, peers):
+    """很像但不一樣的值。dict 逐個欄位變造（只改一個欄位），其他值用 mutate 加上同一種查詢出現過的別的值。"""
+    if isinstance(value, dict):
+        out = []
+        for k, v in value.items():
+            for m in _alternatives(v, mutate, peers):
+                out.append(dict(value, **{k: m}))
+        return out
+    out = [p for p in peers if p != value and type(p) is type(value)]
+    return out + [m for m in mutate(value) if m not in out]
+
+
+def audit(mod, mutate, passes, type_check=None, per_spot=60):
     """回傳 (矛盾清單, 漏洞清單)，每一筆是 (哪裡, 契約說的, 別的答案)，都是給人看的字串。
     mutate(value) 給出「很像但不一樣」的值；passes(rule, input, trace) 檢查一條規則。"""
     rs = rules(mod, type_check)
@@ -285,7 +316,11 @@ def audit(mod, mutate, passes, type_check=None, per_spot=40):
             else:
                 old = trace["steps"][path[1]]["after"][path[2]]
             tried = 0
-            for m in mutate(old):
+            peers = _peers(mod).get(path[-1] if path[0] != "result" else None, [])
+            if path[0] == "result":
+                peers = [r for ex in mod.EXAMPLES for _o, _a, r, _x in ex["steps"]
+                         if not isinstance(r, (dict, list))]
+            for m in _alternatives(old, mutate, peers):
                 if m == old:
                     continue
                 tried += 1

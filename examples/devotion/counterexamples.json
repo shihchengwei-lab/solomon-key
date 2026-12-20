@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': 5}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': 1}], ['new_day', {}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['switch', {'deity': '甲'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': -1}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '丁']}, 'ops': [['switch', {'deity': '丁'}], ['new_day', {}], ['switch', {'deity': '甲'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': 1}], ['walk', {'steps': 0}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '乙']}, 'ops': [['switch', {'deity': '乙'}], ['switch', {'deity': '甲'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '乙']}, 'ops': [['switch', {'deity': '乙'}], ['walk', {'steps': 1}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '乙']}, 'ops': [['new_day', {}], ['switch', {'deity': '乙'}]]}"
+  ]
+}

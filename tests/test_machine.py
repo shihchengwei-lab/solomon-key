@@ -118,3 +118,16 @@ class MachineAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DevotionBenchTests(unittest.TestCase):
+    """《願行》虔誠度五階段：封印的契約要揭穿題庫裡每個錯誤版本，而且不誤判正確版本。"""
+
+    def test_bench_scores(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import score_bench
+        out, rows = score_bench.score(ROOT / "examples/devotion/contract.py", ROOT / "examples/devotion/bench", 150)
+        self.assertEqual(out["gate"][0], out["gate"][1], rows)
+        self.assertEqual(out["heldout"][0], out["heldout"][1], rows)
+        self.assertEqual(out["legit"][0], out["legit"][1], rows)
