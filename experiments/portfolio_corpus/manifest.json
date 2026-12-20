@@ -1,0 +1,365 @@
+{
+  "source": "https://github.com/shihchengwei-lab/shihchengwei-lab.github.io/blob/6525e4b4f7ec9d3a4497d300c383c90c61f2e15d/portfolio/index.html",
+  "rows": [
+    {
+      "id": 89,
+      "title": "Moonshot AI Kimi Code #6629",
+      "source": "https://github.com/moonshotai/kimi-code/pull/6629",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 90,
+      "title": "DeepMind Concordia #492",
+      "source": "https://github.com/google-deepmind/concordia/pull/492",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 91,
+      "title": "Prometheus #20585",
+      "source": "https://github.com/prometheus/prometheus/pull/20585",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 92,
+      "title": "Apache Superset #47600",
+      "source": "https://github.com/apache/superset/pull/47600",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 93,
+      "title": "Apache Spark #61289",
+      "source": "https://github.com/apache/spark/pull/61289",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 94,
+      "title": "Apache Paimon #11948",
+      "source": "https://github.com/apache/paimon/pull/11948",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 95,
+      "title": "Apache Arrow #55660",
+      "source": "https://github.com/apache/arrow/pull/55660",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 96,
+      "title": "Apache DataFusion #27597",
+      "source": "https://github.com/apache/datafusion/pull/27597",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 97,
+      "title": "Apache Flink #30080",
+      "source": "https://github.com/apache/flink/pull/30080",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 98,
+      "title": "Apache Flink #30022",
+      "source": "https://github.com/apache/flink/pull/30022",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 99,
+      "title": "Apache Hudi #20895",
+      "source": "https://github.com/apache/hudi/pull/20895",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 100,
+      "title": "Apache Iceberg Go #2679",
+      "source": "https://github.com/apache/iceberg-go/pull/2679",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 101,
+      "title": "Apache Kafka #24292",
+      "source": "https://github.com/apache/kafka/pull/24292",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 102,
+      "title": "Apache Pulsar #27666",
+      "source": "https://github.com/apache/pulsar/pull/27666",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 103,
+      "title": "Apache Spark #60724",
+      "source": "https://github.com/apache/spark/pull/60724",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 104,
+      "title": "ClickHouse #133245",
+      "source": "https://github.com/ClickHouse/ClickHouse/pull/133245",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 105,
+      "title": "ClickHouse #133120",
+      "source": "https://github.com/ClickHouse/ClickHouse/pull/133120",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 106,
+      "title": "Dify #46310",
+      "source": "https://github.com/langgenius/dify/pull/46310",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 107,
+      "title": "DuckDB #29115",
+      "source": "https://github.com/duckdb/duckdb/pull/29115",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 108,
+      "title": "Effect #10802",
+      "source": "https://github.com/Effect-TS/effect/pull/10802",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 109,
+      "title": "Fluss #5289",
+      "source": "https://github.com/apache/fluss/pull/5289",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 110,
+      "title": "Parquet Java #3971",
+      "source": "https://github.com/apache/parquet-java/pull/3971",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 111,
+      "title": "Prometheus #20561",
+      "source": "https://github.com/prometheus/prometheus/pull/20561",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 112,
+      "title": "Prometheus #20560",
+      "source": "https://github.com/prometheus/prometheus/pull/20560",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 113,
+      "title": "Tika #3654",
+      "source": "https://github.com/apache/tika/pull/3654",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 114,
+      "title": "Apache Flink #30075",
+      "source": "https://github.com/apache/flink/pull/30075",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 115,
+      "title": "Prometheus #20597",
+      "source": "https://github.com/prometheus/prometheus/pull/20597",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 116,
+      "title": "Apache Iceberg Go #2729",
+      "source": "https://github.com/apache/iceberg-go/pull/2729",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 117,
+      "title": "HBase #8939",
+      "source": "https://github.com/apache/hbase/pull/8939",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 118,
+      "title": "Temporal #13337",
+      "source": "https://github.com/temporalio/temporal/pull/13337",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 119,
+      "title": "Pinot #20399",
+      "source": "https://github.com/apache/pinot/pull/20399",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 120,
+      "title": "Apache Arrow Rust #12459",
+      "source": "https://github.com/apache/arrow-rs/pull/12459",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 121,
+      "title": "Apache DataFusion #27772",
+      "source": "https://github.com/apache/datafusion/pull/27772",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 122,
+      "title": "Apache Calcite #5435",
+      "source": "https://github.com/apache/calcite/pull/5435",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 123,
+      "title": "Temporal #13420",
+      "source": "https://github.com/temporalio/temporal/pull/13420",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 124,
+      "title": "Apache Flink #30202",
+      "source": "https://github.com/apache/flink/pull/30202",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 125,
+      "title": "Apache Spark #60984",
+      "source": "https://github.com/apache/spark/pull/60984",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 126,
+      "title": "Apache Iceberg #19277",
+      "source": "https://github.com/apache/iceberg/pull/19277",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 127,
+      "title": "Apache Iceberg #19288",
+      "source": "https://github.com/apache/iceberg/pull/19288",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 128,
+      "title": "Apache Iceberg Go #2782",
+      "source": "https://github.com/apache/iceberg-go/pull/2782",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 129,
+      "title": "Prometheus #20685",
+      "source": "https://github.com/prometheus/prometheus/pull/20685",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 130,
+      "title": "Apache Spark #60810",
+      "source": "https://github.com/apache/spark/pull/60810",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 131,
+      "title": "Apache DataFusion #27796",
+      "source": "https://github.com/apache/datafusion/pull/27796",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 132,
+      "title": "Pinot #20401",
+      "source": "https://github.com/apache/pinot/pull/20401",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 133,
+      "title": "PyIceberg #4551",
+      "source": "https://github.com/apache/iceberg-python/pull/4551",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 134,
+      "title": "Redis MCP #221",
+      "source": "https://github.com/redis/mcp-redis/pull/221",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 135,
+      "title": "Apache Dubbo #16656",
+      "source": "https://github.com/apache/dubbo/pull/16656",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 136,
+      "title": "Apache IoTDB #19545",
+      "source": "https://github.com/apache/iotdb/pull/19545",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 137,
+      "title": "Apache Traffic Server #14267",
+      "source": "https://github.com/apache/trafficserver/pull/14267",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 138,
+      "title": "Apache Traffic Server #14265",
+      "source": "https://github.com/apache/trafficserver/pull/14265",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 139,
+      "title": "TensorFlow #131018",
+      "source": "https://github.com/tensorflow/tensorflow/pull/131018",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 140,
+      "title": "PHP #26121",
+      "source": "https://github.com/php/php-src/pull/26121",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 141,
+      "title": "Motion #1996",
+      "source": "https://github.com/motion-project/motion/pull/1996",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 142,
+      "title": "TensorFlow #131042",
+      "source": "https://github.com/tensorflow/tensorflow/pull/131042",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 143,
+      "title": "PHP #26130",
+      "source": "https://github.com/php/php-src/pull/26130",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 144,
+      "title": "Apache Pulsar #27864",
+      "source": "https://github.com/apache/pulsar/pull/27864",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 145,
+      "title": "Transformers #51789",
+      "source": "https://github.com/huggingface/transformers/pull/51789",
+      "portfolio_status": "Behavior confirmed"
+    },
+    {
+      "id": 146,
+      "title": "Transformers #51852",
+      "source": "https://github.com/huggingface/transformers/pull/51852",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 147,
+      "title": "SymPy #31746",
+      "source": "https://github.com/sympy/sympy/pull/31746",
+      "portfolio_status": "Feedback adopted"
+    },
+    {
+      "id": 148,
+      "title": "Apache Felix #606",
+      "source": "https://github.com/apache/felix-dev/pull/606",
+      "portfolio_status": "Test adopted \u00b7 leak ruled out"
+    }
+  ]
+}
