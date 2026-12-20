@@ -15,6 +15,7 @@
 | 21 | [契約宣告的公開行為義務](obligations-result.json) | 17/36 | 19/36（掉 4） | 17/36（掉 5） | 23/36 | 未達標 |
 | 22 | [公開義務法不調參重跑](obligations-repeat-result.json) | 11/36 | 21/36（掉 3） | 16/36（掉 6） | 24/36 | 未達標 |
 | 23 | [完整單轉移反例覆蓋](exact-result.json) | 17/36 | 22/36（掉 1） | 17/36（掉 0） | 23/36 | 未達標 |
+| 24 | [保留覆蓋，整組換牌](global-exact-result.json) | 20/36 | 21/36（掉 5） | 20/36（掉 0） | 26/36 | 未達標 |
 
 第十三輪嚴格保留公開代理反例，實際命中與第一輪完全相同；第十四、十五輪在不丟舊命中的情形各多抓五、四次，仍不夠。第十七輪在公開資料上能提高故障觸發轉移的排序，但盲題整副題單只多一分、掉三個舊命中；轉移排名不是題單成績。原樣重跑的第六輪在第十三、十四輪個別有 28、27 分，但分別漏六、三個舊命中。
 
@@ -34,10 +35,11 @@ python -m experiments.actor_fuzzing.upgrade_trial --round 20 --method witness_de
 python -m experiments.actor_fuzzing.upgrade_trial --round 21 --method contract_deck --jobs 4
 python -m experiments.actor_fuzzing.upgrade_trial --round 22 --method contract_deck --jobs 4
 python -m experiments.actor_fuzzing.upgrade_trial --round 23 --method exact_deck --jobs 4
+python -m experiments.actor_fuzzing.upgrade_trial --round 24 --method global_exact_deck --jobs 4
 ```
 
 ## 精確保留後的瓶頸
 
-第二十三輪在六個流程／種子組合均未找到保留所有精確反例的一、兩條交換，實際交回的 14 條與角色版完全相同。因此 17/36 是凍結方法的真實盲分，不是升版。這說明目前局部搜尋卡死，**不代表**沒有三條以上一起更換、仍能滿足原覆蓋的題單。下一個具體檢查是整組換牌的可行性，不是繼續調相似度分數。
+第二十三輪的一、兩條交換，與第二十四輪一次重組三到六條的有限搜尋，都在各自六組新題完整保留第一輪的精確代理覆蓋，卻沒有換掉任何一條路線。這不是全域不可行證明。至少在這兩個有限候選池，單靠換牌欠缺足夠的替代路線。
 
-分支測試：80 通過、7 跳過。
+下一個可獨立驗證的改動：找出只靠一條舊路線維持的辨識能力，針對該能力**直接合成可替代路線**，讓同一條新路可以保住舊反例，順路觸發新的行為。先用已開封題做可行性測量，只有出現真正的新路線才送另一份封存盲題，避免重複用不同盲題試同一種會卡死的選牌。

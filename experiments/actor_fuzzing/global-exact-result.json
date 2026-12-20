@@ -1,0 +1,1395 @@
+{
+  "round": 24,
+  "method": "global_exact_deck",
+  "weights": null,
+  "budget": {
+    "slots": 14,
+    "max_events": 12,
+    "max_seconds": 120
+  },
+  "counts": {
+    "bathin": 20,
+    "actors": 20,
+    "suffix_deck": 21,
+    "global_exact_deck": 20,
+    "total": 36
+  },
+  "threshold": 26,
+  "threshold_met": false,
+  "actor_hits_preserved": true,
+  "upgrade_gate": false,
+  "correct_controls": 24,
+  "control_mismatches": 0,
+  "comparisons": {
+    "bathin": {
+      "gained": [],
+      "lost": []
+    },
+    "actors": {
+      "gained": [],
+      "lost": []
+    },
+    "suffix_deck": {
+      "gained": [
+        [
+          "museum-label-brackets",
+          39727,
+          "removing-pine-clears-indicator"
+        ],
+        [
+          "museum-label-brackets",
+          39727,
+          "removing-pine-unaligns-lily"
+        ],
+        [
+          "toy-carousel-carts",
+          39727,
+          "blocked-duck-turn-ticks-counter"
+        ],
+        [
+          "toy-carousel-carts",
+          39727,
+          "turning-swan-leaves-old-counter"
+        ],
+        [
+          "toy-carousel-carts",
+          39901,
+          "fastening-swan-fastens-duck"
+        ]
+      ],
+      "lost": [
+        [
+          "museum-label-brackets",
+          39727,
+          "aligning-lily-aligns-pine"
+        ],
+        [
+          "museum-label-brackets",
+          39727,
+          "displaying-pine-unaligns-lily"
+        ],
+        [
+          "museum-label-brackets",
+          39829,
+          "aligning-lily-aligns-pine"
+        ],
+        [
+          "museum-label-brackets",
+          39829,
+          "displaying-unaligned-pine-borrows-lily-alignment"
+        ],
+        [
+          "museum-label-brackets",
+          39901,
+          "aligning-lily-aligns-pine"
+        ],
+        [
+          "museum-label-brackets",
+          39901,
+          "displaying-unaligned-pine-borrows-lily-alignment"
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "workflow": "museum-label-brackets",
+      "seed": 39727,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "global_exact_deck": 0,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 131,
+          "retained": 131
+        },
+        "global_exact_deck": {
+          "required": 131,
+          "retained": 131
+        },
+        "actors": {
+          "required": 131,
+          "retained": 131
+        },
+        "suffix_deck": {
+          "required": 131,
+          "retained": 60
+        }
+      },
+      "bathin": {
+        "deck": [
+          "MmadraMAADRm",
+          "MADRAmdrrMAD",
+          "MADmadradadM",
+          "madrrMDdrMAD",
+          "MAmradrMADRR",
+          "DrmDaRaAmdAr",
+          "MAmadmadrMAD",
+          "MADRmADdrMAD",
+          "MADRRRADmmad",
+          "madraRdADRma",
+          "mamMADRmadrM",
+          "MmaaDdADRmad",
+          "mMrMdmadAMDd",
+          "madMDmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "displaying-unaligned-pine-borrows-lily-alignment",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "mMrMdmadAMD",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "displaying-unaligned-pine-borrows-lily-alignment": {
+            "trace": "MADRAmd",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      },
+      "global_exact_deck": {
+        "deck": [
+          "MmadraMAADRm",
+          "MADRAmdrrMAD",
+          "MADmadradadM",
+          "madrrMDdrMAD",
+          "MAmradrMADRR",
+          "DrmDaRaAmdAr",
+          "MAmadmadrMAD",
+          "MADRmADdrMAD",
+          "MADRRRADmmad",
+          "madraRdADRma",
+          "mamMADRmadrM",
+          "MmaaDdADRmad",
+          "mMrMdmadAMDd",
+          "madMDmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "displaying-unaligned-pine-borrows-lily-alignment",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "mMrMdmadAMD",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "displaying-unaligned-pine-borrows-lily-alignment": {
+            "trace": "MADRAmd",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "MmadraMAADRm",
+          "MADRAmdrrMAD",
+          "MADmadradadM",
+          "madrrMDdrMAD",
+          "MAmradrMADRR",
+          "DrmDaRaAmdAr",
+          "MAmadmadrMAD",
+          "MADRmADdrMAD",
+          "MADRRRADmmad",
+          "madraRdADRma",
+          "mamMADRmadrM",
+          "MmaaDdADRmad",
+          "mMrMdmadAMDd",
+          "madMDmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "displaying-unaligned-pine-borrows-lily-alignment",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "mMrMdmadAMD",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "displaying-unaligned-pine-borrows-lily-alignment": {
+            "trace": "MADRAmd",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "MmADRdAdDMmd",
+          "MmadraAADdDM",
+          "MmaADRAaadDM",
+          "mMmdDMRRmdaM",
+          "MADRmaDMRMmd",
+          "madrMMdDRRmd",
+          "MmAaADMRMmdM",
+          "MmadADRArADM",
+          "MmaADdrRAdDM",
+          "madraMmMRRmd",
+          "MmaAMmdMRMMR",
+          "MAmdDMRMRMmd",
+          "MmadrrAmaDMR",
+          "MmaADdraMadM"
+        ],
+        "hits": [
+          "aligning-lily-aligns-pine",
+          "displaying-lily-keeps-pine-indicator",
+          "displaying-pine-unaligns-lily",
+          "displaying-unaligned-pine-borrows-lily-alignment"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "aligning-lily-aligns-pine": {
+            "trace": "MmaADdrRAd",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "displaying-pine-unaligns-lily": {
+            "trace": "MmaADRAaadD",
+            "step": 11,
+            "expected": "[3,3,1]",
+            "actual": "[1,3,2]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmadAD",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "displaying-unaligned-pine-borrows-lily-alignment": {
+            "trace": "MmADRdAd",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "museum-label-brackets",
+      "seed": 39829,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "global_exact_deck": 0,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "global_exact_deck": {
+          "required": 132,
+          "retained": 132
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 64
+        }
+      },
+      "bathin": {
+        "deck": [
+          "MADRAMDdrMAD",
+          "madraRdADRma",
+          "MADRradMAADR",
+          "armRmAMmAAMR",
+          "MmamDdMADRma",
+          "ADmaMADDdDMR",
+          "MAmradrMADRR",
+          "MADmDMARRmad",
+          "madrrMDdrMAD",
+          "MmADdmadrMAD",
+          "MADRmaDRRmad",
+          "madMDmadrMAD",
+          "MAmaRADRmadr",
+          "MAmadmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmamDdMAD",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "global_exact_deck": {
+        "deck": [
+          "MADRAMDdrMAD",
+          "madraRdADRma",
+          "MADRradMAADR",
+          "armRmAMmAAMR",
+          "MmamDdMADRma",
+          "ADmaMADDdDMR",
+          "MAmradrMADRR",
+          "MADmDMARRmad",
+          "madrrMDdrMAD",
+          "MmADdmadrMAD",
+          "MADRmaDRRmad",
+          "madMDmadrMAD",
+          "MAmaRADRmadr",
+          "MAmadmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmamDdMAD",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "MADRAMDdrMAD",
+          "madraRdADRma",
+          "MADRradMAADR",
+          "armRmAMmAAMR",
+          "MmamDdMADRma",
+          "ADmaMADDdDMR",
+          "MAmradrMADRR",
+          "MADmDMARRmad",
+          "madrrMDdrMAD",
+          "MmADdmadrMAD",
+          "MADRmaDRRmad",
+          "madMDmadrMAD",
+          "MAmaRADRmadr",
+          "MAmadmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmamDdMAD",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "mMAadraDRDdD",
+          "mMadraDAdDDR",
+          "mMADRAaadDDd",
+          "MADRmmdDRDRd",
+          "madrMmdDRDRd",
+          "MmmdDRDRdrDR",
+          "maMADdDRDRDR",
+          "mMADadrRAdDD",
+          "mMAamADRDRdD",
+          "mMADRMaDRDRd",
+          "madraMmDRDRd",
+          "mMADadraRMdD",
+          "mMAadDRAdADR",
+          "MADRAmrDDdrm"
+        ],
+        "hits": [
+          "aligning-lily-aligns-pine",
+          "displaying-lily-keeps-pine-indicator",
+          "displaying-unaligned-pine-borrows-lily-alignment",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "aligning-lily-aligns-pine": {
+            "trace": "mMADadrRAd",
+            "step": 10,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "removing-pine-unaligns-lily": {
+            "trace": "mMAadraD",
+            "step": 8,
+            "expected": "[3,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "mMAadD",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "mMAadr",
+            "step": 6,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "displaying-unaligned-pine-borrows-lily-alignment": {
+            "trace": "mMADRAaad",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "museum-label-brackets",
+      "seed": 39901,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "global_exact_deck": 0,
+        "actors": 0,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 132,
+          "retained": 132
+        },
+        "global_exact_deck": {
+          "required": 132,
+          "retained": 132
+        },
+        "actors": {
+          "required": 132,
+          "retained": 132
+        },
+        "suffix_deck": {
+          "required": 132,
+          "retained": 66
+        }
+      },
+      "bathin": {
+        "deck": [
+          "MADRAMDdrMAD",
+          "madraRdADRma",
+          "MmadraMAADRm",
+          "mdDMdDADRARr",
+          "MmamDdMADRma",
+          "mamMADRmadrM",
+          "MAmradrMADRR",
+          "MADRRRADmmad",
+          "madrrMDdrMAD",
+          "MADRmaDRRmad",
+          "madMDmadrMAD",
+          "aRDamaAaRrAr",
+          "MADmadramdad",
+          "MAmadmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmamDdMAD",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "global_exact_deck": {
+        "deck": [
+          "MADRAMDdrMAD",
+          "madraRdADRma",
+          "MmadraMAADRm",
+          "mdDMdDADRARr",
+          "MmamDdMADRma",
+          "mamMADRmadrM",
+          "MAmradrMADRR",
+          "MADRRRADmmad",
+          "madrrMDdrMAD",
+          "MADRmaDRRmad",
+          "madMDmadrMAD",
+          "aRDamaAaRrAr",
+          "MADmadramdad",
+          "MAmadmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmamDdMAD",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "MADRAMDdrMAD",
+          "madraRdADRma",
+          "MmadraMAADRm",
+          "mdDMdDADRARr",
+          "MmamDdMADRma",
+          "mamMADRmadrM",
+          "MAmradrMADRR",
+          "MADRRRADmmad",
+          "madrrMDdrMAD",
+          "MADRmaDRRmad",
+          "madMDmadrMAD",
+          "aRDamaAaRrAr",
+          "MADmadramdad",
+          "MAmadmadrMAD"
+        ],
+        "hits": [
+          "displaying-lily-keeps-pine-indicator",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadmadrMAD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MmamDdMAD",
+            "step": 9,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadmadr",
+            "step": 9,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "MmadrDAdaaMD",
+          "MAmadDRArADd",
+          "madrMaDdaMDR",
+          "MADRmaAadaMD",
+          "mMAdaaMDaaMD",
+          "maMaDdaMDRaM",
+          "MAmaAADdaMDR",
+          "MADmaRadaMDR",
+          "madraMAdaMDa",
+          "MADRAmMmDdaa",
+          "MAmadrAMdaaD",
+          "MmMraMDRaDRA",
+          "MADmadraaMdD",
+          "MADRRmaMmDda"
+        ],
+        "hits": [
+          "aligning-lily-aligns-pine",
+          "displaying-lily-keeps-pine-indicator",
+          "displaying-unaligned-pine-borrows-lily-alignment",
+          "removing-pine-clears-indicator",
+          "removing-pine-unaligns-lily"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "aligning-lily-aligns-pine": {
+            "trace": "MmadrDAd",
+            "step": 8,
+            "expected": "[1,1,2]",
+            "actual": "[1,3,2]"
+          },
+          "removing-pine-unaligns-lily": {
+            "trace": "MAmadrAMdaaD",
+            "step": 12,
+            "expected": "[1,1,2]",
+            "actual": "[3,1,1]"
+          },
+          "displaying-lily-keeps-pine-indicator": {
+            "trace": "MAmadD",
+            "step": 6,
+            "expected": "[3,3,1]",
+            "actual": "[3,3,2]"
+          },
+          "removing-pine-clears-indicator": {
+            "trace": "MAmadr",
+            "step": 6,
+            "expected": "[1,1,2]",
+            "actual": "[1,1,0]"
+          },
+          "displaying-unaligned-pine-borrows-lily-alignment": {
+            "trace": "MADRmaAad",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-carousel-carts",
+      "seed": 39727,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "global_exact_deck": 0,
+        "actors": 4,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "global_exact_deck": {
+          "required": 129,
+          "retained": 129
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 55
+        }
+      },
+      "bathin": {
+        "deck": [
+          "lftLFTtpLFTP",
+          "lftlftTPlftp",
+          "LFlfttTlftpL",
+          "Ft.LTlFFlLfl",
+          "lTPpPlFlLTtP",
+          "lffFTPlttpLF",
+          "LFFftpLTTPlf",
+          "LFTLlflTFTPl",
+          "LFTLFlftPftp",
+          "LFTlftLLTFFT",
+          "fTplltfLPtFL",
+          "LFTlPtLFTPlf",
+          "LFTFftpLFTPl",
+          "LlffTFTFTPlf"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflT",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFTlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "global_exact_deck": {
+        "deck": [
+          "lftLFTtpLFTP",
+          "lftlftTPlftp",
+          "LFlfttTlftpL",
+          "FtLTlFFlLfLl",
+          "lTPpPlFlLTtP",
+          "lffFTPlttpLL",
+          "LFFftpLTTPlP",
+          "LFTLlflTFTPl",
+          "LFTLFlftPftp",
+          "LFTlftLLTFFT",
+          "fTplltfLPtFP",
+          "LFTlPtLFTPlf",
+          "LFTFftpLFTPl",
+          "LlffTFTFTPlf"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflT",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFTlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "lftLFTtpLFTP",
+          "lftlftTPlftp",
+          "LFlfttTlftpL",
+          "FtLTlFFlLfLl",
+          "lTPpPlFlLTtP",
+          "lffFTPlttpLL",
+          "LFFftpLTTPlP",
+          "LFTLlflTFTPl",
+          "LFTLFlftPftp",
+          "LFTlftLLTFFT",
+          "fTplltfLPtFP",
+          "LFTlPtLFTPlf",
+          "LFTFftpLFTPl",
+          "LlffTFTFTPlf"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflT",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFTlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LlfFtlftltft",
+          "LlFLltftLPLL",
+          "LFTLlfLtPtLL",
+          "lftlLFtLPPlt",
+          "LlLlftLPLlfp",
+          "LlfFTLFTtLLP",
+          "LlfFtTLlftPt",
+          "LFTlLTPtLLlt",
+          "LFlTLPLLPPlt",
+          "LFTLFTlltLLP",
+          "lftlftlLFPtP",
+          "LlfFLlPtLLPP",
+          "LlfFtlfLlftL",
+          "LlfFtTlfLftL"
+        ],
+        "hits": [
+          "fastening-swan-fastens-duck"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlfLt",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-carousel-carts",
+      "seed": 39829,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "global_exact_deck": 0,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "global_exact_deck": {
+          "required": 127,
+          "retained": 127
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 127,
+          "retained": 66
+        }
+      },
+      "bathin": {
+        "deck": [
+          "LFTLFTPFTPll",
+          "lftlPtLFTPlf",
+          "LFTPlftpLFTP",
+          "LlffTFTFTPlf",
+          "LFTlfLTFTtpL",
+          "LFTLlflftppL",
+          "tpLltpfTlfpP",
+          "LFTlftLLTFFT",
+          "fplPlFLlFFLP",
+          "T.LFpffFtTFp",
+          "lftPLFTPlftp",
+          "lffFTPlttpLF",
+          "LFTLFTLlfTFT",
+          "LFlftflftpLF"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "parking-duck-also-parks-swan",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflft",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "lftlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-duck-also-parks-swan": {
+            "trace": "lftPLFTP",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "global_exact_deck": {
+        "deck": [
+          "LFTLFTPFTPll",
+          "lftlPtLFTPlT",
+          "LFTPlftpLFTP",
+          "LlffTFTFTPlf",
+          "LFTlfLTFTtpL",
+          "LFTLlflftppL",
+          "tpLltpfTlfpP",
+          "LFTlftLLTFFT",
+          "fplPlFLlFFLP",
+          "TLFpffFtTFpL",
+          "lftPLFTPlftp",
+          "lffFTPlttpLT",
+          "LFTLFTLlfTFT",
+          "LFlftflftpLF"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "parking-duck-also-parks-swan",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflft",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "lftlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-duck-also-parks-swan": {
+            "trace": "lftPLFTP",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "LFTLFTPFTPll",
+          "lftlPtLFTPlT",
+          "LFTPlftpLFTP",
+          "LlffTFTFTPlf",
+          "LFTlfLTFTtpL",
+          "LFTLlflftppL",
+          "tpLltpfTlfpP",
+          "LFTlftLLTFFT",
+          "fplPlFLlFFLP",
+          "TLFpffFtTFpL",
+          "lftPLFTPlftp",
+          "lffFTPlttpLT",
+          "LFTLFTLlfTFT",
+          "LFlftflftpLF"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "parking-duck-also-parks-swan",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflft",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "lftlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-duck-also-parks-swan": {
+            "trace": "lftPLFTP",
+            "step": 8,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "lLFfTtlLFTfT",
+          "lLftlTPtTPtp",
+          "LFTlLfTPTPtT",
+          "lftlLFtTpTTP",
+          "lLFtFTPTPtpT",
+          "lLFftlflTTPT",
+          "lLFfTLFLtTTP",
+          "lftLTlTPTPtp",
+          "LFTLFTLlfTPt",
+          "lLTtpTPTPtpF",
+          "LFllTpTTPTPt",
+          "lLFfTtLFltpT",
+          "lftlftlLTPtT",
+          "lftLFtTTPTPt"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "parking-duck-also-parks-swan",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTlLfT",
+            "step": 7,
+            "expected": "[1,1,1]",
+            "actual": "[3,1,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "lftlLFtT",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "lLFfTt",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          },
+          "parking-duck-also-parks-swan": {
+            "trace": "lftLFtTTP",
+            "step": 9,
+            "expected": "[0,3,2]",
+            "actual": "[0,0,2]"
+          }
+        }
+      }
+    },
+    {
+      "workflow": "toy-carousel-carts",
+      "seed": 39901,
+      "replaced": 0,
+      "families": 6,
+      "replacements_by_arm": {
+        "bathin": 0,
+        "global_exact_deck": 0,
+        "actors": 3,
+        "suffix_deck": 14
+      },
+      "reference_edges_by_arm": {
+        "bathin": {
+          "required": 125,
+          "retained": 125
+        },
+        "global_exact_deck": {
+          "required": 129,
+          "retained": 129
+        },
+        "actors": {
+          "required": 125,
+          "retained": 125
+        },
+        "suffix_deck": {
+          "required": 129,
+          "retained": 64
+        }
+      },
+      "bathin": {
+        "deck": [
+          "lftLFTtpLFTP",
+          "LFTLFlftlTfT",
+          "lftlftTPlftp",
+          "LFTlPtLFTPlf",
+          "LFTFftpLFTPl",
+          "ltTLtTFTPFPp",
+          "LFTLlflftppL",
+          "ptfFlfttFptT",
+          "lflLFTPlftpL",
+          "TfPTLPPLTfTt",
+          "LFTlftLLTFFT",
+          "LFlfttTlftpL",
+          "LlflTFTLFTPl",
+          "LFFftpLTTPlf"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflft",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFTlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "global_exact_deck": {
+        "deck": [
+          "lftLFTtpLFTP",
+          "LFTLFlftlTfT",
+          "lftlftTPlftp",
+          "LFTlPtLFTPlT",
+          "LFTFftpLFTPl",
+          "ltTLtTFTPFPp",
+          "LFTLlflftppL",
+          "ptfFlfttFptT",
+          "lflLFTPlftpL",
+          "TfPTLtfLpfTP",
+          "LFTlftLLTFFT",
+          "LFlfttTlftpL",
+          "LlflTFTLFTPl",
+          "LFFftpLTTPFl"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflft",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFTlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "actors": {
+        "deck": [
+          "lftLFTtpLFTP",
+          "LFTLFlftlTfT",
+          "lftlftTPlftp",
+          "LFTlPtLFTPlT",
+          "LFTFftpLFTPl",
+          "ltTLtTFTPFPp",
+          "LFTLlflftppL",
+          "ptfFlfttFptT",
+          "lflLFTPlftpL",
+          "TfPTLtfLpfTP",
+          "LFTlftLLTFFT",
+          "LFlfttTlftpL",
+          "LlflTFTLFTPl",
+          "LFFftpLTTPFl"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "fastening-swan-fastens-duck",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "fastening-swan-fastens-duck": {
+            "trace": "LFTLlflft",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,3,2]"
+          },
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFTlPtLFT",
+            "step": 9,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      },
+      "suffix_deck": {
+        "deck": [
+          "LFlftlFTffLT",
+          "LlfTFTfLfLTP",
+          "lftlftlLFTfT",
+          "LFTlftLlfTPt",
+          "LFTLlfFtfLTf",
+          "lfLtPtfLfLTP",
+          "LlLFTffLTfLf",
+          "lftLFfTfLfLT",
+          "LFTLFlLtfTfL",
+          "LlTtPtffLfLT",
+          "LllpfLTPfTPF",
+          "LFTLFTLlLTPt",
+          "LFltpTfLfLTP",
+          "LFTLlLTPtffL"
+        ],
+        "hits": [
+          "blocked-duck-turn-ticks-counter",
+          "turning-swan-leaves-old-counter"
+        ],
+        "false_control": false,
+        "first_divergence": {
+          "blocked-duck-turn-ticks-counter": {
+            "trace": "LFlftlFT",
+            "step": 8,
+            "expected": "[1,1,1]",
+            "actual": "[1,1,2]"
+          },
+          "turning-swan-leaves-old-counter": {
+            "trace": "LFTlft",
+            "step": 6,
+            "expected": "[3,3,2]",
+            "actual": "[3,3,1]"
+          }
+        }
+      }
+    }
+  ]
+}
