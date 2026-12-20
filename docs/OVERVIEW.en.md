@@ -27,10 +27,28 @@ The [offering example](../examples/offering/contract.py) divides an integer amon
 | Approve the checks and record the contract's fingerprint | `solomon.py seal` |
 | Test a candidate implementation and record counterexamples | `solomon.py summon` (Vassago and the verdict pipeline) |
 | Use any coding assistant or a human to supply candidate code | `solomon.py summon --medium inbox`; the CLI writes prompt files and reads answer files |
+| Let Claude Code write the candidate code | `solomon.py summon --medium claude-cli`; see below |
 | Generate event sequences from a known finite-state model | `solomon.py plan` (Bathin); takes a JSON transition table, separately from function acceptance testing |
 | Test an optional Rust implementation compiled to WebAssembly | [Rust/Wasm walkthrough](RUST.md) |
 
 This is an acceptance-testing prototype for small, specifiable functions and bounded state-machine exercises. Passing a finite test suite does not prove an implementation correct, and the Python static checks are not a security sandbox.
+
+## Run a full round with Claude Code
+
+Install [Claude Code](https://claude.com/claude-code) and sign in once by running `claude`. Then:
+
+```sh
+mkdir -p mine && cp examples/offering/contract.py mine/contract.py
+python3 solomon.py audit  mine/contract.py
+python3 solomon.py seal   mine/contract.py
+python3 solomon.py summon mine/contract.py --medium claude-cli --max-attempts 3 --trials 200
+```
+
+Each attempt calls `claude -p` once. The prompt goes in on standard input, all Claude Code tools are turned off (`--tools ""`), and the call runs in an empty temporary folder, so the model sees only the prompt text, not the contract file. If Claude Code is missing, not signed in, or returns an error, the run stops with exit code 2 instead of treating the error message as code. Use `--model` to choose a model and `--ai-timeout` to set the wait per call (default 600 seconds).
+
+Tests cover how the tool calls and reads `claude -p`, using a fake `claude` executable. A signed-in Claude Code was not available while this mode was built, so a live round has not been run by the project yet; the project's own measurements used inbox mode.
+
+Run the project's tests with `python3 -m pip install pytest` and `python3 -m pytest -q`. GitHub Actions runs them on every push and pull request (Python 3.12 and 3.13, plus a job with Rust and the wasm32 target).
 
 ## What has been measured
 

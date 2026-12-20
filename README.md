@@ -4,7 +4,7 @@
 
 > **Solomon's Key is a contract-first test harness for AI-written code.** Seal rules and examples, run deterministic property-based tests, and replay the counterexamples. It also has a state-aware test generator and an optional Rust/WebAssembly execution path.
 
-[五分鐘跑示範](#五分鐘跑起來) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
+[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [五分鐘跑示範](#五分鐘跑起來) · [用 Claude Code 跑一整輪](#用-claude-code-跑一整輪) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
 
 ![戴著印戒的手在契約上留下紅蠟印，三角陣裡的魔神將另一張紙遞出陣線。](docs/assets/sealing-the-contract-ring-a585961d.webp)
 
@@ -32,7 +32,7 @@ python3 -m pip install -r requirements.txt
 bash run_demo.sh
 ```
 
-要跑專案自己的測試：`python3 -m unittest discover -s tests`。
+要跑專案自己的測試：`python3 -m pip install pytest`，再跑 `python3 -m pytest -q`。沒裝 Rust 時，Rust 那幾個測試會自動略過。GitHub 每次有人推上或送來改動，都會自動跑一次（Python 3.12、3.13，另一組裝好 Rust 跑全部）。
 
 示範會依序做三件事：
 
@@ -123,12 +123,31 @@ python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾> --past
                                                   # 帶入上一次沒通過的版本，讓工匠比對各自的錯
 python3 solomon.py plan    <狀態表.json> --seed 7                        # 巴欽：照狀態表規劃題單
 python3 solomon.py plan    <狀態表.json> --seed 7 --strategy furcas  # 弗卡斯：補測不該變動的欄位（Python 巴欽）
-python3 solomon.py summon  <契約.py> --medium claude-cli                   # 用本機的 claude -p（未實測）
+python3 solomon.py summon  <契約.py> --medium claude-cli                   # 用本機的 Claude Code（claude -p）
 ```
 
 每次召喚的紀錄放在契約旁的 `runs/<時間>/`：每一版實作、`log.json`、`report.md`（含邊界漏洞報告與最終程式碼）。 一旦通過，先存成品和報告；就算後續精煉沒完成，也能拿到已通過的版本。
 
 **弗卡斯試煉：** 專測當下看起來正常、下一步才露餡的改動。它只重排 Python 巴欽的題單，不增加 14 條 × 12 步的預算，也不改巴欽預設路徑。第七輪盲測 33/45 → 35/45，新增一個錯誤家族，零舊命中遺失。[戰報與重跑方式](https://github.com/shihchengwei-lab/solomon-key/blob/18b1e021ef473d79286ab2de7adbb335f646b0f3/experiments/furcas_trial/REPORT-R7.md)。
+
+### 用 Claude Code 跑一整輪
+
+先安裝 [Claude Code](https://claude.com/claude-code)，在終端機打一次 `claude` 登入。之後：
+
+```sh
+mkdir -p mine && cp examples/offering/contract.py mine/contract.py
+python3 solomon.py audit  mine/contract.py      # 凱姆挑契約漏洞
+python3 solomon.py seal   mine/contract.py      # 你讀過、同意後封印（會問 y/N）
+python3 solomon.py summon mine/contract.py --medium claude-cli --max-attempts 3 --trials 200
+```
+
+紀錄會放在 `mine/runs/<時間>/`。換成你自己的契約時，照 `examples/offering/contract.py` 的格式寫，或先用 `interview` 請但他林起草（`--medium claude-cli` 也能用）。
+
+- **工匠看得到什麼：** 每一題都用 `claude -p` 問一次，題目從標準輸入送進去。工具會關掉 Claude Code 的所有工具（`--tools ""`），並在空的暫存資料夾裡跑，所以工匠只看得到題目文字，看不到契約檔。
+- **出錯時：** 沒登入、額度用完、沒裝 claude，工具會印出原因並停下（結束碼 2），不會把錯誤訊息當成工匠的答案。
+- **選項：** `--model <名稱>` 指定模型；`--ai-timeout <秒>` 設定每題最多等多久（預設 600）。
+- **用量：** 每次嘗試、每次精煉都是一次 Claude Code 呼叫，算在你的 Claude 用量裡。
+- **驗證程度：** 叫法、讀法和出錯處理有自動測試（用假的 claude 程式）。工具的開發環境沒有登入 Claude Code，所以「登入後真的回答」這一段還沒在這裡實際跑過；本專案的實測都是用下面的信箱模式。
 
 ### 接上真的 AI：信箱模式
 

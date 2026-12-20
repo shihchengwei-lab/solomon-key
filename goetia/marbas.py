@@ -1,12 +1,17 @@
 """馬巴斯：寫實作的工匠，以及他背後可以替換的「靈媒」（AI 來源）。
 
 - ScriptedMedium：劇本模式。照順序交出事先寫好的版本，用來示範整個迴圈。
-- ClaudeCLIMedium：呼叫本機的 `claude -p`。需要已登入的 Claude Code。（原型中尚未實測）
+- ClaudeCLIMedium：呼叫本機的 `claude -p`。需要安裝並登入 Claude Code。工匠在空的暫存資料夾裡、
+  關掉所有工具回答，看不到契約檔。
 
 要接別的 AI，只要寫一個有 write(prompt) 方法、回傳文字的類別。
 """
+import json
+import os
 import re
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
@@ -128,14 +133,48 @@ class ScriptedMedium:
 
 
 class ClaudeCLIMedium:
-    label = "Claude Code CLI（claude -p）"
+    """呼叫本機的 Claude Code（`claude -p`）當工匠。
+
+    - 題目從標準輸入送進去（不放在命令列，避免 Windows 命令列長度上限）。
+    - `--tools ""` 關掉所有工具，而且在一個空的暫存資料夾裡跑，所以工匠只看得到題目文字。
+    - 用 `--output-format json` 讀結果：沒登入、額度用完之類的錯誤會被認出來，
+      不會被當成工匠交的答案。
+    - 環境變數 SOLOMON_CLAUDE 可以指定別的 claude 執行檔（測試時用假的）。
+    """
+
+    def __init__(self, model=None, timeout=600, exe=None):
+        self.exe = exe or os.environ.get("SOLOMON_CLAUDE") or "claude"
+        self.model = model
+        self.timeout = timeout
+        self.label = "Claude Code CLI（claude -p" + (f"，模型 {model}" if model else "") + "）"
+
+    def command(self):
+        found = shutil.which(self.exe)
+        if not found:
+            raise RuntimeError(f"找不到 {self.exe} 指令：請先安裝 Claude Code 並登入（在終端機打 claude 一次），"
+                               "或改用 --medium inbox")
+        cmd = [found, "-p", "--output-format", "json", "--tools", ""]
+        if self.model:
+            cmd += ["--model", self.model]
+        return cmd
 
     def write(self, prompt):
-        proc = subprocess.run(["claude", "-p", prompt, "--tools", ""],
-                              capture_output=True, text=True, timeout=600)
-        if proc.returncode != 0:
-            raise RuntimeError(proc.stderr.strip() or "claude -p 失敗")
-        return proc.stdout
+        cmd = self.command()
+        with tempfile.TemporaryDirectory(prefix="solomon-craftsman-") as empty:
+            proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                                  timeout=self.timeout, cwd=empty)
+        out = (proc.stdout or "").strip()
+        try:
+            data = json.loads(out) if out else None
+        except ValueError:
+            data = None
+        if not isinstance(data, dict):
+            detail = (proc.stderr or out or "").strip()[:500]
+            raise RuntimeError(f"claude -p 沒有回傳可讀的結果（結束碼 {proc.returncode}）：{detail}")
+        result = data.get("result")
+        if data.get("is_error") or proc.returncode != 0 or not isinstance(result, str):
+            raise RuntimeError(f"claude -p 回報錯誤：{str(result or proc.stderr or data.get('subtype'))[:500]}")
+        return result
 
 
 class InboxMedium:
@@ -169,7 +208,7 @@ class InboxMedium:
         return a.read_text(encoding="utf-8")
 
 
-def make_medium(kind, script_dir=None, inbox=None):
+def make_medium(kind, script_dir=None, inbox=None, model=None, timeout=600):
     if kind == "scripted":
         if not script_dir:
             raise ValueError("劇本模式需要 --script 資料夾")
@@ -179,5 +218,5 @@ def make_medium(kind, script_dir=None, inbox=None):
             raise ValueError("信箱模式需要 --inbox 資料夾")
         return InboxMedium(inbox)
     if kind == "claude-cli":
-        return ClaudeCLIMedium()
+        return ClaudeCLIMedium(model=model, timeout=timeout)
     raise ValueError(f"不認得的 AI 來源：{kind}")

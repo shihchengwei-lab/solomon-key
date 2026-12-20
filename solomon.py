@@ -13,6 +13,7 @@
   python3 solomon.py summon  <契約.py> --medium claude-cli
 """
 import argparse
+import subprocess
 import sys
 
 from goetia import contract, marbas, seal as seal_mod, summon as summon_mod
@@ -30,11 +31,15 @@ def main():
     d = sub.add_parser("interview"); d.add_argument("request"); d.add_argument("--out", required=True)
     d.add_argument("--medium", default="inbox", choices=["scripted", "inbox", "claude-cli"])
     d.add_argument("--script"); d.add_argument("--inbox")
+    d.add_argument("--model", help="claude-cli 模式用哪個模型（不填就用 Claude Code 的預設）")
+    d.add_argument("--ai-timeout", type=int, default=600, help="claude-cli 模式每題最多等幾秒")
     ch = sub.add_parser("choose", help="回答但他林的那一題（A 或 B）"); ch.add_argument("out"); ch.add_argument("pick")
     m = sub.add_parser("summon"); m.add_argument("contract")
     m.add_argument("--medium", default="scripted", choices=["scripted", "inbox", "claude-cli"])
     m.add_argument("--script"); m.add_argument("--inbox"); m.add_argument("--max-attempts", type=int, default=5)
     m.add_argument("--trials", type=int, default=1000)
+    m.add_argument("--model", help="claude-cli 模式用哪個模型（不填就用 Claude Code 的預設）")
+    m.add_argument("--ai-timeout", type=int, default=600, help="claude-cli 模式每題最多等幾秒")
     m.add_argument("--base", help="改良模式：給工匠看目前在用的版本，請它在上面加強")
     m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
     m.add_argument("--lang", default="python", choices=["python", "rust"],
@@ -104,8 +109,13 @@ def main():
         sys.exit(0 if dantalion.choose(args.out, args.pick) else 1)
     elif args.cmd == "interview":
         from goetia import dantalion
-        medium = marbas.make_medium(args.medium, args.script, args.inbox)
-        sys.exit(0 if dantalion.interview(args.request, medium, args.out) else 1)
+        medium = marbas.make_medium(args.medium, args.script, args.inbox, args.model, args.ai_timeout)
+        try:
+            ok = dantalion.interview(args.request, medium, args.out)
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            print(f"\n工匠那邊出了問題，停下來：{exc}", file=sys.stderr)
+            sys.exit(2)
+        sys.exit(0 if ok else 1)
     elif args.cmd == "plan":
         import json
         from goetia import bathin
@@ -133,9 +143,13 @@ def main():
         print(f"{label} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
         print(json.dumps(deck, ensure_ascii=False, indent=1))
     elif args.cmd == "summon":
-        medium = marbas.make_medium(args.medium, args.script, args.inbox)
-        code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
-                                  past_run=args.past, lang=args.lang)
+        medium = marbas.make_medium(args.medium, args.script, args.inbox, args.model, args.ai_timeout)
+        try:
+            code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
+                                      past_run=args.past, lang=args.lang)
+        except (RuntimeError, subprocess.TimeoutExpired) as exc:
+            print(f"\n工匠那邊出了問題，召喚停下來：{exc}", file=sys.stderr)
+            sys.exit(2)
         sys.exit(0 if code else 1)
 
 
