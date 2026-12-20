@@ -49,7 +49,7 @@ def contrasts(name,m,pool,seed,rev=4):
     if rev>=8 and name=="holdout_pushdown":
         return snapshot_paths(pool,m.WORKFLOW,m.STATE_METADATA,seed)
     if rev>=8 and name=="holdout_pagination":
-        return page_probes(pool,m.LAYOUTS,m.WORKFLOW,seed)
+        return page_probes(pool,m.LAYOUTS,m.WORKFLOW,seed,deep=rev>=9)
     if rev>=6 and hasattr(m,"MODE_TOGGLE"):
         return toggled_paths(pool,m.WORKFLOW,m.MODE_TOGGLE,seed)
     return []
@@ -108,7 +108,7 @@ def run(names, seeds=SEEDS, rev=4):
 def main():
     p=ArgumentParser(description=__doc__)
     p.add_argument("--board",choices=("training","fresh","later","gate","optimizers","all"),default="training")
-    p.add_argument("--rev",type=int,choices=(4,5,7,8),default=7)
+    p.add_argument("--rev",type=int,choices=(4,5,7,8,9),default=7)
     p.add_argument("--extra", type=int, default=0, help="also include fresh seeds starting at 100")
     a=p.parse_args()
     boards={"training":OLD,"fresh":FRESH,"later":LATER,"gate":GATE,"optimizers":OPTIMIZERS,"all":OLD+FRESH+LATER+GATE}

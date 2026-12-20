@@ -5,7 +5,7 @@ from itertools import product
 from semantic import rotate,row,spread
 
 
-def page_probes(pool, layout, workflow, seed):
+def page_probes(pool, layout, workflow, seed, deep=False):
     """Use public group counts, never evaluator outputs or failed witnesses.
 
     This is deliberately not an Orias requirement: ranking an eligible page
@@ -18,6 +18,7 @@ def page_probes(pool, layout, workflow, seed):
     fast=[m for m in ops[mode] if m.get("optimized") is True]
     edge=[]
     other=[]
+    depths={}
     for init,s,left,right,q in product(pool["init"],ops[prepare],normal,fast,ops[observe]):
         counts=Counter(k for shard in layout[s["layout"]] for k in shard)
         qualifies=[counts[k]==q["wanted"] for k in sorted(counts)]
@@ -27,8 +28,17 @@ def page_probes(pool, layout, workflow, seed):
         trace=row(init,(prepare,s),(mode,left),(observe,q),(mode,right),(observe,q))
         band=(enough,prefix_fewer,bool(q["offset"]))
         (edge if enough and prefix_fewer else other).append((band,trace))
+        if enough:
+            # Distance between the ordinary requested page width and where
+            # the last eligible group lies in the unfiltered source order.
+            # This uses source layout only, not outputs from either evaluator.
+            last_rank=[i for i,ok in enumerate(qualifies,1) if ok][goal-1]
+            depths.setdefault((last_rank-goal,last_rank),[]).append(trace)
     primary=spread(edge,seed)
     remaining=spread(other,seed)
+    if deep and depths:
+        deepest=rotate(depths[max(depths)],seed)
+        return deepest[:1]+primary[:1]+remaining[:1]+deepest[1:]+primary[1:]+remaining[1:]
     return primary[:2]+remaining[:1]+primary[2:]+remaining[1:]
 
 
