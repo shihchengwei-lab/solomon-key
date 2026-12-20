@@ -5,7 +5,7 @@ import importlib
 import json
 
 from reuse import exact_status
-from exam import PLANS, incumbent, machine
+from exam import PLANS, conjuration, incumbent, machine
 from repeat_boundary import add_repeats
 from semantic import (alias_reuse, insertion_contrasts, materialization_contrasts,
                       planned, reader_cutoff)
@@ -62,6 +62,15 @@ def direct(m, fault):
     return m.DIRECT[fault]
 
 
+def fresh_judge(model, funcs):
+    """Compile the engine check once; each call still starts fresh state."""
+    judge=machine.Reduced(model,conjuration._type_check,funcs)
+    def passes(inp):
+        out=judge.call(**inp)
+        return all(rule["check"](inp,out) for rule in judge.RULES)
+    return passes
+
+
 def check(name, seeds, rev=4):
     m = importlib.import_module(name)
     pool = machine.sample_pool(m)
@@ -72,6 +81,8 @@ def check(name, seeds, rev=4):
         sample = direct(m,f)
         assert machine.valid_plan(pool,sample), (name, f)
         assert exact_status(m,good,sample) and not exact_status(m,bad,sample), (name, f)
+    check_good=fresh_judge(m,good)
+    check_bad={f:fresh_judge(m,impl) for f,impl in faults.items()}
     records = {f:{key: [] for key in ("v2","r3","candidate")} for f in faults}
     notes = {"differences": [],"losses": []}
     for seed in seeds:
@@ -91,9 +102,9 @@ def check(name, seeds, rev=4):
         for key, deck in (("v2",base),("r3",old),("candidate",new)):
             assert all(machine.valid_plan(pool,x) for x in deck), (name,seed,key)
             traces = [machine.as_input(x) for x in deck]
-            assert all(exact_status(m,good,z) for z in traces), (name,seed,key)
+            assert all(check_good(z) for z in traces), (name,seed,key)
             for f, bad in faults.items():
-                records[f][key].append(sum(not exact_status(m,bad,z) for z in traces))
+                records[f][key].append(sum(not check_bad[f](z) for z in traces))
         for f,b in records.items():
             if (b["r3"][-1] or b["v2"][-1]) and not b["candidate"][-1]:
                 notes["losses"].append((f,seed))
