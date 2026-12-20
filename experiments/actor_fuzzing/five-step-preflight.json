@@ -1,0 +1,479 @@
+{
+  "opened_only": true,
+  "max_suffix_length": 5,
+  "max_options_after_prefix": 48,
+  "results": {
+    "random": {
+      "counts": {
+        "original": 14,
+        "causal": 11,
+        "dominance": 11,
+        "shared_guard": 14,
+        "total": 36
+      },
+      "lost": {
+        "original": 0,
+        "causal": 5,
+        "dominance": 3,
+        "shared_guard": 0
+      },
+      "oracle_preserve": 24,
+      "trials": [
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42101,
+          "counts": {
+            "original": 1,
+            "causal": 1,
+            "dominance": 1
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 12,
+            "dominance": 3
+          },
+          "lost": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42209,
+          "counts": {
+            "original": 2,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 13,
+            "dominance": 4
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "lowering-gull-unbalances-tern"
+            ],
+            "dominance": []
+          },
+          "gained": {
+            "original": [],
+            "causal": [
+              "mounting-gull-erases-tern-indicator"
+            ],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42331,
+          "counts": {
+            "original": 2,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 11,
+            "dominance": 3
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "lowering-gull-unbalances-tern"
+            ],
+            "dominance": []
+          },
+          "gained": {
+            "original": [],
+            "causal": [
+              "lowering-tern-also-lowers-gull"
+            ],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42101,
+          "counts": {
+            "original": 3,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 14,
+            "dominance": 7
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "tracing-amber-also-traces-blue"
+            ],
+            "dominance": [
+              "tracing-amber-also-traces-blue"
+            ]
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42209,
+          "counts": {
+            "original": 3,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 14,
+            "dominance": 6
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "tracing-amber-also-traces-blue"
+            ],
+            "dominance": [
+              "tracing-amber-also-traces-blue"
+            ]
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42331,
+          "counts": {
+            "original": 3,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 14,
+            "dominance": 7
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "tracing-amber-also-traces-blue"
+            ],
+            "dominance": [
+              "tracing-amber-also-traces-blue"
+            ]
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        }
+      ],
+      "guard_trials": [
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42101,
+          "original": 1,
+          "guarded": 1,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42209,
+          "original": 2,
+          "guarded": 2,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42331,
+          "original": 2,
+          "guarded": 2,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42101,
+          "original": 3,
+          "guarded": 3,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42209,
+          "original": 3,
+          "guarded": 3,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42331,
+          "original": 3,
+          "guarded": 3,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        }
+      ]
+    },
+    "guided": {
+      "counts": {
+        "original": 14,
+        "causal": 9,
+        "dominance": 11,
+        "shared_guard": 14,
+        "total": 36
+      },
+      "lost": {
+        "original": 0,
+        "causal": 5,
+        "dominance": 3,
+        "shared_guard": 0
+      },
+      "oracle_preserve": 29,
+      "trials": [
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42101,
+          "counts": {
+            "original": 1,
+            "causal": 1,
+            "dominance": 1
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 13,
+            "dominance": 3
+          },
+          "lost": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42209,
+          "counts": {
+            "original": 2,
+            "causal": 1,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 13,
+            "dominance": 4
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "lowering-gull-unbalances-tern"
+            ],
+            "dominance": []
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42331,
+          "counts": {
+            "original": 2,
+            "causal": 1,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 12,
+            "dominance": 3
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "lowering-gull-unbalances-tern"
+            ],
+            "dominance": []
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42101,
+          "counts": {
+            "original": 3,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 14,
+            "dominance": 7
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "tracing-amber-also-traces-blue"
+            ],
+            "dominance": [
+              "tracing-amber-also-traces-blue"
+            ]
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42209,
+          "counts": {
+            "original": 3,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 14,
+            "dominance": 6
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "tracing-amber-also-traces-blue"
+            ],
+            "dominance": [
+              "tracing-amber-also-traces-blue"
+            ]
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42331,
+          "counts": {
+            "original": 3,
+            "causal": 2,
+            "dominance": 2
+          },
+          "swaps": {
+            "original": 0,
+            "causal": 14,
+            "dominance": 7
+          },
+          "lost": {
+            "original": [],
+            "causal": [
+              "tracing-amber-also-traces-blue"
+            ],
+            "dominance": [
+              "tracing-amber-also-traces-blue"
+            ]
+          },
+          "gained": {
+            "original": [],
+            "causal": [],
+            "dominance": []
+          }
+        }
+      ],
+      "guard_trials": [
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42101,
+          "original": 1,
+          "guarded": 1,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42209,
+          "original": 2,
+          "guarded": 2,
+          "swaps": 3,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "tabletop-weather-vanes",
+          "seed": 42331,
+          "original": 2,
+          "guarded": 2,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42101,
+          "original": 3,
+          "guarded": 3,
+          "swaps": 3,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42209,
+          "original": 3,
+          "guarded": 3,
+          "swaps": 2,
+          "gained": [],
+          "lost": []
+        },
+        {
+          "workflow": "toy-chalk-signs",
+          "seed": 42331,
+          "original": 3,
+          "guarded": 3,
+          "swaps": 3,
+          "gained": [],
+          "lost": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "opened_only": true,
+  "rows": [
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42101,
+      "original": 1,
+      "oracle_all_equal_length_endings": {
+        "3": 5,
+        "4": 6,
+        "5": 6,
+        "6": 6
+      }
+    },
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42209,
+      "original": 2,
+      "oracle_all_equal_length_endings": {
+        "3": 5,
+        "4": 6,
+        "5": 6,
+        "6": 6
+      }
+    },
+    {
+      "workflow": "tabletop-weather-vanes",
+      "seed": 42331,
+      "original": 2,
+      "oracle_all_equal_length_endings": {
+        "3": 5,
+        "4": 6,
+        "5": 6,
+        "6": 6
+      }
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42101,
+      "original": 3,
+      "oracle_all_equal_length_endings": {
+        "3": 4,
+        "4": 5,
+        "5": 6,
+        "6": 6
+      }
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42209,
+      "original": 3,
+      "oracle_all_equal_length_endings": {
+        "3": 4,
+        "4": 6,
+        "5": 6,
+        "6": 6
+      }
+    },
+    {
+      "workflow": "toy-chalk-signs",
+      "seed": 42331,
+      "original": 3,
+      "oracle_all_equal_length_endings": {
+        "3": 4,
+        "4": 5,
+        "5": 6,
+        "6": 6
+      }
+    }
+  ],
+  "sampled_pool_k3": 23,
+  "all": {
+    "3": 27,
+    "4": 34,
+    "5": 36,
+    "6": 36
+  },
+  "total": 14,
+  "opportunities": 36
+}
