@@ -113,9 +113,9 @@ def reader_cutoff(pool, seed):
     return spread(out,seed)
 
 
-def planned(pool,n,seed,workflow,neighbors=(),repeat=None,contrasts=()):
+def planned(pool,n,seed,workflow,neighbors=(),repeat=None,contrasts=(),slots=3):
     base = add_repeats(pool,n,seed,workflow,neighbors,repeat)
-    return overlay(pool,n,seed,base,contrasts)
+    return overlay(pool,n,seed,base,contrasts,slots=slots)
 
 
 def insertion_contrasts(pool, schemas, seed):
