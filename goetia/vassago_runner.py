@@ -125,7 +125,7 @@ def main():
                                            "crash": f"{type(err).__name__}: {err}"}
         result["rules"].append(entry)
 
-    # 新瓦沙克（現行出題器 hunters/vassago_v3.py）：舊的轟炸之後，再用邊界導向的題目補試一輪
+    # 新瓦沙克（現行出題器 hunters/vassago_v4.py）：舊的轟炸之後，再用邊界導向的題目補試一輪
     hunters = sys.argv[4] if len(sys.argv) > 4 else None
     schema = getattr(c, "INPUT_SCHEMA", None)
     valid = getattr(c, "INPUT_VALID", lambda i: True)
@@ -136,7 +136,7 @@ def main():
         except Exception:
             schema = None
     if hunters and schema is not None:
-        gen = load(f"{hunters}/vassago_v3.py", "vassago_current").generate_inputs
+        gen = load(f"{hunters}/vassago_v4.py", "vassago_current").generate_inputs
         extra = [i for i in gen(copy.deepcopy(schema), n * len(rules), 0) if valid(i)]
         result["v2_inputs"] = len(extra)
         for entry, rule in zip(result["rules"], rules):

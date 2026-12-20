@@ -23,7 +23,7 @@ HUNTERS = Path(__file__).with_name("hunters")
 def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None):
     contract_path, candidate_path = Path(contract_path).resolve(), Path(candidate_path).resolve()
     cmd = [sys.executable, "-I", str(RUNNER), str(contract_path), str(candidate_path), str(trials)]
-    if use_v2 and (HUNTERS / "vassago_v3.py").exists():
+    if use_v2 and (HUNTERS / "vassago_v4.py").exists():
         cmd.append(str(HUNTERS))
     env = dict(os.environ, SOLOMON_HOME=str(Path(__file__).resolve().parents[1]))
     env.pop("SOLOMON_REPLAY", None)

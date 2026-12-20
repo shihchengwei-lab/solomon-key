@@ -95,6 +95,11 @@ def _public_misses(mod, trial):
         # 扎岡那種題庫：公開的「可縮短」題裡，哪幾段沒縮短
         return [f"沒縮短：{name}" for name, v in sorted(details.items())
                 if v["kind"] == "shrink" and not v["smaller"]]
+    if isinstance(details, dict) and details and all(
+            isinstance(v, dict) and "kind" in v and "caught" in v for v in details.values()):
+        # 瓦沙克那種題庫：公開的錯誤版本裡，哪幾個沒揭穿（保留題不列）
+        return [f"沒揭穿：{name}" for name, v in sorted(details.items())
+                if v["kind"] == "wrong" and not v["caught"]]
     bench, width = getattr(mod, "BENCH", None), getattr(mod, "WIDTH", None)
     if bench is None or width is None or not b.get("details") or not (bench / "tasks.json").exists():
         return []

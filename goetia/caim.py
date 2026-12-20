@@ -46,21 +46,29 @@ def _mutants(value):
 
 
 def _v2_proposals(value):
-    """現行凱姆提案器（hunters/caim_v4.py）：題庫評分通過後換上，跟舊的變造一起用。
-    舊版本放在 hunters/archive/，只供比較，不會被載入。"""
+    """現行凱姆提案器：先用 hunters/caim_v5.py（最多 20 個精挑的提案，caim6 題庫通過後換上），
+    再補 hunters/caim_v4.py 的大量提案，兩邊去重後最多 500 個，跟舊的變造一起用。
+    v5 單獨只提 20 個，在舊題庫上會少抓；合起來不比 v4 少。更舊的版本放在 hunters/archive/。"""
     import importlib.util
     from pathlib import Path
     h = Path(__file__).with_name("hunters")
-    f = h / "caim_v4.py"
-    if not f.exists():
-        return []
-    spec = importlib.util.spec_from_file_location("caim_current", f)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    try:
-        return list(m.propose_alternatives(copy.deepcopy(value)))[:500]
-    except Exception:
-        return []
+    out = []
+    for i, name in enumerate(("caim_v5.py", "caim_v4.py")):
+        f = h / name
+        if not f.exists():
+            continue
+        spec = importlib.util.spec_from_file_location(f"caim_current_{i}", f)
+        m = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(m)
+            for p in m.propose_alternatives(copy.deepcopy(value)):
+                if p not in out:
+                    out.append(p)
+                if len(out) >= 500:
+                    return out
+        except Exception:
+            continue
+    return out
 
 
 class _TooSlow(Exception):

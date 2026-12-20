@@ -1,0 +1,11 @@
+{
+  "contract": "examples/caim6/contract.py",
+  "sha256": "fb4cfeb36508a8ee1d3ebe83c6adc4e97238bfa104374b8bafe987d007e3af8a",
+  "rules": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "sealed_at": "2026-12-19T23:54:14",
+  "sealed_by": "使用者本人同意（12/20 07:52 在主頻道選「兩份都封」）"
+}
