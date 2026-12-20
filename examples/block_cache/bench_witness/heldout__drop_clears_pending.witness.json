@@ -1,0 +1,1 @@
+{"init": {"capacity": 20}, "ops": [["put", {"key": "a", "size": 2, "data": false}], ["put", {"key": "b", "size": 5, "data": true}], ["select", {}], ["drop", {"key": "a"}]]}
