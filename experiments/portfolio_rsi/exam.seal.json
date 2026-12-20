@@ -1,0 +1,10 @@
+{
+  "contract": "experiments/portfolio_rsi/exam.py",
+  "sha256": "91f5f3f81f874082ff773a1990a4064b7906732023430874504cb7aedfb190ac",
+  "rules": [
+    "R1",
+    "R2"
+  ],
+  "sealed_at": "2026-12-20T21:00:51",
+  "sealed_by": "Haru (delegated experimental seal)"
+}
