@@ -1,0 +1,1 @@
+{"init": {"capacity": 1}, "ops": [["restore", {"key": "b", "ok": true}], ["finish_init", {}], ["get", {"key": "d"}], ["close", {}]]}

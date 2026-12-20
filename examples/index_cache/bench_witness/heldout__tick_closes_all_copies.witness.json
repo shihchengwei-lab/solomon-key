@@ -1,0 +1,1 @@
+{"init": {"capacity": 1}, "ops": [["finish_init", {}], ["get", {"key": "c"}], ["get", {"key": "d"}], ["get", {"key": "c"}], ["tick", {}]]}
