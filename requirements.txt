@@ -1,3 +1,4 @@
 # 試煉用的隨機測試套件。版本釘死，讓同一份契約每次跑出一樣的結果。
 hypothesis==6.177.1
 wasmtime==51.0.0  # 只有 --lang rust 需要
+mcp==2.3.0  # 只有 MCP 服務（solomon_mcp.py）需要

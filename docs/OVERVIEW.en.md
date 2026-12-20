@@ -28,6 +28,7 @@ The [offering example](../examples/offering/contract.py) divides an integer amon
 | Test a candidate implementation and record counterexamples | `solomon.py summon` (Vassago and the verdict pipeline) |
 | Use any coding assistant or a human to supply candidate code | `solomon.py summon --medium inbox`; the CLI writes prompt files and reads answer files |
 | Let Claude Code write the candidate code | `solomon.py summon --medium claude-cli`; see below |
+| Let Claude Code check its own code against a sealed contract while it works | `solomon_mcp.py` MCP server; see below |
 | Generate event sequences from a known finite-state model | `solomon.py plan` (Bathin); takes a JSON transition table, separately from function acceptance testing |
 | Test an optional Rust implementation compiled to WebAssembly | [Rust/Wasm walkthrough](RUST.md) |
 
@@ -49,6 +50,20 @@ Each attempt calls `claude -p` once. The prompt goes in on standard input, all C
 Tests cover how the tool calls and reads `claude -p`, using a fake `claude` executable. A signed-in Claude Code was not available while this mode was built, so a live round has not been run by the project yet; the project's own measurements used inbox mode.
 
 Run the project's tests with `python3 -m pip install pytest` and `python3 -m pytest -q`. GitHub Actions runs them on every push and pull request (Python 3.12 and 3.13, plus a job with Rust and the wasm32 target).
+
+## Check code from inside Claude Code (MCP)
+
+`solomon_mcp.py` is an MCP server with three tools. Add it once:
+
+```sh
+claude mcp add solomon -- python3 /full/path/solomon-key/solomon_mcp.py --root /your/project
+```
+
+- `describe`: show a contract's rules, examples and seal state.
+- `judge`: check a Python implementation against a sealed contract (static cheating checks, examples, property tests per rule). Failures come back with counterexamples, which are also saved for replay.
+- `audit`: Caim looks for missing rules in a draft contract.
+
+There is no seal or unseal tool: only a person seals a contract, and `judge` refuses unsealed or modified contracts. Contracts that carry a benchmark (used to improve the tool's own modules) are refused by all three tools, so a client cannot probe hidden or held-out cases. Only contract files inside `--root` are loaded, because contracts are Python and get executed. The server does not hide files from Claude Code, which can already read your disk; it keeps the verdict deterministic and keeps the contract under human control. Python implementations only for now.
 
 ## What has been measured
 

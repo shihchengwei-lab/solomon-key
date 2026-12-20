@@ -4,7 +4,7 @@
 
 > **Solomon's Key is a contract-first test harness for AI-written code.** Seal rules and examples, run deterministic property-based tests, and replay the counterexamples. It also has a state-aware test generator and an optional Rust/WebAssembly execution path.
 
-[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [五分鐘跑示範](#五分鐘跑起來) · [用 Claude Code 跑一整輪](#用-claude-code-跑一整輪) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
+[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [五分鐘跑示範](#五分鐘跑起來) · [用 Claude Code 跑一整輪](#用-claude-code-跑一整輪) · [在 Claude Code 裡判題（MCP）](#在-claude-code-裡判題mcp) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
 
 ![戴著印戒的手在契約上留下紅蠟印，三角陣裡的魔神將另一張紙遞出陣線。](docs/assets/sealing-the-contract-ring-a585961d.webp)
 
@@ -148,6 +148,28 @@ python3 solomon.py summon mine/contract.py --medium claude-cli --max-attempts 3 
 - **選項：** `--model <名稱>` 指定模型；`--ai-timeout <秒>` 設定每題最多等多久（預設 600）。
 - **用量：** 每次嘗試、每次精煉都是一次 Claude Code 呼叫，算在你的 Claude 用量裡。
 - **驗證程度：** 叫法、讀法和出錯處理有自動測試（用假的 claude 程式）。工具的開發環境沒有登入 Claude Code，所以「登入後真的回答」這一段還沒在這裡實際跑過；本專案的實測都是用下面的信箱模式。
+
+### 在 Claude Code 裡判題（MCP）
+
+你在 Claude Code 裡寫自己的專案時，可以讓它隨時拿封印好的契約驗剛寫的程式，不用離開對話。在終端機加一次：
+
+```sh
+claude mcp add solomon -- python3 /完整路徑/solomon-key/solomon_mcp.py --root /你的專案資料夾
+```
+
+之後 Claude Code 多了三個工具：
+
+- **describe**：讀契約的規則、範例和封印狀態。
+- **judge**：交一段 Python 實作，安德雷斐斯先查作弊，瓦沙克再跑範例和每條規則的隨機測試，歐若博司下判決；沒過就附上反例。新的反例會存進契約旁的 `counterexamples.json`，下次先重跑。
+- **audit**：凱姆替契約草稿挑漏洞，草稿不用先封印。
+
+刻意不開放的：
+
+- **封印和解封**：契約只能由你本人封印。judge 只收已封印、指紋對得上的契約。
+- **題庫評分**：帶題庫的契約是魔神自己改良用的，三個工具都會拒絕，免得呼叫工具的 AI 反覆試探題庫和保留題。
+- **資料夾外面的檔案**：只認 `--root` 資料夾裡的契約。契約本身是 Python，會被執行。
+
+Claude Code 本來就能讀你電腦上的檔案，所以 MCP 不負責把契約藏起來；它負責讓判決固定、可重跑，而且只有人能改契約。目前只判 Python 實作。
 
 ### 接上真的 AI：信箱模式
 
