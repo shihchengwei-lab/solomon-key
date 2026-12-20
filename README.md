@@ -11,7 +11,7 @@
 Install the latest tagged release with Python 3.12 or later:
 
 ```sh
-python3 -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.1.0"
+python3 -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.2.0"
 solomon --version
 ```
 

@@ -31,7 +31,7 @@ The Hudi cross-tenant control could not trigger inside the original pool: it did
 
 ## Closeout
 
-For the finite portfolio shortlist, every modeled case has a deterministic check or an existing sealed regression. All 32 mutants across the three fully modeled contracts were caught on all three seeds after the third round. On the eight thinner event cards, all 15 observations have reviewed deterministic witnesses; unguided order generation still finds only 7/15 across three seeds. That is the boundary between controlled regressions and generating unfamiliar behavior unaided. The experimental branch is the promotion candidate; these reductions do not justify an upstream correctness guarantee.
+For the finite portfolio shortlist, every modeled case has a deterministic check or an existing sealed regression. All 32 mutants across the three fully modeled contracts were caught on all three seeds after the third round. On the eight thinner event cards, all 15 observations have reviewed deterministic witnesses; unguided order generation still finds only 7/15 across three seeds. That is the boundary between controlled regressions and generating unfamiliar behavior unaided. This is the first three rounds; see [rounds 4–6](ROUND-4-6.md) for the later results. The planners and witness checker are research tools; these reductions do not justify an upstream correctness guarantee.
 
 ## Reproduce
 
