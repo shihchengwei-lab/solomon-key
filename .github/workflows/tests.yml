@@ -26,6 +26,11 @@ jobs:
         run: python -m pip install -r requirements.txt pytest
       - name: Run tests
         run: python -m pytest -q -rs
+      - name: Check the experimental planner contract and frozen gate
+        if: matrix.python == '3.12'
+        run: |
+          python experiments/portfolio_corpus/verify_orias.py
+          python experiments/portfolio_corpus/accept_orias.py
 
   rust:
     name: Python 3.13 + Rust/WebAssembly

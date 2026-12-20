@@ -108,6 +108,14 @@ Sealing records the contract's SHA-256 fingerprint in `contract.seal.json` and m
 
 Counterexamples found by Vassago are saved in `counterexamples.json` next to the contract and replayed first on every later trial. Random tests use fixed seeds. The stored counterexamples also affect what is checked on replay.
 
+For an experimental contrast across a rename, projection, reader change, or
+other representation boundary, see [Orias](../experiments/portfolio_corpus/ORIAS.md).
+The experiment uses author-declared input relationships to build extra contrasts
+within the same route budget. It does not replace the default planner or change
+the judge. The [Witness Keeper experiment](../experiments/portfolio_rsi/README.md)
+checks a different concern: whether reorganizing a deck preserves witnesses
+to failures that were already observed.
+
 ## How the tool improves its own modules
 
 Some modules (Vassago's input generator, Caim's proposals, Andromalius's second scanner, Zagan, Bathin's Rust planner) were written or rewritten by an AI under sealed contracts that carry a fixed benchmark:
@@ -145,7 +153,7 @@ Run the project's tests with `python3 -m pip install pytest` and `python3 -m pyt
 If you installed only the core CLI, install the MCP extra before registration:
 
 ```sh
-python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.2.0"
+python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.3.0"
 ```
 
 `solomon_mcp.py` is an MCP server with three tools. Add it once:

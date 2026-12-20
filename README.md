@@ -11,7 +11,7 @@
 Install the latest tagged release with Python 3.12 or later:
 
 ```sh
-python3 -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.2.0"
+python3 -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.3.0"
 solomon --version
 ```
 
@@ -38,6 +38,7 @@ The demo copies the offering contract to a temporary directory, audits and seals
 | Check code inside Claude Code | [MCP setup](docs/GUIDE.md#check-code-from-inside-claude-code-mcp) |
 | Run a sealed example or inspect a PR-derived case | [Examples](examples/README.md) |
 | Try Rust/Wasm | [Rust mode](docs/RUST.md) |
+| Try Orias on the fixed portfolio research cases | [Orias experiment](experiments/portfolio_corpus/ORIAS.md) (separate from the default CLI) |
 | Reproduce a score or find an old run | [Trial index](docs/TRIALS.md) · [Records](records/README.md) |
 | Work on the repository | [Maintenance tools](tools/README.md) |
 

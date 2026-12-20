@@ -2,6 +2,12 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
+## [1.3.0](https://github.com/shihchengwei-lab/solomon-key/tree/v1.3.0) — 2026-12-21
+
+- Added the [sixty-record portfolio ledger](experiments/portfolio_corpus/README.md): 35 new local models, 15 prior regression replays, one normal-only control, and nine documented exclusions. These are reduced behavioral models, not upstream integration tests.
+- Added [Orias](experiments/portfolio_corpus/ORIAS.md) to the experimental harness. It builds contrasts across a declared representation change. The fixed-budget core deck caught 1,024/1,024 seed-by-fault observations on the frozen local boards, preserving incumbent hits and accepting the correct controls.
+- Recorded a separate optimizer trial (256/256) and executable verification for experimental planner validity, determinism, and legacy-deck compatibility. The default CLI, MCP API, and judge behavior are unchanged.
+
 ## [1.2.0](https://github.com/shihchengwei-lab/solomon-key/tree/v1.2.0) — 2026-12-20
 
 - Added Python regression models of HBase's block cache and Kafka's index cache, including framed versions. These model the reported behavior and do not test the upstream Java code.
