@@ -1,0 +1,5 @@
+{
+  "inputs": [
+    "{'init': {'capacity': 5}, 'ops': [['put', {'key': 'a', 'size': 1, 'data': False}], ['select', {}], ['drop', {'key': 'a'}], ['select', {}]]}"
+  ]
+}

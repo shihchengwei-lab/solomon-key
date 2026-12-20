@@ -1,0 +1,612 @@
+{
+  "contract": "examples/block_cache/contract.py",
+  "medium": "信箱模式（題目寫到 block_cache/，由外部 AI 回答）",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": false,
+        "reasons": [
+          "規則 R4（選中：回傳最久沒用的鍵（空的就回傳空字串），把它記成選中的鍵，其他都不變）被打破：照 start(capacity=5) → put(key='a', size=1, data=False) → select() → drop(key='a') → select() 做，結果是 start 之後 {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}；第 1 步 put(key='a', size=1, data=False) 回傳 True，之後 {'used': 1, 'count': 1, 'data_count': 0, 'contents': {'a': 1}, 'data_keys': [], 'order': ['a'], 'pending': ''}；第 2 步 select() 回傳 'a'，之後 {'used': 1, 'count': 1, 'data_count': 0, 'contents': {'a': 1}, 'data_keys': [], 'order': ['a'], 'pending': 'a'}；第 3 步 drop(key='a') 回傳 1，之後 {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'a'}；第 4 步 select() 回傳 ''，之後 {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'a'}"
+        ]
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "init": {
+                "capacity": 20
+              },
+              "ops": [
+                [
+                  "put",
+                  {
+                    "key": "a",
+                    "size": 4,
+                    "data": true
+                  }
+                ],
+                [
+                  "put",
+                  {
+                    "key": "b",
+                    "size": 6,
+                    "data": false
+                  }
+                ],
+                [
+                  "put",
+                  {
+                    "key": "a",
+                    "size": 9,
+                    "data": true
+                  }
+                ],
+                [
+                  "put",
+                  {
+                    "key": "c",
+                    "size": 8,
+                    "data": false
+                  }
+                ],
+                [
+                  "select",
+                  {}
+                ],
+                [
+                  "put",
+                  {
+                    "key": "b",
+                    "size": 10,
+                    "data": true
+                  }
+                ],
+                [
+                  "evict",
+                  {}
+                ],
+                [
+                  "get",
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  "select",
+                  {}
+                ],
+                [
+                  "evict",
+                  {}
+                ],
+                [
+                  "evict",
+                  {}
+                ]
+              ]
+            },
+            "expected": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 4, 'data': True}, 'result': True, 'error': None, 'after': {'used': 4, 'count': 1, 'data_count': 1, 'contents': {'a': 4}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'b', 'size': 6, 'data': False}, 'result': True, 'error': None, 'after': {'used': 10, 'count': 2, 'data_count': 1, 'contents': {'a': 4, 'b': 6}, 'data_keys': ['a'], 'order': ['a', 'b'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'a', 'size': 9, 'data': True}, 'result': True, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'c', 'size': 8, 'data': False}, 'result': False, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'b', 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': 'b'}}, {'op': 'put', 'args': {'key': 'b', 'size': 10, 'data': True}, 'result': True, 'error': None, 'after': {'used': 19, 'count': 2, 'data_count': 2, 'contents': {'a': 9, 'b': 10}, 'data_keys': ['a', 'b'], 'order': ['a', 'b'], 'pending': 'b'}}, {'op': 'evict', 'args': {}, 'result': 10, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'get', 'args': {'key': 'b'}, 'result': 0, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': 'a'}}, {'op': 'evict', 'args': {}, 'result': 9, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 4, 'data': True}, 'result': True, 'error': None, 'after': {'used': 4, 'count': 1, 'data_count': 1, 'contents': {'a': 4}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'b', 'size': 6, 'data': False}, 'result': True, 'error': None, 'after': {'used': 10, 'count': 2, 'data_count': 1, 'contents': {'a': 4, 'b': 6}, 'data_keys': ['a'], 'order': ['a', 'b'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'a', 'size': 9, 'data': True}, 'result': True, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'c', 'size': 8, 'data': False}, 'result': False, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'b', 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': 'b'}}, {'op': 'put', 'args': {'key': 'b', 'size': 10, 'data': True}, 'result': True, 'error': None, 'after': {'used': 19, 'count': 2, 'data_count': 2, 'contents': {'a': 9, 'b': 10}, 'data_keys': ['a', 'b'], 'order': ['a', 'b'], 'pending': 'b'}}, {'op': 'evict', 'args': {}, 'result': 10, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'get', 'args': {'key': 'b'}, 'result': 0, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': 'a'}}, {'op': 'evict', 'args': {}, 'result': 9, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(capacity=20) → put(key='a', size=4, data=True) → put(key='b', size=6, data=False) → put(key='a', size=9, data=True) → put(key='c', size=8, data=False) → select() → put(key='b', size=10, data=True) → evict() → get(key='b') → select() → evict() → evict()"
+          },
+          {
+            "input": {
+              "init": {
+                "capacity": 10
+              },
+              "ops": [
+                [
+                  "put",
+                  {
+                    "key": "c",
+                    "size": 3,
+                    "data": false
+                  }
+                ],
+                [
+                  "select",
+                  {}
+                ],
+                [
+                  "drop",
+                  {
+                    "key": "c"
+                  }
+                ],
+                [
+                  "evict",
+                  {}
+                ]
+              ]
+            },
+            "expected": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'c', 'size': 3, 'data': False}, 'result': True, 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'c', 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': 'c'}}, {'op': 'drop', 'args': {'key': 'c'}, 'result': 3, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'c'}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'c', 'size': 3, 'data': False}, 'result': True, 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'c', 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': 'c'}}, {'op': 'drop', 'args': {'key': 'c'}, 'result': 3, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'c'}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(capacity=10) → put(key='c', size=3, data=False) → select() → drop(key='c') → evict()"
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "一開始快取是空的，沒有選中的鍵",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "放入：其他區塊加上這個區塊不超過容量時收下、回傳 True，那個鍵放的就是這個區塊（大小、是不是資料區塊都照新的），它變成最近用過的，選中的鍵不變；超過容量時回傳 False，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "取用：有區塊就回傳它的大小、讓它變成最近用過的，其他都不變；沒有就回傳 0，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "選中：回傳最久沒用的鍵（空的就回傳空字串），把它記成選中的鍵，其他都不變",
+            "trials": 500,
+            "ok": false,
+            "counterexample": {
+              "input": {
+                "init": {
+                  "capacity": 5
+                },
+                "ops": [
+                  [
+                    "put",
+                    {
+                      "key": "a",
+                      "size": 1,
+                      "data": false
+                    }
+                  ],
+                  [
+                    "select",
+                    {}
+                  ],
+                  [
+                    "drop",
+                    {
+                      "key": "a"
+                    }
+                  ],
+                  [
+                    "select",
+                    {}
+                  ]
+                ]
+              },
+              "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 1, 'data': False}, 'result': True, 'error': None, 'after': {'used': 1, 'count': 1, 'data_count': 0, 'contents': {'a': 1}, 'data_keys': [], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 1, 'count': 1, 'data_count': 0, 'contents': {'a': 1}, 'data_keys': [], 'order': ['a'], 'pending': 'a'}}, {'op': 'drop', 'args': {'key': 'a'}, 'result': 1, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'a'}}, {'op': 'select', 'args': {}, 'result': '', 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'a'}}]}",
+              "crash": null,
+              "shown": "start(capacity=5) → put(key='a', size=1, data=False) → select() → drop(key='a') → select()",
+              "trace": "start 之後 {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}；第 1 步 put(key='a', size=1, data=False) 回傳 True，之後 {'used': 1, 'count': 1, 'data_count': 0, 'contents': {'a': 1}, 'data_keys': [], 'order': ['a'], 'pending': ''}；第 2 步 select() 回傳 'a'，之後 {'used': 1, 'count': 1, 'data_count': 0, 'contents': {'a': 1}, 'data_keys': [], 'order': ['a'], 'pending': 'a'}；第 3 步 drop(key='a') 回傳 1，之後 {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'a'}；第 4 步 select() 回傳 ''，之後 {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'a'}"
+            }
+          },
+          {
+            "id": "R5",
+            "text": "淘汰：移除選中的鍵現在放著的區塊，回傳這個區塊的大小，之後沒有選中的鍵；選中的鍵已經沒有區塊或沒有選中時回傳 0，只清掉選中的鍵",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R6",
+            "text": "帳要對：做完每一步，記的總大小等於所有區塊大小加起來，區塊數等於區塊個數，資料區塊數等於資料區塊個數，順序裡剛好是每個有區塊的鍵各一次",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R7",
+            "text": "直接移除：有區塊就移除、回傳它的大小，選中的鍵不變；沒有就回傳 0，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M2",
+            "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M3",
+            "text": "回傳值的型別要跟函式簽名寫的一樣",
+            "trials": 500,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 0,
+        "machine_plans": 500,
+        "archived": 1
+      }
+    },
+    {
+      "n": 2,
+      "file": "attempt_2.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [
+          {
+            "input": {
+              "init": {
+                "capacity": 20
+              },
+              "ops": [
+                [
+                  "put",
+                  {
+                    "key": "a",
+                    "size": 4,
+                    "data": true
+                  }
+                ],
+                [
+                  "put",
+                  {
+                    "key": "b",
+                    "size": 6,
+                    "data": false
+                  }
+                ],
+                [
+                  "put",
+                  {
+                    "key": "a",
+                    "size": 9,
+                    "data": true
+                  }
+                ],
+                [
+                  "put",
+                  {
+                    "key": "c",
+                    "size": 8,
+                    "data": false
+                  }
+                ],
+                [
+                  "select",
+                  {}
+                ],
+                [
+                  "put",
+                  {
+                    "key": "b",
+                    "size": 10,
+                    "data": true
+                  }
+                ],
+                [
+                  "evict",
+                  {}
+                ],
+                [
+                  "get",
+                  {
+                    "key": "b"
+                  }
+                ],
+                [
+                  "select",
+                  {}
+                ],
+                [
+                  "evict",
+                  {}
+                ],
+                [
+                  "evict",
+                  {}
+                ]
+              ]
+            },
+            "expected": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 4, 'data': True}, 'result': True, 'error': None, 'after': {'used': 4, 'count': 1, 'data_count': 1, 'contents': {'a': 4}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'b', 'size': 6, 'data': False}, 'result': True, 'error': None, 'after': {'used': 10, 'count': 2, 'data_count': 1, 'contents': {'a': 4, 'b': 6}, 'data_keys': ['a'], 'order': ['a', 'b'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'a', 'size': 9, 'data': True}, 'result': True, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'c', 'size': 8, 'data': False}, 'result': False, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'b', 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': 'b'}}, {'op': 'put', 'args': {'key': 'b', 'size': 10, 'data': True}, 'result': True, 'error': None, 'after': {'used': 19, 'count': 2, 'data_count': 2, 'contents': {'a': 9, 'b': 10}, 'data_keys': ['a', 'b'], 'order': ['a', 'b'], 'pending': 'b'}}, {'op': 'evict', 'args': {}, 'result': 10, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'get', 'args': {'key': 'b'}, 'result': 0, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': 'a'}}, {'op': 'evict', 'args': {}, 'result': 9, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 4, 'data': True}, 'result': True, 'error': None, 'after': {'used': 4, 'count': 1, 'data_count': 1, 'contents': {'a': 4}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'b', 'size': 6, 'data': False}, 'result': True, 'error': None, 'after': {'used': 10, 'count': 2, 'data_count': 1, 'contents': {'a': 4, 'b': 6}, 'data_keys': ['a'], 'order': ['a', 'b'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'a', 'size': 9, 'data': True}, 'result': True, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'c', 'size': 8, 'data': False}, 'result': False, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'b', 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': 'b'}}, {'op': 'put', 'args': {'key': 'b', 'size': 10, 'data': True}, 'result': True, 'error': None, 'after': {'used': 19, 'count': 2, 'data_count': 2, 'contents': {'a': 9, 'b': 10}, 'data_keys': ['a', 'b'], 'order': ['a', 'b'], 'pending': 'b'}}, {'op': 'evict', 'args': {}, 'result': 10, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'get', 'args': {'key': 'b'}, 'result': 0, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': 'a'}}, {'op': 'evict', 'args': {}, 'result': 9, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(capacity=20) → put(key='a', size=4, data=True) → put(key='b', size=6, data=False) → put(key='a', size=9, data=True) → put(key='c', size=8, data=False) → select() → put(key='b', size=10, data=True) → evict() → get(key='b') → select() → evict() → evict()"
+          },
+          {
+            "input": {
+              "init": {
+                "capacity": 10
+              },
+              "ops": [
+                [
+                  "put",
+                  {
+                    "key": "c",
+                    "size": 3,
+                    "data": false
+                  }
+                ],
+                [
+                  "select",
+                  {}
+                ],
+                [
+                  "drop",
+                  {
+                    "key": "c"
+                  }
+                ],
+                [
+                  "evict",
+                  {}
+                ]
+              ]
+            },
+            "expected": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'c', 'size': 3, 'data': False}, 'result': True, 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'c', 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': 'c'}}, {'op': 'drop', 'args': {'key': 'c'}, 'result': 3, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'c'}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'c', 'size': 3, 'data': False}, 'result': True, 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'c', 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': 'c'}}, {'op': 'drop', 'args': {'key': 'c'}, 'result': 3, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'c'}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+            "crash": null,
+            "ok": true,
+            "shown": "start(capacity=10) → put(key='c', size=3, data=False) → select() → drop(key='c') → evict()"
+          }
+        ],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "一開始快取是空的，沒有選中的鍵",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "放入：其他區塊加上這個區塊不超過容量時收下、回傳 True，那個鍵放的就是這個區塊（大小、是不是資料區塊都照新的），它變成最近用過的，選中的鍵不變；超過容量時回傳 False，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "取用：有區塊就回傳它的大小、讓它變成最近用過的，其他都不變；沒有就回傳 0，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R4",
+            "text": "選中：回傳最久沒用的鍵（空的就回傳空字串），把它記成選中的鍵，其他都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R5",
+            "text": "淘汰：移除選中的鍵現在放著的區塊，回傳這個區塊的大小，之後沒有選中的鍵；選中的鍵已經沒有區塊或沒有選中時回傳 0，只清掉選中的鍵",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R6",
+            "text": "帳要對：做完每一步，記的總大小等於所有區塊大小加起來，區塊數等於區塊個數，資料區塊數等於資料區塊個數，順序裡剛好是每個有區塊的鍵各一次",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "R7",
+            "text": "直接移除：有區塊就移除、回傳它的大小，選中的鍵不變；沒有就回傳 0，什麼都不變",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M2",
+            "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+            "trials": 500,
+            "ok": true
+          },
+          {
+            "id": "M3",
+            "text": "回傳值的型別要跟函式簽名寫的一樣",
+            "trials": 500,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "replayed": 1,
+        "machine_plans": 500,
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": null,
+  "refine": {
+    "file": "refined.py",
+    "before": 827,
+    "after": 586,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [
+        {
+          "input": {
+            "init": {
+              "capacity": 20
+            },
+            "ops": [
+              [
+                "put",
+                {
+                  "key": "a",
+                  "size": 4,
+                  "data": true
+                }
+              ],
+              [
+                "put",
+                {
+                  "key": "b",
+                  "size": 6,
+                  "data": false
+                }
+              ],
+              [
+                "put",
+                {
+                  "key": "a",
+                  "size": 9,
+                  "data": true
+                }
+              ],
+              [
+                "put",
+                {
+                  "key": "c",
+                  "size": 8,
+                  "data": false
+                }
+              ],
+              [
+                "select",
+                {}
+              ],
+              [
+                "put",
+                {
+                  "key": "b",
+                  "size": 10,
+                  "data": true
+                }
+              ],
+              [
+                "evict",
+                {}
+              ],
+              [
+                "get",
+                {
+                  "key": "b"
+                }
+              ],
+              [
+                "select",
+                {}
+              ],
+              [
+                "evict",
+                {}
+              ],
+              [
+                "evict",
+                {}
+              ]
+            ]
+          },
+          "expected": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 4, 'data': True}, 'result': True, 'error': None, 'after': {'used': 4, 'count': 1, 'data_count': 1, 'contents': {'a': 4}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'b', 'size': 6, 'data': False}, 'result': True, 'error': None, 'after': {'used': 10, 'count': 2, 'data_count': 1, 'contents': {'a': 4, 'b': 6}, 'data_keys': ['a'], 'order': ['a', 'b'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'a', 'size': 9, 'data': True}, 'result': True, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'c', 'size': 8, 'data': False}, 'result': False, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'b', 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': 'b'}}, {'op': 'put', 'args': {'key': 'b', 'size': 10, 'data': True}, 'result': True, 'error': None, 'after': {'used': 19, 'count': 2, 'data_count': 2, 'contents': {'a': 9, 'b': 10}, 'data_keys': ['a', 'b'], 'order': ['a', 'b'], 'pending': 'b'}}, {'op': 'evict', 'args': {}, 'result': 10, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'get', 'args': {'key': 'b'}, 'result': 0, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': 'a'}}, {'op': 'evict', 'args': {}, 'result': 9, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+          "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'a', 'size': 4, 'data': True}, 'result': True, 'error': None, 'after': {'used': 4, 'count': 1, 'data_count': 1, 'contents': {'a': 4}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'b', 'size': 6, 'data': False}, 'result': True, 'error': None, 'after': {'used': 10, 'count': 2, 'data_count': 1, 'contents': {'a': 4, 'b': 6}, 'data_keys': ['a'], 'order': ['a', 'b'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'a', 'size': 9, 'data': True}, 'result': True, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'put', 'args': {'key': 'c', 'size': 8, 'data': False}, 'result': False, 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'b', 'error': None, 'after': {'used': 15, 'count': 2, 'data_count': 1, 'contents': {'a': 9, 'b': 6}, 'data_keys': ['a'], 'order': ['b', 'a'], 'pending': 'b'}}, {'op': 'put', 'args': {'key': 'b', 'size': 10, 'data': True}, 'result': True, 'error': None, 'after': {'used': 19, 'count': 2, 'data_count': 2, 'contents': {'a': 9, 'b': 10}, 'data_keys': ['a', 'b'], 'order': ['a', 'b'], 'pending': 'b'}}, {'op': 'evict', 'args': {}, 'result': 10, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'get', 'args': {'key': 'b'}, 'result': 0, 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'a', 'error': None, 'after': {'used': 9, 'count': 1, 'data_count': 1, 'contents': {'a': 9}, 'data_keys': ['a'], 'order': ['a'], 'pending': 'a'}}, {'op': 'evict', 'args': {}, 'result': 9, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+          "crash": null,
+          "ok": true,
+          "shown": "start(capacity=20) → put(key='a', size=4, data=True) → put(key='b', size=6, data=False) → put(key='a', size=9, data=True) → put(key='c', size=8, data=False) → select() → put(key='b', size=10, data=True) → evict() → get(key='b') → select() → evict() → evict()"
+        },
+        {
+          "input": {
+            "init": {
+              "capacity": 10
+            },
+            "ops": [
+              [
+                "put",
+                {
+                  "key": "c",
+                  "size": 3,
+                  "data": false
+                }
+              ],
+              [
+                "select",
+                {}
+              ],
+              [
+                "drop",
+                {
+                  "key": "c"
+                }
+              ],
+              [
+                "evict",
+                {}
+              ]
+            ]
+          },
+          "expected": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'c', 'size': 3, 'data': False}, 'result': True, 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'c', 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': 'c'}}, {'op': 'drop', 'args': {'key': 'c'}, 'result': 3, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'c'}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+          "got": "{'start': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}, 'steps': [{'op': 'put', 'args': {'key': 'c', 'size': 3, 'data': False}, 'result': True, 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': ''}}, {'op': 'select', 'args': {}, 'result': 'c', 'error': None, 'after': {'used': 3, 'count': 1, 'data_count': 0, 'contents': {'c': 3}, 'data_keys': [], 'order': ['c'], 'pending': 'c'}}, {'op': 'drop', 'args': {'key': 'c'}, 'result': 3, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': 'c'}}, {'op': 'evict', 'args': {}, 'result': 0, 'error': None, 'after': {'used': 0, 'count': 0, 'data_count': 0, 'contents': {}, 'data_keys': [], 'order': [], 'pending': ''}}]}",
+          "crash": null,
+          "ok": true,
+          "shown": "start(capacity=10) → put(key='c', size=3, data=False) → select() → drop(key='c') → evict()"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "一開始快取是空的，沒有選中的鍵",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "放入：其他區塊加上這個區塊不超過容量時收下、回傳 True，那個鍵放的就是這個區塊（大小、是不是資料區塊都照新的），它變成最近用過的，選中的鍵不變；超過容量時回傳 False，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "取用：有區塊就回傳它的大小、讓它變成最近用過的，其他都不變；沒有就回傳 0，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R4",
+          "text": "選中：回傳最久沒用的鍵（空的就回傳空字串），把它記成選中的鍵，其他都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R5",
+          "text": "淘汰：移除選中的鍵現在放著的區塊，回傳這個區塊的大小，之後沒有選中的鍵；選中的鍵已經沒有區塊或沒有選中時回傳 0，只清掉選中的鍵",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R6",
+          "text": "帳要對：做完每一步，記的總大小等於所有區塊大小加起來，區塊數等於區塊個數，資料區塊數等於資料區塊個數，順序裡剛好是每個有區塊的鍵各一次",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "R7",
+          "text": "直接移除：有區塊就移除、回傳它的大小，選中的鍵不變；沒有就回傳 0，什麼都不變",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "M2",
+          "text": "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣",
+          "trials": 500,
+          "ok": true
+        },
+        {
+          "id": "M3",
+          "text": "回傳值的型別要跟函式簽名寫的一樣",
+          "trials": 500,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "replayed": 1,
+      "machine_plans": 500,
+      "archived": 0
+    }
+  },
+  "lang": "python",
+  "base": null
+}
