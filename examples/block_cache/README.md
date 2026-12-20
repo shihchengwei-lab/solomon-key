@@ -1,13 +1,7 @@
-# 區塊快取的大小帳（草稿，未封印）
+# HBase block-cache size accounting
 
-來源：apache/hbase PR #8939（HBASE-30584）。用自己的話縮成 Python 模型，驗的是這個縮版，不是 HBase 的 Java。
-真實的錯：`bench/gate__replace_no_subtract.py`（PR 修正前）、`bench/gate__evict_stale_size.py`（PR 審查時抓到的「淘汰扣到選中當時的舊區塊」）。
-`drop` 指令是為了讓「選中之後被刪掉」排得出來而加的。
+This [sealed Python contract](contract.py) models [HBase PR #8939](https://github.com/apache/hbase/pull/8939), HBASE-30584. It checks the model, not HBase's Java implementation. The two upstream-inspired fixtures cover failing to subtract a replaced block and charging an eviction against the stale block that was present when its key was selected. The `drop` command lets a generated sequence remove the selected block before eviction.
 
-## 裁判量測（每條規則 200 組，種子 0/1/2，含現行出題器 v1）
-- 含範例：錯誤版本 15/15 三個種子都抓到；正確版本 2/2 沒被誤擋。範例是照 PR 情境寫的，有範例時抓到不意外。
-- 拿掉範例只靠裁判：公開 9 個裡 6 個三個種子都抓到；evict_stale_size、evict_stale_type、evict_returns_stale 各漏一個種子。保留 6 個（另一個 AI 只看契約和正確版盲寫）6/6。
+In the original generator-v1 trial (200 trials per rule, seeds 0, 1, and 2), example checks caught all 15 fault variants across all seeds and accepted both correct controls. Without the examples, six of nine public variants were caught across all seeds, and three missed one seed each; all six held-out variants were caught across all three seeds.
 
-## 框架草稿（`frame/`，未做成契約）
-框架記區塊、順序、選中的鍵，大小和個數每次從現有區塊現算；工匠只寫 `fits`（放不放得下）和 `victim`（挑誰淘汰）。
-照介面推：15 個錯裡只剩「容量邊界差一」和「挑最近用過的」寫得出來，兩個都被裁判／範例抓到（3 個種子）。其餘 13 個沒有逐一硬寫。
+The [framed contract](../block_cache_framed/contract.py) keeps block identity, ordering, and size accounting in the frame. The candidate supplies the capacity decision and picks a victim. In the original design review only the capacity boundary and victim order remained directly expressible as the surveyed faults; those two were tested, the remaining thirteen were classified by inspection.

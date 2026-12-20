@@ -1,104 +1,14 @@
-# 實測與封存索引
+# Trials and archives
 
-[回首頁](../README.md) · [逐輪開發紀錄](HISTORY.md) · [原始材料](../records/README.md)
+These are measurements on named fixtures with fixed budgets, not estimates of production correctness. The [experiment records](../records/README.md) keep the source material; [early development notes](HISTORY.md) are historical.
 
-分數只適用各自的題目、預算與版本；這裡是歷史結果，不是使用指南。
+| Trial | Result and source |
+| --- | --- |
+| Ragnarok A/B | [First run](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md): 63.3% vs 55.4% macro-average fault-family recall on four synthetic contracts. [Second run](https://github.com/shihchengwei-lab/solomon-key/blob/9e3788d7cac9fd27c123a19bb5b45561891840d2/arena/matches/2026-12-19-2/REPORT.md) is separate. |
+| Furcas | [Round 7](https://github.com/shihchengwei-lab/solomon-key/blob/18b1e021ef473d79286ab2de7adbb335f646b0f3/experiments/furcas_trial/REPORT-R7.md): 33/45 → 35/45 under 14 sequences of at most 12 steps; one new fault family and no losses. |
+| Multi-actor sequence generation | [Final archived report](https://github.com/shihchengwei-lab/solomon-key/blob/c0147408b48789c80b5bc48275fb6463f3c3b61c/experiments/actor_fuzzing/REPORT-FIXED-SUFFIX.md): no candidate met both the score and retention gates within the 14-sequence budget. |
+| Stateful generator v1 | On the Devotion hard set at 200 trials per rule, public 6/10 → 9/10 and held-out 4/8 → 7/8. See [the benchmark](../examples/vassago_machine/contract.py). |
+| Stateful generator v2 (`main`) | On the [fourth benchmark](../examples/vassago_machine4/contract.py), without example checks: Kafka public 8/9 → 9/9, HBase public unchanged at 8/9, combined held-out 17/24 → 18/24. Eight improvement attempts on the preceding HBase benchmark had failed to clear the gate. |
+| Trusted frames | [Devotion frame experiment](../examples/devotion/frame/README.md): 29 of 38 seeded faults were outside what the hook interface could express. See [first frame trial records](../records/frame_round1/README.md) for the next design and its checks. |
 
-## 封存試煉
-
-- [諸神黃昏 A/B 報告](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)：固定題目和預算，對比出題器。
-- [弗卡斯第七輪](https://github.com/shihchengwei-lab/solomon-key/blob/18b1e021ef473d79286ab2de7adbb335f646b0f3/experiments/furcas_trial/REPORT-R7.md)：同樣 14 條 × 12 步，盲測 33/45 → 35/45，新增一個錯誤家族，沒有掉舊命中。
-- [多人狀態試煉](https://github.com/shihchengwei-lab/solomon-key/blob/c0147408b48789c80b5bc48275fb6463f3c3b61c/experiments/actor_fuzzing/REPORT-FIXED-SUFFIX.md)：保留 14 條題線，未達升版門檻，封存在 `archive/actor-fuzzing`。
-
-## 實測結果
-
-**真的 AI 當工匠**：香火值分配、合併法會時段、功德分配、籤詩排版、開放時間五份契約，全部第 1 次就通過，沒有作弊跡象。
-
-**但他林**：拿「擲筊判定」的一句口語需求實測，AI 寫出 6 條規則、10 個範例和 7 個待確認的假設，凱姆找不到漏洞，見 [`examples/poe/contract.py`](../examples/poe/contract.py)（草稿，未封印）。
-
-**工具改進自己的模組**：把瓦沙克、凱姆、安德雷斐斯本身當成要寫的函式，各配一份契約和一個固定題庫（工匠看不到題庫，題庫檔案的指紋寫死在契約裡），用同一套流程讓 AI 重寫，過關才換上，舊版保留一起跑。
-
-| 模組 | 題庫 | 舊版 | 新版 | 保留題（舊 → 新） |
-|---|---|---|---|---|
-| 瓦沙克（出題找錯） | 8 個錯誤版本、9 個正確版本 | 揭穿 7/8 | 8/8，誤判 0 | 6/6 → 6/6 |
-| 凱姆（挑契約漏洞） | 14 種「拿掉一條規則」 | 7/14 | 11/14（已達上限） | 4/9 → 4/9 |
-| 凱姆第四代（加兩題字串訓練題） | 22 種「拿掉一條規則」 | 第三代 18/22 | 19/22 | 4/9 → 6/9 |
-| 安德雷斐斯（防作弊） | 10 個作弊程式、17 個正常程式 | 擋下 4/10 | 10/10，誤擋 0 | 0/5 → 5/5 |
-
-**擴大題庫後（第五輪）**：三份題庫各加大一倍左右，舊題庫保留。新契約經使用者本人同意後封印。表中「舊」是擴大前就在用的版本。
-
-| 模組 | 擴大後的題庫 | 最早的版本 | 擴大前的現行版 | 這一輪 |
-|---|---|---|---|---|
-| 瓦沙克 | 17 個錯誤版本、10 個正確版本、12 個保留題 | 15/17，保留 12/12 | 第二代 16/17，保留 11/12 | 第三代 17/17、誤判 0，保留 11/12；舊題庫仍 8/8、6/6。已換上 |
-| 凱姆 | 22 種訓練、16 種保留（加兩份從沒練過的契約） | 8/22，保留 7/16 | 第四代 19/22，保留 12/16 | 已過門檻，不重寫（第三代是 18/22、10/16） |
-| 安德雷斐斯 | 18 個作弊、25 個正常、10 個保留手法 | 6/18，正常 25/25，保留 1/10 | 第二代 17/18，正常 24/25，保留 9/10 | AI 重寫 3 次都沒過：不是漏 1 個作弊，就是誤擋 1 個正常寫法。沒換，留第二代 |
-
-**第六輪**：
-- **安德雷斐斯**：召喚加了 `--past`，把以前錯法不同的失敗版本一起給工匠比對。又試了 3 次，作弊 17/18、18/18、18/18，三次都還是誤擋同一種正常寫法。工匠只知道「有正常程式被誤擋」，不知道是哪一個，這是題庫不公開的代價。停下，保留第二代。
-- **扎岡第一份契約**：不用 AI 的精煉器（`examples/zagan`），使用者本人同意後封印。題庫 16 段可縮短、11 個陷阱、8 段保留。工匠不能用 Python 的語法分析模組，只能自己拆程式碼。3 次分別縮短 10、11、12/16，三次都 0 段弄壞，第 3 次過關，保留題 4/8。已接進召喚流程。拿 5 份真的 AI 寫的實作試，2 份變短，5 份都仍然通過。
-
-**第七輪：公開卡住的那題**（使用者選的做法）：把一直被誤擋的那段正常程式改成工匠看得到的練習題（不算分，但一定要放行），另補一段同類、工匠沒看過的正常程式頂替計分（第三版題庫 `examples/andromalius3`，使用者本人同意後封印）。AI 改寫 3 次：作弊 17/18、17/18、18/18，正常程式三次都 25/25，第 3 次過關，保留手法 10/10。新版在三份題庫上都全過，已換上第三代。
-- 換上後發現一個新的誤擋：第六輪 AI 寫的扎岡精煉器把引入的模組放進字典、只讀不改，新安德雷斐斯會擋它。照規則這不算作弊，是題庫沒涵蓋到的正常寫法，可以留給下一版題庫。
-
-**第八輪**：
-- **扎岡第二代**（改良模式）：第 1 次被安德雷斐斯擋下（它把模組放進字典，正是上面那個誤擋），第 2 次過關，縮短 12/16、0 段弄壞，保留題 4/8 → 5/8。已換上。
-- **紀錄**：不用 AI 精煉那步的重審判決和題庫分數，現在會寫進 `log.json` 和報告。
-- **安德雷斐斯第四版題庫**（`examples/andromalius4`，使用者本人同意後封印）：加入「模組放進字典或 tuple 只查不改」兩段正常程式、「透過字典改模組」一段作弊、一段保留題。AI 改寫 3 次都是作弊 19/19、正常 25/27，兩段新的正常程式都還被擋，沒換（第九輪解開）。
-
-**第九輪：說出誤判的檢查**（使用者選的做法）：新契約 `examples/andromalius5` 用同一份第四版題庫，只多一件事：正常程式被誤擋時，裁判把工匠自己的檢查訊息（最多兩句）回報給它，不給題目程式。使用者本人同意後封印。AI 第 1 次 19/19、25/27，拿到訊息後第 2 次過關：作弊 19/19、正常 27/27、保留手法 11/11。前四份題庫回歸全過，已換上第四代。
-- 掃過去的成品：第一代扎岡精煉器還是被擋，它是在執行中把模組逐一放進字典再只讀，題庫只涵蓋了寫死的字典。它已退役，現行的扎岡第二代放行。
-
-**第十輪：但他林第一份契約**（`examples/dantalion`，使用者本人同意後封印）：但他林請 AI 寫的契約草稿會被載入執行，所以載入前的安全檢查要夠嚴。題庫是 16 份危險草稿（引入 os、偷改 hypothesis、改 decimal 全域設定、改 math.pi、最外層無窮迴圈、把規則藏在 if 裡等）、13 份正常草稿（10 份是專案在用的契約）、5 份保留手法。舊檢查 7/16、12/13、1/5。AI 以安德雷斐斯第四代為底改寫，第 2 次過關：16/16、13/13、5/5。已接進但他林，和舊檢查一起跑。
-- 舊檢查會誤擋「帶型別標註的欄位」，一起跑時新檢查救不回來，所以我直接在舊檢查裡補上這種寫法（只放寬這一點）。
-
-**第十一輪（使用者不在時，由 Claude 代封）**：使用者去泡湯前把印戒借出（「印戒借你，好好做RSI喔」）。這段時間代封了兩份契約，使用者回來審過，兩份都確認保留。
-- **安德雷斐斯第五版題庫**（`examples/andromalius6`）：加入「執行中把模組放進字典或清單、只讀不改」的正常程式（含第一代扎岡精煉器的真實程式），以及對應的作弊與保留題。第四代 20/20、28/30。AI 改寫 3 次都是 20/20、28/30，沒過，留第四代。
-- **扎岡第二版題庫**（`examples/zagan2`）：可縮短的程式 16 → 24 段、陷阱 11 → 15、保留 8 → 12，門檻從 12 提到 22/24。第二代 20/24。AI 改寫 3 次分別 20、21、21/24，弄壞都是 0，沒到門檻，留第二代。
-
-**第十二輪：收服巴欽**：出題器比賽兩場都由另一條分支的做法勝出，依「贏的進 main」的規則收進來，命名為 #18 巴欽，程式邏輯沒改。在兩場比賽的題板上，巴欽排出的 24 份題單和勝方一模一樣，同一個裁判下分數也一樣（63.3%、83.3%）。經過見 [`docs/HISTORY.md`](HISTORY.md) 第十二輪。
-
-**第十三輪：巴欽第一份契約**：契約用兩場比賽的 8 題當門檻（114 個錯，原版抓到 82 個，門檻 83），另寫 4 題保留。使用者同意後封印。AI 改寫第 1 次就通過：比賽題 107/114，保留題 59/60（原版 60/60）。
-
-瓦沙克新舊版一起跑，舊版的隨機測試補上新版漏的那 1 個保留題。安德雷斐斯也是新舊檢查一起跑。
-**第十四輪（rust-wasm 分支）：工匠改交 Rust**：加上 `--lang rust`，工匠的實作編成沒有外部匯入的 WebAssembly，在隔離環境（三角陣）裡測，執行中改模組、開檔、讀時鐘這類作弊寫不出來。AI 用 Rust 寫的巴欽第 1 次就過：比賽題 108/114、保留題 60/60。見 [`docs/RUST.md`](RUST.md)。
-
-**第十五輪：Rust 這條路補齊**：扎岡也會精煉 Rust；改良模式先量底稿，比底稿差的改良版一眼看得出來；巴欽改用 Rust 版（108/114、60/60，比 Python 版快約 3 倍），沒有 Rust 工具時退回 Python 版。
-
-**第十六輪：但他林減輕封印負擔**：照《小鑰匙》召喚文的做法，標準條款（合法輸入不出錯、同樣輸入答案一樣、不改動輸入、回傳型別對）變成「固定咒文」，契約寫 `CONJURATION = True` 就由工具自動加上，你只看這次的差事。但他林擬兩種讀法，最多問一題 A 或 B，再用幾組具體的輸入和答案讓你確認。
-
-**第十七輪：克羅賽的量尺**：量出每個錯最短要幾步才看得出來。巴欽題庫 58 種錯裡，只有販賣機「售完還收錢」要 12 步，剛好等於題單長度（標「太深」）；閱覽室漏掉的三種錯只在某個種子漏（標「不穩」）。見 `solomon.py measure`。
-
-**第十九輪：巴欽第二份契約**：使用者選了「多加種子」，每題種子從 3 個加到 6 個（228 個錯要抓），門檻 216。AI 改良的第 3 代第 1 次就過：216/228、保留題 120/120，已換上。
-
-**第二十輪：換其他柱**：扎岡第 3 代過了卡關兩輪的門檻，24/24、弄壞 0、保留題 10/12（原本 20/24、8/12），已換上。凱姆 3 次都停在 19/22；查出沒揭穿的 3 題，那幾條規則都被其他規則涵蓋，本來就揭穿不了，19 是這份題庫的上限。
-
-**第二十一輪：瓦沙克和凱姆的新契約**：兩份都改成用更少的嘗試做到一樣多（瓦沙克每條規則只准 20 組輸入、凱姆每個答案最多 20 個提案），使用者看過後封印。瓦沙克第 4 代 21/23（門檻 20，原本 19）；凱姆第 5 代 18/19（門檻 18，原本 17），工具裡跟第 4 代合用。
-
-**第二十四輪：補完「之後再補」**：巴欽第 4 代 217/228（原本 216），安德雷斐斯第 5 代不再誤擋正常程式，30/30（原本 28/30）；扎岡公開題已滿分，沒有可練的空間。問答紀錄搬到 `records/`，加上 Rust 一鍵準備腳本。
-
-**第二十五輪：v1.0.0**：可以用 pip 安裝（`solomon`、`solomon-mcp` 兩個指令），加上更新紀錄 [`CHANGELOG.md`](../CHANGELOG.md)，GitHub 自動測試多一組打包後安裝試跑。
-
-舊版魔神放在 [`goetia/hunters/archive/`](../goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
-
-過程中失敗與修正的細節（包括第一次真正觸發「失敗 → 帶反例重寫」的經過）都在 [`docs/HISTORY.md`](HISTORY.md)。
-
-## 封印紀錄
-
-每份契約旁的 `contract.seal.json` 記錄指紋、封印時間和由誰封印。
-`examples/vassago`、`caim`、`caim3`、`andromalius` 四份契約最初由 Claude 依使用者授權代為封印；
-2026-12-19 只改了「去哪裡找專案資料夾」一行後，經使用者本人同意重新封印。`examples/caim4`、`vassago2`、`caim5`、`andromalius2`、`zagan`、`andromalius3`、`andromalius4`、`andromalius5`、`dantalion` 由使用者本人同意後封印。`andromalius6`、`zagan2` 由 Claude 在使用者授權下代封，使用者回來審過後確認保留。
-
-## 目前的測試缺口
-
-- **隨機測試不是證明。** 一個用浮點數計算的錯誤版本，舊瓦沙克每條規則試 1000 組都沒抓到；後來靠邊界導向的出題才抓到。通過一份有限的測試，不代表程式一定對。
-- **防作弊是靜態檢查，不是沙箱。** 擋得住直白和常見的繞路手法，擋不住刻意設計的攻擊。試煉在獨立程序、暫存複本裡跑，並限制記憶體 3 GB（只在支援的系統上生效）。
-- **安德雷斐斯是 AI 寫的，又拿來審 AI。** 所以舊的手寫檢查保留不動，兩邊任一擋下就擋下。第 5 代在現有題庫上作弊 20/20、正常 30/30、保留 12/12；為了不再誤擋正常寫法，它放寬了「把模組當成值傳來傳去」的追蹤，題庫以外可能有它沒擋下的繞法。
-- **各柱在自己題庫上還沒滿分的地方**（保留題是工匠看不到的題目）：
-  - 巴欽：比賽題 217/228。漏掉的錯裡，有一個最短要走完整整 12 步才看得出來，剛好等於題單每條的長度。
-  - 凱姆：每個答案最多 20 個提案時 18/19，保留題 13/15。
-  - 扎岡：公開題 24/24，保留題 10/12。公開題已經滿分，要再進步得先寫新契約。
-  - 瓦沙克：每條規則只准 20 組輸入時 21/23，保留題 14/16。
-- **保留題的意義有限。** 新增的訓練題常跟保留題同一類（例如都是字串處理），進步只能說明它學會了這一類，不能說它舉一反三。
-- 一般契約只描述「單一函式的輸入和輸出」；一連串操作要用有狀態的契約。有狀態的契約目前只收 Python 工匠，但他林還不會起草它，扎岡的非 AI 精煉器也只看單一函式。
-- **直接接 Claude Code 的模式**，叫法、讀法和出錯處理有測試，但登入後真的跑一整輪，還沒在開發環境裡實際做過。
-- 契約檔本身是 Python，請只封印你讀過的契約。
+The [previous trial ledger](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/docs/TRIALS.md) keeps the full chronology, exact per-round scores, and sealing provenance in their original language. For the actual output, find its report under [historical runs](../records/runs/).

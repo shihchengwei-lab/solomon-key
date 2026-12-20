@@ -1,13 +1,15 @@
-# 維護工具
+# Maintenance tools
 
-平常使用從 [CLI 指南](../docs/GUIDE.md) 開始。這個目錄留給開發與重現。
+For normal use, start with the [user guide](../docs/GUIDE.md). These are development tools:
 
-| 工具 | 用途 |
-|---|---|
-| [score_bench.py](score_bench.py) | 對同一份已封印契約重算整包題庫，列出揭穿數與誤判。 |
-| [score_file.py](score_file.py) | 用一份契約評一個候選檔，逐條看規則結果或讀評分。 |
-| [score_old.py](score_old.py) | 早期瓦沙克的比較腳本；只為讀懂或重現當時評分的做法保留，不是現行題庫入口，也不會自動載入當時的引擎版本。 |
-| [setup_rust.sh](setup_rust.sh) | 安裝 [Rust/Wasm 模式](../docs/RUST.md)所需元件。 |
-| [smoke_installed.sh](smoke_installed.sh) | 從乾淨環境驗證裝好的 CLI；由 [GitHub Actions](../.github/workflows/tests.yml) 呼叫。 |
+| Tool | Purpose |
+| --- | --- |
+| [score_bench.py](score_bench.py) | Score a directory against a sealed contract; count caught faults and false positives. |
+| [score_file.py](score_file.py) | Run one candidate under a sealed contract and report its rule results or benchmark score. |
+| [score_old.py](score_old.py) | Historical comparison script; it does not automatically restore the original judge. |
+| [setup_rust.sh](setup_rust.sh) | Prepare [Rust/Wasm mode](../docs/RUST.md). |
+| [smoke_installed.sh](smoke_installed.sh) | Exercise the installed CLI outside the checkout; used in [CI](../.github/workflows/tests.yml). |
 
-要比較歷代結果，先看[實測索引](../docs/TRIALS.md)列出的版本、題庫與測試預算，不用當前分數代替舊報告。
+Use the exact versions, inputs and budget referenced in the [trial index](../docs/TRIALS.md) when reproducing historical scores.
+
+Maintain user-facing docs in English. Update the canonical guide rather than creating a parallel translation. Keep historical reports and sealed inputs in their original language.

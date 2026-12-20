@@ -1,54 +1,21 @@
-# 更新紀錄
+# Changelog
 
-版本號照 [語意化版本](https://semver.org/lang/zh-TW/)。早期逐輪開發過程見[開發紀錄](docs/HISTORY.md)；實測分數與封存戰報見[實測索引](docs/TRIALS.md)。
+Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
-## [Unreleased]
+## Unreleased
 
-### 新增
-- 真實案例契約：HBase PR #8939 快取大小帳（`examples/block_cache`）、Kafka PR #24292 索引快取開關帳（`examples/index_cache`），各附框架版，都由使用者封印；AI 工匠都過關。
-- 考卷 `examples/vassago_machine3`（HBase，8 次改良都沒過）與 `examples/vassago_machine4`（加上 Kafka）。
-- **瓦沙克有狀態出題器第 2 代**（`goetia/hunters/vassago_machine_v2.py`）：第四份考卷第 3 次過關。Kafka 公開題 8/9→9/9、HBase 8/9、虔誠度舊題 20/20、難題 9/10、保留題 17→18/24；第 1 代移到 `hunters/archive`。
+- Added Python regression models of HBase's block cache and Kafka's index cache, including framed versions. These model the reported behavior and do not test the upstream Java code.
+- Added the third and fourth stateful-generator benchmarks. Generator v2 improved Kafka public recall from 8/9 to 9/9, retained HBase 8/9 and improved combined held-out recall from 17/24 to 18/24 in the no-examples comparison.
+- Archived historical runs under `records/runs/`, separated new run output from the archive, and consolidated the current documentation into one English edition.
 
-## [1.1.0] - 2026-12-20
+## [1.1.0](https://github.com/shihchengwei-lab/solomon-key/tree/v1.1.0) — 2026-12-20
 
-只有新增，舊用法都沒變：v1.0.0 的測試在這版照樣通過，27 份封印的指紋都對得上，函式契約的描述、挑漏洞、判題輸出和反例存檔跟 v1.0.0 逐字相同。
+- Added stateful contracts: commands and queries over explicit state, sequence testing, step-by-step counterexamples and replay. Existing function-contract behavior remained compatible.
+- Added framed stateful contracts: the human reviews the trusted frame, and the craftsman implements only the listed hooks. The judge still checks the whole assembled implementation.
+- Added the Devotion cases and harder held-out variants, the first stateful generator, and batch scoring with `tools/score_bench.py`.
+- Improved draft auditing of structured query results and added checks protecting framed contracts. See the frozen changelog for the detailed validation results.
 
-### 新增
-- **有狀態的契約**（`KIND = "machine"`）：驗一連串操作。工匠交 `start`、指令、查詢一組函式，狀態用一般資料傳進傳出；瓦沙克隨機排操作順序，每一步都檢查，反例縮到最短的操作順序並寫成看得懂的步驟。固定條款 M1（只准丟列出的錯）、M2（同樣順序結果一樣）、M3（回傳型別）。凱姆、封印、MCP 的 describe/judge/audit 都支援。範例：`examples/incense_stage`。
-- **《願行》虔誠度五階段契約**（`examples/devotion`，使用者本人封印）與錯誤版本題庫：公開 12/12、保留 8/8 揭穿，正確版本 5/5 通過；AI 工匠第 1 次就交出能過的版本。
-- **附框架的有狀態契約**：契約可以附一段框架（`FRAME`、`HOOKS`、`FRAME_TEXT`），框架負責的規則由框架保證，工匠只寫小函式。安德雷斐斯新增純函式檢查（`scan_pure`），擋下在呼叫之間偷記狀態的寫法。五階段試驗：38 個錯誤版本有 29 個寫不出來。框架版五階段契約（`examples/devotion_framed`，使用者本人封印）上，AI 工匠第 1 次就交出能過的小函式。
-- **框架迴圈第 1 圈**：把裁判追不上的錯交給 AI 提議成框架規則，負責人封印後那類錯就寫不出來。先前用出題 AI 找出 10 個裁判 3 個種子都漏抓的錯，收成考卷 `examples/vassago_machine2`（使用者本人封印），4 次改良裁判都沒過門檻（新錯 0、0、1、0），現行出題器保留。改走框架：沒看過現行框架的 AI 只看原契約和這 10 個錯，提出的框架讓 10 個錯用一般寫法都寫不出來；再往前推，框架另外負責步數怎麼加、五個階段名稱、四個門檻一個不漏地數，工匠只寫 `reached(門檻, 虔誠度)`。框架版小函式剩下的 7 個錯只剩 2 個寫得出（都是把「大於或等於」寫成「大於」），範例就抓到。新契約 `examples/devotion_reached`（使用者本人封印），AI 工匠第 1 次就過，程式量從完整實作約 500 個語法節點、兩個小函式 87 個降到 18 個。代價：步數怎麼加、階段名稱、門檻怎麼數，改由負責人封印前看框架保證。紀錄在 `records/frame_round1`。
-- `tools/score_bench.py`：用封印契約判整個題庫資料夾，算揭穿數和誤判數。
-- **難題庫**（`examples/devotion/bench_hard`、`bench_hard_heldout`）與考卷 `examples/vassago_machine`（使用者本人封印）。
-- **瓦沙克有狀態出題器第 1 代**（`goetia/hunters/vassago_machine_v1.py`）：AI 依考卷寫成，第 1 次過關。每條規則 200 組時公開難題 6/10→9/10、保留難題 4/8→7/8；出題器抓到的反例會逐步縮短。
+## [1.0.0](https://github.com/shihchengwei-lab/solomon-key/tree/v1.0.0) — 2026-12-20
 
-### 修正
-- 凱姆替有狀態契約挑漏洞時，原本看不懂 dict 型的查詢值（拿掉階段規則也說沒漏洞）；改成逐欄位變造，並拿範例裡同一查詢出現過的別的值互換。
-
-- 安德雷斐斯的純函式檢查原本擋不到「用 `dict`、`type` 這類內建名稱當名字」：小函式和框架接在同一個檔案，框架呼叫內建時會跑到工匠的程式，在框架版契約下能偷改框架、寫出「14 天循環」這類原本寫不出來的錯（裁判 3 個種子都沒抓到）。現在函式外面用內建名稱當名字（函式、匯入、賦值）一律退件。紅隊另外硬寫的 55 份鑽漏洞版本，原本就被完整檢查（`scan_machine` 加 `scan_pure`）全部擋下；給紅隊完整檢查的第 2 輪被安全過濾擋下，沒跑完。
-
-## [1.0.0] - 2026-12-20
-
-第一個正式版本。
-
-### 可以做的事
-- **契約流程**：寫契約（或請但他林從口語需求起草，最多問一題）、凱姆挑漏洞、由人封印、召喚工匠寫實作、安德雷斐斯查作弊、瓦沙克用屬性測試轟炸、歐若博司下判決、扎岡精煉。反例會存檔並在下次先重跑。
-- **接 AI 的三種方式**：劇本模式（示範用）、信箱模式（任何 AI 或人都能回答）、`--medium claude-cli`（直接叫本機的 Claude Code，關掉工具、在空資料夾裡跑，出錯就停下）。
-- **MCP 服務**：`solomon-mcp` 開放 describe、judge、audit 三個工具，讓 Claude Code 寫程式時拿封印好的契約驗自己的程式。不開放封印、解封和題庫評分。
-- **Rust 模式**：`--lang rust` 把工匠的 Rust 編成沒有外部匯入的 WebAssembly，在三角陣裡測。`tools/setup_rust.sh` 準備環境。
-- **狀態機題單**：巴欽照狀態表排事件題單，弗卡斯補測下一步才露餡的錯，克羅賽量每個錯最短要幾步才看得出來。
-- **改良模式**：`summon --base`，新版必須在公開題上贏過現行版才算數；工匠只會知道漏了哪些公開題，看不到保留題。
-
-### 安裝
-- 可以用 pip 安裝：`pip install "solomon-key[all] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.0.0"`，裝好後有 `solomon` 和 `solomon-mcp` 兩個指令。只要 Python 部分可以不加 `[all]`。
-- 需要 Python 3.12 以上。隨機測試套件 hypothesis 釘在 6.177.1，讓同一份契約每次跑出一樣的結果。
-
-### 各柱現在用的版本（括號是在自己封印題庫上的分數）
-- 瓦沙克第 4 代（每條規則 20 組輸入時 21/23，保留 14/16）
-- 凱姆第 5 代，跟第 4 代合用（每個答案 20 個提案時 18/19，保留 13/15）
-- 安德雷斐斯第 5 代，跟手寫檢查合用（作弊 20/20、正常 30/30、保留 12/12）
-- 扎岡第 3 代（24/24、弄壞 0、保留 10/12）
-- 巴欽第 4 代 Rust 版（217/228、保留 120/120）；沒有 Rust 時用第 1 代 Python 版
-
-### 已知限制
-見 README 的「目前的限制」。直接接 Claude Code 的模式，登入後真的跑一整輪，還沒在開發環境裡實際做過。
+- First installable release: local CLI, MCP server, contract drafting and audit, human sealing, deterministic judge, counterexample replay and refinement.
+- Included scripted, inbox and Claude CLI modes, optional Rust/Wasm evaluation, finite-state event planning, and incumbent-based improvement mode.
