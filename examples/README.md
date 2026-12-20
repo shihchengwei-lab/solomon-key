@@ -10,4 +10,4 @@
 | 從開源 PR 提煉出的回歸案例 | [HBase 區塊快取](block_cache/README.md)、[Kafka 索引快取](index_cache/README.md)（`main`；這些是 Python 縮版） |
 | 比較出題器本身，而不是驗應用程式 | [第四份瓦沙克考卷](vassago_machine4/contract.py)與[實測紀錄](../docs/TRIALS.md)（`main`） |
 
-`bench*`、`runs/` 和各柱的歷代契約用來重跑或追溯結果。要改自己的契約，先把起始範例複製到其他目錄，保留原有封印與紀錄。
+`bench*` 和各柱的歷代契約留在各範例旁，供重跑和比較。舊的試跑報告集中在[歷史試跑紀錄](../records/runs/)；你自己產生的 `runs/` 不進 Git。要改自己的契約，先把起始範例複製到其他目錄，保留原有封印與紀錄。

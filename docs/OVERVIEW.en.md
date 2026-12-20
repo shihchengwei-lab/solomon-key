@@ -73,7 +73,7 @@ These contracts are acceptance criteria, not Design by Contract. They are checke
 5. **Trial:** Andromalius checks the seal and scans the code for cheating. Vassago runs the examples, replays saved counterexamples, then runs Hypothesis property tests per rule. Orobas gives the verdict without any AI. The same contract and code always get the same verdict.
 6. **Refine:** after a pass, Zagan tries to make the code shorter. The shorter version only replaces the passing one if it passes everything again. The passing version is saved before refinement starts.
 
-Every run is recorded next to the contract in `runs/<time>/`: each attempt, `log.json`, and `report.md`.
+Your runs are recorded next to the contract in `runs/<time>/`: each attempt, `log.json`, and `report.md`. The project’s [historical runs](../records/runs/) are separate from newly generated output.
 
 ## The modules
 

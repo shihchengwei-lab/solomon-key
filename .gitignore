@@ -7,3 +7,8 @@ inbox/
 build/
 *.egg-info/
 dist/
+
+# Local development and generated example runs
+/.venv/
+/.pytest_cache/
+/examples/*/runs/

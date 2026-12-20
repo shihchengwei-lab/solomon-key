@@ -61,6 +61,7 @@ bash run_demo.sh
 | 想知道哪一輪真的進步、哪一輪沒過 | [實測及封存索引](docs/TRIALS.md) · [逐輪開發紀錄](docs/HISTORY.md) |
 | 找原始對話、跑分與框架試煉材料 | [原始紀錄索引](records/README.md) |
 | 追版本、看尚未發版的變動 | [更新紀錄](CHANGELOG.md) |
+| 維護、比較題庫、驗證打包 | [維護工具](tools/README.md) |
 
 ## 目前的限制
 

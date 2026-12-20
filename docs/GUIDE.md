@@ -131,7 +131,7 @@ python3 solomon.py plan    <狀態表.json> --seed 7 --strategy furcas  # 弗卡
 python3 solomon.py summon  <契約.py> --medium claude-cli                   # 用本機的 Claude Code（claude -p）
 ```
 
-每次召喚的紀錄放在契約旁的 `runs/<時間>/`：每一版實作、`log.json`、`report.md`（含邊界漏洞報告與最終程式碼）。 一旦通過，先存成品和報告；就算後續精煉沒完成，也能拿到已通過的版本。
+自己的試跑寫在契約旁，專案以前的試跑集中在[歷史紀錄](../records/README.md)。每次召喚的紀錄放在契約旁的 `runs/<時間>/`：每一版實作、`log.json`、`report.md`（含邊界漏洞報告與最終程式碼）。 一旦通過，先存成品和報告；就算後續精煉沒完成，也能拿到已通過的版本。
 
 弗卡斯的測法與成績見[實驗索引](TRIALS.md#封存試煉)。
 
