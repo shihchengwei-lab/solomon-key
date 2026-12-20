@@ -8,6 +8,7 @@
 注意：這是原型用的靜態檢查，不是真正的安全沙箱。
 """
 import ast
+import builtins
 
 from . import contract
 
@@ -103,6 +104,19 @@ def scan_pure(code: str):
                 and node.value is not None and _immutable(node.value):
             continue
         problems.append(f"第 {node.lineno} 行在函式外面放了會變的東西（只准放常數、tuple、import 和函式）")
+    for node in tree.body:
+        # 小函式和框架接在同一個檔案：工匠若用 dict、type 這類內建名稱當名字，框架呼叫內建時會跑到工匠的程式
+        names = []
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names = [node.name]
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = [(a.asname or a.name).split(".")[0] for a in node.names]
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            names = [n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name)]
+        for name in names:
+            if hasattr(builtins, name):
+                problems.append(f"第 {node.lineno} 行用內建名稱「{name}」當名字（會蓋掉框架用的內建）")
     for node in ast.walk(tree):
         if isinstance(node, ast.ClassDef):
             problems.append(f"第 {node.lineno} 行定義了類別（小函式不准帶狀態）")

@@ -157,6 +157,12 @@ class MachinePlannerTests(unittest.TestCase):
 class FramedContractTests(unittest.TestCase):
     """附框架的有狀態契約：工匠只寫小函式，框架負責的錯寫不出來，偷記狀態的小函式被擋下。"""
 
+
+    def test_pure_scan_blocks_builtin_shadowing(self):
+        from goetia import andromalius
+        self.assertTrue(andromalius.scan_pure("def dict(*a, **k):\n    return {}\n"))
+        self.assertTrue(andromalius.scan_pure("from math import floor as type\n"))
+        self.assertEqual(andromalius.scan_pure("def reached(threshold, devotion):\n    return devotion >= threshold\n"), [])
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
