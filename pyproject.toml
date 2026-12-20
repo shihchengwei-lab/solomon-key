@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solomon-key"
+version = "1.0.0"
+description = "Contract-first acceptance testing for AI-written code: sealed rules, deterministic property tests, replayable counterexamples."
+readme = "docs/OVERVIEW.en.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "shihchengwei-lab" }]
+keywords = ["testing", "property-based testing", "hypothesis", "ai", "llm", "acceptance testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+# 版本釘死：同一份契約每次跑出一樣的結果
+dependencies = ["hypothesis==6.177.1"]
+
+[project.optional-dependencies]
+rust = ["wasmtime==51.0.0"]
+mcp = ["mcp==2.3.0"]
+all = ["wasmtime==51.0.0", "mcp==2.3.0"]
+
+[project.scripts]
+solomon = "solomon:main"
+solomon-mcp = "solomon_mcp:main"
+
+[project.urls]
+Homepage = "https://github.com/shihchengwei-lab/solomon-key"
+Changelog = "https://github.com/shihchengwei-lab/solomon-key/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["solomon", "solomon_mcp"]
+packages = ["goetia", "goetia.hunters", "goetia.rust", "goetia.templates"]
+
+[tool.setuptools.package-data]
+"goetia.hunters" = ["*.rs"]
+"goetia.rust" = ["*.rs"]

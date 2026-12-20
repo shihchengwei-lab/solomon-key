@@ -4,6 +4,15 @@
 
 Solomon’s Key is a local Python CLI that tests AI-written implementations against executable acceptance criteria. A human approves a contract: plain-language rules, executable checks, input ranges, and expected examples. An AI can write the implementation; a non-AI judge checks its behavior with Hypothesis, saves counterexamples, and replays them on later attempts.
 
+## Install
+
+```sh
+python3 -m pip install "solomon-key[all] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.0.0"
+solomon --version
+```
+
+This installs two commands: `solomon` (the same as `python3 solomon.py` below) and `solomon-mcp` (the MCP server). Python 3.12 or later is required. Drop `[all]` for the Python-only core; `[rust]` adds wasmtime for Rust mode and `[mcp]` adds the MCP server. The example contracts and the demo script live in the source tree, so clone the repository to run the demo. See [CHANGELOG.md](../CHANGELOG.md) for versions (in Chinese).
+
 ## Run the scripted demo
 
 Use Python 3.12 and Bash (WSL on Windows). No model account or Rust toolchain is needed for this demo.
@@ -136,7 +145,8 @@ Run the project's tests with `python3 -m pip install pytest` and `python3 -m pyt
 `solomon_mcp.py` is an MCP server with three tools. Add it once:
 
 ```sh
-claude mcp add solomon -- python3 /full/path/solomon-key/solomon_mcp.py --root /your/project
+claude mcp add solomon -- solomon-mcp --root /your/project
+# from a source checkout instead: claude mcp add solomon -- python3 /full/path/solomon-key/solomon_mcp.py --root /your/project
 ```
 
 - `describe`: show a contract's rules, examples and seal state.

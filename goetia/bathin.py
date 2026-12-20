@@ -27,6 +27,21 @@ SLOTS = bathin_v1.SLOTS   # 一份題單的題目數
 RUST_SOURCE = Path(__file__).with_name("hunters") / "bathin_v4.rs"
 BUILD_DIR = Path(__file__).with_name("hunters") / "build"
 
+
+def _build_dir():
+    """編好的 wasm 放哪裡：預設在套件旁邊；裝在不能寫的地方（例如系統的 site-packages）時，改放使用者的快取資料夾。"""
+    import os
+    import tempfile
+    for d in (BUILD_DIR, Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "solomon-key"):
+        try:
+            d.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=d):
+                pass
+            return d
+        except OSError:
+            continue
+    return Path(tempfile.mkdtemp(prefix="solomon-key-build-"))
+
 _rust = {"tried": False, "fn": None, "why": None}
 _last = {"engine": None}
 
@@ -46,7 +61,7 @@ def _rust_planner():
         _rust["why"] = "現行 Rust 版沒過安德雷斐斯：" + problems[0]
         return None
     key = hashlib.sha256(source.encode() + malphas.SHELL.read_bytes()).hexdigest()[:16]
-    wasm = BUILD_DIR / f"bathin_v4-{key}.wasm"
+    wasm = _build_dir() / f"bathin_v4-{key}.wasm"
     if not wasm.exists():
         built = malphas.build(source, wasm)
         if not built["ok"]:

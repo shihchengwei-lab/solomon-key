@@ -17,7 +17,9 @@ from .grimoire import tag
 from .marbas import extract_code
 from .seal import show
 
-EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "offering" / "contract.py"
+# 給但他林看的契約格式範例。從原始碼資料夾跑時用 examples/ 裡那份；用 pip 裝的時候用套件裡附的同一份。
+_REPO_EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "offering" / "contract.py"
+EXAMPLE = _REPO_EXAMPLE if _REPO_EXAMPLE.exists() else Path(__file__).with_name("templates") / "offering_contract.py"
 
 
 def scan_draft(code: str):

@@ -362,3 +362,13 @@ python3 solomon.py summon <契約> --medium claude-cli
 4. **文件**：README 的限制段落換成現在的數字；英文文件補成完整說明（`docs/OVERVIEW.en.md`）。
 5. 這段期間開發環境重開了三次，召喚中斷後用同一份答案重跑，沒有重新請工匠作答，也沒刪掉任何紀錄以外的東西（只刪了中斷那幾次留下的半套 runs 資料夾）。
 
+## 第二十五輪：打包，上 v1.0.0（2026-12-20）
+
+使用者選了「開始打包」。
+
+1. **套件**：加上 `pyproject.toml`，套件名 `solomon-key`，版本 1.0.0，需要 Python 3.12 以上。裝好後有 `solomon`、`solomon-mcp` 兩個指令；`[rust]`、`[mcp]`、`[all]` 三組選配。hypothesis 照舊釘死版本。
+2. **裝在別處也能跑**：但他林要看的契約範例改成套件也附一份（跟 `examples/offering/contract.py` 一模一樣，有測試盯著）；巴欽編好的 wasm 放不進套件資料夾時，改放使用者的快取資料夾。`solomon --version` 印出版本。
+3. **更新紀錄**：新增 `CHANGELOG.md`，第一筆是 1.0.0。版本號在 `pyproject.toml`、`goetia/__init__.py`、`CHANGELOG.md` 三處，測試確認三處一樣。
+4. **測試**：新增 3 個測試，共 64 個。GitHub 自動測試多一組「打包後安裝試跑」：打包、裝進乾淨的虛擬環境，在專案資料夾外面跑挑漏洞、封印、召喚，再用 MCP 列工具。
+5. **標籤**：打上 `v1.0.0`。
+

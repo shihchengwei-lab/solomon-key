@@ -4,7 +4,7 @@
 
 > **Solomon's Key is a contract-first test harness for AI-written code.** Seal rules and examples, run deterministic property-based tests, and replay the counterexamples. It also has a state-aware test generator and an optional Rust/WebAssembly execution path.
 
-[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [五分鐘跑示範](#五分鐘跑起來) · [用 Claude Code 跑一整輪](#用-claude-code-跑一整輪) · [在 Claude Code 裡判題（MCP）](#在-claude-code-裡判題mcp) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
+[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [安裝](#安裝) · [五分鐘跑示範](#五分鐘跑起來) · [用 Claude Code 跑一整輪](#用-claude-code-跑一整輪) · [在 Claude Code 裡判題（MCP）](#在-claude-code-裡判題mcp) · [契約範例](examples/offering/contract.py) · [English guide](docs/OVERVIEW.en.md) · [Ragnarok 戰報](https://github.com/shihchengwei-lab/solomon-key/blob/e0f37cd23d36e4ffe9895b74a0c2b284ef1962f4/arena/matches/2026-12-19/REPORT.md)
 
 ![戴著印戒的手在契約上留下紅蠟印，三角陣裡的魔神將另一張紙遞出陣線。](docs/assets/sealing-the-contract-ring-a585961d.webp)
 
@@ -18,6 +18,15 @@
 1. **人決定什麼叫對**：用白話規則加幾個範例寫成契約，封印後 AI 改不到。
 2. **AI 負責寫**：只看得到規則文字和失敗原因，看不到檢查程式。
 3. **不用 AI 的裁判負責判**：隨機輸入大量轟炸、找最小反例，結果可重現。
+
+## 安裝
+
+```sh
+python3 -m pip install "solomon-key[all] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.0.0"
+solomon --version
+```
+
+裝好後有 `solomon`（等於下面的 `python3 solomon.py`）和 `solomon-mcp`（MCP 服務）兩個指令。需要 Python 3.12 以上。只要 Python 部分可以不加 `[all]`；`[rust]` 只裝 Rust 模式要的 wasmtime，`[mcp]` 只裝 MCP 服務要的套件。範例契約和示範腳本在原始碼裡，要跑示範請照下一節把專案下載下來。版本變動見 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 五分鐘跑起來
 
@@ -156,7 +165,8 @@ python3 solomon.py summon mine/contract.py --medium claude-cli --max-attempts 3 
 你在 Claude Code 裡寫自己的專案時，可以讓它隨時拿封印好的契約驗剛寫的程式，不用離開對話。在終端機加一次：
 
 ```sh
-claude mcp add solomon -- python3 /完整路徑/solomon-key/solomon_mcp.py --root /你的專案資料夾
+claude mcp add solomon -- solomon-mcp --root /你的專案資料夾
+# 沒用 pip 安裝的話：claude mcp add solomon -- python3 /完整路徑/solomon-key/solomon_mcp.py --root /你的專案資料夾
 ```
 
 之後 Claude Code 多了三個工具：
@@ -245,6 +255,8 @@ Claude Code 本來就能讀你電腦上的檔案，所以 MCP 不負責把契約
 **第二十一輪：瓦沙克和凱姆的新契約**：兩份都改成用更少的嘗試做到一樣多（瓦沙克每條規則只准 20 組輸入、凱姆每個答案最多 20 個提案），使用者看過後封印。瓦沙克第 4 代 21/23（門檻 20，原本 19）；凱姆第 5 代 18/19（門檻 18，原本 17），工具裡跟第 4 代合用。
 
 **第二十四輪：補完「之後再補」**：巴欽第 4 代 217/228（原本 216），安德雷斐斯第 5 代不再誤擋正常程式，30/30（原本 28/30）；扎岡公開題已滿分，沒有可練的空間。問答紀錄搬到 `records/`，加上 Rust 一鍵準備腳本。
+
+**第二十五輪：v1.0.0**：可以用 pip 安裝（`solomon`、`solomon-mcp` 兩個指令），加上更新紀錄 [`CHANGELOG.md`](CHANGELOG.md)，GitHub 自動測試多一組打包後安裝試跑。
 
 舊版魔神放在 [`goetia/hunters/archive/`](goetia/hunters/archive/)，可以用 `python3 tools/score_file.py <契約> <檔案>` 重算任何版本在任何題庫上的分數。
 

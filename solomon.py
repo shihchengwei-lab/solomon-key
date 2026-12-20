@@ -21,7 +21,9 @@ from goetia.grimoire import GRIMOIRE, tag
 
 
 def main():
+    import goetia
     ap = argparse.ArgumentParser(description="所羅門的小鑰匙")
+    ap.add_argument("--version", action="version", version=f"solomon-key {goetia.__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("grimoire")
     a = sub.add_parser("audit"); a.add_argument("contract")
