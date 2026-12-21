@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Solomon's Key: contract-first acceptance testing for AI-written Python."""
 import argparse
+import io
 import subprocess
 import sys
 
@@ -9,6 +10,13 @@ from goetia.grimoire import GRIMOIRE, tag
 
 
 def main():
+    # Pipes and files have a fixed wire encoding. Keep the terminal's codec
+    # and escape unsupported characters so display cannot interrupt a trial.
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding=None if stream.isatty() else "utf-8",
+                               errors="backslashreplace")
+
     import goetia
     ap = argparse.ArgumentParser(description="Solomon's Key: contract-first acceptance testing.")
     ap.add_argument("--version", action="version", version=f"solomon-key {goetia.__version__}")
