@@ -8,6 +8,8 @@
 
 ## Quick start
 
+For an existing candidate, start with the [CI walkthrough: wrong, replayed, fixed](docs/CI.md).
+
 Install the latest tagged release with Python 3.12 or later:
 
 ```sh

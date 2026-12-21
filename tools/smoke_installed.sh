@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 在專案資料夾以外，用「已經 pip 安裝好」的 solomon 跑一輪：版本、挑漏洞、封印、召喚、MCP 工具清單。
+# 在專案資料夾以外，用「已經 pip 安裝好」的 solomon 跑一輪：版本、挑漏洞、封印、召喚、判題、MCP 工具清單。
 # 用法：bash tools/smoke_installed.sh   （solomon 和 solomon-mcp 要在 PATH 上）
 set -euo pipefail
 src="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,6 +15,8 @@ solomon audit c/contract.py
 solomon seal c/contract.py --yes
 solomon summon c/contract.py --medium scripted --script s --max-attempts 1 --trials 50
 grep -q "結果：通過" c/runs/*/report.md
+
+python "$src/examples/deep_trial/ci_demo.py" "$work/judge-demo"
 
 python - <<'PY'
 import asyncio, shutil

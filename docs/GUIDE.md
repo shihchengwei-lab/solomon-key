@@ -87,7 +87,7 @@ Exit codes: **0** when the requested checks pass, **1** when the candidate or se
 
 ## Command reference
 
-Run `solomon --help` or `solomon <command> --help` for exact flags. In a source checkout, use `python3 solomon.py` instead of `solomon`.
+Run `solomon --help` or `solomon <command> --help` for exact flags. In a source checkout, use `python3 solomon.py` instead of `solomon`. To add a check to a trusted project, follow the [CI walkthrough and troubleshooting guide](CI.md).
 
 | Command | Purpose |
 | --- | --- |
