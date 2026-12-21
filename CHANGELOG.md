@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
+## Unreleased
+
+- Inbox runs use separate folders so a previous answer cannot be mistaken for a new reply. Scripted refinement is selected by the workflow, not by prompt wording.
+
 ## [1.4.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.0) — 2026-12-21
 
 - Added `judge` for existing Python candidates and [`judge --deep`](docs/GUIDE.md#optional-deep-trial) for explicit, budgeted routes beyond a stateful contract's normal horizon. `deep-trial` remains an alias.

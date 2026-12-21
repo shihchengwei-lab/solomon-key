@@ -59,11 +59,9 @@ class SummonPersistenceTests(unittest.TestCase):
             return PASS
 
         class TimingOut(marbas.ScriptedMedium):
-            def write(inner, prompt):
-                if "你是扎岡" in prompt:
-                    self.assertIsNone(self._files("py", PASS)["refine"])
-                    raise TimeoutError("test timeout")
-                return super().write(prompt)
+            def refine(inner, prompt, *, lang):
+                self.assertIsNone(self._files("py", PASS)["refine"])
+                raise TimeoutError("test timeout")
 
         args = ["solomon.py", "summon", str(self.contract), "--medium", "scripted", "--script",
                 str(self.scripts), "--max-attempts", "1", "--trials", "8"]
@@ -80,11 +78,9 @@ class SummonPersistenceTests(unittest.TestCase):
         (self.scripts / "attempt_1.py").write_text(PASS)
 
         class BrokenProvider(marbas.ScriptedMedium):
-            def write(inner, prompt):
-                if "你是扎岡" in prompt:
-                    self.assertTrue(self._files("py", SHORT)["shrink"]["accepted"])
-                    raise RuntimeError("test provider exit")
-                return super().write(prompt)
+            def refine(inner, prompt, *, lang):
+                self.assertTrue(self._files("py", SHORT)["shrink"]["accepted"])
+                raise RuntimeError("test provider exit")
 
         with contextlib.redirect_stdout(io.StringIO()), patch.object(zagan, "shrink", return_value=SHORT):
             result = summon.summon(self.contract, BrokenProvider(self.scripts), max_attempts=1, trials=8)
@@ -109,12 +105,10 @@ class SummonPersistenceTests(unittest.TestCase):
             return [], [], None, {"passed": True, "reasons": []}
 
         class TimingOut(marbas.ScriptedMedium):
-            def write(inner, prompt):
-                if "你是扎岡" in prompt:
-                    self.assertIsNone(self._files("rs", RUST)["refine"])
-                    self.assertEqual((self._run() / "final.wasm").read_bytes(), b"verified simulated artifact")
-                    raise TimeoutError("test timeout")
-                return super().write(prompt)
+            def refine(inner, prompt, *, lang):
+                self.assertIsNone(self._files("rs", RUST)["refine"])
+                self.assertEqual((self._run() / "final.wasm").read_bytes(), b"verified simulated artifact")
+                raise TimeoutError("test timeout")
 
         with contextlib.redirect_stdout(io.StringIO()), patch.object(summon.malphas, "available", return_value=True), \
                 patch.object(summon, "_examine_rust", side_effect=simulated_rust_result):

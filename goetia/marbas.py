@@ -4,7 +4,7 @@
 - ClaudeCLIMedium：呼叫本機的 `claude -p`。需要安裝並登入 Claude Code。工匠在空的暫存資料夾裡、
   關掉所有工具回答，看不到契約檔。
 
-要接別的 AI，只要寫一個有 write(prompt) 方法、回傳文字的類別。
+要接別的 AI，提供回傳文字的 write(prompt)；如需區分精煉，可另提供 refine(prompt, *, lang)。
 """
 import json
 import os
@@ -124,12 +124,14 @@ class ScriptedMedium:
         self.i = 0
 
     def write(self, prompt):
-        if "你是扎岡" in prompt:
-            f = self.folder / ("refine.rs" if "```rust" in prompt else "refine.py")
-            return f.read_text(encoding="utf-8") if f.exists() else ""
         f = self.attempts[min(self.i, len(self.attempts) - 1)]
         self.i += 1
         return f.read_text(encoding="utf-8")
+
+    def refine(self, prompt, *, lang):
+        filename = {"python": "refine.py", "rust": "refine.rs"}[lang]
+        f = self.folder / filename
+        return f.read_text(encoding="utf-8") if f.exists() else ""
 
 
 class ClaudeCLIMedium:
@@ -180,13 +182,15 @@ class ClaudeCLIMedium:
 class InboxMedium:
     """信箱模式：把每次的題目寫成 prompt_N.md，等外面的 AI 把答案寫成 answer_N.md。
 
+    每次執行建立獨立的 run-* 子目錄，題目和回覆都放在這裡。
     工匠拿到的只有題目檔的文字，看不到契約原始碼、檢查程式和封印。
     誰來回答都可以：另一個 Claude、別家 AI、或你自己。
     """
 
     def __init__(self, inbox, timeout=1800):
-        self.inbox = Path(inbox)
-        self.inbox.mkdir(parents=True, exist_ok=True)
+        root = Path(inbox).resolve()
+        root.mkdir(parents=True, exist_ok=True)
+        self.inbox = Path(tempfile.mkdtemp(prefix="run-", dir=root))
         self.timeout = timeout
         self.n = 0
         self.label = f"信箱模式（題目寫到 {self.inbox.name}/，由外部 AI 回答）"
@@ -197,13 +201,13 @@ class InboxMedium:
         q = self.inbox / f"prompt_{self.n}.md"
         a = self.inbox / f"answer_{self.n}.md"
         q.write_text(prompt, encoding="utf-8")
-        print(f"     （題目已放進 {q.name}，等待 {a.name}……）", flush=True)
+        print(f"     （題目已放進 {q}，等待 {a}……）", flush=True)
         waited = 0
         while not a.exists():
             time.sleep(1)
             waited += 1
             if waited > self.timeout:
-                raise TimeoutError(f"等了 {self.timeout} 秒沒有收到 {a.name}")
+                raise TimeoutError(f"等了 {self.timeout} 秒沒有收到 {a}")
         time.sleep(0.5)
         return a.read_text(encoding="utf-8")
 

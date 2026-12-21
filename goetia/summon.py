@@ -258,7 +258,8 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         prompt = build_prompt(view, final_code)
         print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
         try:
-            answer = medium.write(prompt)
+            refine = getattr(medium, "refine", None)
+            answer = medium.write(prompt) if refine is None else refine(prompt, lang=lang)
         except (RuntimeError, OSError, UnicodeError, subprocess.TimeoutExpired) as exc:
             # 精煉只是一個可選步驟。工匠失聯時，已通過的交付物還是有效。
             error = type(exc).__name__

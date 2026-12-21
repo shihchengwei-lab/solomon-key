@@ -95,13 +95,15 @@ Run `solomon --help` or `solomon <command> --help` for exact flags. In a source 
 | `interview <request> --out <contract>` and `choose <contract> A` | Draft a contract and answer an optional A/B question. |
 | `audit <contract>`, `seal <contract>`, `unseal <contract>` | Audit, approve, or reopen the contract for editing. |
 | `summon <contract> --medium scripted --script <folder>` | Judge prewritten attempts; no model calls. |
-| `summon <contract> --medium inbox --inbox <folder>` | Write `prompt_N.md` and wait for `answer_N.md` from a person or an agent you choose. |
+| `summon <contract> --medium inbox --inbox <folder>` | Write `prompt_N.md` and wait for `answer_N.md` in a fresh run folder. |
 | `summon ... --past <run-directory>` | Give the craftsman prior failed attempts from a run with a `log.json`. |
 | `summon ... --base <incumbent>` | Compare an improvement candidate to the incumbent. |
 | `judge <contract> <candidate>` | Check an existing Python implementation; add `--deep` for routes beyond the regular limit. |
 | `deep-trial <contract> <candidate>` | Compatibility alias for `judge --deep`. |
 | `plan <state-table.json> --seed 7` | Have Bathin plan sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
 | `measure <contract> --current` | Use Crocell to measure how many operations make each fault visible and label planner misses. |
+
+For both `interview` and `summon`, `--inbox` is the parent directory. Each invocation prints the exact prompt and answer paths inside its own `run-*` folder. Read and write files there; files at the parent or in earlier runs are ignored.
 
 In inbox mode the tool provides rule text, examples, and failure feedback. Use a separate workspace or agent with only the prompt available if you need to preserve that visibility boundary; an agent with independent access to your checkout can read files itself.
 
