@@ -26,6 +26,10 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 - The trial subprocess reads its settings from a job file. The `SOLOMON_REPLAY`, `SOLOMON_DEEP_TRIAL`, and `SOLOMON_REPORT` environment variables are no longer read; `SOLOMON_HOME` is still set for contracts that locate their benchmark files with it.
 
+- The default input generator for function contracts is now `vassago_v5.py`. It adds inputs where several weights receive exactly the same fractional share of a total, which exposes tie-breaking and floating-point faults. On the third generator benchmark it catches 23 of 23 public faults (previously 21) and 15 of 16 held-out faults (previously 14), with no false alarms and no change on the earlier benchmarks. A candidate that passed before can now be rejected if it has such a fault.
+
+- Fixed on Windows: `--medium claude-cli` no longer fails after the answer arrives when the empty working folder is still in use and cannot be removed. `tools/score_file.py` waits as long as the contract's `TRIAL_TIMEOUT` allows, as judging does, instead of a fixed 120 seconds.
+
 - CI now runs the tests on Windows, checks that documented install commands name the current release, and requires a changelog entry when shipped code changes.
 
 ## [1.4.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.0) — 2026-12-21

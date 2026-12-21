@@ -8,11 +8,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from goetia import vassago  # noqa: E402
+from goetia import contract, vassago  # noqa: E402
 
 
 def main(contract_path, candidate_path, trials=200):
-    r = vassago.trial(contract_path, candidate_path, trials)
+    # 等多久由契約決定：帶大題庫的契約會宣告自己的 TRIAL_TIMEOUT，和判題時用的是同一個值
+    timeout = getattr(contract.load(contract_path), "TRIAL_TIMEOUT", 120)
+    r = vassago.trial(contract_path, candidate_path, trials, timeout=timeout)
     if not r.get("loaded", False):
         print("載入失敗：", r.get("load_error"))
         return 1

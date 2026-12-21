@@ -22,6 +22,7 @@ def _limit_memory():
         return
     resource.setrlimit(resource.RLIMIT_AS, (MEMORY_LIMIT, MEMORY_LIMIT))
 HUNTERS = Path(__file__).with_name("hunters")
+GENERATOR = HUNTERS / "vassago_v5.py"   # 現行的函式契約出題器；換版只改這一行
 
 
 def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None, deep=None):
@@ -34,7 +35,8 @@ def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, 
         job = Path(folder) / "job.json"
         job.write_text(json.dumps({
             "contract": str(contract_path), "candidate": str(candidate_path), "trials": trials,
-            "hunters": str(HUNTERS) if use_v2 and (HUNTERS / "vassago_v4.py").exists() else None,
+            "hunters": str(HUNTERS) if use_v2 and GENERATOR.exists() else None,
+            "generator": str(GENERATOR),
             "replay": str(Path(replay_file).resolve()) if replay_file and Path(replay_file).exists() else None,
             "deep": deep, "report": str(report),
         }), encoding="utf-8")

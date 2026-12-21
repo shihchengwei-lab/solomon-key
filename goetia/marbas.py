@@ -162,7 +162,9 @@ class ClaudeCLIMedium:
 
     def write(self, prompt):
         cmd = self.command()
-        with tempfile.TemporaryDirectory(prefix="solomon-craftsman-") as empty:
+        # 空資料夾只是讓工匠看不到別的東西。Windows 上 claude 留下的背景程序可能還占著它，
+        # 清不掉不影響已經拿到的答案。
+        with tempfile.TemporaryDirectory(prefix="solomon-craftsman-", ignore_cleanup_errors=True) as empty:
             proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
                                   timeout=self.timeout, cwd=empty)
         out = (proc.stdout or "").strip()

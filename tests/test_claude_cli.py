@@ -100,6 +100,24 @@ class ClaudeCLITests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "returned no readable response"):
                 marbas.ClaudeCLIMedium().write("題目")
 
+    def test_answer_survives_a_working_folder_that_cannot_be_removed(self):
+        # On Windows a process left behind by claude can keep the empty folder in use.
+        real_rmdir, kept = os.rmdir, []
+
+        def locked(path, *args, **kwargs):
+            if "solomon-craftsman-" in str(path):
+                kept.append(path)
+                raise PermissionError(32, "in use", str(path))
+            return real_rmdir(path, *args, **kwargs)
+
+        reply = subprocess.CompletedProcess([], 0, json.dumps({"is_error": False, "result": "answer"}), "")
+        with patch.object(marbas.shutil, "which", return_value="claude"), \
+                patch.object(marbas.subprocess, "run", return_value=reply), patch.object(os, "rmdir", locked):
+            self.assertEqual(marbas.ClaudeCLIMedium().write("prompt"), "answer")
+        self.assertTrue(kept)
+        for path in kept:
+            shutil.rmtree(path, ignore_errors=True)
+
     def test_missing_claude_says_how_to_fix(self):
         with self.assertRaisesRegex(RuntimeError, "Install Claude Code"):
             marbas.ClaudeCLIMedium(exe=str(self.root / "no-such-claude")).write("題目")

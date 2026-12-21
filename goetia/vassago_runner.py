@@ -1,7 +1,7 @@
 """瓦沙克的實地試煉。子程序將判決寫入工作單指定的檔案；沒指定時印到標準輸出。
 
 用法：python3 -I vassago_runner.py <工作單.json>
-工作單欄位：contract、candidate、trials 必填；hunters（出題器資料夾）、replay（反例存檔）、
+工作單欄位：contract、candidate、trials 必填；hunters（出題器資料夾）、generator（函式契約出題器的檔案）、replay（反例存檔）、
 deep（深度試煉的預算）、report（判決要寫到哪）沒有就填 null。試煉的設定只從工作單來。
 """
 import copy
@@ -305,7 +305,7 @@ def main():
                                            "crash": f"{type(err).__name__}: {err}"}
         result["rules"].append(entry)
 
-    # 新瓦沙克（現行出題器 hunters/vassago_v4.py）：舊的轟炸之後，再用邊界導向的題目補試一輪
+    # 新瓦沙克（現行出題器，檔名由工作單的 generator 指定）：舊的轟炸之後，再用邊界導向的題目補試一輪
     hunters = job.get("hunters")
     schema = getattr(c, "INPUT_SCHEMA", None)
     valid = getattr(c, "INPUT_VALID", lambda i: True)
@@ -316,7 +316,7 @@ def main():
         except Exception:
             schema = None
     if hunters and schema is not None:
-        gen = load(f"{hunters}/vassago_v4.py", "vassago_current").generate_inputs
+        gen = load(job["generator"], "vassago_current").generate_inputs
         extra = [i for i in gen(copy.deepcopy(schema), n * len(rules), 0) if valid(i)]
         result["v2_inputs"] = len(extra)
         for entry, rule in zip(result["rules"], rules):
