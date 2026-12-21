@@ -99,7 +99,9 @@ def test_keep_last_confirmed_result_when_check_raises_or_budget_runs_out():
     assert best == evidence({"init": {}, "ops": [1, 2]}, 2, None)
 
 
-@pytest.mark.parametrize("mode, amounts", [("shared", [1]), ("shared", [1, 0]), ("repeat", [1, 2])])
+@pytest.mark.parametrize("mode, amounts", [
+    ("shared", [1]), ("shared", [1, 0]), ("repeat", [1, 2]), ("m2_shared", [1]),
+])
 def test_probes_cannot_change_the_evidence(tmp_path, mode, amounts):
     contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
     contract.write_text(f"mode = {mode!r}\n" + """
@@ -114,7 +116,7 @@ QUERIES = ["total"]
 EXAMPLES = []
 MAX_STEPS = 2
 SHRINK_REPLAY = True
-RULES = [] if mode == "repeat" else [
+RULES = [] if mode != "shared" else [
     {"id": "R", "text": "zero", "check": lambda step: step["result"] == [0]}]
 """)
     fn.write_text(f"mode = {mode!r}\n" + """
@@ -131,7 +133,7 @@ def offer(state, amount):
     if mode == "repeat" and calls % 4 == 2:
         return None
     if amount:
-        shared[:] = [amount]
+        shared[:] = [calls if mode == "m2_shared" else amount]
     return state, shared
 """)
     ops = [["offer", {"amount": n}] for n in amounts]
@@ -144,6 +146,7 @@ def offer(state, amount):
         assert rule["id"] == "M2" and ce["crash"].startswith("Rule check raised Broken:")
         assert ce["input"]["ops"] == ops
     else:
+        assert rule["id"] == ("M2" if mode == "m2_shared" else "R")
         assert ce["input"]["ops"] == ops[:1]
         assert "returned [1]" in ce["trace"]
         assert "'result': [1]" in ce["got"]

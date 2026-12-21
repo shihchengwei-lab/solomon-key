@@ -197,7 +197,7 @@ def make_runner(mod, funcs):
         seen = {}
         for q in queries:
             try:
-                seen[q] = funcs[q](copy.deepcopy(state))
+                seen[q] = copy.deepcopy(funcs[q](copy.deepcopy(state)))
             except Exception as e:
                 raise Broken(f"{where}: query {q} raised {type(e).__name__}: {e}",
                              ("query", repr(operation), q, type(e), str(e)))
@@ -224,7 +224,9 @@ def make_runner(mod, funcs):
                     raise Broken(f"Step {k}: {op} must return (new_state, result)",
                                  ("return", op, repr(args), type(answer)))
                 state, result = answer
-            trace["steps"].append({"op": op, "args": args, "result": result, "error": error,
+            # The trace owns its observations before another query, step or M2
+            # run can mutate a container returned by the implementation.
+            trace["steps"].append({"op": op, "args": args, "result": copy.deepcopy(result), "error": error,
                                    "after": observe(state, where, (op, args))})
         return trace
 
