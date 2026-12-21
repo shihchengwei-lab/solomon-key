@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
-## Unreleased
+## [1.5.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.5.0) — 2026-12-22
 
 - Improve mode can tell the provider what a missed public benchmark case tests. A benchmark contract may attach an `about` sentence to a public case; `summon --base` relays it with the case name. Held-out cases are never described. Existing sealed benchmarks attach nothing, so their feedback is unchanged.
 

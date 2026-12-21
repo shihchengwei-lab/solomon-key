@@ -209,7 +209,7 @@ Run the project's tests with `python3 -m pip install pytest` and `python3 -m pyt
 If you installed only the core CLI, install the MCP extra before registration:
 
 ```sh
-python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.4.1"
+python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.5.0"
 ```
 
 `solomon_mcp.py` is an MCP server with three tools. Add it once:
