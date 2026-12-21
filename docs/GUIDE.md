@@ -61,6 +61,17 @@ Here `0` is a legal *test input* even if the behavior contract requires rejectin
 
 Existing Hypothesis strategies still work unchanged. For a legacy field in a deep model, Solomon's Key does not attempt to infer membership from an arbitrary strategy: it retains the sampled-value restriction for that field. When several legacy fields belong to one command, they must match one sampled combination together. You may migrate finite fields one at a time.
 
+### Reading replay results
+
+The trial reports how many inputs were eligible (`replayed`). Each rule stops at its first failure. Check `skipped` and `replay_errors` for invalid literals, argument shapes or stale finite-domain values (zero-based index and error type). A file-level error appears in `replay_error`. A bare value can supply a single argument. Dictionaries always name arguments.
+
+Two optional settings belong in the contract before sealing. Both default to false.
+
+- Set `REPLAY_IGNORE_KEY_ORDER = True` only if dictionary insertion order cannot affect the behavior under test. New archive entries then ignore key order recursively for JSON values. List and operation order always matter.
+- Set `SHRINK_REPLAY = True` to shorten failing machine replays. Generated machine plans already use this search. The judge saves the full verdict first, then tries up to 200 shorter sequences per failure, removing single steps or pairs separated by zero or one step. It keeps the same rule violation or matching crash. If the search times out, the report retains the original evidence and sets `shrink_error`. The search never edits the saved sequence.
+
+When JSON loses a Python type such as a tuple, `input_literal` carries the replay value. If no literal can restore it, the archive writer warns and skips that entry. The writer replaces the archive only after the new file has been written and closed. The runner delivers verdicts separately from any text printed by the candidate.
+
 ## Optional deep trial
 
 Use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.

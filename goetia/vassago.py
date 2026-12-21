@@ -7,7 +7,11 @@ except ImportError:  # Windows 沒有這個模組，就不限制記憶體
     resource = None
 import subprocess
 import sys
+import tempfile
+import warnings
 from pathlib import Path
+
+from . import replay
 
 RUNNER = Path(__file__).with_name("vassago_runner.py")
 MEMORY_LIMIT = 3 * 1024 ** 3  # 試煉最多用 3 GB，超過就讓試煉自己失敗，不拖垮整台機器
@@ -32,20 +36,28 @@ def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, 
         env["SOLOMON_DEEP_TRIAL"] = json.dumps(deep)
     if replay_file and Path(replay_file).exists():
         env["SOLOMON_REPLAY"] = str(Path(replay_file).resolve())
-    try:
-        proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
-                              cwd=str(Path(candidate_path).parent), preexec_fn=_limit_memory if resource else None)
-    except subprocess.TimeoutExpired:
-        return {"loaded": False, "load_error": f"Trial timed out after {timeout} seconds",
-                "examples": [], "rules": []}
-    lines = [l for l in proc.stdout.strip().splitlines() if l.startswith("{")]
+    with tempfile.TemporaryDirectory() as folder:
+        report = Path(folder) / "report.json"
+        env["SOLOMON_REPORT"] = str(report)
+        try:
+            proc = subprocess.run(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=timeout,
+                                  cwd=str(candidate_path.parent), preexec_fn=_limit_memory if resource else None)
+        except subprocess.TimeoutExpired:
+            if report.exists():
+                return {**json.loads(report.read_text(encoding="utf-8")), "shrink_error": "timeout"}
+            return {"loaded": False, "load_error": f"Trial timed out after {timeout} seconds",
+                    "examples": [], "rules": []}
+        if report.exists():
+            result = json.loads(report.read_text(encoding="utf-8"))
+            if proc.returncode:
+                result["shrink_error"] = "runner exited"
+            return result
     if proc.returncode is not None and proc.returncode < 0:
         return {"loaded": False, "load_error": f"Trial terminated by signal {-proc.returncode}",
                 "examples": [], "rules": []}
-    if proc.returncode != 0 or not lines:
-        return {"loaded": False, "load_error": (proc.stderr.strip().splitlines() or ["Unknown runner error"])[-1],
-                "examples": [], "rules": []}
-    return json.loads(lines[-1])
+    errors = proc.stderr.decode(errors="replace").strip().splitlines()
+    return {"loaded": False, "load_error": (errors or ["Unknown runner error"])[-1],
+            "examples": [], "rules": []}
 
 
 def archive_counterexamples(trial_result, replay_file):
@@ -53,20 +65,36 @@ def archive_counterexamples(trial_result, replay_file):
     if not trial_result:
         return 0
     path = Path(replay_file)
-    data = {"inputs": []}
-    if path.exists():
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except Exception:
-            data = {"inputs": []}
+    unordered = trial_result.get("ignore_key_order") is True
+    try:
+        data, existing, errors = replay.read(path, lambda x: replay.identity(x, unordered))
+        for error in errors:
+            warnings.warn(f"Cannot index saved input {error['index']}: {error['error']}")
+    except FileNotFoundError:
+        data, existing = {"inputs": []}, []
+    except (OSError, ValueError, RecursionError) as exc:
+        warnings.warn(f"Cannot read replay archive, leaving it unchanged: {exc}")
+        return 0
+    seen = set(existing)
     added = 0
     for r in trial_result.get("rules", []):
         ce = r.get("counterexample") or {}
         if not r.get("ok", True) and ce.get("input") is not None:
-            key = repr(ce["input"])
-            if key not in data["inputs"]:
-                data["inputs"].append(key)
+            try:
+                value = replay.saved_value(ce)
+                text = replay.encode(value)
+                key = replay.identity(value, unordered)
+            except Exception as exc:
+                warnings.warn(f"Skipping non-replayable input: {type(exc).__name__}")
+                continue
+            if key not in seen:
+                seen.add(key)
+                data["inputs"].append(text)
                 added += 1
     if added:
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        try:
+            replay.publish(path, json.dumps(data, indent=2))
+        except OSError as exc:
+            warnings.warn(f"Could not update replay archive: {exc}")
+            return 0
     return added

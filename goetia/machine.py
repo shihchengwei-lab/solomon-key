@@ -30,6 +30,10 @@ CLAUSES = [
 class Broken(Exception):
     """實作違反了操作的基本格式（不是規則問題）。訊息會原樣出現在反例裡。"""
 
+    def __init__(self, message, identity):
+        super().__init__(message)
+        self.identity = identity
+
 
 def is_machine(mod):
     return getattr(mod, "KIND", None) == "machine"
@@ -142,28 +146,23 @@ def validate_finite_examples(mod):
                 raise ValueError(f"example {i}: input outside the declared finite domain for {name or START}")
 
 
+def valid_input(mod, case):
+    """Check call shape even when no finite domain is declared."""
+    if (not isinstance(case, dict) or set(case) != {"init", "ops"}
+            or not isinstance(case["ops"], (tuple, list))
+            or not _matches_finite(mod.INIT, case["init"])):
+        return False
+    for action in case["ops"]:
+        if (not isinstance(action, (tuple, list)) or len(action) != 2
+                or not isinstance(action[0], str) or action[0] not in mod.COMMANDS
+                or not _matches_finite(mod.COMMANDS[action[0]], action[1])):
+            return False
+    return True
+
+
 def filter_finite_inputs(mod, cases):
     """Discard stale replay or proposed cases outside explicitly declared domains."""
-    exact = _finite_schemas(mod)
-    if not exact:
-        return cases
-
-    def valid(case):
-        if not isinstance(case, dict) or set(case) != {"init", "ops"}:
-            return False
-        if None in exact and not _matches_finite(exact[None], case["init"]):
-            return False
-        if not isinstance(case["ops"], (tuple, list)):
-            return False
-        for action in case["ops"]:
-            if not isinstance(action, (tuple, list)) or len(action) != 2 or not isinstance(action[0], str):
-                return False
-            name, args = action
-            if name not in mod.COMMANDS or (name in exact and not _matches_finite(exact[name], args)):
-                return False
-        return True
-
-    return [case for case in cases if valid(case)]
+    return [case for case in cases if valid_input(mod, case)]
 
 
 def deep_input_policy(mod):
@@ -194,21 +193,22 @@ def make_runner(mod, funcs):
     """funcs：名稱 → 工匠的函式。回傳 run(init, ops) → 軌跡。"""
     queries = list(mod.QUERIES)
 
-    def observe(state, where):
+    def observe(state, where, operation):
         seen = {}
         for q in queries:
             try:
-                seen[q] = funcs[q](copy.deepcopy(state))
+                seen[q] = copy.deepcopy(funcs[q](copy.deepcopy(state)))
             except Exception as e:
-                raise Broken(f"{where}: query {q} raised {type(e).__name__}: {e}")
+                raise Broken(f"{where}: query {q} raised {type(e).__name__}: {e}",
+                             ("query", repr(operation), q, type(e), str(e)))
         return seen
 
     def run(init, ops):
         try:
             state = funcs[START](**copy.deepcopy(init))
         except Exception as e:
-            raise Broken(f"start raised {type(e).__name__}: {e}")
-        trace = {"start": observe(state, "After start"), "steps": []}
+            raise Broken(f"start raised {type(e).__name__}: {e}", ("start", type(e), str(e)))
+        trace = {"start": observe(state, "After start", None), "steps": []}
         for k, (op, args) in enumerate(ops, 1):
             where = f"After step {k} ({op})"
             error = None
@@ -216,14 +216,18 @@ def make_runner(mod, funcs):
                 answer = funcs[op](copy.deepcopy(state), **copy.deepcopy(args))
             except Exception as e:
                 if type(e).__name__ not in allowed_errors(mod, op):
-                    raise Broken(f"Step {k}: {op}({_args(args)}) raised {type(e).__name__}: {e}")
+                    raise Broken(f"Step {k}: {op}({_args(args)}) raised {type(e).__name__}: {e}",
+                                 ("command", op, repr(args), type(e), str(e)))
                 error, result = type(e).__name__, None
             else:
                 if not (isinstance(answer, tuple) and len(answer) == 2):
-                    raise Broken(f"Step {k}: {op} must return (new_state, result)")
+                    raise Broken(f"Step {k}: {op} must return (new_state, result)",
+                                 ("return", op, repr(args), type(answer)))
                 state, result = answer
-            trace["steps"].append({"op": op, "args": args, "result": result, "error": error,
-                                   "after": observe(state, where)})
+            # The trace owns its observations before another query, step or M2
+            # run can mutate a container returned by the implementation.
+            trace["steps"].append({"op": op, "args": args, "result": copy.deepcopy(result), "error": error,
+                                   "after": observe(state, where, (op, args))})
         return trace
 
     return run

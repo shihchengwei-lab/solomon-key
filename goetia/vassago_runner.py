@@ -1,4 +1,4 @@
-"""瓦沙克的實地試煉。這支檔案在獨立的子程序裡跑，結果用 JSON 印到標準輸出。
+"""瓦沙克的實地試煉。子程序將判決寫入指定檔案，獨立執行時印到標準輸出。
 
 用法：python3 -I vassago_runner.py <契約.py> <實作.py> <每條規則的轟炸次數>
 """
@@ -6,6 +6,7 @@ import copy
 import importlib.util
 import json
 import sys
+from pathlib import Path
 
 
 def load(path, name):
@@ -49,25 +50,76 @@ def machine_plans(hunters, n):
     return mach.filter_finite_inputs(machine_contract, out)
 
 
-def shrink_ops(rule, call, inp, out, crash):
-    """出題器排的操作常常很長：一次拿掉一步，還是會違規就留著拿掉的版本，直到拿不動為止。"""
-    def fails(cand):
-        o, c = call(cand)
-        if c is not None:
-            return True, o, c
-        try:
-            return not rule["check"](copy.deepcopy(cand), copy.deepcopy(o)), o, None
-        except Exception as e:
-            return True, o, f"Rule check raised {type(e).__name__}: {e}"
-    changed = True
-    while changed:
-        changed = False
-        for k in range(len(inp["ops"]) - 1, -1, -1):
-            cand = {"init": inp["init"], "ops": inp["ops"][:k] + inp["ops"][k + 1:]}
-            bad, o, c = fails(cand)
-            if bad:
-                inp, out, crash, changed = cand, o, c, True
-    return inp, out, crash
+def check(rule, inp, out, crash):
+    if crash is not None:
+        return False, crash
+    try:
+        return bool(rule["check"](copy.deepcopy(inp), copy.deepcopy(out))), None
+    except Exception as exc:
+        if mach is not None and isinstance(exc, mach.Broken):
+            return False, MachineFailure(exc, phase="check")
+        return False, f"Rule check raised {type(exc).__name__}: {exc}"
+
+
+def deletions(ops):
+    # Singles first, then adjacent pairs and pairs with one intervening step.
+    for gap in (0, 1, 2):
+        for i in range(len(ops) - gap - 1, -1, -1):
+            yield ops[:i] + ops[i + 1:i + gap] + ops[i + gap + 1:]
+
+
+class MachineFailure(str):
+    """Keep the report's display string separate from the failing operation."""
+    def __new__(cls, error, *, phase):
+        prefix = "Rule check raised " if phase == "check" else ""
+        message = super().__new__(cls, f"{prefix}Broken: {error}")
+        message.identity = (phase, error.identity)
+        return message
+
+
+def failure_kind(crash):
+    return crash.identity if isinstance(crash, MachineFailure) else crash
+
+
+def shrink_ops(rule, call, confirmed, budget=200):
+    """Keep only snapshots. Subsequent calls may mutate earlier return values."""
+    original = failure_kind(confirmed["crash"])
+    while budget > 0:
+        inp = confirmed["input"]
+        for ops in deletions(inp["ops"]):
+            if not budget:
+                return confirmed
+            budget -= 1
+            candidate = {**inp, "ops": ops}
+            output, error = call(candidate)
+            passed, error = check(rule, candidate, output, error)
+            if not passed and failure_kind(error) == original:
+                confirmed = evidence(candidate, output, error)
+                break
+        else:
+            break
+    return confirmed
+
+
+def evidence(inp, out, crash):
+    ce = {"input": inp, "got": repr(out), "crash": crash}
+    if mach is not None:
+        ce["shown"] = mach.show_ops(inp["init"], inp["ops"])
+        if crash is None:
+            ce["trace"] = mach.describe_trace(out)
+    return ce
+
+
+def first_failure(rule, call, inputs, pending=None):
+    for inp in inputs:
+        out, crash = call(inp)
+        passed, crash = check(rule, inp, out, crash)
+        if passed:
+            continue
+        ce = evidence(inp, out, crash)
+        if pending is not None and inp["ops"]:
+            pending.append((ce, rule))
+        return ce
 
 
 def run_deep(options, result, rules, call):
@@ -113,7 +165,22 @@ def run_deep(options, result, rules, call):
 def main():
     contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
     c = load(contract_path, "sealed_contract")
+    import os
+    archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
+    destination = os.environ.get("SOLOMON_REPORT")
     result = {"examples": [], "rules": [], "loaded": True}
+
+    def publish():
+        text = archive.report(result, mach is not None)
+        if destination:
+            archive.publish(Path(destination), text)
+        else:
+            print(text)
+
+    if getattr(c, "REPLAY_IGNORE_KEY_ORDER", False) is True:
+        result["ignore_key_order"] = True
+    pending = []
+    shrink_replay = getattr(c, "SHRINK_REPLAY", False) is True
     try:
         if cand_path.endswith(".wasm"):
             # Rust 工匠：模組在三角陣（沒有外部匯入的 WebAssembly）裡跑，這裡拿到的是陣外的傳話函式
@@ -146,13 +213,15 @@ def main():
         import traceback
         result["load_error"] = f"{type(e).__name__}: {e}"
         result["traceback"] = traceback.format_exc()[-1500:]
-        print(json.dumps(result, ensure_ascii=False))
+        publish()
         return
 
     def call(inp):
         try:
             return fn(**copy.deepcopy(inp)), None
         except Exception as e:
+            if mach is not None and isinstance(e, mach.Broken):
+                return None, MachineFailure(e, phase="call")
             return None, f"{type(e).__name__}: {e}"
 
     machine_mod = mach   # 只有有狀態的契約才會載入
@@ -169,17 +238,26 @@ def main():
     from hypothesis import HealthCheck, given, settings, strategies as st
 
     # 反例存檔：先重跑以前抓到過的反例（MacIver 的建議），再做隨機轟炸
-    import ast
-    import os
-    replay = []
+    def prepare(value):
+        if machine_mod is not None:
+            if not machine_mod.valid_input(machine_contract, value):
+                raise ValueError("invalid machine input")
+            return value
+        if not isinstance(value, dict) and len(c.INPUTS) == 1:
+            value = {next(iter(c.INPUTS)): value}
+        if not isinstance(value, dict) or value.keys() != c.INPUTS.keys():
+            raise ValueError("invalid function arguments")
+        return value
+
+    replay, errors = [], []
     rp = os.environ.get("SOLOMON_REPLAY")
-    if rp and os.path.exists(rp):
+    if rp:
         try:
-            replay = [ast.literal_eval(x) for x in json.load(open(rp, encoding="utf-8")).get("inputs", [])]
-        except Exception:
-            replay = []
-    if machine_mod is not None:
-        replay = machine_mod.filter_finite_inputs(machine_contract, replay)
+            _, replay, errors = archive.read(rp, prepare)
+        except (OSError, ValueError, RecursionError) as exc:
+            result["replay_error"] = type(exc).__name__
+    result["skipped"] = len(errors)
+    result["replay_errors"] = errors
     result["replayed"] = len(replay)
 
     rules = list(c.RULES)
@@ -190,18 +268,7 @@ def main():
         rules += conj.rules_for(c, fn)
 
     for rule in rules:
-        replay_hit = None
-        for inp in replay:
-            out, crash = call(inp)
-            bad = crash is not None
-            if not bad:
-                try:
-                    bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
-                except Exception as e:
-                    crash, bad = f"Rule check raised {type(e).__name__}: {e}", True
-            if bad:
-                replay_hit = {"input": inp, "got": repr(out), "crash": crash}
-                break
+        replay_hit = first_failure(rule, call, replay, pending if mach and shrink_replay else None)
         if replay_hit is not None:
             result["rules"].append({"id": rule["id"], "text": rule["text"], "trials": n, "ok": False,
                                     "found_by": "replay", "counterexample": replay_hit})
@@ -250,21 +317,10 @@ def main():
         extra = [i for i in gen(copy.deepcopy(schema), n * len(rules), 0) if valid(i)]
         result["v2_inputs"] = len(extra)
         for entry, rule in zip(result["rules"], rules):
-            if not entry["ok"]:
-                continue
-            for inp in extra:
-                out, crash = call(inp)
-                bad = crash is not None
-                if not bad:
-                    try:
-                        bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
-                    except Exception as e:
-                        crash, bad = f"Rule check raised {type(e).__name__}: {e}", True
-                if bad:
-                    entry["ok"] = False
-                    entry["found_by"] = "v2"
-                    entry["counterexample"] = {"input": inp, "got": repr(out), "crash": crash}
-                    break
+            if entry["ok"]:
+                hit = first_failure(rule, call, extra)
+                if hit:
+                    entry.update(ok=False, found_by="v2", counterexample=hit)
     if machine_mod is not None and hunters:
         # 有狀態的契約：隨機測試之後，再補跑現行出題器排的操作
         try:
@@ -273,22 +329,10 @@ def main():
             extra = []
         result["machine_plans"] = len(extra)
         for entry, rule in zip(result["rules"], rules):
-            if not entry["ok"]:
-                continue
-            for inp in extra:
-                out, crash = call(inp)
-                bad = crash is not None
-                if not bad:
-                    try:
-                        bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
-                    except Exception as e:
-                        crash, bad = f"Rule check raised {type(e).__name__}: {e}", True
-                if bad:
-                    inp, out, crash = shrink_ops(rule, call, inp, out, crash)
-                    entry["ok"] = False
-                    entry["found_by"] = "v2"
-                    entry["counterexample"] = {"input": inp, "got": repr(out), "crash": crash}
-                    break
+            if entry["ok"]:
+                hit = first_failure(rule, call, extra, pending)
+                if hit:
+                    entry.update(ok=False, found_by="v2", counterexample=hit)
     if machine_mod is not None:
         # 有狀態的契約：反例改寫成人看得懂的操作順序和每一步的結果
         for entry in result["rules"]:
@@ -296,7 +340,7 @@ def main():
             if ce.get("input") is None:
                 continue
             ce["shown"] = machine_mod.show_ops(ce["input"]["init"], ce["input"]["ops"])
-            if not ce.get("crash"):
+            if not ce.get("crash") and "trace" not in ce:
                 try:
                     ce["trace"] = machine_mod.describe_trace(fn(**copy.deepcopy(ce["input"])))
                 except Exception:
@@ -309,7 +353,16 @@ def main():
             result["benchmark"] = {"passed": False, "reasons": [f"Benchmark raised{type(e).__name__}: {e}"]}
     if os.environ.get("SOLOMON_DEEP_TRIAL"):
         result["deep"] = run_deep(json.loads(os.environ["SOLOMON_DEEP_TRIAL"]), result, rules, call)
-    print(json.dumps(result, ensure_ascii=False, default=repr))
+
+    # Publish the complete verdict before optional probes. Only another
+    # complete verdict can replace it, regardless of candidate stdout.
+    if pending and destination:
+        publish()
+        for ce, rule in pending:
+            best = shrink_ops(rule, call, ce)
+            if best is not ce:
+                ce.update(best)
+    publish()
 
 
 if __name__ == "__main__":
