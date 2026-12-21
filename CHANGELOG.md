@@ -4,11 +4,23 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 ## Unreleased
 
-- Use plain-English terms in the onboarding guide, CLI help, verdicts, run reports, and MCP. Command names, exit codes, and structured fields stay the same.
+- Use plain-English terms in the onboarding guide, CLI help, verdicts, run reports, and MCP. Command names and structured fields stay the same.
 
 - Added a CI onboarding walkthrough and verified ordinary judgment, deep counterexamples, replay, and nonzero exit codes against the installed wheel.
 
 - Inbox runs use separate folders so a previous answer cannot be mistaken for a new reply. Scripted refinement is selected by the workflow, not by prompt wording.
+
+- Exit code `1` now comes only from a completed judgment. A missing flag or file, an inbox that times out, and any unexpected error exit with `2` and a one-line reason (the `error` field with `--json`) instead of a traceback and `1`. `measure` on a contract without a state-machine benchmark also exits `2`. Set `SOLOMON_DEBUG=1` to see the traceback.
+
+- Static-check, Rust build, and Wasm runtime reasons are in English, and the second-generation check prefix is `(extended)`. What each check rejects is unchanged.
+
+- Fixed on Windows: sealed example contracts keep their fingerprint when Git converts line endings, and CLI reports stay readable on terminals with a legacy code page.
+
+- Replayed counterexamples are validated against the contract's inputs, and a shrunk stateful counterexample must fail the same rule in the same way as the original. A verdict is still written when a counterexample cannot be serialized or shrinking times out.
+
+- `audit` and `seal` stop a rule check after one second on every platform. Checks now run in a separate process, so a rule that never returns no longer hangs the audit on Windows. A check that is too slow or crashes still counts as rejecting that proposal; audit results for the bundled contracts are unchanged.
+
+- CI now runs the tests on Windows, checks that documented install commands name the current release, and requires a changelog entry when shipped code changes.
 
 ## [1.4.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.0) — 2026-12-21
 

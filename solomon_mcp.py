@@ -33,7 +33,7 @@ def build_server(root):
         except mcp_tools.ToolError as e:
             return False, f"Could not run the check: {e}"
 
-    # 寫成 async：工具直接在主執行緒跑，凱姆的計時訊號才能用。
+    # 寫成 async：工具直接在主執行緒跑。
     @server.tool()
     async def describe(contract_path: str) -> str:
         """Read the contract's signature, purpose, rules, examples, and seal status. Use a path relative to the project directory."""

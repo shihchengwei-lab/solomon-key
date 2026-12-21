@@ -36,17 +36,17 @@ def summon(wasm_path, params=(), fuel=FUEL, memory=MEMORY):
     engine = wasmtime.Engine(config)
     module = wasmtime.Module.from_file(engine, str(wasm_path))
     if list(module.imports):
-        raise Broke("模組要求外部匯入，不准進陣")
+        raise Broke("the module requires external imports and cannot run")
     linker = wasmtime.Linker(engine)
 
     def call(*args, **kwargs):
         if len(args) > len(params):
-            raise Broke("參數太多")
+            raise Broke("too many parameters")
         kwargs = dict(zip(params, args), **kwargs)
         try:
             data = json.dumps(kwargs, ensure_ascii=False, allow_nan=True).encode("utf-8")
         except (TypeError, ValueError) as e:
-            raise Broke(f"輸入無法轉成 JSON：{e}")
+            raise Broke(f"cannot convert the input to JSON: {e}")
         store = wasmtime.Store(engine)
         store.set_limits(memory_size=memory)
         store.set_fuel(fuel)
@@ -64,18 +64,18 @@ def summon(wasm_path, params=(), fuel=FUEL, memory=MEMORY):
             code = ex["run"](store, ptr, len(data))
         except wasmtime.Trap as e:
             if "fuel" in str(e).lower():
-                raise Broke("運算額度用完（可能是無窮迴圈或太慢）")
+                raise Broke("ran out of its computation budget (an infinite loop, or too slow)")
             store.set_fuel(10_000_000)   # 補一點額度，只為了讀出 panic 說明
             try:
                 text = message()
             except Exception:
                 text = ""
-            raise Broke(text or "模組中止（記憶體超過上限，或其他執行錯誤）")
+            raise Broke(text or "the module aborted (over its memory limit, or another runtime error)")
         except wasmtime.WasmtimeError as e:
-            raise Broke(f"模組出錯：{str(e).splitlines()[0]}")
+            raise Broke(f"the module failed: {str(e).splitlines()[0]}")
         text = message()
         if code != 0:
-            raise Broke(f"模組讀不懂輸入：{text}")
+            raise Broke(f"the module could not read the input: {text}")
         return json.loads(text)
 
     return call

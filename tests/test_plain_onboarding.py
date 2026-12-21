@@ -147,3 +147,32 @@ def test_cli_and_mcp_use_the_same_operational_terms(tmp_path):
     assert not HAN.search(mcp_tools.describe(tmp_path, "contract.py"))
     for output in (help_out.stdout, unsealed.stdout, sealed.stdout, rejected.stdout, replay):
         assert not HAN.search(output), output
+
+
+def test_static_check_reasons_are_plain_english():
+    # Every reason below can reach a verdict, a run report, or MCP output.
+    import importlib.util
+    from goetia import andromalius
+
+    malformed = ["def f(x)\n    return x\n", "def f(x):\nreturn x\n", "def f(:\n", "def f(x):\n  return 'a\n",
+                 "def f(x):\n    return (x\n", "def f(x):\n    return x +\n", "class A\n", "for x y:\n pass\n",
+                 "def f(x):\n        return x\n  y=1\n", "def f(x): return x \\ 1\n", "def f(x):\n return x $ 1\n",
+                 "else:\n pass\n", "x = 1\n", ""]
+    cases = [p.read_text(encoding="utf-8") for p in sorted((ROOT / "examples").glob("andromalius*/bench*/*.py"))]
+    assert len(cases) > 200
+    reasons = [r for code in cases + malformed for name in ("f", "solve") for r in andromalius.scan_code(code, name)]
+    assert any(r.startswith("(extended)") for r in reasons)
+    for path in sorted((ROOT / "goetia" / "hunters").glob("andromalius_v*.py")):
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        hunter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(hunter)
+        reasons += [r for code in cases + malformed for r in hunter.scan_code(code, "f")]
+        reasons += hunter.scan_code(None, None)
+    reasons += andromalius.scan_rust(
+        "#![no_std]\n/* a /* b */ */\nmod other;\n#[no_mangle]\nextern \"C\" { fn f(); }\n"
+        "fn g() { unsafe { asm!(\"\") }; include!(\"x\"); include_str!(\"x\"); include_bytes!(\"x\"); "
+        "env!(\"X\"); option_env!(\"X\"); global_asm!(\"\"); }\n")
+    reasons += andromalius.check_build({"deps": ["lib.rs", "other.rs"], "env": ["HOME"], "wasm": "missing.wasm"})
+    assert len(reasons) > 500
+    mixed = sorted({r for r in reasons if HAN.search(r)})
+    assert not mixed, mixed[:5]

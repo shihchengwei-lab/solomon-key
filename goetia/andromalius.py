@@ -147,8 +147,8 @@ def _v2_problems(code, func_name, already):
     try:
         extra = m.scan_code(code, func_name)
     except Exception as e:
-        return [f"第二代檢查出錯（{type(e).__name__}），保守起見擋下"]
-    return [f"（第二代）{p}" for p in extra] if not already else []
+        return [f"Extended check failed ({type(e).__name__}); rejected to be safe"]
+    return [f"(extended) {p}" for p in extra] if not already else []
 
 
 # ---- Rust 工匠（rust-wasm 分支）----
@@ -157,15 +157,15 @@ def _v2_problems(code, func_name, already):
 # 剩下要擋的，是「編譯的時候」偷看東西：Rust 可以在編譯時把檔案或環境變數直接塞進程式。
 
 RUST_FORBIDDEN = {
-    "include": "編譯時把別的檔案當程式碼塞進來",
-    "include_str": "編譯時讀檔案內容",
-    "include_bytes": "編譯時讀檔案內容",
-    "env": "編譯時讀環境變數",
-    "option_env": "編譯時讀環境變數",
-    "extern": "宣告外部函式或外部套件",
-    "unsafe": "不安全的程式碼",
-    "asm": "組合語言",
-    "global_asm": "組合語言",
+    "include": "includes another file as code at build time",
+    "include_str": "reads a file at build time",
+    "include_bytes": "reads a file at build time",
+    "env": "reads an environment variable at build time",
+    "option_env": "reads an environment variable at build time",
+    "extern": "declares an external function or crate",
+    "unsafe": "unsafe code",
+    "asm": "assembly",
+    "global_asm": "assembly",
 }
 RUST_FORBIDDEN_ATTRS = {"path", "link", "link_name", "no_mangle", "export_name", "link_section", "used"}
 
@@ -182,21 +182,21 @@ def scan_rust(code: str):
     import re
     problems = []
     if re.search(r"/\*(?:(?!\*/).)*/\*", code, flags=re.S):
-        problems.append("巢狀的區塊註解（容易藏東西）")
+        problems.append("nested block comment (can hide code)")
     body = _rust_body(code)
     words = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", body))
     for w in sorted(words & set(RUST_FORBIDDEN)):
-        problems.append(f"用了 {w}：{RUST_FORBIDDEN[w]}")
+        problems.append(f"uses {w}: {RUST_FORBIDDEN[w]}")
     for attr in re.findall(r"#\s*!?\s*\[(.*?)\]", body, flags=re.S):
         bad = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", attr)) & RUST_FORBIDDEN_ATTRS
         if bad:
-            problems.append(f"用了屬性 {', '.join(sorted(bad))}：改匯出名稱、連結外部程式或從別的路徑載入")
+            problems.append(f"uses attribute {', '.join(sorted(bad))}: renames an export, links external code, or loads from another path")
     if re.search(r"#\s*!", body):
-        problems.append("用了整個程式的屬性設定（#![...]）")
+        problems.append("uses a crate-level attribute (#![...])")
     if re.search(r"\bmod\s+[A-Za-z_][A-Za-z0-9_]*\s*;", body):
-        problems.append("用 mod 名稱; 從別的檔案載入模組")
+        problems.append("loads a module from another file with `mod name;`")
     if not re.search(r"\bpub\s+fn\s+solve\s*\(", body):
-        problems.append("沒有定義 pub fn solve")
+        problems.append("missing required function: pub fn solve")
     return problems
 
 
@@ -206,13 +206,13 @@ def check_build(build):
     problems = []
     extra = [d for d in build.get("deps", []) if d not in ("lib.rs", "solution.rs")]
     if extra:
-        problems.append(f"編譯時讀了別的檔案：{', '.join(extra)}")
+        problems.append(f"the build read other files: {', '.join(extra)}")
     if build.get("env"):
-        problems.append(f"編譯時讀了環境變數：{', '.join(build['env'])}")
+        problems.append(f"the build read environment variables: {', '.join(build['env'])}")
     try:
         imports = triangle.imports_of(build["wasm"])
     except Exception as e:
-        return problems + [f"模組讀不出來：{type(e).__name__}"]
+        return problems + [f"cannot read the module: {type(e).__name__}"]
     if imports:
-        problems.append(f"模組要求外部匯入：{', '.join(imports[:5])}")
+        problems.append(f"the module requires external imports: {', '.join(imports[:5])}")
     return problems

@@ -463,10 +463,10 @@ def _alternatives(value, mutate, peers):
     return out + [m for m in mutate(value) if m not in out]
 
 
-def audit(mod, mutate, passes, type_check=None, per_spot=60):
+def audit(mod, mutate, passes, rs, per_spot=60):
     """回傳 (矛盾清單, 漏洞清單)，每一筆是 (哪裡, 契約說的, 別的答案)，都是給人看的字串。
-    mutate(value) 給出「很像但不一樣」的值；passes(rule, input, trace) 檢查一條規則。"""
-    rs = rules(mod, type_check)
+    mutate(value) 給出「很像但不一樣」的值；rs 是 rules(mod, type_check) 的結果，
+    passes(rule, input, trace) 檢查其中一條。"""
     conflicts, gaps = [], []
     for n, ex in enumerate(mod.EXAMPLES, 1):
         inp, trace = example_input(ex), example_trace(ex)

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from goetia import andromalius, caim, conjuration, contract, machine, mcp_tools, seal
+from goetia import andromalius, caim, contract, machine, mcp_tools, seal
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/incense_stage/contract.py"
@@ -96,18 +96,25 @@ class MachineContractTests(unittest.TestCase):
 
 class MachineAuditTests(unittest.TestCase):
     def audit(self, mod):
-        return machine.audit(mod, lambda v: caim._mutants(v) + caim._v2_proposals(v), caim._passes,
-                             conjuration._type_check)
+        return caim.audit(mod)
 
     def test_example_contract_has_no_gaps(self):
         self.assertEqual(self.audit(_load(EXAMPLE)), ([], []))
 
     def test_dropping_the_stage_rule_leaves_a_gap(self):
-        mod = _load(EXAMPLE)
-        mod.RULES = [r for r in mod.RULES if r["id"] != "R4"]
-        conflicts, gaps = self.audit(mod)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "contract.py"
+            path.write_text(Path(EXAMPLE).read_text(encoding="utf-8")
+                            + '\nRULES = [r for r in RULES if r["id"] != "R4"]\n', encoding="utf-8")
+            conflicts, gaps = self.audit(_load(path))
         self.assertEqual(conflicts, [])
         self.assertTrue(any("query stage" in where for where, _e, _m in gaps))
+
+    def test_rules_changed_only_in_memory_are_refused(self):
+        mod = _load(EXAMPLE)
+        mod.RULES = [r for r in mod.RULES if r["id"] != "R4"]
+        with self.assertRaisesRegex(ValueError, "not the rules being audited"):
+            self.audit(mod)
 
     def test_example_that_breaks_a_rule_is_a_conflict(self):
         mod = _load(EXAMPLE)

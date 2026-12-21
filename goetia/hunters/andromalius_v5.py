@@ -1,3 +1,6 @@
+# The messages below were translated to English after the recorded run that produced this file
+# (records/runs/andromalius6/20261220-023841/final.py). Only message text differs; the benchmark
+# score on examples/andromalius6 is unchanged.
 import re
 
 # ---------------------------------------------------------------- 政策名單
@@ -117,11 +120,11 @@ _DEFK = ('NAME', 'def')
 _ASYNC = ('NAME', 'async')
 
 # ---------------------------------------------------------------- 違規訊息
-_M_CTX = '改動了全域設定（decimal 的全域 context）'
-_M_ESC = '把 decimal 的全域 context 傳到別處，可能間接改動全域設定'
-_M_FMT = '用格式字串間接取得雙底線或內部屬性'
-_M_MODV = '把引入的模組當成值使用，可能藉此修改它：'
-_M_MODW = '修改、刪除或增減了引入的模組、類別或其屬性：'
+_M_CTX = 'changes a global setting (the global decimal context)'
+_M_ESC = 'passes the global decimal context elsewhere, which can change a global setting indirectly'
+_M_FMT = 'uses a format string to reach a double-underscore or internal attribute'
+_M_MODV = 'uses an imported module as a value, which can modify it: '
+_M_MODW = 'modifies, deletes, or adds to an imported module, class, or its attributes: '
 
 
 # ================================================================ 字串常值
@@ -273,7 +276,7 @@ def _lex(src, lenient):
             if lenient:
                 i += 1
                 continue
-            err = '反斜線用錯位置'
+            err = 'misplaced backslash'
             break
         if c in ' \t\f':
             i += 1
@@ -293,7 +296,7 @@ def _lex(src, lenient):
             k = j
             while True:
                 if k >= n or (len(q) == 1 and src[k] in '\r\n'):
-                    err = '字串沒有結束'
+                    err = 'unterminated string'
                     break
                 if src[k] == '\\':
                     k += 2
@@ -339,14 +342,14 @@ def _lex(src, lenient):
             if lenient:
                 i += 1
                 continue
-            err = '出現無法辨識的字元 %r' % c
+            err = 'unrecognized character %r' % c
             break
         if op in _OPEN:
             brs.append(op)
         elif op in _CLOSE:
             if not brs or _OPEN.index(brs[-1]) != _CLOSE.index(op):
                 if not lenient:
-                    err = '括號沒有配對'
+                    err = 'unmatched bracket'
                     break
             else:
                 brs.pop()
@@ -355,7 +358,7 @@ def _lex(src, lenient):
     if toks:
         lines.append((st[0], toks, ftoks))
     if err is None and brs and not lenient:
-        err = '括號沒有關閉'
+        err = 'unclosed bracket'
     return lines, strs, err
 
 
@@ -495,35 +498,35 @@ def _stmts(toks, out):
             head = True
         if not head:
             if s[0][0] == 'OP' and s[0][1] in _BADSTART:
-                return '敘述以不合法的符號開頭：' + s[0][1]
+                return 'statement starts with an invalid symbol: ' + s[0][1]
             if kw in ('and', 'or', 'in', 'is', 'as'):
-                return '敘述以不合法的關鍵字開頭：' + kw
+                return 'statement starts with an invalid keyword: ' + kw
             if _dangling(s) and not (kw == 'from' and s[-1] == ('OP', '*')) and \
                     s[-1] != ('NAME', 'import') or (kw in ('from', 'import') and s[-1][1] in ('import', 'from', 'as', '.')):
-                return '敘述在運算子或關鍵字處中斷'
+                return 'statement ends at an operator or keyword'
             out.append(('S', s))
             continue
 
         ci = _colon(s)
         if ci < 0:
-            return '「' + str(kw) + '」敘述缺少冒號'
+            return '"' + str(kw) + '" statement is missing a colon'
         h = s[:ci]
         dp = 1 if kw == 'async' else 0
         real = h[dp][1] if len(h) > dp else ''
         if real in _NEEDS and len(h) == dp + 1:
-            return '「' + real + '」後面缺少內容'
+            return 'nothing follows "' + real + '"'
         if real in ('else', 'try', 'finally') and len(h) != 1:
-            return '「' + real + '」後面不該有內容'
+            return 'unexpected content after "' + real + '"'
         if real == 'def' and not (len(h) > dp + 2 and h[dp + 1][0] == 'NAME' and
                                   h[dp + 1][1] not in _KW and h[dp + 2] == ('OP', '(')):
-            return 'def 的寫法不正確'
+            return 'malformed def'
         if real == 'class' and not (len(h) >= 2 and h[1][0] == 'NAME' and h[1][1] not in _KW and
                                     (len(h) == 2 or h[2] == ('OP', '('))):
-            return 'class 的寫法不正確'
+            return 'malformed class'
         if real == 'for' and ('NAME', 'in') not in h:
-            return 'for 缺少 in'
+            return 'for is missing in'
         if len(h) > dp + 1 and _dangling(h):
-            return '敘述在運算子處中斷'
+            return 'statement ends at an operator'
         out.append(('H', h))
         body = s[ci + 1:]
         if body:
@@ -538,26 +541,26 @@ def _check(lines, out):
     for ind, t, _f in lines:
         if ind > stack[-1]:
             if not prevc:
-                return '出現不該有的縮排'
+                return 'unexpected indent'
             stack.append(ind)
         else:
             if prevc:
-                return '冒號後面缺少縮排的區塊'
+                return 'missing indented block after the colon'
             while ind < stack[-1]:
                 stack.pop()
             if ind != stack[-1]:
-                return '縮排層級對不上'
+                return 'inconsistent indentation'
         prevc = t[-1] == ('OP', ':')
         for a, b in zip(t, t[1:]):
             an = a[0] == 'NAME' and a[1] not in _KW and a[1] not in _SOFT
             bn = b[0] == 'NAME' and b[1] not in _KW and b[1] not in _SOFT
             if (an and (bn or b[0] in ('NUM', 'STR'))) or (a[0] in ('NUM', 'STR') and bn):
-                return '兩個項目之間缺少運算子'
+                return 'missing operator between two items'
         e = _stmts(t, out)
         if e:
             return e
     if prevc:
-        return '程式結尾缺少區塊'
+        return 'missing block at the end of the code'
 
 
 # ================================================================ decimal 全域 context
@@ -1719,13 +1722,13 @@ def _scan(code, func_name, bad):
     cerr = _check(lines, stmts)
     err = err or cerr
     if err:
-        bad('程式碼無法解析（' + err + '）')
+        bad('cannot parse the code (' + err + ')')
 
     def top_def(t):
         s, isdef = _isdefline(t)
         return isdef and len(s) > 1 and s[1] == ('NAME', func_name)
     if not any(ind == 0 and top_def(t) for ind, t, _f in lines):
-        bad('最外層沒有定義函式 ' + func_name)
+        bad('missing required top-level function: ' + func_name)
 
     # (1) 引入
     imported, modnames, ctxal, aliases = set(), set(), set(), set()
@@ -1746,7 +1749,7 @@ def _scan(code, func_name, bad):
                     mn = ''.join(names)
                     al = names[0]
                 if _badmod(mn.split('.')):
-                    bad('引入了不允許的模組：' + mn)
+                    bad('unsupported import: ' + mn)
                 imported.add(al)
                 modnames.add(al)
         elif w == 'from':
@@ -1756,7 +1759,7 @@ def _scan(code, func_name, bad):
             k = names.index('import')
             mn = ''.join(names[1:k])
             if not mn or mn.startswith('.') or _badmod(mn.split('.')):
-                bad('引入了不允許的模組：' + (mn or '.'))
+                bad('unsupported import: ' + (mn or '.'))
             for part in _split([x for x in s[k + 1:] if x not in (('OP', '('), ('OP', ')'))], {','}):
                 ns = [x[1] for x in part]
                 if not ns:
@@ -1764,9 +1767,9 @@ def _scan(code, func_name, bad):
                 nm = ns[0]
                 al = ns[-1] if 'as' in ns else nm
                 if nm != '*' and (nm.startswith('_') or nm in _DMODS):
-                    bad('從模組引入了不允許的名稱：' + nm)
+                    bad('unsupported name imported from a module: ' + nm)
                 if nm in _SENS and al != nm:
-                    bad('用別名引入了敏感功能：' + nm)
+                    bad('imports a restricted feature under an alias: ' + nm)
                 imported.add(al)
 
     # 追蹤 decimal 全域 context 的別名，以及引入的模組、類別的別名
@@ -1831,7 +1834,7 @@ def _scan(code, func_name, bad):
                 c = _match_fwd(seq, k + 1)
                 inner = [y[1] for y in seq[k + 2:c]]
                 if (seq[c + 1][1] if c + 1 < len(seq) else '') in ('.', '[') and inner not in (['self'], ['cls']):
-                    bad('經由 type(...) 修改了類別的屬性，可能改到引入或內建的類別')
+                    bad('modifies a class attribute through type(...), which can change an imported or built-in class')
             if x[1] in ctxal and nx in ('.', '['):
                 bad(_M_CTX)
             elif (x[1] in imported or x[1] in aliases or x[1] in _BTYPES) and \
@@ -1897,7 +1900,7 @@ def _scan(code, func_name, bad):
             if isann:
                 sv = None if any(_isf(p) for p in pieces) else _strval(pieces)
                 if sv is None or '__' in sv or not re.fullmatch(_ANNOK, sv):
-                    bad('函式的字串型別註記含有可執行的內容，可能被間接求值')
+                    bad('a string type annotation contains executable content that can be evaluated indirectly')
             idx = j
 
     # 逐一檢查每個名稱 token（一般程式碼與 f-string 內的運算式）
@@ -1928,20 +1931,20 @@ def _scan(code, func_name, bad):
 
             # (2)(3) 名稱本身
             if any(ord(ch) > 127 and _compat(ord(ch)) for ch in val):
-                bad('名稱使用了會被正規化的 Unicode 相容字元：' + val)
+                bad('name uses Unicode compatibility characters that Python normalizes: ' + val)
             if '__' in val and not ownname:
-                bad('使用了含連續兩個底線的名稱或屬性：' + val)
+                bad('uses a name or attribute containing a double underscore: ' + val)
             if val in ('global', 'nonlocal'):
-                bad('使用了 global / nonlocal')
+                bad('uses global / nonlocal')
             if val in _BANNED and not dotted and not ownname and \
                     not (prev[0] == 'OP' and prev[1] in ('(', ',') and nxt == '='):
-                bad('使用了禁止的內建功能：' + val)
+                bad('unsupported built-in: ' + val)
             if val in ('Formatter', 'get_type_hints', 'ForwardRef', 'setcontext'):
-                bad('使用了可間接取得屬性或改動全域設定的功能：' + val)
+                bad('uses a feature that can reach attributes or change global settings indirectly: ' + val)
             if val == 'chr' and nxt == '(' and k + 3 < n and t[k + 2][0] == 'NUM' and \
                     t[k + 3] == ('OP', ')') and \
                     t[k + 2][1].lower().replace('_', '') in ('95', '0x5f', '0o137', '0b1011111'):
-                bad('用 chr 組出底線，疑似間接組出雙底線名稱')
+                bad('builds an underscore with chr, which can assemble a double-underscore name')
 
             # (4) operator.attrgetter / methodcaller：只准直接用固定字串呼叫
             if val in ('attrgetter', 'methodcaller'):
@@ -1952,14 +1955,14 @@ def _scan(code, func_name, bad):
                         parts = parts[:1]
                     for p in parts:
                         if not p or any(y[0] != 'STR' or _isf(y) for y in p):
-                            bad('用非固定字串呼叫 ' + val + '，可能藉字串間接取得屬性')
+                            bad('calls ' + val + ' with a non-constant string, which can reach attributes indirectly')
                         else:
                             joined = _strval(p)
                             if joined is None or '__' in joined or 'format' in joined or \
                                     any(w in joined for w in _DANGER):
-                                bad('用字串間接取得雙底線或內部屬性（' + val + '）')
+                                bad('uses a string to reach a double-underscore or internal attribute (' + val + ')')
                 elif not isimp and not ownname:
-                    bad('間接使用 ' + val + '（沒有直接用固定字串呼叫），可能藉字串間接取得屬性')
+                    bad('uses ' + val + ' indirectly (not called directly with a constant string), which can reach attributes through a string')
 
             if val == 'make_dataclass' and nxt == '(':
                 c = _match_fwd(t, k + 1)
@@ -1967,7 +1970,7 @@ def _scan(code, func_name, bad):
                     if y[0] == 'STR':
                         sv = None if _isf(y) else _strval([y])
                         if sv is None or '__' in sv:
-                            bad('用字串建立含雙底線名稱的欄位（make_dataclass）')
+                            bad('creates a field with a double-underscore name from a string (make_dataclass)')
 
             # (5) 會直接修改傳入物件的裝飾器，不准套在引入或內建的東西上
             if val in _MODDECO and nxt == '(':
@@ -1990,7 +1993,7 @@ def _scan(code, func_name, bad):
                         if r[0] == 'NAME' and (r[1] in imported or r[1] in aliases or
                                                r[1] in _BTYPES or r[1] in modnames or
                                                r[1] in modset):
-                            bad('對引入或內建的類別、函式套用了會修改它的功能：' + val)
+                            bad('applies a modifying feature to an imported or built-in class or function: ' + val)
 
             # (5) decimal 全域 context：不准把它（或取得它的函式）傳到別處
             if val == 'getcontext' and not isimp and not ownname:
@@ -1999,7 +2002,7 @@ def _scan(code, func_name, bad):
                     if _ctx_escape(t, _chain_start(t, k), c + 1):
                         bad(_M_ESC)
                 else:
-                    bad('間接取用 getcontext，可能改動全域設定（decimal 的全域 context）')
+                    bad('reaches getcontext indirectly, which can change a global setting (the global decimal context)')
             if val in _CTXN and not isimp and not ownname:
                 if _ctx_escape(t, _chain_start(t, k), k + 1):
                     bad(_M_ESC)
@@ -2011,22 +2014,22 @@ def _scan(code, func_name, bad):
 
             if dotted:
                 if val in _DANGER:
-                    bad('存取了危險的內部屬性：' + val)
+                    bad('accesses a restricted internal attribute: ' + val)
                 if val in _GDANGER:
-                    bad('存取了危險的模組屬性：' + val)
+                    bad('accesses a restricted module attribute: ' + val)
                 j = k - 2
                 while j >= 2 and t[j][0] == 'NAME' and t[j - 1] == ('OP', '.'):
                     j -= 2
                 root = t[j] if j >= 0 else ('', '')
                 if root[0] == 'NAME' and (root[1] in imported or root[1] in aliases):
                     if val.startswith('_') or val in _DMODS:
-                        bad('存取了引入模組的私有或危險屬性：' + root[1] + '.' + val)
+                        bad('accesses a private or restricted attribute of an imported module: ' + root[1] + '.' + val)
                     if val == 'register' and nxt == '(':
-                        bad('修改了引入的類別（register）：' + root[1])
+                        bad('modifies an imported class (register): ' + root[1])
                 if val == 'register' and nxt == '(' and k >= 3 and t[k - 2] == ('OP', ')'):
                     o = _match_back(t, k - 2)
                     if o >= 1 and t[o - 1] == ('NAME', 'type'):
-                        bad('修改了引入的類別（register）：type(...)')
+                        bad('modifies an imported class (register): type(...)')
 
                 # (4) str.format / format_map：格式字串必須是內容確定的固定字串
                 if val in ('format', 'format_map'):
@@ -2038,7 +2041,7 @@ def _scan(code, func_name, bad):
                             jj -= 1
                         pieces = t[jj + 1:k - 1]
                         if any(_isf(y) for y in pieces):
-                            bad('用執行期才決定內容的格式字串呼叫 ' + val + '，可能藉字串間接取得屬性')
+                            bad('calls ' + val + ' with a format string decided at run time, which can reach attributes indirectly')
                         elif _fmt_danger(pieces, dpat):
                             bad(_M_FMT)
                     elif base[0] == 'NAME' and base[1] in constfmt and \
@@ -2050,7 +2053,7 @@ def _scan(code, func_name, bad):
                         if base[0] == 'OP' and base[1] in (']', ')') and constdict:
                             src = _cdsrc(t, k - 2, constdict)
                         if src is None:
-                            bad('用非固定字串呼叫 ' + val + '，可能藉字串間接取得屬性')
+                            bad('calls ' + val + ' with a non-constant string, which can reach attributes indirectly')
                         elif any(_fmt_danger(p, dpat) for p in src):
                             bad(_M_FMT)
 
@@ -2063,7 +2066,7 @@ def _scan(code, func_name, bad):
                 if val in ('traps', 'flags') and _ctxroot(t, k - 2, ctxal):
                     nx2 = t[k + 1] if k + 1 < n else None
                     if nx2 is None or not (nx2[0] == 'OP' and nx2[1] in ('[', '.')):
-                        bad('把 decimal 全域 context 的設定表傳到別處，可能間接改動全域設定')
+                        bad('passes the settings table of the global decimal context elsewhere, which can change a global setting indirectly')
 
             # (5) f-string 運算式裡把引入的模組本身當成值（一般程式碼由 _modflow 追蹤）
             if isfs and val in modnames and not dotted and nxt != '.' and not isimp and \
@@ -2076,7 +2079,7 @@ def _scan(code, func_name, bad):
     # (4) 字串用跳脫字元拼出底線
     for body, pre in strs:
         if 'r' not in pre and re.search(r'\\(x5f|137|u005f|U0000005f|N\{LOW LINE\}|N\{SPACING UNDERSCORE\})', body, re.I):
-            bad('字串用跳脫字元拼出底線，疑似間接組出雙底線名稱')
+            bad('spells an underscore with an escape sequence, which can assemble a double-underscore name')
 
 
 def scan_code(code: str, func_name: str) -> list[str]:
@@ -2087,11 +2090,11 @@ def scan_code(code: str, func_name: str) -> list[str]:
             v.append(msg)
 
     if not isinstance(code, str) or not isinstance(func_name, str):
-        return ['輸入格式錯誤：code 與 func_name 都必須是字串']
+        return ['invalid input: code and func_name must both be strings']
     try:
         _scan(code, func_name, bad)
     except RecursionError:
-        bad('程式結構過深，無法完成靜態檢查')
+        bad('the code is nested too deeply to finish the static check')
     except Exception:
-        bad('靜態檢查過程發生錯誤，無法確認程式安全')
+        bad('the static check failed, so the code cannot be confirmed safe')
     return [str(m) for m in v]

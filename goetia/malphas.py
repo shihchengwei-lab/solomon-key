@@ -44,11 +44,11 @@ def build(code, out_wasm, timeout=180):
         try:
             proc = subprocess.run(cmd, cwd=tmp, env=env, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
-            return {"ok": False, "errors": [f"編譯超過 {timeout} 秒"]}
+            return {"ok": False, "errors": [f"the build took longer than {timeout} seconds"]}
         if proc.returncode != 0:
             lines = [l.replace(str(tmp) + "/", "") for l in proc.stderr.splitlines()
                      if l.strip() and not l.startswith(("note:", "warning"))]
-            return {"ok": False, "errors": lines[:12] or ["編譯失敗"]}
+            return {"ok": False, "errors": lines[:12] or ["the build failed"]}
         deps, envs = _read_depinfo(tmp / "candidate.d", tmp)
         out_wasm.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(tmp / "candidate.wasm", out_wasm)

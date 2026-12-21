@@ -8,6 +8,7 @@ For normal use, start with the [user guide](../docs/GUIDE.md). These are develop
 | [score_file.py](score_file.py) | Run one candidate under a sealed contract and report its rule results or benchmark score. |
 | [score_old.py](score_old.py) | Historical comparison script; it does not automatically restore the original judge. |
 | [setup_rust.sh](setup_rust.sh) | Prepare [Rust/Wasm mode](../docs/RUST.md). |
+| [check_changelog.py](check_changelog.py) | Fail when shipped code changes between two commits without a changelog entry; used in [CI](../.github/workflows/tests.yml). |
 | [smoke_installed.sh](smoke_installed.sh) | Exercise the installed CLI outside the checkout; used in [CI](../.github/workflows/tests.yml). |
 
 Use the exact versions, inputs and budget referenced in the [trial index](../docs/TRIALS.md) when reproducing historical scores.

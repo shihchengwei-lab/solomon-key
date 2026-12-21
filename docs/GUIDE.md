@@ -114,6 +114,8 @@ Run `solomon --help` or `solomon <command> --help` for exact flags. In a source 
 | `plan <state-table.json> --seed 7` | Generate test sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
 | `measure <contract> --current` | Measure how many operations make each benchmark fault visible and label planner misses. |
 
+Exit codes `0` and `1` are judgments: the contract or candidate was checked and either passed or was rejected. Exit code `2` means the command could not reach a judgment, for example a missing file or flag, a provider that did not answer, or an incomplete deep check. The reason is one line on standard error, or the `error` field with `--json`. Set `SOLOMON_DEBUG=1` to add the traceback.
+
 For both `interview` and `summon`, `--inbox` is the parent directory. Each invocation prints the exact prompt and answer paths inside its own `run-*` folder. Read and write files there; files at the parent or in earlier runs are ignored.
 
 In inbox mode the tool provides rule text, examples, and failure feedback. Use a separate workspace or agent with only the prompt available if you need to preserve that visibility boundary; an agent with independent access to your checkout can read files itself.

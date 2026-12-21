@@ -71,42 +71,12 @@ def _v2_proposals(value):
     return out
 
 
-class _TooSlow(Exception):
-    pass
-
-
-_ACTIVE = [False]
-
-
-def _alarm(signum, frame):
-    if _ACTIVE[0]:
-        _ACTIVE[0] = False
-        raise _TooSlow()
-
-
-def _passes(rule, inp, out):
-    """規則檢查最多跑 1 秒；太慢或吃光記憶體的提案一律當作被擋下（保守）。"""
-    import signal
-    if not hasattr(signal, "SIGALRM"):  # Windows 沒有計時訊號，就不限時
-        try:
-            return bool(rule["check"](copy.deepcopy(inp), copy.deepcopy(out)))
-        except Exception:
-            return False
-    old = signal.signal(signal.SIGALRM, _alarm)
-    _ACTIVE[0] = True
-    signal.setitimer(signal.ITIMER_REAL, 1.0)
-    try:
-        return bool(rule["check"](copy.deepcopy(inp), copy.deepcopy(out)))
-    except (Exception, _TooSlow):
-        return False
-    finally:
-        _ACTIVE[0] = False
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, old)
-
-
 def _rules(mod):
-    """契約自己的規則，加上固定咒文裡只看輸出就能檢查的那條（回傳型別）。"""
+    """審契約時用的全部規則。兩個程序各自從契約檔算出同一份、同樣順序的清單。
+    一般契約：自己的規則，加上固定咒文裡只看輸出就能檢查的那條（回傳型別）。"""
+    if getattr(mod, "KIND", None) == "machine":
+        from . import conjuration, machine
+        return machine.rules(mod, conjuration._type_check)
     rules = list(mod.RULES)
     if getattr(mod, "CONJURATION", False):
         from . import conjuration
@@ -116,22 +86,116 @@ def _rules(mod):
     return rules
 
 
-def audit(mod):
-    """回傳 (矛盾清單, 漏洞清單)。"""
-    if getattr(mod, "KIND", None) == "machine":
-        from . import conjuration, machine
-        return machine.audit(mod, lambda v: _mutants(v) + _v2_proposals(v), _passes, conjuration._type_check)
-    conflicts, gaps = [], []
-    for inp, expected in mod.EXAMPLES:
-        broken = [r["id"] for r in _rules(mod) if not _passes(r, inp, expected)]
-        if broken:
-            conflicts.append((inp, expected, broken))
+CHECK_LIMIT = 1.0    # 每次規則檢查最多幾秒
+START_LIMIT = 60.0   # 檢查程序載入契約最多幾秒
+
+
+def _serve(path, conn):
+    """檢查程序：自己載入契約，照編號跑規則。契約印的東西改到標準錯誤。"""
+    import sys
+    sys.stdout = sys.stderr
+    try:
+        from . import contract
+        rules = _rules(contract.load(path))
+    except BaseException as exc:
+        conn.send(f"{type(exc).__name__}: {exc}")
+        return
+    conn.send([r["id"] for r in rules])
+    while True:
+        try:
+            index, inp, out = conn.recv()
+        except EOFError:
+            return
+        except Exception as exc:
+            conn.send(f"{type(exc).__name__}: {exc}")
             continue
-        seen = []
-        for m in _mutants(expected) + _v2_proposals(expected):
-            if m in seen or m == expected:
+        try:
+            conn.send(bool(rules[index]["check"](inp, out)))
+        except Exception:
+            conn.send(False)
+
+
+class _Checks:
+    """在另一個程序裡跑規則檢查，所以卡住的檢查在任何作業系統都停得下來。
+
+    passes(rule, input, output)：太慢、出錯、或把檢查程序弄垮的，一律當作被擋下（保守）。
+    值送不過去時丟 ValueError，不猜結果。rule 必須是建立時那份清單裡的規則。
+    檢查程序從契約檔重新載入規則：mod 的規則必須和它的檔案一致，否則丟 ValueError。
+    """
+
+    def __init__(self, mod, rules):
+        self.path, self.rules = mod.__file__, rules
+        self.index = {id(r): i for i, r in enumerate(rules)}
+        self.process = self.conn = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self._stop()
+
+    def _start(self):
+        import multiprocessing
+        ctx = multiprocessing.get_context("spawn")
+        self.conn, child = ctx.Pipe()
+        self.process = ctx.Process(target=_serve, args=(self.path, child), daemon=True)
+        self.process.start()
+        child.close()
+        try:
+            ready = self.conn.recv() if self.conn.poll(START_LIMIT) else f"no answer in {START_LIMIT:.0f} seconds"
+        except EOFError:
+            ready = "it exited while loading the contract"
+        if ready != [r["id"] for r in self.rules]:
+            self._stop()
+            if isinstance(ready, list):
+                ready = f"the contract file has rules {ready}, not the rules being audited"
+            raise ValueError(f"The audit's checking process could not start: {ready}")
+
+    def _stop(self):
+        if self.process is not None:
+            self.process.kill()
+            self.process.join()
+            self.conn.close()
+        self.process = self.conn = None
+
+    def __call__(self, rule, inp, out):
+        import pickle
+        if self.process is None:
+            self._start()
+        try:
+            self.conn.send((self.index[id(rule)], inp, out))
+        except (pickle.PicklingError, TypeError, AttributeError, RecursionError) as exc:
+            raise ValueError(f"The audit cannot send a value to its checking process: {type(exc).__name__}: {exc}")
+        try:
+            answer = self.conn.recv() if self.conn.poll(CHECK_LIMIT) else None
+        except EOFError:
+            answer = None
+        if answer is None:
+            self._stop()   # 太慢或垮了：關掉，下一次檢查再開新的
+            return False
+        if not isinstance(answer, bool):
+            raise ValueError(f"The audit's checking process cannot read a value: {answer}")
+        return answer
+
+
+def audit(mod):
+    """回傳 (矛盾清單, 漏洞清單)。mod 必須是從契約檔載入、規則沒有另外改過的模組。"""
+    rules = _rules(mod)
+    with _Checks(mod, rules) as passes:
+        if getattr(mod, "KIND", None) == "machine":
+            from . import machine
+            return machine.audit(mod, lambda v: _mutants(v) + _v2_proposals(v), passes, rules)
+        conflicts, gaps = [], []
+        for inp, expected in mod.EXAMPLES:
+            broken = [r["id"] for r in rules if not passes(r, inp, expected)]
+            if broken:
+                conflicts.append((inp, expected, broken))
                 continue
-            seen.append(m)
-            if all(_passes(r, inp, m) for r in _rules(mod)):
-                gaps.append((inp, expected, m))
-    return conflicts, gaps
+            seen = []
+            for m in _mutants(expected) + _v2_proposals(expected):
+                if m in seen or m == expected:
+                    continue
+                seen.append(m)
+                if all(passes(r, inp, m) for r in rules):
+                    gaps.append((inp, expected, m))
+        return conflicts, gaps

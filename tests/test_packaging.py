@@ -24,6 +24,26 @@ class PackagingTests(unittest.TestCase):
         self.assertIsNotNone(first)
         self.assertEqual(first.group(1), goetia.__version__)
 
+    def test_install_commands_name_the_current_release(self):
+        pins = {}
+        for doc in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
+            found = re.findall(r"solomon-key(?:\.git)?@v(\d+\.\d+\.\d+)", doc.read_text(encoding="utf-8"))
+            if found and doc.name != "HISTORY.md":
+                pins[doc.name] = set(found)
+        self.assertIn("README.md", pins)
+        self.assertEqual(pins, {name: {goetia.__version__} for name in pins})
+
+    def test_changelog_check_names_unrecorded_shipped_changes(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_changelog", ROOT / "tools" / "check_changelog.py")
+        check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(check)
+        code = ["goetia/seal.py", "solomon.py", "tests/test_core.py", "goetia/hunters/archive/zagan_v1.py"]
+        self.assertEqual(check.missing(code, "fix the seal"), ["goetia/seal.py", "solomon.py"])
+        self.assertEqual(check.missing(code + ["CHANGELOG.md"], "fix the seal"), [])
+        self.assertEqual(check.missing(code, "rename a local\n\n[skip changelog]"), [])
+        self.assertEqual(check.missing(["docs/GUIDE.md", "tests/test_core.py"], ""), [])
+
     def test_bundled_example_matches_the_original(self):
         self.assertEqual((ROOT / "goetia/templates/offering_contract.py").read_bytes(),
                          (ROOT / "examples/offering/contract.py").read_bytes())

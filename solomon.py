@@ -4,8 +4,10 @@ import argparse
 import codecs
 import io
 import json
+import os
 import subprocess
 import sys
+import traceback
 
 from goetia import contract, marbas, seal as seal_mod, summon as summon_mod
 from goetia.grimoire import GRIMOIRE, tag
@@ -18,14 +20,41 @@ def _print_json(value, **options):
     print(json.dumps(value, ensure_ascii=escape, **options))
 
 
+def _fail(args, exc):
+    """Report anything that is not a verdict in one line. The caller exits with 2."""
+    if os.environ.get("SOLOMON_DEBUG"):
+        traceback.print_exception(exc, file=sys.stderr)
+    if isinstance(exc, (RuntimeError, subprocess.TimeoutExpired)):
+        message = f"Candidate provider failed: {exc}"
+    elif isinstance(exc, (OSError, ValueError)):
+        message = str(exc)
+    else:
+        message = f"{type(exc).__name__}: {exc} (set SOLOMON_DEBUG=1 for the traceback)"
+    if getattr(args, "json", False):
+        _print_json({"exit_code": 2, "error": message})
+    else:
+        print(message, file=sys.stderr)
+
+
 def main():
+    """Exit 0 or 1 only for a completed judgment. Every other outcome exits 2."""
     # Pipes and files have a fixed wire encoding. Keep the terminal's codec
     # and escape unsupported characters so display cannot interrupt a trial.
     for stream in (sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(encoding=None if stream.isatty() else "utf-8",
                                errors="backslashreplace")
+    args, plan_parser = _arguments()
+    try:
+        code = _run(args, plan_parser)
+    except Exception as exc:
+        _fail(args, exc)
+        code = 2
+    if code is not None:
+        sys.exit(code)
 
+
+def _arguments():
     import goetia
     ap = argparse.ArgumentParser(description="Solomon's Key: contract-first acceptance testing.")
     ap.add_argument("--version", action="version", version=f"solomon-key {goetia.__version__}")
@@ -70,7 +99,11 @@ def main():
     b.add_argument("--seed", type=int, default=0)
     b.add_argument("--strategy", choices=("bathin", "furcas"), default="bathin",
                    help="furcas: preserve baseline transitions and add checks for unchanged fields.")
-    args = ap.parse_args()
+    return ap.parse_args(), b
+
+
+def _run(args, b):
+    """Return the judgment's exit code, or None for commands that only print."""
     if args.cmd in ("audit", "seal", "interview", "choose"):
         try:
             import resource
@@ -84,9 +117,9 @@ def main():
     elif args.cmd == "audit":
         mod = contract.load(args.contract)
         seal_mod.show(mod)
-        sys.exit(0 if seal_mod.report_audit(mod) else 1)
+        return 0 if seal_mod.report_audit(mod) else 1
     elif args.cmd == "seal":
-        sys.exit(0 if seal_mod.seal(args.contract, args.yes, args.sealed_by) else 1)
+        return 0 if seal_mod.seal(args.contract, args.yes, args.sealed_by) else 1
     elif args.cmd == "unseal":
         seal_mod.unseal(args.contract)
     elif args.cmd == "measure":
@@ -94,8 +127,7 @@ def main():
         mod = contract.load(args.contract)
         bench = getattr(mod, "BENCH", None)
         if bench is None or not (bench / "tasks.json").exists():
-            print("這份契約的題庫不是狀態機題庫，克羅賽量不了。")
-            sys.exit(1)
+            raise ValueError("這份契約的題庫不是狀態機題庫，克羅賽量不了。")
         data = json.loads((bench / "tasks.json").read_text(encoding="utf-8"))
         lengths = crocell.family_lengths(data)
         print(f"{tag('crocell')} 題庫裡 {len(lengths)} 種錯的最短揭露長度（題單每條 {mod.WIDTH} 步）：")
@@ -123,16 +155,11 @@ def main():
                 print(f"  {line}")
     elif args.cmd == "choose":
         from goetia import dantalion
-        sys.exit(0 if dantalion.choose(args.out, args.pick) else 1)
+        return 0 if dantalion.choose(args.out, args.pick) else 1
     elif args.cmd == "interview":
         from goetia import dantalion
         medium = marbas.make_medium(args.medium, args.script, args.inbox, args.model, args.ai_timeout)
-        try:
-            ok = dantalion.interview(args.request, medium, args.out)
-        except (RuntimeError, subprocess.TimeoutExpired) as exc:
-            print(f"\nCandidate provider failed: {exc}", file=sys.stderr)
-            sys.exit(2)
-        sys.exit(0 if ok else 1)
+        return 0 if dantalion.interview(args.request, medium, args.out) else 1
     elif args.cmd == "plan":
         from goetia import bathin
         task = json.loads(open(args.table, encoding="utf-8").read())
@@ -161,20 +188,13 @@ def main():
     elif args.cmd in ("judge", "deep-trial"):
         from goetia import deep_trial as deep_mod, judge_cli
         use_deep = args.cmd == "deep-trial" or args.deep
-        try:
-            if not use_deep and (args.max_steps is not None or args.extra_ops is not None):
-                raise ValueError("--max-steps and --extra-ops require --deep")
-            plan = None
-            if use_deep:
-                plan = {"max_steps": deep_mod.DEFAULT_DEPTH if args.max_steps is None else args.max_steps,
-                        "extra_ops": deep_mod.DEFAULT_EXTRA_OPS if args.extra_ops is None else args.extra_ops}
-            report = judge_cli.judge_file(args.contract, args.candidate, args.trials, deep=plan)
-        except (OSError, ValueError) as exc:
-            if args.json:
-                _print_json({"exit_code": 2, "error": str(exc)})
-            else:
-                print(str(exc), file=sys.stderr)
-            sys.exit(2)
+        if not use_deep and (args.max_steps is not None or args.extra_ops is not None):
+            raise ValueError("--max-steps and --extra-ops require --deep")
+        plan = None
+        if use_deep:
+            plan = {"max_steps": deep_mod.DEFAULT_DEPTH if args.max_steps is None else args.max_steps,
+                    "extra_ops": deep_mod.DEFAULT_EXTRA_OPS if args.extra_ops is None else args.extra_ops}
+        report = judge_cli.judge_file(args.contract, args.candidate, args.trials, deep=plan)
         if args.json:
             _print_json(report, default=repr)
         else:
@@ -193,17 +213,13 @@ def main():
                 print("Judge: passed")
             for reason in report["verdict"]["reasons"]:
                 print(reason, file=sys.stderr)
-        sys.exit(report["exit_code"])
+        return report["exit_code"]
 
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox, args.model, args.ai_timeout)
-        try:
-            code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
-                                      past_run=args.past, lang=args.lang)
-        except (RuntimeError, subprocess.TimeoutExpired) as exc:
-            print(f"\nCandidate provider failed: {exc}", file=sys.stderr)
-            sys.exit(2)
-        sys.exit(0 if code else 1)
+        code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
+                                  past_run=args.past, lang=args.lang)
+        return 0 if code else 1
 
 
 if __name__ == "__main__":
