@@ -61,6 +61,12 @@ Here `0` is a legal *test input* even if the behavior contract requires rejectin
 
 Existing Hypothesis strategies still work unchanged. For a legacy field in a deep model, Solomon's Key does not attempt to infer membership from an arbitrary strategy: it retains the sampled-value restriction for that field. When several legacy fields belong to one command, they must match one sampled combination together. You may migrate finite fields one at a time.
 
+### Reading replay results
+
+The trial reports how many inputs were eligible (`replayed`). Each rule stops at its first failure. Check `skipped` and `replay_errors` for invalid literals (zero-based index and error type), or `replay_error` for a file-level error. For a single-argument function, a bare non-dictionary literal supplies that argument. Dictionaries still name arguments.
+
+Saving a JSON-compatible input ignores object key order but preserves operation order. For machine replays and generated machine plans, the judge tries up to 200 shorter sequences per violation. It removes single steps, then pairs separated by zero or one step. It keeps a change only if the same rule still returns false. A crash cannot replace that evidence. The saved sequence stays intact.
+
 ## Optional deep trial
 
 Use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.
