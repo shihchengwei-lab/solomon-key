@@ -1,4 +1,6 @@
 """讀取契約檔與計算封印指紋。"""
+from dataclasses import dataclass
+from functools import cached_property
 import hashlib
 import importlib.util
 import json
@@ -6,11 +8,15 @@ import os
 from pathlib import Path
 
 
-def load(path):
+def load(path, source=None):
+    """載入契約檔。給了 source 就執行那份位元組（仍以 path 當作它的檔名），不再讀檔。"""
     path = Path(path).resolve()
     spec = importlib.util.spec_from_file_location(f"contract_{path.stem}", path)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    if source is None:
+        spec.loader.exec_module(mod)
+    else:
+        exec(compile(source, str(path), "exec"), mod.__dict__)
     if getattr(mod, "KIND", None) == "machine":
         from . import machine
         fields = machine.FIELDS + (machine.FRAMED_FIELDS if getattr(mod, "FRAME", None) is not None else ())
@@ -38,6 +44,41 @@ def read_seal(path):
     if not sp.exists():
         return None
     return json.loads(sp.read_text(encoding="utf-8"))
+
+
+class NotSealed(Exception):
+    """契約沒有封印，或內容已經和封印對不上。訊息是給人看的原因；changed 分辨是哪一種。"""
+
+    def __init__(self, message, changed):
+        super().__init__(message)
+        self.changed = changed
+
+
+@dataclass(frozen=True)
+class Sealed:
+    """內容和封印對得上的契約。判題只收這個，所以沒封印或被改過的契約進不了判題。
+
+    source 是驗過的那份位元組：判的是它，不是之後檔案變成的樣子。用 open_sealed 取得。
+    """
+    path: Path
+    source: bytes
+    seal: dict
+
+    def __post_init__(self):
+        if hashlib.sha256(self.source).hexdigest() != self.seal.get("sha256"):
+            raise NotSealed("Contract changed after sealing. Review the changes before sealing it again.", True)
+
+    @cached_property
+    def module(self):
+        return load(self.path, self.source)
+
+
+def open_sealed(path) -> Sealed:
+    path = Path(path).resolve()
+    seal = read_seal(path)
+    if seal is None:
+        raise NotSealed("Contract is not sealed. Review it, then run solomon seal <contract.py>.", False)
+    return Sealed(path, path.read_bytes(), seal)
 
 
 def public_view(mod) -> str:

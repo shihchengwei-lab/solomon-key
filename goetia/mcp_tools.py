@@ -31,48 +31,46 @@ def _resolve(root, path):
 
 
 def _load(root, path):
+    """回傳 (路徑, 模組, 封印狀態)。封印狀態是 contract.Sealed，或說明為什麼不是的 contract.NotSealed。
+    封印完好時模組來自驗過的那份內容，契約只執行一次。"""
     p = _resolve(root, path)
+    try:
+        sealed = contract.open_sealed(p)
+    except contract.NotSealed as problem:
+        sealed = problem
     with contextlib.redirect_stdout(sys.stderr):  # MCP 用標準輸出傳訊息，契約印的東西改到標準錯誤
         try:
-            mod = contract.load(p)
+            mod = sealed.module if isinstance(sealed, contract.Sealed) else contract.load(p)
         except Exception as e:
             raise ToolError(f"Could not load contract: {type(e).__name__}: {e}") from e
     if getattr(mod, "BENCHMARK", None) is not None:
         raise ToolError("Contracts with benchmarks are not available through MCP.")
-    return p, mod
-
-
-def _sealed(p):
-    seal = contract.read_seal(p)
-    if not seal:
-        raise ToolError("Contract is not sealed. Review it, then run solomon seal <contract.py>.")
-    if contract.fingerprint(p) != seal.get("sha256"):
-        raise ToolError("Contract changed after sealing. Review the changes before sealing it again.")
-    return seal
+    return p, mod, sealed
 
 
 def describe(root, path):
     """契約的公開內容：簽名、用途、規則、範例，和封印狀態。"""
-    p, mod = _load(root, path)
-    seal = contract.read_seal(p)
-    if not seal:
-        state = "Not sealed. You can audit the draft but cannot judge against it."
-    elif contract.fingerprint(p) != seal.get("sha256"):
+    _, mod, sealed = _load(root, path)
+    if isinstance(sealed, contract.Sealed):
+        seal = sealed.seal
+        state = f"Sealed; fingerprint {seal['sha256'][:16]}…; sealed by {seal.get('sealed_by', '?')}"
+    elif sealed.changed:
         state = "Changed after sealing. Review and seal again before judging."
     else:
-        state = f"Sealed; fingerprint {seal['sha256'][:16]}…; sealed by {seal.get('sealed_by', '?')}"
+        state = "Not sealed. You can audit the draft but cannot judge against it."
     label = "Stateful contract" if getattr(mod, "KIND", None) == "machine" else "Function"
     return f"Contract seal: {state}\n{label}: {mod.NAME}\n{contract.public_view(mod)}"
 
 
 def judge(root, path, code, trials=200):
     """用封印好的契約判一段 Python 實作。回傳 (是否通過, 給人看的文字)。"""
-    p, mod = _load(root, path)
-    _sealed(p)
+    p, _mod, sealed = _load(root, path)
+    if not isinstance(sealed, contract.Sealed):
+        raise ToolError(str(sealed))
     trials = max(1, min(int(trials), 2000))
     replay = p.with_name("counterexamples.json")
     with contextlib.redirect_stdout(sys.stderr):
-        result = verification.evaluate(p, mod, code, trials, replay_file=replay)
+        result = verification.evaluate(sealed, code, trials, replay_file=replay)
         trial, verdict = result.trial, result.verdict
         archived = vassago.archive_counterexamples(trial, replay)
     if verdict["passed"]:
@@ -86,7 +84,7 @@ def judge(root, path, code, trials=200):
 
 def audit(root, path, limit=10):
     """凱姆替契約挑漏洞：範例和規則矛盾、或規則太鬆讓別的答案也能過。草稿也可以用。"""
-    _, mod = _load(root, path)
+    _, mod, _sealed = _load(root, path)
     with contextlib.redirect_stdout(sys.stderr):
         conflicts, gaps = caim.audit(mod)
     lines = []

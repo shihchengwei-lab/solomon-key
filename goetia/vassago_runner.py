@@ -1,6 +1,8 @@
-"""瓦沙克的實地試煉。子程序將判決寫入指定檔案，獨立執行時印到標準輸出。
+"""瓦沙克的實地試煉。子程序將判決寫入工作單指定的檔案；沒指定時印到標準輸出。
 
-用法：python3 -I vassago_runner.py <契約.py> <實作.py> <每條規則的轟炸次數>
+用法：python3 -I vassago_runner.py <工作單.json>
+工作單欄位：contract、candidate、trials 必填；hunters（出題器資料夾）、replay（反例存檔）、
+deep（深度試煉的預算）、report（判決要寫到哪）沒有就填 null。試煉的設定只從工作單來。
 """
 import copy
 import importlib.util
@@ -163,11 +165,12 @@ def run_deep(options, result, rules, call):
 
 
 def main():
-    contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    contract_path, cand_path, n = job["contract"], job["candidate"], int(job["trials"])
     c = load(contract_path, "sealed_contract")
     import os
     archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
-    destination = os.environ.get("SOLOMON_REPORT")
+    destination = job.get("report")
     result = {"examples": [], "rules": [], "loaded": True}
 
     def publish():
@@ -250,7 +253,7 @@ def main():
         return value
 
     replay, errors = [], []
-    rp = os.environ.get("SOLOMON_REPLAY")
+    rp = job.get("replay")
     if rp:
         try:
             _, replay, errors = archive.read(rp, prepare)
@@ -303,7 +306,7 @@ def main():
         result["rules"].append(entry)
 
     # 新瓦沙克（現行出題器 hunters/vassago_v4.py）：舊的轟炸之後，再用邊界導向的題目補試一輪
-    hunters = sys.argv[4] if len(sys.argv) > 4 else None
+    hunters = job.get("hunters")
     schema = getattr(c, "INPUT_SCHEMA", None)
     valid = getattr(c, "INPUT_VALID", lambda i: True)
     if hunters and schema is None:
@@ -351,8 +354,8 @@ def main():
             result["benchmark"] = bench(fn)
         except Exception as e:
             result["benchmark"] = {"passed": False, "reasons": [f"Benchmark raised{type(e).__name__}: {e}"]}
-    if os.environ.get("SOLOMON_DEEP_TRIAL"):
-        result["deep"] = run_deep(json.loads(os.environ["SOLOMON_DEEP_TRIAL"]), result, rules, call)
+    if job.get("deep") is not None:
+        result["deep"] = run_deep(job["deep"], result, rules, call)
 
     # Publish the complete verdict before optional probes. Only another
     # complete verdict can replace it, regardless of candidate stdout.

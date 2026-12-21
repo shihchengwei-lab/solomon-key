@@ -88,9 +88,8 @@ class SharedVerificationTests(unittest.TestCase):
     def test_core_only_returns_evidence_while_existing_adapters_choose_to_store(self):
         d, cp = self.case(self.early_code)
         replay = d / "counterexamples.json"
-        model = contract.load(cp)
         listing = sorted(p.name for p in d.iterdir())
-        result = verification.evaluate(cp, model, self.early_code, 12, replay_file=replay)
+        result = verification.evaluate(contract.open_sealed(cp), self.early_code, 12, replay_file=replay)
         self.assertFalse(result.verdict["passed"])
         self.assertEqual(sorted(p.name for p in d.iterdir()), listing)
         self.assertFalse(replay.exists())
@@ -115,7 +114,7 @@ class SharedVerificationTests(unittest.TestCase):
              patch.object(verification.andromalius, "check_build", return_value=[]), \
              patch.object(verification.malphas, "build", side_effect=stub_build), \
              patch.object(verification.vassago, "trial", side_effect=stub_trial):
-            result = verification.evaluate(cp, contract.load(cp), code, 5, lang="rust")
+            result = verification.evaluate(contract.open_sealed(cp), code, 5, lang="rust")
         self.assertTrue(result.verdict["passed"])
         self.assertEqual(result.wasm, b"wasm-fixture")
         self.assertEqual(list(d.glob("*.wasm")), [])

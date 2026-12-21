@@ -25,11 +25,10 @@ FORBIDDEN_NAMES = {
 
 
 def check_seal(path):
-    seal = contract.read_seal(path)
-    if seal is None:
-        return ["Contract is not sealed. Review it, then run solomon seal <contract.py>."]
-    if contract.fingerprint(path) != seal["sha256"]:
-        return ["Contract changed after sealing. Review the changes before sealing it again."]
+    try:
+        contract.open_sealed(path)
+    except contract.NotSealed as problem:
+        return [str(problem)]
     return []
 
 

@@ -1,5 +1,4 @@
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -120,27 +119,6 @@ class DeepCliTests(unittest.TestCase):
         self.assertEqual(trial.pop("deep")["status"], "passed")
         self.assertEqual(trial, vassago.trial(self.contract, self.good, 12))
 
-    def test_baseline_failure_is_not_replaced_by_deep(self):
-        code, result = self.deep_cli(self.early)
-        self.assertEqual(code, 1)
-        self.assertEqual(result["trial"]["deep"]["status"], "skipped-baseline")
-        self.assertFalse(result["baseline_passed"])
-
-    def test_budget_and_no_target_are_not_success(self):
-        code, result = self.deep_cli(self.good, "--extra-ops", "24")
-        self.assertEqual(code, 2)
-        self.assertFalse(result["verdict"]["passed"])
-        self.assertEqual(result["trial"]["deep"]["minimum_selected_ops"], 25)
-        code, result = self.deep_cli(self.good, "--max-steps", "24")
-        self.assertEqual(code, 2)
-        self.assertEqual(result["trial"]["deep"]["status"], "no-targets")
-
-    def test_environment_cannot_implicitly_enable_opt_in(self):
-        with patch.dict(os.environ, {"SOLOMON_DEEP_TRIAL": '{"max_steps":40,"extra_ops":64}'}):
-            trial = vassago.trial(self.contract, self.bad, 12)
-        self.assertNotIn("deep", trial)
-        self.assertTrue(all(r["ok"] for r in trial["rules"]))
-
     def test_bad_budget_is_an_actionable_configuration_error(self):
         code, result = self.deep_cli(self.good, "--extra-ops", "0")
         self.assertEqual(code, 2)
@@ -174,14 +152,6 @@ class DeepCliTests(unittest.TestCase):
         result = self.run_cli("judge", str(c), str(p), "--trials", "12", "--json")
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertNotIn("deep", json.loads(result.stdout)["trial"])
-
-    def test_unsealed_contract_does_not_run(self):
-        path = self.path / "unsealed.py"
-        path.write_bytes(self.contract.read_bytes())
-        res = self.run_cli("deep-trial", str(path), str(self.good), "--trials", "12", "--json")
-        self.assertEqual(res.returncode, 1)
-        result = json.loads(res.stdout)
-        self.assertIsNone(result["trial"])
 
 
 if __name__ == "__main__":

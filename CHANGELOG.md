@@ -20,6 +20,12 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 - `audit` and `seal` stop a rule check after one second on every platform. Checks now run in a separate process, so a rule that never returns no longer hangs the audit on Windows. A check that is too slow or crashes still counts as rejecting that proposal; audit results for the bundled contracts are unchanged.
 
+- A verdict now has one status: passed, rejected, or inconclusive. `verdict.passed`, `baseline_passed`, and `exit_code` in the JSON report all derive from it, so a deep trial that did not finish cannot be reported as a pass. The report for an unsealed contract now includes `baseline_passed: false` like every other report.
+
+- Judging takes a contract only after its bytes have matched its seal, and judges those bytes. The CLI, MCP, and `summon` share that one check. A contract edited on disk while a candidate runs still rejects that candidate.
+
+- The trial subprocess reads its settings from a job file. The `SOLOMON_REPLAY`, `SOLOMON_DEEP_TRIAL`, and `SOLOMON_REPORT` environment variables are no longer read; `SOLOMON_HOME` is still set for contracts that locate their benchmark files with it.
+
 - CI now runs the tests on Windows, checks that documented install commands name the current release, and requires a changelog entry when shipped code changes.
 
 ## [1.4.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.0) — 2026-12-21

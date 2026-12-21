@@ -5,7 +5,50 @@
 """
 
 
+from dataclasses import dataclass
+
+PASSED, REJECTED, INCONCLUSIVE = "passed", "rejected", "inconclusive"
+EXIT_CODES = {PASSED: 0, REJECTED: 1, INCONCLUSIVE: 2}
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """裁決只有三種：通過、被拒、無法判定。其他欄位都從這裡推導，不另外存。"""
+    status: str
+    reasons: tuple
+    baseline_passed: bool   # 不算深度試煉，一般檢查是否全過
+
+    @property
+    def passed(self):
+        return self.status == PASSED
+
+    @property
+    def exit_code(self):
+        return EXIT_CODES[self.status]
+
+    def as_dict(self):
+        """紀錄檔和報告裡的 verdict 欄位。"""
+        return {"passed": self.passed, "reasons": list(self.reasons)}
+
+
+def outcome(seal_problems, scan_problems, trial, deep_requested=False) -> Outcome:
+    """deep_requested：呼叫方要求了深度試煉。要求了卻沒跑完，就是無法判定，不是通過。"""
+    reasons = _reasons(seal_problems, scan_problems, trial)
+    deep = ((trial or {}).get("deep") or {}).get("status")
+    # 深度試煉只在一般檢查全過之後才跑，所以它抓到的失敗不算一般檢查沒過
+    baseline = not reasons or deep == "failed"
+    if reasons:
+        return Outcome(REJECTED, tuple(reasons), baseline)
+    if deep_requested and deep != "passed":
+        return Outcome(INCONCLUSIVE, (f"Deep trial did not complete: {deep or 'missing report'}",), baseline)
+    return Outcome(PASSED, (), baseline)
+
+
 def judge(seal_problems, scan_problems, trial):
+    return outcome(seal_problems, scan_problems, trial).as_dict()
+
+
+def _reasons(seal_problems, scan_problems, trial):
     reasons = []
     reasons += [f"Contract seal: {p}" for p in seal_problems]
     reasons += [f"Static check: {p}" for p in scan_problems]
@@ -34,7 +77,7 @@ def judge(seal_problems, scan_problems, trial):
         b = trial.get("benchmark")
         if b is not None and not b.get("passed"):
             reasons += [f"Benchmark: {r}" for r in b.get("reasons", [])] or ["Benchmark: did not meet the threshold"]
-    return {"passed": not reasons, "reasons": reasons}
+    return reasons
 
 
 def feedback_text(verdict) -> str:

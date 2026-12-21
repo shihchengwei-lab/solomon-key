@@ -18,15 +18,15 @@ from goetia import contract, vassago, verification  # noqa: E402
 
 
 def score(contract_path, bench, trials):
-    contract_path = Path(contract_path).resolve()
-    mod = contract.load(contract_path)
+    sealed = contract.open_sealed(contract_path)
+    contract_path = sealed.path
     rows = []
     for f in sorted(Path(bench).glob("*.py")):
         group = f.name.split("__")[0]
         code = f.read_text(encoding="utf-8")
         replay = contract_path.with_name("counterexamples.json")
         with contextlib.redirect_stdout(sys.stderr):
-            result = verification.evaluate(contract_path, mod, code, trials, replay_file=replay)
+            result = verification.evaluate(sealed, code, trials, replay_file=replay)
             vassago.archive_counterexamples(result.trial, replay)
         verdict = result.verdict
         rows.append({"file": f.name, "group": group, "passed": verdict["passed"],

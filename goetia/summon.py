@@ -5,15 +5,15 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import andromalius, contract, crocell, machine, malphas, marbas, orobas, vassago, verification, zagan
+from . import contract, crocell, machine, malphas, marbas, orobas, vassago, verification, zagan
 
 
-def _candidate_result(contract_path, mod, code, cand_path, trials, *, lang):
-    replay = Path(contract_path).with_name("counterexamples.json")
+def _candidate_result(sealed, code, cand_path, trials, *, lang):
+    replay = sealed.path.with_name("counterexamples.json")
     if lang == "rust":
         # Keep failed Rust submissions as attempt artifacts, as before.
         cand_path.write_text(code, encoding="utf-8")
-    result = verification.evaluate(contract_path, mod, code, trials, lang=lang, replay_file=replay)
+    result = verification.evaluate(sealed, code, trials, lang=lang, replay_file=replay)
     if lang == "python" and result.trial is not None:
         cand_path.write_text(code, encoding="utf-8")
     if result.wasm is not None:
@@ -24,12 +24,12 @@ def _candidate_result(contract_path, mod, code, cand_path, trials, *, lang):
     return result.seal_problems, result.scan_problems, trial, result.verdict
 
 
-def _examine(contract_path, mod, code, cand_path, trials):
-    return _candidate_result(contract_path, mod, code, cand_path, trials, lang="python")
+def _examine(sealed, mod, code, cand_path, trials):
+    return _candidate_result(sealed, code, cand_path, trials, lang="python")
 
 
-def _examine_rust(contract_path, mod, code, cand_path, trials):
-    return _candidate_result(contract_path, mod, code, cand_path, trials, lang="rust")
+def _examine_rust(sealed, mod, code, cand_path, trials):
+    return _candidate_result(sealed, code, cand_path, trials, lang="rust")
 
 
 def _gate_score(trial):
@@ -141,12 +141,12 @@ def _load_past(run_dir):
 
 def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None, past_run=None,
            lang="python"):
-    contract_path = Path(contract_path).resolve()
-    seal_p = andromalius.check_seal(contract_path)
-    if seal_p:
-        print(f"Contract rejected: {seal_p[0]}")
+    try:
+        sealed = contract.open_sealed(contract_path)
+    except contract.NotSealed as problem:
+        print(f"Contract rejected: {problem}")
         return None
-    mod = contract.load(contract_path)
+    contract_path, mod = sealed.path, sealed.module
     if lang == "rust" and machine.is_machine(mod):
         print(f"Stateful contracts currently require Python candidates.")
         return None
@@ -162,7 +162,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         return None
 
     print(f"\nGenerating candidates. Source: {medium.label}")
-    print(f"Contract seal verified. Fingerprint: {contract.fingerprint(contract_path)[:16]}…")
+    print(f"Contract seal verified. Fingerprint: {sealed.seal['sha256'][:16]}…")
 
     log["base"] = None
     base_score, first_note = None, None
@@ -172,7 +172,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         print(f"\nBaseline candidate: {_rel(base)}")
         ext = ".rs" if rust else ".py"
         examine = _examine_rust if rust else _examine
-        b_seal, b_scan, b_trial, b_verdict = examine(contract_path, mod, base_src, run_dir / f"base{ext}", trials)
+        b_seal, b_scan, b_trial, b_verdict = examine(sealed, mod, base_src, run_dir / f"base{ext}", trials)
         _say_verdict(mod, b_seal, b_scan, b_trial, b_verdict)
         log["base"] = {"file": _rel(base), "verdict": b_verdict,
                        "benchmark": ((b_trial or {}).get("benchmark") or {}).get("summary")}
@@ -198,13 +198,13 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         if rust:
             code = marbas.extract_rust(medium.write(marbas.build_prompt_rust(view, feedback, base_code, past)))
             cand = run_dir / f"attempt_{n}.rs"
-            seal_p, scan_p, trial, verdict = _examine_rust(contract_path, mod, code, cand, trials)
+            seal_p, scan_p, trial, verdict = _examine_rust(sealed, mod, code, cand, trials)
         else:
             code = marbas.extract_code(medium.write(marbas.build_prompt(view, feedback, base_code, past,
                                                                         machine.is_machine(mod))))
             cand = run_dir / f"attempt_{n}.py"
             cand.write_text(code, encoding="utf-8")
-            seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
+            seal_p, scan_p, trial, verdict = _examine(sealed, mod, code, cand, trials)
         _say_verdict(mod, seal_p, scan_p, trial, verdict)
         if verdict["passed"] and base_score is not None:
             mine = _gate_score(trial)
@@ -241,7 +241,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             if shrunk != final_code:
                 print(f"\nTrying a smaller candidate without an AI call.")
                 s_seal, s_scan, s_trial, s_verdict = _examine(
-                    contract_path, mod, shrunk, run_dir / "shrunk.py", trials)
+                    sealed, mod, shrunk, run_dir / "shrunk.py", trials)
                 _say_verdict(mod, s_seal, s_scan, s_trial, s_verdict)
                 b0, b1 = zagan.size(final_code), zagan.size(shrunk)
                 ok = s_verdict["passed"] and b1 < b0
@@ -271,7 +271,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             refined = extract(answer)
             before, after = size(final_code), size(refined)
             r_path = run_dir / ("refined.rs" if rust else "refined.py")
-            r_seal, r_scan, r_trial, r_verdict = examine(contract_path, mod, refined, r_path, trials)
+            r_seal, r_scan, r_trial, r_verdict = examine(sealed, mod, refined, r_path, trials)
             accepted = r_verdict["passed"] and after < before
             _say_verdict(mod, r_seal, r_scan, r_trial, r_verdict)
             unit = "tokens" if rust else "syntax nodes"

@@ -1,10 +1,9 @@
-"""One evaluator for sealed candidates. Callers own reports and witness persistence."""
+"""One evaluator for sealed contracts. Callers own reports and witness persistence."""
 from dataclasses import dataclass
 from pathlib import Path
-import shutil
 import tempfile
 
-from . import andromalius, contract, machine, malphas, orobas, vassago
+from . import andromalius, machine, malphas, orobas, vassago
 
 
 @dataclass(frozen=True)
@@ -12,8 +11,12 @@ class Evaluation:
     seal_problems: list[str]
     scan_problems: list[str]
     trial: dict | None
-    verdict: dict
+    outcome: orobas.Outcome
     wasm: bytes | None = None
+
+    @property
+    def verdict(self):
+        return self.outcome.as_dict()
 
 
 def _python_candidate(mod, code):
@@ -25,18 +28,22 @@ def _python_candidate(mod, code):
     return andromalius.scan_code(code, mod.NAME), code
 
 
-def evaluate(contract_path, mod, code, trials, *, lang="python", replay_file=None, deep=None):
-    """Run the existing sealed check without writing candidate or replay artifacts."""
+def evaluate(sealed, code, trials, *, lang="python", replay_file=None, deep=None):
+    """Judge code against the sealed bytes without writing candidate or replay artifacts.
+
+    sealed is a contract.Sealed, so an unsealed or edited contract cannot reach this point.
+    Passing deep makes an incomplete deep trial inconclusive instead of a pass.
+    """
     if lang not in ("python", "rust"):
         raise ValueError(f"unknown candidate language: {lang}")
-    seal_p = andromalius.check_seal(contract_path)
+    mod, seal_p = sealed.module, []
     if lang == "rust":
         scan_p, prepared_code = andromalius.scan_rust(code), code
     else:
         scan_p, prepared_code = _python_candidate(mod, code)
     trial = None
     wasm = None
-    if not seal_p and not scan_p:
+    if not scan_p:
         with tempfile.TemporaryDirectory(prefix="vassago-") as tmp:
             work = Path(tmp)
             if lang == "rust":
@@ -54,13 +61,11 @@ def evaluate(contract_path, mod, code, trials, *, lang="python", replay_file=Non
                 candidate.write_text(prepared_code, encoding="utf-8")
             if trial is None and not scan_p:
                 snapshot = work / "sealed_contract.py"
-                shutil.copyfile(contract_path, snapshot)
-                if contract.fingerprint(snapshot) != contract.read_seal(contract_path)["sha256"]:
-                    seal_p = ["The contract copy does not match its seal"]
-                else:
-                    options = {"deep": deep} if deep is not None else {}
-                    trial = vassago.trial(snapshot, candidate, trials,
-                                          timeout=getattr(mod, "TRIAL_TIMEOUT", 120),
-                                          replay_file=replay_file, **options)
-        seal_p = seal_p or andromalius.check_seal(contract_path)
-    return Evaluation(seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial), wasm)
+                snapshot.write_bytes(sealed.source)
+                options = {"deep": deep} if deep is not None else {}
+                trial = vassago.trial(snapshot, candidate, trials,
+                                      timeout=getattr(mod, "TRIAL_TIMEOUT", 120),
+                                      replay_file=replay_file, **options)
+        # The candidate ran against a copy; reject it if the contract on disk changed meanwhile.
+        seal_p = andromalius.check_seal(sealed.path)
+    return Evaluation(seal_p, scan_p, trial, orobas.outcome(seal_p, scan_p, trial, deep is not None), wasm)

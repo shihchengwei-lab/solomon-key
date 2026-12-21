@@ -56,9 +56,6 @@ class SealTests(TempContract):
         self.contract.write_text(self.contract.read_text(encoding="utf-8") + "\n# 偷改\n", encoding="utf-8")
         self.assertTrue(andromalius.check_seal(self.contract))
 
-    def test_fingerprint_is_stable(self):
-        self.assertEqual(contract.fingerprint(self.contract), contract.fingerprint(self.contract))
-
 
 class AndromaliusTests(unittest.TestCase):
     def test_clean_code_passes(self):

@@ -26,19 +26,19 @@ HUNTERS = Path(__file__).with_name("hunters")
 
 def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None, deep=None):
     contract_path, candidate_path = Path(contract_path).resolve(), Path(candidate_path).resolve()
-    cmd = [sys.executable, "-I", str(RUNNER), str(contract_path), str(candidate_path), str(trials)]
-    if use_v2 and (HUNTERS / "vassago_v4.py").exists():
-        cmd.append(str(HUNTERS))
+    # 試煉怎麼跑全寫在這張工作單上，子程序不從環境變數讀設定。
+    # SOLOMON_HOME 例外：帶題庫的契約自己用它找專案根目錄。
     env = dict(os.environ, SOLOMON_HOME=str(Path(__file__).resolve().parents[1]))
-    env.pop("SOLOMON_REPLAY", None)
-    env.pop("SOLOMON_DEEP_TRIAL", None)
-    if deep is not None:
-        env["SOLOMON_DEEP_TRIAL"] = json.dumps(deep)
-    if replay_file and Path(replay_file).exists():
-        env["SOLOMON_REPLAY"] = str(Path(replay_file).resolve())
     with tempfile.TemporaryDirectory() as folder:
         report = Path(folder) / "report.json"
-        env["SOLOMON_REPORT"] = str(report)
+        job = Path(folder) / "job.json"
+        job.write_text(json.dumps({
+            "contract": str(contract_path), "candidate": str(candidate_path), "trials": trials,
+            "hunters": str(HUNTERS) if use_v2 and (HUNTERS / "vassago_v4.py").exists() else None,
+            "replay": str(Path(replay_file).resolve()) if replay_file and Path(replay_file).exists() else None,
+            "deep": deep, "report": str(report),
+        }), encoding="utf-8")
+        cmd = [sys.executable, "-I", str(RUNNER), str(job)]
         try:
             proc = subprocess.run(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=timeout,
                                   cwd=str(candidate_path.parent), preexec_fn=_limit_memory if resource else None)
