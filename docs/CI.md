@@ -1,6 +1,6 @@
-# Run your first acceptance check in CI
+# Test AI-written Python in GitHub Actions with replayable counterexamples
 
-Use Solomon's Key to check one behavior you can state as a rule. The judge runs locally with no model account. Start with the routine check; add deep testing only when the rule depends on a longer state history.
+Solomon's Key lets a team seal a Python acceptance contract, check a candidate against it in CI, and rerun the exact input that made a rule fail. This walkthrough shows the complete wrong → replay → fixed loop on an installed release, then gives you a GitHub Actions workflow to copy. The judge runs locally without calling an AI model. Start with the routine check; use deep testing only when the behavior depends on a longer state history.
 
 ## See a wrong candidate fail, then replay and fix it
 
