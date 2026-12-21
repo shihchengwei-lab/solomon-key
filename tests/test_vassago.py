@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from goetia import replay, vassago
-from goetia.vassago_runner import shrink_ops
+from goetia.vassago_runner import evidence, shrink_ops
 
 
 def archive(path, *inputs, unordered=False):
@@ -69,9 +69,9 @@ def test_cancelling_pair(ops):
         return ("enable" in seq and "trigger" in seq and sum(x for x in seq if isinstance(x, int)) == 0), None
 
     rule = {"check": lambda i, o: not o}
-    inp, out, crash = shrink_ops(rule, call, {"init": {}, "ops": ops}, True, None)
-    assert inp["ops"] == ["enable", "trigger"]
-    assert out and crash is None
+    best = shrink_ops(rule, call, evidence({"init": {}, "ops": ops}, True, None))
+    assert best["input"]["ops"] == ["enable", "trigger"]
+    assert best["got"] == "True" and best["crash"] is None
 
 
 def test_shared_budget_and_failure_identity():
@@ -82,7 +82,8 @@ def test_shared_budget_and_failure_identity():
         return None, "ValueError: unrelated"
 
     original = {"init": {}, "ops": list(range(100))}
-    assert shrink_ops({"check": lambda i, o: False}, call, original, 1, None) == (original, 1, None)
+    confirmed = evidence(original, 1, None)
+    assert shrink_ops({"check": lambda i, o: False}, call, confirmed) is confirmed
     assert len(calls) == 200
     assert set(calls) == {98, 99}
 
@@ -94,8 +95,58 @@ def test_keep_last_confirmed_result_when_check_raises_or_budget_runs_out():
         return False
 
     inp = {"init": {}, "ops": [1, 2, 3]}
-    best = shrink_ops({"check": check}, lambda i: (len(i["ops"]), None), inp, 3, None, budget=3)
-    assert best == ({"init": {}, "ops": [1, 2]}, 2, None)
+    best = shrink_ops({"check": check}, lambda i: (len(i["ops"]), None), evidence(inp, 3, None), budget=3)
+    assert best == evidence({"init": {}, "ops": [1, 2]}, 2, None)
+
+
+@pytest.mark.parametrize("mode, amounts", [("shared", [1]), ("shared", [1, 0]), ("repeat", [1, 2])])
+def test_probes_cannot_change_the_evidence(tmp_path, mode, amounts):
+    contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
+    contract.write_text(f"mode = {mode!r}\n" + """
+from hypothesis import strategies as st
+KIND = "machine"
+NAME = "counter"
+DESCRIPTION = "counter"
+SIGNATURE = "def start()\\ndef offer(state, amount)\\ndef total(state)"
+INIT = {}
+COMMANDS = {"offer": {"amount": st.integers(0, 2)}}
+QUERIES = ["total"]
+EXAMPLES = []
+MAX_STEPS = 2
+SHRINK_REPLAY = True
+RULES = [] if mode == "repeat" else [
+    {"id": "R", "text": "zero", "check": lambda step: step["result"] == [0]}]
+""")
+    fn.write_text(f"mode = {mode!r}\n" + """
+calls = 0
+shared = []
+def start():
+    global calls
+    calls += 1
+    shared[:] = [0]
+    return 0
+def total(state):
+    return 0
+def offer(state, amount):
+    if mode == "repeat" and calls % 4 == 2:
+        return None
+    if amount:
+        shared[:] = [amount]
+    return state, shared
+""")
+    ops = [["offer", {"amount": n}] for n in amounts]
+    archive(path, {"init": {}, "ops": ops})
+    result = vassago.trial(contract, fn, 1, use_v2=False, replay_file=path)
+    rule = result["rules"][0]
+    assert rule["found_by"] == "replay"
+    ce = rule["counterexample"]
+    if mode == "repeat":
+        assert rule["id"] == "M2" and ce["crash"].startswith("Rule check raised Broken:")
+        assert ce["input"]["ops"] == ops
+    else:
+        assert ce["input"]["ops"] == ops[:1]
+        assert "returned [1]" in ce["trace"]
+        assert "'result': [1]" in ce["got"]
 
 
 @pytest.mark.parametrize("shrink", [False, True])

@@ -56,6 +56,8 @@ def check(rule, inp, out, crash):
     try:
         return bool(rule["check"](copy.deepcopy(inp), copy.deepcopy(out))), None
     except Exception as exc:
+        if mach is not None and isinstance(exc, mach.Broken):
+            return False, MachineFailure(exc, phase="check")
         return False, f"Rule check raised {type(exc).__name__}: {exc}"
 
 
@@ -68,9 +70,10 @@ def deletions(ops):
 
 class MachineFailure(str):
     """Keep the report's display string separate from the failing operation."""
-    def __new__(cls, error):
-        message = super().__new__(cls, f"Broken: {error}")
-        message.identity = error.identity
+    def __new__(cls, error, *, phase):
+        prefix = "Rule check raised " if phase == "check" else ""
+        message = super().__new__(cls, f"{prefix}Broken: {error}")
+        message.identity = (phase, error.identity)
         return message
 
 
@@ -78,23 +81,24 @@ def failure_kind(crash):
     return crash.identity if isinstance(crash, MachineFailure) else crash
 
 
-def shrink_ops(rule, call, inp, out, crash, budget=200):
-    """Only keep a violation of this rule or the original crash."""
-    original = failure_kind(crash)
+def shrink_ops(rule, call, confirmed, budget=200):
+    """Keep only snapshots. Subsequent calls may mutate earlier return values."""
+    original = failure_kind(confirmed["crash"])
     while budget > 0:
+        inp = confirmed["input"]
         for ops in deletions(inp["ops"]):
             if not budget:
-                return inp, out, crash
+                return confirmed
             budget -= 1
             candidate = {**inp, "ops": ops}
             output, error = call(candidate)
             passed, error = check(rule, candidate, output, error)
             if not passed and failure_kind(error) == original:
-                inp, out, crash = candidate, output, error
+                confirmed = evidence(candidate, output, error)
                 break
         else:
             break
-    return inp, out, crash
+    return confirmed
 
 
 def evidence(inp, out, crash):
@@ -114,7 +118,7 @@ def first_failure(rule, call, inputs, pending=None):
             continue
         ce = evidence(inp, out, crash)
         if pending is not None and inp["ops"]:
-            pending.append((ce, rule, inp, out, crash))
+            pending.append((ce, rule))
         return ce
 
 
@@ -217,7 +221,7 @@ def main():
             return fn(**copy.deepcopy(inp)), None
         except Exception as e:
             if mach is not None and isinstance(e, mach.Broken):
-                return None, MachineFailure(e)
+                return None, MachineFailure(e, phase="call")
             return None, f"{type(e).__name__}: {e}"
 
     machine_mod = mach   # 只有有狀態的契約才會載入
@@ -354,10 +358,10 @@ def main():
     # complete verdict can replace it, regardless of candidate stdout.
     if pending and destination:
         publish()
-        for ce, rule, inp, out, crash in pending:
-            best = shrink_ops(rule, call, inp, out, crash)
-            ce.clear()
-            ce.update(evidence(*best))
+        for ce, rule in pending:
+            best = shrink_ops(rule, call, ce)
+            if best is not ce:
+                ce.update(best)
     publish()
 
 
