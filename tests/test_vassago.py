@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from goetia import vassago
+from goetia import replay, vassago
 from goetia.vassago_runner import shrink_ops
 
 
@@ -127,6 +127,16 @@ def test_archive_keeps_unindexable_entry(tmp_path):
     with pytest.warns(UserWarning):
         assert archive(path, {"x": 2}) == 1
     assert json.loads(path.read_text())["inputs"] == [huge, "{'x': 2}"]
+
+
+def test_wire_limit_is_local_to_one_input(tmp_path):
+    rules = [{"ok": False, "counterexample": {"input": {"x": n}}} for n in (10**5000, 2)]
+    result = json.loads(replay.report({"rules": rules}, machine=False))
+    assert result["rules"][0]["counterexample"]["input_literal"] is None
+    path = tmp_path / "saved.json"
+    with pytest.warns(UserWarning, match="non-replayable"):
+        assert vassago.archive_counterexamples(result, path) == 1
+    assert json.loads(path.read_text())["inputs"] == ["{'x': 2}"]
 
 
 def test_crash_shrinks_only_to_same_error():

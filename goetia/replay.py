@@ -76,18 +76,18 @@ def report_input(ce, machine):
         # Operation pairs are protocol framing. Only their arguments are user data.
         value = {"init": value["init"], "ops": [list(op) for op in value["ops"]]}
     try:
-        if _json_value(value):
-            return
-        ce["input_literal"] = encode(value)
+        # Test the actual wire format, including the interpreter's size limits.
+        try:
+            json.dumps(value, allow_nan=False)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            ce["input"] = ce["input_literal"] = encode(value)
+        else:
+            if not _json_value(value):
+                ce["input_literal"] = encode(value)
     except Exception:
         # One non-literal (including a cycle) must not break the whole verdict.
         ce["input_literal"] = None
         ce["input"] = "<unserializable input>"
-        return
-    try:
-        json.dumps(value)
-    except (TypeError, ValueError, OverflowError, RecursionError):
-        ce["input"] = ce["input_literal"]
 
 
 def saved_value(ce):
