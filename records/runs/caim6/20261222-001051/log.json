@@ -1,0 +1,404 @@
+{
+  "contract": "examples\\caim6\\contract.py",
+  "medium": "Scripted candidates (no AI calls)",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "最多 20 個提案",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每個提案都和原本的 value 不同（用 == 比較）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "skipped": 0,
+        "replay_errors": [],
+        "replayed": 1,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "漏洞揭穿 19/19（門檻 18），保留題 13/15",
+          "details": {
+            "offering-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R2": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R4": {
+              "group": "gate",
+              "found": true
+            },
+            "offering-R5": {
+              "group": "gate",
+              "found": true
+            },
+            "merit-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "merit-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "merit-R5": {
+              "group": "gate",
+              "found": true
+            },
+            "rituals-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "rituals-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "rituals-R4": {
+              "group": "gate",
+              "found": true
+            },
+            "lot-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "lot-R2": {
+              "group": "gate",
+              "found": true
+            },
+            "lot-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "lot-R4": {
+              "group": "gate",
+              "found": true
+            },
+            "names-R1": {
+              "group": "gate",
+              "found": true
+            },
+            "names-R2": {
+              "group": "gate",
+              "found": true
+            },
+            "names-R3": {
+              "group": "gate",
+              "found": true
+            },
+            "names-R4": {
+              "group": "gate",
+              "found": true
+            },
+            "poem-R1": {
+              "group": "heldout",
+              "found": true
+            },
+            "poem-R3": {
+              "group": "heldout",
+              "found": false
+            },
+            "poem-R4": {
+              "group": "heldout",
+              "found": false
+            },
+            "hours-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "hours-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "hours-R5": {
+              "group": "heldout",
+              "found": true
+            },
+            "shichen-R1": {
+              "group": "heldout",
+              "found": true
+            },
+            "shichen-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R4": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R5": {
+              "group": "heldout",
+              "found": true
+            },
+            "donation-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "donation-R4": {
+              "group": "heldout",
+              "found": true
+            },
+            "donation-R5": {
+              "group": "heldout",
+              "found": true
+            }
+          },
+          "gate": [
+            19,
+            19
+          ],
+          "heldout": [
+            13,
+            15
+          ]
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": {
+    "file": "shrunk.py",
+    "before": 11883,
+    "after": 11878,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳一個 list",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "最多 20 個提案",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "每個提案都和原本的 value 不同（用 == 比較）",
+          "trials": 1000,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "skipped": 0,
+      "replay_errors": [],
+      "replayed": 1,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "漏洞揭穿 19/19（門檻 18），保留題 13/15",
+        "details": {
+          "offering-R1": {
+            "group": "gate",
+            "found": true
+          },
+          "offering-R2": {
+            "group": "gate",
+            "found": true
+          },
+          "offering-R3": {
+            "group": "gate",
+            "found": true
+          },
+          "offering-R4": {
+            "group": "gate",
+            "found": true
+          },
+          "offering-R5": {
+            "group": "gate",
+            "found": true
+          },
+          "merit-R1": {
+            "group": "gate",
+            "found": true
+          },
+          "merit-R3": {
+            "group": "gate",
+            "found": true
+          },
+          "merit-R5": {
+            "group": "gate",
+            "found": true
+          },
+          "rituals-R1": {
+            "group": "gate",
+            "found": true
+          },
+          "rituals-R3": {
+            "group": "gate",
+            "found": true
+          },
+          "rituals-R4": {
+            "group": "gate",
+            "found": true
+          },
+          "lot-R1": {
+            "group": "gate",
+            "found": true
+          },
+          "lot-R2": {
+            "group": "gate",
+            "found": true
+          },
+          "lot-R3": {
+            "group": "gate",
+            "found": true
+          },
+          "lot-R4": {
+            "group": "gate",
+            "found": true
+          },
+          "names-R1": {
+            "group": "gate",
+            "found": true
+          },
+          "names-R2": {
+            "group": "gate",
+            "found": true
+          },
+          "names-R3": {
+            "group": "gate",
+            "found": true
+          },
+          "names-R4": {
+            "group": "gate",
+            "found": true
+          },
+          "poem-R1": {
+            "group": "heldout",
+            "found": true
+          },
+          "poem-R3": {
+            "group": "heldout",
+            "found": false
+          },
+          "poem-R4": {
+            "group": "heldout",
+            "found": false
+          },
+          "hours-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "hours-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "hours-R5": {
+            "group": "heldout",
+            "found": true
+          },
+          "shichen-R1": {
+            "group": "heldout",
+            "found": true
+          },
+          "shichen-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R4": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R5": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R4": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R5": {
+            "group": "heldout",
+            "found": true
+          }
+        },
+        "gate": [
+          19,
+          19
+        ],
+        "heldout": [
+          13,
+          15
+        ]
+      },
+      "archived": 0
+    }
+  },
+  "refine": {
+    "file": "refined.py",
+    "before": 11878,
+    "after": 1,
+    "accepted": false,
+    "verdict": {
+      "passed": false,
+      "reasons": [
+        "Static check: Missing required function: propose_alternatives"
+      ]
+    },
+    "trial": null
+  },
+  "lang": "python",
+  "base": {
+    "file": "goetia\\hunters\\caim_v5.py",
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "benchmark": "漏洞揭穿 18/19（門檻 18），保留題 13/15"
+  }
+}

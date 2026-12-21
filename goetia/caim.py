@@ -45,15 +45,18 @@ def _mutants(value):
     return uniq
 
 
+PROPOSERS = ("caim_v6.py", "caim_v4.py")   # 現行提案器的檔名；換版只改這一行
+
+
 def _v2_proposals(value):
-    """現行凱姆提案器：先用 hunters/caim_v5.py（最多 20 個精挑的提案，caim6 題庫通過後換上），
-    再補 hunters/caim_v4.py 的大量提案，兩邊去重後最多 500 個，跟舊的變造一起用。
-    v5 單獨只提 20 個，在舊題庫上會少抓；合起來不比 v4 少。更舊的版本放在 hunters/archive/。"""
+    """現行凱姆提案器：先用 PROPOSERS 的第一個（最多 20 個精挑的提案，在 caim6 題庫上勝出後換上），
+    再補第二個的大量提案，兩邊去重後最多 500 個，跟舊的變造一起用。
+    精挑版單獨只提 20 個，在舊題庫上會少抓；合起來不比大量版少。更舊的版本放在 hunters/archive/。"""
     import importlib.util
     from pathlib import Path
     h = Path(__file__).with_name("hunters")
     out = []
-    for i, name in enumerate(("caim_v5.py", "caim_v4.py")):
+    for i, name in enumerate(PROPOSERS):
         f = h / name
         if not f.exists():
             continue

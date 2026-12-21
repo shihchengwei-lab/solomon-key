@@ -28,6 +28,8 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 - The default input generator for function contracts is now `vassago_v5.py`. It adds inputs where several weights receive exactly the same fractional share of a total, which exposes tie-breaking and floating-point faults. On the third generator benchmark it catches 23 of 23 public faults (previously 21) and 15 of 16 held-out faults (previously 14), with no false alarms and no change on the earlier benchmarks. A candidate that passed before can now be rejected if it has such a fault.
 
+- `audit` now also proposes cutting one range into two that touch, which exposes a missing "ranges must not touch" rule. The gap proposer is `caim_v6.py`: 19 of 19 public cases on the sixth proposer benchmark (previously 18) with held-out unchanged at 13 of 15. Audit results for the bundled contracts are unchanged.
+
 - Fixed on Windows: `--medium claude-cli` no longer fails after the answer arrives when the empty working folder is still in use and cannot be removed. `tools/score_file.py` waits as long as the contract's `TRIAL_TIMEOUT` allows, as judging does, instead of a fixed 120 seconds.
 
 - CI now runs the tests on Windows, checks that documented install commands name the current release, and requires a changelog entry when shipped code changes.
