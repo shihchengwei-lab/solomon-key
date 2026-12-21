@@ -4,6 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 ## Unreleased
 
+- Added a CI onboarding walkthrough and verified ordinary judgment, deep counterexamples, replay, and nonzero exit codes against the installed wheel.
+
 - Inbox runs use separate folders so a previous answer cannot be mistaken for a new reply. Scripted refinement is selected by the workflow, not by prompt wording.
 
 ## [1.4.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.0) — 2026-12-21
