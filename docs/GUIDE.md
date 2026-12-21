@@ -46,6 +46,28 @@ A framed contract can also supply `FRAME`, `HOOKS`, and `FRAME_TEXT`. The frame 
 
 Stateful contracts currently use Python implementations. The judge's stateful sequence generator is part of contract testing; Bathin's `plan` command instead takes a separate transition table.
 
+## Optional deep trial
+
+This command is an unreleased opt-in CLI feature for **existing Python implementations** of machine contracts. It finishes the ordinary trial first. If that trial passes, it runs up to two additional routes against the *same sealed rules*. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`.
+
+```sh
+# Copy these files to a scratch folder before sealing.
+solomon seal contract.py
+solomon deep-trial contract.py answer_1.py --max-steps 40 --extra-ops 64
+solomon deep-trial contract.py answer_1.py --trials 1000 --json
+```
+
+The [nursery example](../examples/deep_trial/contract.py) has a fifth-donation boundary that takes 25 steps to reach. Add `DEEP_MODEL` **inside the contract** before sealing it. Version 1 accepts:
+
+- `init`: initial arguments in the machine input pool, and `start`: the corresponding immutable, hashable model state.
+- `actions`: finite `(command, args)` pairs from that pool. Values from contract examples are included in the pool; a declaration outside it is rejected.
+- `guards(state, action)`: a dictionary of stable, named Boolean conditions. All must be true to permit an action. An empty dictionary marks an action without guard targets.
+- `step(state, action)`: a pure transition function. A denied action must return the unchanged model state.
+
+The planner computes the shortest reach of isolated allow/deny boundaries in this finite model. It targets up to one late denial and one late acceptance; with remaining budget the latter can receive up to two state-changing follow-up steps. The model proposes inputs; it does not override a verdict or expand the standard generator. The report lists route lengths, declared step cost and any counterexample. Run with `--json` to save the exact routes for replay. Deep failures are **not** written into the ordinary `counterexamples.json`, so the next normal summon stays unchanged.
+
+Exit codes: **0** when the ordinary and deep trials pass, **1** when the candidate is rejected, and **2** for incomplete planning (including too little budget or no late targets inside the chosen horizon) or invalid configuration. The default limit is 40 steps per supplemental route and 64 extra operations overall. This counts planned operation calls, not wall-clock time or repeated checks by the judge. No change to `summon`, spec-less contracts or the MCP tool is required. Only use trusted executable contracts and candidates.
+
 ## Command reference
 
 Run `solomon --help` or `solomon <command> --help` for exact flags. In a source checkout, use `python3 solomon.py` instead of `solomon`.
@@ -59,6 +81,7 @@ Run `solomon --help` or `solomon <command> --help` for exact flags. In a source 
 | `summon <contract> --medium inbox --inbox <folder>` | Write `prompt_N.md` and wait for `answer_N.md` from a person or an agent you choose. |
 | `summon ... --past <run-directory>` | Give the craftsman prior failed attempts from a run with a `log.json`. |
 | `summon ... --base <incumbent>` | Compare an improvement candidate to the incumbent. |
+| `deep-trial <contract> <candidate>` | Opt into extra routes beyond the contract’s regular limit. |
 | `plan <state-table.json> --seed 7` | Have Bathin plan sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
 | `measure <contract> --current` | Use Crocell to measure how many operations make each fault visible and label planner misses. |
 

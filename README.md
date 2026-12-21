@@ -37,6 +37,7 @@ The demo copies the offering contract to a temporary directory, audits and seals
 | Write a function or stateful contract; run the CLI, inbox or Claude Code | [User guide](docs/GUIDE.md) |
 | Check code inside Claude Code | [MCP setup](docs/GUIDE.md#check-code-from-inside-claude-code-mcp) |
 | Run a sealed example or inspect a PR-derived case | [Examples](examples/README.md) |
+| Run explicit deeper checks on a sealed stateful contract (unreleased) | [Optional deep trial](docs/GUIDE.md#optional-deep-trial) |
 | Try Rust/Wasm | [Rust mode](docs/RUST.md) |
 | Try Orias on the fixed portfolio research cases | [Orias experiment](experiments/portfolio_corpus/ORIAS.md) (separate from the default CLI) |
 | Reproduce a score or find an old run | [Trial index](docs/TRIALS.md) · [Records](records/README.md) |

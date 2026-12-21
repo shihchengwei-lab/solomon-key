@@ -20,13 +20,16 @@ def _limit_memory():
 HUNTERS = Path(__file__).with_name("hunters")
 
 
-def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None):
+def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None, deep=None):
     contract_path, candidate_path = Path(contract_path).resolve(), Path(candidate_path).resolve()
     cmd = [sys.executable, "-I", str(RUNNER), str(contract_path), str(candidate_path), str(trials)]
     if use_v2 and (HUNTERS / "vassago_v4.py").exists():
         cmd.append(str(HUNTERS))
     env = dict(os.environ, SOLOMON_HOME=str(Path(__file__).resolve().parents[1]))
     env.pop("SOLOMON_REPLAY", None)
+    env.pop("SOLOMON_DEEP_TRIAL", None)
+    if deep is not None:
+        env["SOLOMON_DEEP_TRIAL"] = json.dumps(deep)
     if replay_file and Path(replay_file).exists():
         env["SOLOMON_REPLAY"] = str(Path(replay_file).resolve())
     try:

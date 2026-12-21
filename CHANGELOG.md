@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
+## Unreleased
+
+- Added the [opt-in deep trial](docs/GUIDE.md#optional-deep-trial) for sealed Python machine contracts. It checks budgeted routes beyond the normal horizon without changing the ordinary trial or counterexample store.
+
 ## [1.3.0](https://github.com/shihchengwei-lab/solomon-key/tree/v1.3.0) — 2026-12-21
 
 - Added the [sixty-record portfolio ledger](experiments/portfolio_corpus/README.md): 35 new local models, 15 prior regression replays, one normal-only control, and nine documented exclusions. These are reduced behavioral models, not upstream integration tests.

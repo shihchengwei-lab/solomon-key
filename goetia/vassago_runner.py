@@ -70,6 +70,45 @@ def shrink_ops(rule, call, inp, out, crash):
     return inp, out, crash
 
 
+def run_deep(options, result, rules, call):
+    """After the unchanged baseline, apply the same rules to explicit extra routes."""
+    import os
+    if (not all(r["ok"] for r in result["rules"])
+            or not all(e["ok"] for e in result["examples"])
+            or (result.get("benchmark") is not None and not result["benchmark"].get("passed"))):
+        return {"status": "skipped-baseline"}
+    try:
+        if mach is None:
+            raise ValueError("deep trial requires a machine contract")
+        home = os.environ["SOLOMON_HOME"]
+        planner = load(os.path.join(home, "goetia", "deep_trial.py"), "deep_trial")
+        report = planner.plan(getattr(machine_contract, "DEEP_MODEL", None),
+                              mach.sample_pool(machine_contract), **options)
+    except Exception as e:
+        return {"status": "invalid-model", "error": f"{type(e).__name__}: {e}"}
+    if report["status"] != "planned":
+        return report
+    for probe in report["plans"]:
+        inp = mach.as_input(probe["input"])
+        out, crash = call(inp)
+        for entry, rule in zip(result["rules"], rules):
+            if not entry["ok"]:
+                continue
+            problem = crash
+            try:
+                bad = problem is not None or not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+            except Exception as e:
+                problem, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+            if bad:
+                ce = {"input": inp, "got": repr(out), "crash": problem,
+                      "shown": mach.show_ops(inp["init"], inp["ops"])}
+                if problem is None:
+                    ce["trace"] = mach.describe_trace(out)
+                entry.update(ok=False, found_by="deep", counterexample=ce)
+    report["status"] = "passed" if all(r["ok"] for r in result["rules"]) else "failed"
+    return report
+
+
 def main():
     contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
     c = load(contract_path, "sealed_contract")
@@ -265,6 +304,8 @@ def main():
             result["benchmark"] = bench(fn)
         except Exception as e:
             result["benchmark"] = {"passed": False, "reasons": [f"題庫評分時出錯 {type(e).__name__}: {e}"]}
+    if os.environ.get("SOLOMON_DEEP_TRIAL"):
+        result["deep"] = run_deep(json.loads(os.environ["SOLOMON_DEEP_TRIAL"]), result, rules, call)
     print(json.dumps(result, ensure_ascii=False, default=repr))
 
 

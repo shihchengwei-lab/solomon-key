@@ -10,7 +10,7 @@ from . import andromalius, contract, crocell, machine, malphas, marbas, orobas, 
 from .grimoire import tag
 
 
-def _examine(contract_path, mod, code, cand_path, trials):
+def _examine(contract_path, mod, code, cand_path, trials, *, deep=None, archive=True):
     seal_p = andromalius.check_seal(contract_path)
     trial_code = code
     if machine.is_framed(mod):
@@ -35,11 +35,46 @@ def _examine(contract_path, mod, code, cand_path, trials):
                 k_copy = Path(tmp) / "candidate.py"
                 k_copy.write_text(trial_code, encoding="utf-8")
                 replay = Path(contract_path).with_name("counterexamples.json")
+                options = {"deep": deep} if deep is not None else {}
                 trial = vassago.trial(c_copy, k_copy, trials, timeout=getattr(mod, 'TRIAL_TIMEOUT', 120),
-                                      replay_file=replay)
-                trial["archived"] = vassago.archive_counterexamples(trial, replay)
+                                      replay_file=replay, **options)
+                if archive:
+                    trial["archived"] = vassago.archive_counterexamples(trial, replay)
         seal_p = seal_p or andromalius.check_seal(contract_path)  # 跑完再驗一次封印
     return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
+
+
+def deep_trial(contract_path, candidate_path, trials, max_steps, extra_ops):
+    """Judge an existing Python candidate without changing the normal replay store."""
+    from . import deep_trial as deep_mod
+    deep_mod.bounds(max_steps, extra_ops)
+    if trials < 1:
+        raise ValueError("--trials must be positive")
+    contract_path = Path(contract_path).resolve()
+    seal_p = andromalius.check_seal(contract_path)
+    if seal_p:
+        return {"trial": None, "verdict": orobas.judge(seal_p, [], None), "exit_code": 1}
+    mod = contract.load(contract_path)
+    if not machine.is_machine(mod) or not hasattr(mod, "DEEP_MODEL"):
+        raise ValueError("use a sealed Python machine contract with a DEEP_MODEL declaration")
+    if max_steps <= machine.max_steps(mod):
+        raise ValueError("deep --max-steps must exceed the contract's normal MAX_STEPS")
+    candidate_path = Path(candidate_path)
+    if candidate_path.suffix.lower() != ".py":
+        raise ValueError("deep trial requires an existing Python candidate (.py)")
+    code = candidate_path.read_text(encoding="utf-8")
+    with tempfile.TemporaryDirectory(prefix="solomon-deep-") as work:
+        _, _, trial, verdict = _examine(contract_path, mod, code, Path(work) / "candidate.py",
+                                       trials, deep={"max_steps": max_steps, "extra_ops": extra_ops},
+                                       archive=False)
+    status = ((trial or {}).get("deep") or {}).get("status")
+    baseline_passed = verdict["passed"] if status != "failed" else True
+    if verdict["passed"] and status != "passed":
+        verdict = {"passed": False, "reasons": [f"Deep trial did not complete: {status or 'missing report'}"]}
+        exit_code = 2
+    else:
+        exit_code = 0 if verdict["passed"] else 1
+    return {"trial": trial, "verdict": verdict, "baseline_passed": baseline_passed, "exit_code": exit_code}
 
 
 def _examine_rust(contract_path, mod, code, cand_path, trials):

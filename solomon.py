@@ -46,6 +46,16 @@ def main():
     m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
     m.add_argument("--lang", default="python", choices=["python", "rust"],
                    help="工匠用的語言；rust 會編成 WebAssembly，在沒有外部能力的三角陣裡測")
+    from goetia import deep_trial as deep_mod
+    dt = sub.add_parser("deep-trial", help="Explicit extra trial for a sealed Python machine contract")
+    dt.add_argument("contract")
+    dt.add_argument("candidate", help="an existing Python implementation")
+    dt.add_argument("--trials", type=int, default=1000, help="ordinary trials per rule")
+    dt.add_argument("--max-steps", type=int, default=deep_mod.DEFAULT_DEPTH,
+                    help="upper bound on one supplemental route")
+    dt.add_argument("--extra-ops", type=int, default=deep_mod.DEFAULT_EXTRA_OPS,
+                    help="total declared operation budget for supplemental routes")
+    dt.add_argument("--json", action="store_true", help="write structured report to stdout")
     me = sub.add_parser("measure", help="克羅賽：量出題庫裡每個錯最短要幾步才看得出來，標出漏掉的錯")
     me.add_argument("contract"); me.add_argument("--log", help="召喚紀錄 runs/<時間>/log.json，標出每次嘗試漏掉的錯")
     me.add_argument("--current", action="store_true", help="用工具現在的巴欽排題單再標")
@@ -144,6 +154,35 @@ def main():
             label = tag("bathin")
         print(f"{label} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
         print(json.dumps(deck, ensure_ascii=False, indent=1))
+    elif args.cmd == "deep-trial":
+        import json
+        try:
+            report = summon_mod.deep_trial(args.contract, args.candidate, args.trials,
+                                           args.max_steps, args.extra_ops)
+        except (OSError, ValueError) as exc:
+            if args.json:
+                print(json.dumps({"exit_code": 2, "error": str(exc)}, ensure_ascii=False))
+            else:
+                print(str(exc), file=sys.stderr)
+            sys.exit(2)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, default=repr))
+        else:
+            deep = (report["trial"] or {}).get("deep", {})
+            if deep:
+                print(f"Deep trial: {deep['status']} ({deep.get('extra_ops', 0)} extra operations)")
+                for plan in deep.get("plans", []):
+                    target = plan["target"]
+                    print(f"  {target['command']} / {target['guard']} / {target['outcome']}: "
+                          f"{target['minimum_steps']} steps to reach; {len(plan['input']['ops'])} planned")
+                if deep["status"] == "budget-exhausted":
+                    print(f"  Selected routes need at least {deep['minimum_selected_ops']} operations.")
+                if deep.get("error"):
+                    print(deep["error"], file=sys.stderr)
+            for reason in report["verdict"]["reasons"]:
+                print(reason, file=sys.stderr)
+        sys.exit(report["exit_code"])
+
     elif args.cmd == "summon":
         medium = marbas.make_medium(args.medium, args.script, args.inbox, args.model, args.ai_timeout)
         try:
