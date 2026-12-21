@@ -30,6 +30,8 @@ bash run_demo.sh
 
 The demo copies the offering contract to a temporary directory, audits and seals it, then tests a series of prewritten implementations. You can see how a bad attempt fails and why the accepted one passes.
 
+On the current source branch, use `solomon judge contract.py candidate.py` to check an existing Python implementation. Add `--deep` only for a stateful contract that declares a deeper model. This command is not in the `v1.3.0` install above.
+
 ## Where to go next
 
 | Goal | Start here |
@@ -37,7 +39,7 @@ The demo copies the offering contract to a temporary directory, audits and seals
 | Write a function or stateful contract; run the CLI, inbox or Claude Code | [User guide](docs/GUIDE.md) |
 | Check code inside Claude Code | [MCP setup](docs/GUIDE.md#check-code-from-inside-claude-code-mcp) |
 | Run a sealed example or inspect a PR-derived case | [Examples](examples/README.md) |
-| Run explicit deeper checks on a sealed stateful contract (unreleased) | [Optional deep trial](docs/GUIDE.md#optional-deep-trial) |
+| Check an existing candidate from the current source branch | [Judge and optional deep trial](docs/GUIDE.md#optional-deep-trial) |
 | Try Rust/Wasm | [Rust mode](docs/RUST.md) |
 | Try Orias on the fixed portfolio research cases | [Orias experiment](experiments/portfolio_corpus/ORIAS.md) (separate from the default CLI) |
 | Reproduce a score or find an old run | [Trial index](docs/TRIALS.md) · [Records](records/README.md) |

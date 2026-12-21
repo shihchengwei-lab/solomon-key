@@ -8,7 +8,8 @@
 | --- | --- |
 | Check a draft contract for missing rules | `solomon.py audit` (Caim) |
 | Approve the checks and record the contract's fingerprint | `solomon.py seal` |
-| Test a candidate implementation and record counterexamples | `solomon.py summon` (Vassago and the verdict pipeline) |
+| Judge an existing Python implementation | `solomon.py judge <contract> <candidate>` on the current source branch. Add `--deep` only when needed. |
+| Generate, check and refine attempts while saving their counterexamples | `solomon.py summon` |
 | Use any coding assistant or a human to supply candidate code | `solomon.py summon --medium inbox`; the CLI writes prompt files and reads answer files |
 | Let Claude Code write the candidate code | `solomon.py summon --medium claude-cli`; see below |
 | Let Claude Code check its own code against a sealed contract while it works | [MCP setup](#check-code-from-inside-claude-code-mcp) |
@@ -36,7 +37,7 @@ EXAMPLES = [({"total": 10, "temples": 3}, [4, 3, 3]), ...]
 
 A person only needs to read each rule's `text` and the `EXAMPLES`. If a `check` disagrees with an example, Caim reports the conflict and the contract cannot be sealed.
 
-These contracts are acceptance criteria, not Design by Contract. They are checked from the outside before code is accepted, not as runtime pre- and post-conditions. Since v1.1.0, a stateful contract (`KIND = "machine"`) can test a sequence of operations and the state observed after each step. See the [stateful examples](../examples/README.md). Separately, for a finite-state model, `solomon.py plan` (Bathin) plans event sequences separately.
+These contracts are acceptance criteria, not Design by Contract. They are checked from the outside before code is accepted, not as runtime pre- and post-conditions. Since v1.1.0, a stateful contract (`KIND = "machine"`) can test a sequence of operations and the state observed after each step. See the [stateful examples](../examples/README.md).
 
 ## Stateful contracts and frames
 
@@ -62,7 +63,7 @@ Existing Hypothesis strategies still work unchanged. For a legacy field in a dee
 
 ## Optional deep trial
 
-Use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.
+On the current source branch, use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.
 
 ```sh
 # Copy these files to a scratch folder before sealing.
@@ -78,9 +79,11 @@ The [nursery example](../examples/deep_trial/contract.py) has a fifth-donation b
 - `guards(state, action)`: a dictionary of stable, named Boolean conditions. All must be true to permit an action. An empty dictionary marks an action without guard targets.
 - `step(state, action)`: a pure transition function. A denied action must return the unchanged model state.
 
-The planner computes the shortest reach of isolated allow/deny boundaries in this finite model. It targets up to one late denial and one late acceptance; with remaining budget the latter can receive up to two state-changing follow-up steps. The model proposes inputs; it does not override a verdict or expand the standard generator. The report lists route lengths, declared step cost and any counterexample. Run with `--json` to save the exact routes for replay. Deep failures are **not** written into the ordinary `counterexamples.json`, so the next normal summon stays unchanged.
+The planner computes the shortest reach of isolated allow/deny boundaries in this finite model. It targets up to one late denial and one late acceptance; with remaining budget the latter can receive up to two state-changing follow-up steps. The model proposes inputs; it does not override a verdict or expand the standard generator. For short workflows, keep the ordinary contract simple and omit `DEEP_MODEL`. When deeper checks are justified, share transition helpers rather than writing the same behavior twice, and keep independently written expected examples.
 
-Exit codes: **0** when the ordinary and deep trials pass, **1** when the candidate is rejected, and **2** for incomplete planning (including too little budget or no late targets inside the chosen horizon) or invalid configuration. The default limit is 40 steps per supplemental route and 64 extra operations overall. This counts planned operation calls, not wall-clock time or repeated checks by the judge. No change to `summon`, spec-less contracts or the MCP tool is required. Only use trusted executable contracts and candidates.
+The report lists route lengths, declared step cost and any counterexample. Use `--json` to capture the exact routes. File-based `judge` (both profiles) reads existing witnesses but never writes to the ordinary replay file.
+
+Exit codes: **0** when the requested checks pass, **1** when the candidate or seal is rejected, and **2** when deep planning cannot complete (including too little budget or no late targets inside the chosen horizon) or CLI configuration is invalid. The default limit is 40 steps per supplemental route and 64 extra operations overall. This counts planned operation calls, not wall-clock time or repeated checks by the judge. Existing contracts, `summon`, and MCP do not require migration. Only use trusted executable contracts and candidates.
 
 ## Command reference
 
@@ -111,7 +114,7 @@ In inbox mode the tool provides rule text, examples, and failure feedback. Use a
 5. **Trial:** Andromalius checks the seal and scans the code for cheating. Vassago runs the examples, replays saved counterexamples, then runs Hypothesis property tests per rule. Orobas gives the verdict without any AI. With the same inputs, configuration, and stored counterexamples, the judge is deterministic.
 6. **Refine:** after a pass, Zagan tries to make the code shorter. The shorter version only replaces the passing one if it passes everything again. The passing version is saved before refinement starts.
 
-Your runs are recorded next to the contract in `runs/<time>/`: each attempt, `log.json`, and `report.md`. The project’s [historical runs](../records/runs/) are separate from newly generated output.
+`summon` records each attempt, `log.json`, and `report.md` under `runs/<time>/` next to the contract. The project’s [historical runs](../records/runs/) are separate from newly generated output.
 
 ## The modules
 
@@ -144,7 +147,7 @@ Sealing records the contract's SHA-256 fingerprint in `contract.seal.json` and m
 
 ## Counterexample store
 
-Counterexamples found by Vassago are saved in `counterexamples.json` next to the contract and replayed first on every later trial. Random tests use fixed seeds. The stored counterexamples also affect what is checked on replay.
+`summon` and MCP's `judge` save failing inputs to `counterexamples.json` next to the contract; later trials read those inputs before generating new cases. The file-based CLI `judge` reads the same store but returns evidence without appending to it. Random tests use fixed seeds. Compare judgments using the same trial budget and stored inputs.
 
 For an experimental contrast across a rename, projection, reader change, or
 other representation boundary, see [Orias](../experiments/portfolio_corpus/ORIAS.md).
