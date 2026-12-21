@@ -47,24 +47,31 @@ def _gate_score(trial):
     return sum(v[0] for k, v in score.items() if "heldout" not in k)
 
 
+def _miss(label, name, case):
+    """一道漏掉的公開題。題庫契約若替這題寫了 about（跟契約一起封印的說明），就原樣附上：
+    工匠能多知道什麼由封印的契約決定，工具只轉達。"""
+    about = case.get("about")
+    return f"{label}：{name}（{about}）" if isinstance(about, str) and about else f"{label}：{name}"
+
+
 def _public_misses(mod, trial):
-    """公開題上漏掉了哪些（保留題不透露給工匠）。狀態機題庫用克羅賽量；
+    """公開題上漏掉了哪些（保留題不透露給工匠，它們的 about 也不轉達）。狀態機題庫用克羅賽量；
     其他題庫若在 details 裡標了 group 和 found，就列出公開組裡 found 為 False 的題目名稱。"""
     b = (trial or {}).get("benchmark") or {}
     details = b.get("details")
     if isinstance(details, dict) and details and all(
             isinstance(v, dict) and "group" in v and "found" in v for v in details.values()):
-        return [f"沒揭穿：{name}" for name, v in sorted(details.items())
+        return [_miss("沒揭穿", name, v) for name, v in sorted(details.items())
                 if v["group"] == "gate" and not v["found"]]
     if isinstance(details, dict) and details and all(
             isinstance(v, dict) and "kind" in v and "smaller" in v for v in details.values()):
         # 扎岡那種題庫：公開的「可縮短」題裡，哪幾段沒縮短
-        return [f"沒縮短：{name}" for name, v in sorted(details.items())
+        return [_miss("沒縮短", name, v) for name, v in sorted(details.items())
                 if v["kind"] == "shrink" and not v["smaller"]]
     if isinstance(details, dict) and details and all(
             isinstance(v, dict) and "kind" in v and "caught" in v for v in details.values()):
         # 瓦沙克那種題庫：公開的錯誤版本裡，哪幾個沒揭穿（保留題不列）
-        return [f"沒揭穿：{name}" for name, v in sorted(details.items())
+        return [_miss("沒揭穿", name, v) for name, v in sorted(details.items())
                 if v["kind"] == "wrong" and not v["caught"]]
     bench, width = getattr(mod, "BENCH", None), getattr(mod, "WIDTH", None)
     if bench is None or width is None or not b.get("details") or not (bench / "tasks.json").exists():

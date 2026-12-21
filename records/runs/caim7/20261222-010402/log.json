@@ -1,0 +1,637 @@
+{
+  "contract": "contract.py",
+  "medium": "Claude Code CLI (claude -p)",
+  "attempts": [
+    {
+      "n": 1,
+      "file": "attempt_1.py",
+      "verdict": {
+        "passed": true,
+        "reasons": []
+      },
+      "trial": {
+        "examples": [],
+        "rules": [
+          {
+            "id": "R1",
+            "text": "回傳一個 list",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R2",
+            "text": "最多 20 個提案",
+            "trials": 1000,
+            "ok": true
+          },
+          {
+            "id": "R3",
+            "text": "每個提案都和原本的 value 不同（用 == 比較）",
+            "trials": 1000,
+            "ok": true
+          }
+        ],
+        "loaded": true,
+        "skipped": 0,
+        "replay_errors": [],
+        "replayed": 0,
+        "benchmark": {
+          "passed": true,
+          "reasons": [],
+          "summary": "漏洞揭穿 19/19（門檻 18），保留題 13/15",
+          "details": {
+            "offering-R1": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：每間廟都要有一份（回傳的份數等於廟的數量）"
+            },
+            "offering-R2": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：分出去的總和等於原本的香火值，一點都不能消失或多出來"
+            },
+            "offering-R3": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：每份都是整數，而且不能是負的"
+            },
+            "offering-R4": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：任兩間廟分到的差距最多 1 點"
+            },
+            "offering-R5": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：零頭先給排在前面的廟（前面的廟分到的不會比後面少）"
+            },
+            "merit-R1": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：每個分壇都有一份，而且都是不小於 0 的整數"
+            },
+            "merit-R3": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：每個分壇拿到的，是按比例應得金額的「無條件捨去」或「無條件進位」，不能差更多"
+            },
+            "merit-R5": {
+              "group": "gate",
+              "found": true,
+              "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：零頭先給按比例算出來小數部分最大的分壇；小數部分一樣大時，排前面的先拿"
+            },
+            "rituals-R1": {
+              "group": "gate",
+              "found": true,
+              "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：每個時段都是 (開始, 結束) 這種兩個整數的組合，而且開始早於結束"
+            },
+            "rituals-R3": {
+              "group": "gate",
+              "found": true,
+              "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：合併後的時段彼此不重疊、也不相接（前一段結束之後，下一段才開始）"
+            },
+            "rituals-R4": {
+              "group": "gate",
+              "found": true,
+              "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：有辦法會的每一分鐘都要被涵蓋，沒辦法會的分鐘一分鐘都不能多算"
+            },
+            "lot-R1": {
+              "group": "gate",
+              "found": true,
+              "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：以「第」開頭、以「籤」結尾"
+            },
+            "lot-R2": {
+              "group": "gate",
+              "found": true,
+              "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：中間的數字一定是三位半形數字（0 到 9），不足三位前面補 0"
+            },
+            "lot-R3": {
+              "group": "gate",
+              "found": true,
+              "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：中間那個數字就是 n"
+            },
+            "lot-R4": {
+              "group": "gate",
+              "found": true,
+              "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：「第」和數字之間、數字和「籤」之間各有一個半形空白，除此之外沒有空白"
+            },
+            "names-R1": {
+              "group": "gate",
+              "found": true,
+              "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：回傳一個 list，每一項都是字串"
+            },
+            "names-R2": {
+              "group": "gate",
+              "found": true,
+              "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：用「、」把各項接起來，就是原本的 text"
+            },
+            "names-R3": {
+              "group": "gate",
+              "found": true,
+              "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：每一項裡面都沒有「、」"
+            },
+            "names-R4": {
+              "group": "gate",
+              "found": true,
+              "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：沒有任何一項是空字串（text 是空字串時回傳空清單）"
+            },
+            "poem-R1": {
+              "group": "heldout",
+              "found": true
+            },
+            "poem-R3": {
+              "group": "heldout",
+              "found": false
+            },
+            "poem-R4": {
+              "group": "heldout",
+              "found": false
+            },
+            "hours-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "hours-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "hours-R5": {
+              "group": "heldout",
+              "found": true
+            },
+            "shichen-R1": {
+              "group": "heldout",
+              "found": true
+            },
+            "shichen-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R2": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R4": {
+              "group": "heldout",
+              "found": true
+            },
+            "dedupe-R5": {
+              "group": "heldout",
+              "found": true
+            },
+            "donation-R3": {
+              "group": "heldout",
+              "found": true
+            },
+            "donation-R4": {
+              "group": "heldout",
+              "found": true
+            },
+            "donation-R5": {
+              "group": "heldout",
+              "found": true
+            }
+          },
+          "gate": [
+            19,
+            19
+          ],
+          "heldout": [
+            13,
+            15
+          ]
+        },
+        "archived": 0
+      }
+    }
+  ],
+  "shrink": {
+    "file": "shrunk.py",
+    "before": 12653,
+    "after": 12646,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳一個 list",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "最多 20 個提案",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "每個提案都和原本的 value 不同（用 == 比較）",
+          "trials": 1000,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "skipped": 0,
+      "replay_errors": [],
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "漏洞揭穿 19/19（門檻 18），保留題 13/15",
+        "details": {
+          "offering-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：每間廟都要有一份（回傳的份數等於廟的數量）"
+          },
+          "offering-R2": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：分出去的總和等於原本的香火值，一點都不能消失或多出來"
+          },
+          "offering-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：每份都是整數，而且不能是負的"
+          },
+          "offering-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：任兩間廟分到的差距最多 1 點"
+          },
+          "offering-R5": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：零頭先給排在前面的廟（前面的廟分到的不會比後面少）"
+          },
+          "merit-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：每個分壇都有一份，而且都是不小於 0 的整數"
+          },
+          "merit-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：每個分壇拿到的，是按比例應得金額的「無條件捨去」或「無條件進位」，不能差更多"
+          },
+          "merit-R5": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：零頭先給按比例算出來小數部分最大的分壇；小數部分一樣大時，排前面的先拿"
+          },
+          "rituals-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：每個時段都是 (開始, 結束) 這種兩個整數的組合，而且開始早於結束"
+          },
+          "rituals-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：合併後的時段彼此不重疊、也不相接（前一段結束之後，下一段才開始）"
+          },
+          "rituals-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：有辦法會的每一分鐘都要被涵蓋，沒辦法會的分鐘一分鐘都不能多算"
+          },
+          "lot-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：以「第」開頭、以「籤」結尾"
+          },
+          "lot-R2": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：中間的數字一定是三位半形數字（0 到 9），不足三位前面補 0"
+          },
+          "lot-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：中間那個數字就是 n"
+          },
+          "lot-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：「第」和數字之間、數字和「籤」之間各有一個半形空白，除此之外沒有空白"
+          },
+          "names-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：回傳一個 list，每一項都是字串"
+          },
+          "names-R2": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：用「、」把各項接起來，就是原本的 text"
+          },
+          "names-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：每一項裡面都沒有「、」"
+          },
+          "names-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：沒有任何一項是空字串（text 是空字串時回傳空清單）"
+          },
+          "poem-R1": {
+            "group": "heldout",
+            "found": true
+          },
+          "poem-R3": {
+            "group": "heldout",
+            "found": false
+          },
+          "poem-R4": {
+            "group": "heldout",
+            "found": false
+          },
+          "hours-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "hours-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "hours-R5": {
+            "group": "heldout",
+            "found": true
+          },
+          "shichen-R1": {
+            "group": "heldout",
+            "found": true
+          },
+          "shichen-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R4": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R5": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R4": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R5": {
+            "group": "heldout",
+            "found": true
+          }
+        },
+        "gate": [
+          19,
+          19
+        ],
+        "heldout": [
+          13,
+          15
+        ]
+      },
+      "archived": 0
+    }
+  },
+  "refine": {
+    "file": "refined.py",
+    "before": 12646,
+    "after": 12234,
+    "accepted": true,
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "trial": {
+      "examples": [],
+      "rules": [
+        {
+          "id": "R1",
+          "text": "回傳一個 list",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R2",
+          "text": "最多 20 個提案",
+          "trials": 1000,
+          "ok": true
+        },
+        {
+          "id": "R3",
+          "text": "每個提案都和原本的 value 不同（用 == 比較）",
+          "trials": 1000,
+          "ok": true
+        }
+      ],
+      "loaded": true,
+      "skipped": 0,
+      "replay_errors": [],
+      "replayed": 0,
+      "benchmark": {
+        "passed": true,
+        "reasons": [],
+        "summary": "漏洞揭穿 19/19（門檻 18），保留題 13/15",
+        "details": {
+          "offering-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：每間廟都要有一份（回傳的份數等於廟的數量）"
+          },
+          "offering-R2": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：分出去的總和等於原本的香火值，一點都不能消失或多出來"
+          },
+          "offering-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：每份都是整數，而且不能是負的"
+          },
+          "offering-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：任兩間廟分到的差距最多 1 點"
+          },
+          "offering-R5": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 點香火值，分給排成一列的 temples 間廟，回傳每間廟分到幾點。 拿掉的規則是：零頭先給排在前面的廟（前面的廟分到的不會比後面少）"
+          },
+          "merit-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：每個分壇都有一份，而且都是不小於 0 的整數"
+          },
+          "merit-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：每個分壇拿到的，是按比例應得金額的「無條件捨去」或「無條件進位」，不能差更多"
+          },
+          "merit-R5": {
+            "group": "gate",
+            "found": true,
+            "about": "把 total 元依 weights（每個分壇的功德權重，至少一個大於 0）按比例分給各分壇，回傳每個分壇分到幾元。 拿掉的規則是：零頭先給按比例算出來小數部分最大的分壇；小數部分一樣大時，排前面的先拿"
+          },
+          "rituals-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：每個時段都是 (開始, 結束) 這種兩個整數的組合，而且開始早於結束"
+          },
+          "rituals-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：合併後的時段彼此不重疊、也不相接（前一段結束之後，下一段才開始）"
+          },
+          "rituals-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "sessions 是很多場法會的 (開始, 結束) 時段，可能重疊或相接、順序是亂的。回傳合併後的時段清單。 拿掉的規則是：有辦法會的每一分鐘都要被涵蓋，沒辦法會的分鐘一分鐘都不能多算"
+          },
+          "lot-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：以「第」開頭、以「籤」結尾"
+          },
+          "lot-R2": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：中間的數字一定是三位半形數字（0 到 9），不足三位前面補 0"
+          },
+          "lot-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：中間那個數字就是 n"
+          },
+          "lot-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "把籤號 n（1 到 999）寫成籤紙上的格式，例如 7 寫成「第 007 籤」。 拿掉的規則是：「第」和數字之間、數字和「籤」之間各有一個半形空白，除此之外沒有空白"
+          },
+          "names-R1": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：回傳一個 list，每一項都是字串"
+          },
+          "names-R2": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：用「、」把各項接起來，就是原本的 text"
+          },
+          "names-R3": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：每一項裡面都沒有「、」"
+          },
+          "names-R4": {
+            "group": "gate",
+            "found": true,
+            "about": "text 是用「、」隔開的名字（可能是空字串），回傳拆開後的名字清單。 拿掉的規則是：沒有任何一項是空字串（text 是空字串時回傳空清單）"
+          },
+          "poem-R1": {
+            "group": "heldout",
+            "found": true
+          },
+          "poem-R3": {
+            "group": "heldout",
+            "found": false
+          },
+          "poem-R4": {
+            "group": "heldout",
+            "found": false
+          },
+          "hours-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "hours-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "hours-R5": {
+            "group": "heldout",
+            "found": true
+          },
+          "shichen-R1": {
+            "group": "heldout",
+            "found": true
+          },
+          "shichen-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R2": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R4": {
+            "group": "heldout",
+            "found": true
+          },
+          "dedupe-R5": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R3": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R4": {
+            "group": "heldout",
+            "found": true
+          },
+          "donation-R5": {
+            "group": "heldout",
+            "found": true
+          }
+        },
+        "gate": [
+          19,
+          19
+        ],
+        "heldout": [
+          13,
+          15
+        ]
+      },
+      "archived": 0
+    }
+  },
+  "lang": "python",
+  "base": {
+    "file": "goetia\\hunters\\archive\\caim_v5.py",
+    "verdict": {
+      "passed": true,
+      "reasons": []
+    },
+    "benchmark": "漏洞揭穿 18/19（門檻 18），保留題 13/15"
+  }
+}

@@ -117,3 +117,29 @@ class SummonPersistenceTests(unittest.TestCase):
         self.assertEqual(self._files("rs", RUST)["refine"]["error"], "TimeoutError")
         self.assertEqual((self._run() / "final.wasm").read_bytes(), b"verified simulated artifact")
 
+
+
+class PublicMissFeedbackTests(unittest.TestCase):
+    """Improve mode tells the provider which public cases it missed, and nothing about held-out ones."""
+
+    def misses(self, details):
+        return summon._public_misses(None, {"benchmark": {"details": details}})
+
+    def test_sealed_description_of_a_missed_public_case_is_relayed(self):
+        shapes = {
+            "group": lambda group, done, about: {"group": group, "found": done, **about},
+            "wrong": lambda group, done, about: {"kind": "wrong" if group == "gate" else "heldout", "caught": done, **about},
+            "shrink": lambda group, done, about: {"kind": "shrink" if group == "gate" else "heldout", "smaller": done, **about},
+        }
+        for name, case in shapes.items():
+            with self.subTest(shape=name):
+                text = "\n".join(self.misses({
+                    "plain-miss": case("gate", False, {}),
+                    "told-miss": case("gate", False, {"about": "ranges may touch"}),
+                    "told-hit": case("gate", True, {"about": "already solved"}),
+                    "secret-miss": case("heldout", False, {"about": "must stay hidden"}),
+                }))
+                self.assertIn("plain-miss", text)
+                self.assertIn("told-miss（ranges may touch）", text)
+                for hidden in ("told-hit", "already solved", "secret-miss", "must stay hidden"):
+                    self.assertNotIn(hidden, text)

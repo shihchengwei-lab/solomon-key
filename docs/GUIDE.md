@@ -176,7 +176,7 @@ to failures that were already observed.
 
 Some modules (Vassago's input generator, Caim's proposals, Andromalius's second scanner, Zagan, Bathin's Rust planner) were written or rewritten by an AI under sealed contracts that carry a fixed benchmark:
 
-- Each benchmark has public cases and held-out cases. The craftsman is told which public cases it missed, never which held-out cases.
+- Each benchmark has public cases and held-out cases. The craftsman is told which public cases it missed, never which held-out cases. A benchmark may attach an `about` sentence to a public case in its `details`; a missed case is then reported with that sentence. The sentence is part of the sealed contract, so the person who seals it decides what the craftsman learns. An `about` on a held-out case is never relayed.
 - In improve mode (`summon --base <current version>`), a new version must pass the contract and score higher than the current version on the public cases. A tie does not count.
 - Old versions are kept in [`goetia/hunters/archive/`](../goetia/hunters/archive/); `python3 tools/score_file.py <contract> <file>` re-scores any version on any benchmark.
 - Prompts are never weakened to force failures, and benchmarks are not changed to make a version pass. When a module reaches the top of its benchmark, a new contract is written and sealed by a person first.
