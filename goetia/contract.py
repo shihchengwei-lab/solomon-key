@@ -30,6 +30,16 @@ def load(path, source=None):
     return mod
 
 
+def relative(path) -> str:
+    """紀錄裡寫的路徑：相對於專案根目錄、一律用正斜線，換台電腦或換作業系統寫出來都一樣。
+    不在專案裡的檔案只記檔名。"""
+    p, root = Path(path).resolve(), Path(__file__).resolve().parents[1]
+    try:
+        return p.relative_to(root).as_posix()
+    except ValueError:
+        return p.name
+
+
 def fingerprint(path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 

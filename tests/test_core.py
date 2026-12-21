@@ -57,6 +57,14 @@ class SealTests(TempContract):
         self.assertTrue(andromalius.check_seal(self.contract))
 
 
+    def test_recorded_paths_are_the_same_on_every_platform(self):
+        self.assertEqual(contract.relative(OFFERING / "contract.py"), "examples/offering/contract.py")
+        self.assertEqual(contract.relative(self.contract), "contract.py")
+        recorded = [json.loads(p.read_text(encoding="utf-8"))["contract"] for p in ROOT.glob("examples/*/*.seal.json")]
+        self.assertTrue(recorded)
+        self.assertEqual([r for r in recorded if "\\" in r], [])
+
+
 class AndromaliusTests(unittest.TestCase):
     def test_clean_code_passes(self):
         self.assertEqual(andromalius.scan_code(GOOD, "split_offering"), [])

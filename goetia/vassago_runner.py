@@ -1,7 +1,7 @@
 """瓦沙克的實地試煉。子程序將判決寫入工作單指定的檔案；沒指定時印到標準輸出。
 
 用法：python3 -I vassago_runner.py <工作單.json>
-工作單欄位：contract、candidate、trials 必填；hunters（出題器資料夾）、generator（函式契約出題器的檔案）、replay（反例存檔）、
+工作單欄位：contract、candidate、trials 必填；hunters（出題器資料夾）、generator、machine_generator（函式契約與有狀態契約各自的出題器檔案）、replay（反例存檔）、
 deep（深度試煉的預算）、report（判決要寫到哪）沒有就填 null。試煉的設定只從工作單來。
 """
 import copy
@@ -28,12 +28,11 @@ mach = None
 machine_contract = None
 
 
-def machine_plans(hunters, n):
-    """有狀態契約：現行出題器（hunters/vassago_machine_v2.py）從契約素材排出 n 串操作。
+def machine_plans(f, n):
+    """有狀態契約：現行出題器（檔案 f，由工作單的 machine_generator 指定）從契約素材排出 n 串操作。
     指令名稱先換成代號再交給它，排出來的值必須原封不動取自素材，不合格的整串丟掉。"""
     import os
-    f = os.path.join(hunters, "vassago_machine_v2.py")
-    if not os.path.exists(f):
+    if not f or not os.path.exists(f):
         return []
     pool = mach.sample_pool(machine_contract)
     names = {k: f"c{i}" for i, k in enumerate(pool["commands"], 1)}
@@ -327,7 +326,7 @@ def main():
     if machine_mod is not None and hunters:
         # 有狀態的契約：隨機測試之後，再補跑現行出題器排的操作
         try:
-            extra = machine_plans(hunters, n)
+            extra = machine_plans(job.get("machine_generator"), n)
         except Exception:
             extra = []
         result["machine_plans"] = len(extra)

@@ -6,6 +6,10 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 - Improve mode can tell the provider what a missed public benchmark case tests. A benchmark contract may attach an `about` sentence to a public case; `summon --base` relays it with the case name. Held-out cases are never described. Existing sealed benchmarks attach nothing, so their feedback is unchanged.
 
+- The default sequence generator for stateful contracts is now `vassago_machine_v3.py`. On the fifth stateful-generator benchmark it catches 27 of 28 public faults (previously 26) with held-out unchanged at 18 of 24 and no false alarms. A stateful candidate that passed before can now be rejected. `vassago_machine_v2.py` remains for the frozen experiments.
+
+- Seal files and run logs record contract paths with forward slashes on every platform; sealing on Windows used to write backslashes.
+
 ## [1.4.1](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.1) — 2026-12-22
 
 - Use plain-English terms in the onboarding guide, CLI help, verdicts, run reports, and MCP. Command names and structured fields stay the same.

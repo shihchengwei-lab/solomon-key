@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from goetia import andromalius, caim, contract, machine, mcp_tools, seal
+from goetia import andromalius, caim, contract, machine, mcp_tools, seal, vassago
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples/incense_stage/contract.py"
@@ -153,7 +153,7 @@ class MachinePlannerTests(unittest.TestCase):
 
     def test_planner_only_uses_pool_values(self):
         pool = machine.sample_pool(_load(EXAMPLE))
-        spec = importlib.util.spec_from_file_location("planner", ROOT / "goetia/hunters/vassago_machine_v2.py")
+        spec = importlib.util.spec_from_file_location("planner", vassago.MACHINE_GENERATOR)
         planner = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(planner)
         plans = planner.plan_sequences(pool, 50, 0)

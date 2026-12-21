@@ -17,4 +17,7 @@
 | caim_v5.py | caim_v6.py | caim6 題庫 18/19，保留題 13/15；caim5 題庫 18/22，保留題 10/16 |
 | vassago_machine_v1.py | vassago_machine_v2.py | vassago_machine4 題庫：虔誠度舊 20/20、難題 9/10、HBase 8/9、Kafka 8/9、保留 17/24 |
 
+`vassago_machine_v2.py` 已被 `vassago_machine_v3.py` 取代（vassago_machine5 題庫：虔誠度舊 20/20、難題 9/10、HBase 8/9、Kafka 9/9、保留 18/24），
+但留在 `goetia/hunters/`：`experiments/` 裡凍結的實驗以它為對照組。工具預設不再載入它。
+
 要重算舊版在某份題庫上的分數：`python3 tools/score_file.py examples/caim5/contract.py goetia/hunters/archive/caim_v3.py`。

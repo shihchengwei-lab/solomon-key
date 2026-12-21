@@ -58,16 +58,6 @@ def report_audit(mod) -> bool:
     return not conflicts
 
 
-def _relative(path):
-    """封印檔只記相對於專案根目錄的路徑，換台電腦也一樣。"""
-    from pathlib import Path
-    p, root = Path(path).resolve(), Path(__file__).resolve().parents[1]
-    try:
-        return str(p.relative_to(root))
-    except ValueError:
-        return p.name
-
-
 def seal(path, assume_yes=False, sealed_by=DEFAULT_SEALED_BY) -> bool:
     mod = contract.load(path)
     show(mod)
@@ -81,7 +71,7 @@ def seal(path, assume_yes=False, sealed_by=DEFAULT_SEALED_BY) -> bool:
             print("Contract not sealed.")
             return False
     data = {
-        "contract": _relative(path),
+        "contract": contract.relative(path),
         "sha256": contract.fingerprint(path),
         "rules": [r["id"] for r in mod.RULES],
         "sealed_at": datetime.datetime.now().isoformat(timespec="seconds"),

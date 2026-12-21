@@ -116,12 +116,7 @@ def _say_verdict(mod, seal_p, scan_p, trial, verdict):
     print(f"  Verdict: {'passed' if verdict['passed'] else 'failed'}")
 
 
-def _rel(p):
-    root = Path(__file__).resolve().parents[1]
-    try:
-        return str(Path(p).resolve().relative_to(root))
-    except ValueError:
-        return Path(p).name
+_rel = contract.relative
 
 
 def _pick_past(failed, keep=2):
