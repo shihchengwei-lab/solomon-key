@@ -14,7 +14,7 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 - Static-check, Rust build, and Wasm runtime reasons are in English, and the second-generation check prefix is `(extended)`. What each check rejects is unchanged.
 
-- Fixed on Windows: sealed example contracts keep their fingerprint when Git converts line endings, and CLI reports stay readable on terminals with a legacy code page.
+- Fixed on Windows: sealed example contracts and benchmark fixtures keep their fingerprints because every text file is now checked out with LF line endings, and CLI reports stay readable on terminals with a legacy code page. An existing Windows checkout needs a fresh checkout to pick this up.
 
 - Replayed counterexamples are validated against the contract's inputs, and a shrunk stateful counterexample must fail the same rule in the same way as the original. A verdict is still written when a counterexample cannot be serialized or shrinking times out.
 

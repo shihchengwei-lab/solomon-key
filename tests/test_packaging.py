@@ -67,6 +67,18 @@ class PackagingTests(unittest.TestCase):
             broken = [p for p in contracts if andromalius.check_seal(target / p)]
             self.assertEqual(broken, [])
 
+    @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"), "requires a Git checkout")
+    def test_no_tracked_text_file_can_be_checked_out_with_crlf(self):
+        # Sealed contracts and benchmark fixtures are fingerprinted by their bytes.
+        listing = subprocess.check_output(["git", "ls-files", "--eol"], cwd=ROOT, env=os.environ.copy()).decode("utf-8")
+        convertible = []
+        for line in listing.splitlines():
+            info, name = line.split("\t", 1)
+            index, _worktree, attributes = info.split(None, 2) if info.count(" ") else (info, "", "")
+            if index in ("i/lf", "i/none") and "eol=lf" not in attributes:
+                convertible.append(name)
+        self.assertEqual(convertible, [])
+
     def test_build_cache_falls_back_when_package_folder_is_not_writable(self):
         with tempfile.TemporaryDirectory() as tmp:
             blocker = Path(tmp) / "not-a-folder"

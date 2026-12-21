@@ -1,4 +1,3 @@
-# Seals cover the exact bytes. Keep the packaged example identical to its source.
-examples/**/contract.py text eol=lf
-experiments/portfolio_rsi/exam.py text eol=lf
-goetia/templates/offering_contract.py text eol=lf
+# Seals and benchmark fingerprints cover exact bytes. Check out every text file with LF on
+# every platform, so no hashed file depends on a per-path rule or on core.autocrlf.
+* text=auto eol=lf
