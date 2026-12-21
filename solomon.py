@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Solomon's Key: contract-first acceptance testing for AI-written Python."""
 import argparse
+import codecs
 import io
 import json
 import subprocess
@@ -13,7 +14,8 @@ from goetia.grimoire import GRIMOIRE, tag
 def _print_json(value, **options):
     # Let JSON escape Unicode before a legacy stream can insert \x or \U escapes.
     encoding = getattr(sys.stdout, "encoding", None)
-    print(json.dumps(value, ensure_ascii=encoding not in (None, "utf-8"), **options))
+    escape = encoding is not None and codecs.lookup(encoding).name != "utf-8"
+    print(json.dumps(value, ensure_ascii=escape, **options))
 
 
 def main():

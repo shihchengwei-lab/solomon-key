@@ -58,6 +58,23 @@ class Terminal(io.BytesIO):
         return True
 
 
+@pytest.mark.parametrize("encoding", ["utf-8", "utf8", "UTF-8", "cp65001"])
+def test_utf8_terminal_shows_original_json_text(monkeypatch, encoding):
+    text = "café 臺灣 🌏"
+    terminal = io.TextIOWrapper(Terminal(), encoding=encoding)
+    monkeypatch.setattr(sys, "stdout", terminal)
+    monkeypatch.setattr(sys, "stderr", io.StringIO())
+    monkeypatch.setattr(sys, "argv", ["solomon", "judge", "c.py", "f.py", "--json"])
+    report = {"exit_code": 0, "text": text}
+    monkeypatch.setattr(judge_cli, "judge_file", lambda *args, **kwargs: report)
+    with pytest.raises(SystemExit) as exit_info:
+        solomon.main()
+    terminal.flush()
+    raw = terminal.buffer.getvalue()
+    assert exit_info.value.code == 0 and json.loads(raw) == report
+    assert text.encode("utf-8") in raw
+
+
 @pytest.mark.parametrize("encoding", ["ascii", "cp936", "cp950"])
 @pytest.mark.parametrize("stdout_is_terminal", [True, False])
 @pytest.mark.parametrize("command, code", [("judge", 0), ("deep-trial", 1), ("judge", 2)])
