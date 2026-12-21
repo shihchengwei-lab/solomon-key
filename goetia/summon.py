@@ -3,110 +3,34 @@ import datetime
 import json
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 
-from . import andromalius, contract, crocell, machine, malphas, marbas, orobas, vassago, zagan
+from . import andromalius, contract, crocell, machine, malphas, marbas, orobas, vassago, verification, zagan
 from .grimoire import tag
 
 
-def _examine(contract_path, mod, code, cand_path, trials, *, deep=None, archive=True):
-    seal_p = andromalius.check_seal(contract_path)
-    trial_code = code
-    if machine.is_framed(mod):
-        # 框架契約：工匠只交小函式，要是純函式；試煉時接上契約附的框架
-        scan_p = andromalius.scan_machine(code, machine.hook_names(mod)) + andromalius.scan_pure(code)
-        trial_code = machine.compose(mod, code)
-    elif machine.is_machine(mod):
-        scan_p = andromalius.scan_machine(code, machine.function_names(mod))
-    else:
-        scan_p = andromalius.scan_code(code, mod.NAME)
-    trial = None
-    if not seal_p and not scan_p:
+def _candidate_result(contract_path, mod, code, cand_path, trials, *, lang):
+    replay = Path(contract_path).with_name("counterexamples.json")
+    if lang == "rust":
+        # Keep failed Rust submissions as attempt artifacts, as before.
         cand_path.write_text(code, encoding="utf-8")
-        # 試煉在本機暫存資料夾裡跑：契約複本＋實作複本。
-        # 共用資料夾剛寫入的檔案可能要幾秒才看得到，而且複本跑完就丟，實作碰不到正本。
-        with tempfile.TemporaryDirectory(prefix="vassago-") as tmp:
-            c_copy = Path(tmp) / "sealed_contract.py"
-            shutil.copyfile(contract_path, c_copy)
-            if contract.fingerprint(c_copy) != contract.read_seal(contract_path)["sha256"]:
-                seal_p = ["契約複本和封印指紋不符"]
-            else:
-                k_copy = Path(tmp) / "candidate.py"
-                k_copy.write_text(trial_code, encoding="utf-8")
-                replay = Path(contract_path).with_name("counterexamples.json")
-                options = {"deep": deep} if deep is not None else {}
-                trial = vassago.trial(c_copy, k_copy, trials, timeout=getattr(mod, 'TRIAL_TIMEOUT', 120),
-                                      replay_file=replay, **options)
-                if archive:
-                    trial["archived"] = vassago.archive_counterexamples(trial, replay)
-        seal_p = seal_p or andromalius.check_seal(contract_path)  # 跑完再驗一次封印
-    return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
+    result = verification.evaluate(contract_path, mod, code, trials, lang=lang, replay_file=replay)
+    if lang == "python" and result.trial is not None:
+        cand_path.write_text(code, encoding="utf-8")
+    if result.wasm is not None:
+        cand_path.with_suffix(".wasm").write_bytes(result.wasm)
+    trial = result.trial
+    if trial is not None and (lang == "python" or result.wasm is not None):
+        trial = {**trial, "archived": vassago.archive_counterexamples(trial, replay)}
+    return result.seal_problems, result.scan_problems, trial, result.verdict
 
 
-def deep_trial(contract_path, candidate_path, trials, max_steps, extra_ops):
-    """Judge an existing Python candidate without changing the normal replay store."""
-    from . import deep_trial as deep_mod
-    deep_mod.bounds(max_steps, extra_ops)
-    if trials < 1:
-        raise ValueError("--trials must be positive")
-    contract_path = Path(contract_path).resolve()
-    seal_p = andromalius.check_seal(contract_path)
-    if seal_p:
-        return {"trial": None, "verdict": orobas.judge(seal_p, [], None), "exit_code": 1}
-    mod = contract.load(contract_path)
-    if not machine.is_machine(mod) or not hasattr(mod, "DEEP_MODEL"):
-        raise ValueError("use a sealed Python machine contract with a DEEP_MODEL declaration")
-    if max_steps <= machine.max_steps(mod):
-        raise ValueError("deep --max-steps must exceed the contract's normal MAX_STEPS")
-    candidate_path = Path(candidate_path)
-    if candidate_path.suffix.lower() != ".py":
-        raise ValueError("deep trial requires an existing Python candidate (.py)")
-    code = candidate_path.read_text(encoding="utf-8")
-    with tempfile.TemporaryDirectory(prefix="solomon-deep-") as work:
-        _, _, trial, verdict = _examine(contract_path, mod, code, Path(work) / "candidate.py",
-                                       trials, deep={"max_steps": max_steps, "extra_ops": extra_ops},
-                                       archive=False)
-    status = ((trial or {}).get("deep") or {}).get("status")
-    baseline_passed = verdict["passed"] if status != "failed" else True
-    if verdict["passed"] and status != "passed":
-        verdict = {"passed": False, "reasons": [f"Deep trial did not complete: {status or 'missing report'}"]}
-        exit_code = 2
-    else:
-        exit_code = 0 if verdict["passed"] else 1
-    return {"trial": trial, "verdict": verdict, "baseline_passed": baseline_passed, "exit_code": exit_code}
+def _examine(contract_path, mod, code, cand_path, trials):
+    return _candidate_result(contract_path, mod, code, cand_path, trials, lang="python")
 
 
 def _examine_rust(contract_path, mod, code, cand_path, trials):
-    """Rust 工匠：安德雷斐斯先看原始碼，馬爾法斯編成 wasm，安德雷斐斯再驗編譯紀錄與匯入，瓦沙克在三角陣裡測。"""
-    seal_p = andromalius.check_seal(contract_path)
-    scan_p = andromalius.scan_rust(code)
-    trial = None
-    cand_path.write_text(code, encoding="utf-8")
-    if not seal_p and not scan_p:
-        with tempfile.TemporaryDirectory(prefix="vassago-") as tmp:
-            built = malphas.build(code, Path(tmp) / "candidate.wasm")
-            if not built["ok"]:
-                trial = {"loaded": False, "load_error": "編譯失敗：" + " / ".join(built["errors"][:6]),
-                         "examples": [], "rules": []}
-            else:
-                scan_p = andromalius.check_build(built)
-                if not scan_p:
-                    shutil.copyfile(built["wasm"], cand_path.with_suffix(".wasm"))
-                    c_copy = Path(tmp) / "sealed_contract.py"
-                    shutil.copyfile(contract_path, c_copy)
-                    if contract.fingerprint(c_copy) != contract.read_seal(contract_path)["sha256"]:
-                        seal_p = ["契約複本和封印指紋不符"]
-                    else:
-                        replay = Path(contract_path).with_name("counterexamples.json")
-                        trial = vassago.trial(c_copy, built["wasm"], trials,
-                                              timeout=getattr(mod, "TRIAL_TIMEOUT", 120), replay_file=replay)
-                        trial["archived"] = vassago.archive_counterexamples(trial, replay)
-        seal_p = seal_p or andromalius.check_seal(contract_path)
-    return seal_p, scan_p, trial, orobas.judge(seal_p, scan_p, trial)
-
-
-_CURRENT_MOD = {}
+    return _candidate_result(contract_path, mod, code, cand_path, trials, lang="rust")
 
 
 def _gate_score(trial):
@@ -151,7 +75,7 @@ def _public_misses(mod, trial):
     return crocell.lines(rows, width) if rows else []
 
 
-def _say_verdict(seal_p, scan_p, trial, verdict):
+def _say_verdict(mod, seal_p, scan_p, trial, verdict):
     if seal_p or scan_p:
         print(f"  {tag('andromalius')} 抓到了！")
         for p in seal_p + scan_p:
@@ -178,7 +102,7 @@ def _say_verdict(seal_p, scan_p, trial, verdict):
     b = (trial or {}).get("benchmark")
     if b is not None:
         print(f"  【題庫】{b.get('summary', '')}")
-        measured = crocell.for_benchmark(_CURRENT_MOD.get("mod"), b) if _CURRENT_MOD.get("mod") else None
+        measured = crocell.for_benchmark(mod, b)
         if measured and len(measured) > 1:
             print(f"  {tag('crocell')} 漏掉的錯：")
             for line in measured:
@@ -224,7 +148,6 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         print(f"{tag('andromalius')} {seal_p[0]}")
         return None
     mod = contract.load(contract_path)
-    _CURRENT_MOD["mod"] = mod
     if lang == "rust" and machine.is_machine(mod):
         print(f"{tag('malphas')} 有狀態的契約目前只收 Python 工匠，Rust 還不支援。")
         return None
@@ -251,7 +174,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         ext = ".rs" if rust else ".py"
         examine = _examine_rust if rust else _examine
         b_seal, b_scan, b_trial, b_verdict = examine(contract_path, mod, base_src, run_dir / f"base{ext}", trials)
-        _say_verdict(b_seal, b_scan, b_trial, b_verdict)
+        _say_verdict(mod, b_seal, b_scan, b_trial, b_verdict)
         log["base"] = {"file": _rel(base), "verdict": b_verdict,
                        "benchmark": ((b_trial or {}).get("benchmark") or {}).get("summary")}
         if b_verdict["passed"]:
@@ -283,7 +206,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             cand = run_dir / f"attempt_{n}.py"
             cand.write_text(code, encoding="utf-8")
             seal_p, scan_p, trial, verdict = _examine(contract_path, mod, code, cand, trials)
-        _say_verdict(seal_p, scan_p, trial, verdict)
+        _say_verdict(mod, seal_p, scan_p, trial, verdict)
         if verdict["passed"] and base_score is not None:
             mine = _gate_score(trial)
             if mine is not None and mine <= base_score:
@@ -320,7 +243,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
                 print(f"\n{tag('zagan')} 先用不用 AI 的精煉器刪掉保證安全的部分")
                 s_seal, s_scan, s_trial, s_verdict = _examine(
                     contract_path, mod, shrunk, run_dir / "shrunk.py", trials)
-                _say_verdict(s_seal, s_scan, s_trial, s_verdict)
+                _say_verdict(mod, s_seal, s_scan, s_trial, s_verdict)
                 b0, b1 = zagan.size(final_code), zagan.size(shrunk)
                 ok = s_verdict["passed"] and b1 < b0
                 print(f"  程式碼大小 {b0} → {b1} 個語法節點，{'採用' if ok else '不採用'}")
@@ -350,7 +273,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             r_path = run_dir / ("refined.rs" if rust else "refined.py")
             r_seal, r_scan, r_trial, r_verdict = examine(contract_path, mod, refined, r_path, trials)
             accepted = r_verdict["passed"] and after < before
-            _say_verdict(r_seal, r_scan, r_trial, r_verdict)
+            _say_verdict(mod, r_seal, r_scan, r_trial, r_verdict)
             unit = "詞" if rust else "個語法節點"
             print(f"  程式碼大小 {before} → {after} {unit}，"
                   f"{'採用精煉版' if accepted else '保留原版'}")

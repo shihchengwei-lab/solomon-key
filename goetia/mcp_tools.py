@@ -10,10 +10,9 @@
 """
 import contextlib
 import sys
-import tempfile
 from pathlib import Path
 
-from . import caim, contract, summon
+from . import caim, contract, vassago, verification
 
 
 class ToolError(Exception):
@@ -71,15 +70,17 @@ def judge(root, path, code, trials=200):
     p, mod = _load(root, path)
     _sealed(p)
     trials = max(1, min(int(trials), 2000))
-    with tempfile.TemporaryDirectory(prefix="solomon-judge-") as tmp, \
-            contextlib.redirect_stdout(sys.stderr):
-        seal_p, scan_p, trial, verdict = summon._examine(p, mod, code, Path(tmp) / "candidate.py", trials)
+    replay = p.with_name("counterexamples.json")
+    with contextlib.redirect_stdout(sys.stderr):
+        result = verification.evaluate(p, mod, code, trials, replay_file=replay)
+        trial, verdict = result.trial, result.verdict
+        archived = vassago.archive_counterexamples(trial, replay)
     if verdict["passed"]:
         lines = [f"通過。範例和 {len(trial['rules'])} 條規則都過了（每條規則隨機測 {trials} 組以上）。"]
     else:
         lines = ["沒有通過，原因如下："] + [f"- {r}" for r in verdict["reasons"]]
-    if trial and trial.get("archived"):
-        lines.append(f"新的反例 {trial['archived']} 組已存進 counterexamples.json，下次會先重跑。")
+    if archived:
+        lines.append(f"新的反例 {archived} 組已存進 counterexamples.json，下次會先重跑。")
     return verdict["passed"], "\n".join(lines)
 
 

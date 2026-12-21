@@ -4,6 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 ## Unreleased
 
+- Extracted the evaluator shared by summon, MCP and deep trial; entry points and their witness persistence policies are unchanged.
 - Added the [opt-in deep trial](docs/GUIDE.md#optional-deep-trial) for sealed Python machine contracts. It checks budgeted routes beyond the normal horizon without changing the ordinary trial or counterexample store.
 
 ## [1.3.0](https://github.com/shihchengwei-lab/solomon-key/tree/v1.3.0) — 2026-12-21

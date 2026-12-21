@@ -10,12 +10,11 @@ import argparse
 import contextlib
 import json
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from goetia import contract, summon  # noqa: E402
+from goetia import contract, vassago, verification  # noqa: E402
 
 
 def score(contract_path, bench, trials):
@@ -25,8 +24,11 @@ def score(contract_path, bench, trials):
     for f in sorted(Path(bench).glob("*.py")):
         group = f.name.split("__")[0]
         code = f.read_text(encoding="utf-8")
-        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(sys.stderr):
-            _s, _c, _t, verdict = summon._examine(contract_path, mod, code, Path(tmp) / "candidate.py", trials)
+        replay = contract_path.with_name("counterexamples.json")
+        with contextlib.redirect_stdout(sys.stderr):
+            result = verification.evaluate(contract_path, mod, code, trials, replay_file=replay)
+            vassago.archive_counterexamples(result.trial, replay)
+        verdict = result.verdict
         rows.append({"file": f.name, "group": group, "passed": verdict["passed"],
                      "why": verdict["reasons"][:1]})
     out = {}

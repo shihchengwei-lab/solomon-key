@@ -156,8 +156,9 @@ def main():
         print(json.dumps(deck, ensure_ascii=False, indent=1))
     elif args.cmd == "deep-trial":
         import json
+        from goetia import deep_cli
         try:
-            report = summon_mod.deep_trial(args.contract, args.candidate, args.trials,
+            report = deep_cli.deep_trial(args.contract, args.candidate, args.trials,
                                            args.max_steps, args.extra_ops)
         except (OSError, ValueError) as exc:
             if args.json:
