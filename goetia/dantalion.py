@@ -13,7 +13,6 @@ from pathlib import Path
 
 from . import caim, contract
 from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
-from .grimoire import tag
 from .marbas import extract_code
 from .seal import show
 
@@ -27,21 +26,21 @@ def scan_draft(code: str):
     try:
         tree = ast.parse(code)
     except SyntaxError as e:
-        return [f"草稿有語法錯誤：第 {e.lineno} 行 {e.msg}"]
+        return [f"Draft syntax error on line {e.lineno}: {e.msg}"]
     allowed = ALLOWED_IMPORTS | {"hypothesis"}
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             mods = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
-            problems += [f"第 {node.lineno} 行引入了不允許的模組 {m}" for m in mods if m.split(".")[0] not in allowed]
+            problems += [f"Line {node.lineno}: unsupported import {m}" for m in mods if m.split(".")[0] not in allowed]
         elif isinstance(node, ast.Name) and (node.id in FORBIDDEN_NAMES or "__" in node.id):
-            problems.append(f"第 {node.lineno} 行用了不允許的名稱 {node.id}")
+            problems.append(f"Line {node.lineno}: unsupported name {node.id}")
         elif isinstance(node, ast.Attribute) and "__" in node.attr:
-            problems.append(f"第 {node.lineno} 行碰了內部機關 .{node.attr}")
+            problems.append(f"Line {node.lineno}: access to internal attribute .{node.attr} is not allowed")
     names = {t.id for n in tree.body if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)}
     names |= {n.target.id for n in tree.body if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name)}
     missing = {"NAME", "SIGNATURE", "DESCRIPTION", "INPUTS", "RULES", "EXAMPLES"} - names
     if missing:
-        problems.append(f"草稿缺少欄位：{', '.join(sorted(missing))}")
+        problems.append(f"Draft is missing: {', '.join(sorted(missing))}")
     return problems + _v1_problems(code, problems)
 
 
@@ -58,8 +57,8 @@ def _v1_problems(code, already):
     try:
         found = m.scan_draft(code)
     except Exception as e:
-        return [f"（新檢查）檢查時出錯 {type(e).__name__}，保守起見擋下"]
-    return [f"（新檢查）{p}" for p in found]
+        return [f"Additional static check failed: {type(e).__name__}"]
+    return [f"Additional static check: {p}" for p in found]
 
 
 # ---- 第十六輪：固定咒文、異象、最多一題 ----
@@ -110,16 +109,16 @@ def _self_check(mod, trials=150):
     from hypothesis import HealthCheck, given, settings, strategies as st
     ref = getattr(mod, "REFERENCE", None)
     if ref is None:
-        return ["沒有 REFERENCE"]
+        return ["Missing REFERENCE function"]
     problems = []
     for inp, exp in mod.EXAMPLES:
         try:
             got = ref(**copy.deepcopy(inp))
         except Exception as e:
-            problems.append(f"範例 {inp} 出錯 {type(e).__name__}")
+            problems.append(f"Example {inp} raised {type(e).__name__}")
             continue
         if got != exp:
-            problems.append(f"範例 {inp} 算出 {got!r}，不是 {exp!r}")
+            problems.append(f"Example {inp}: got {got!r}, expected {exp!r}")
     bad = []
 
     @settings(max_examples=trials, derandomize=True, database=None, deadline=None,
@@ -132,10 +131,10 @@ def _self_check(mod, trials=150):
             out = ref(**copy.deepcopy(inp))
             broken = [r["id"] for r in mod.RULES if not r["check"](copy.deepcopy(inp), copy.deepcopy(out))]
         except Exception as e:
-            bad.append(f"輸入 {inp} 出錯 {type(e).__name__}")
+            bad.append(f"Input {inp} raised {type(e).__name__}")
             return
         if broken:
-            bad.append(f"輸入 {inp} 違反自己的 {', '.join(broken)}")
+            bad.append(f"Input {inp} violates rule(s) {', '.join(broken)}")
 
     run()
     return problems + bad[:1]
@@ -179,7 +178,7 @@ def _likeness(mod, extra=3):
     picked = list(mod.EXAMPLES[:4])
     if len(mod.EXAMPLES) > 4:   # 最後一個範例常是你剛回答的那一題，一定要讓你看到
         picked = picked[:3] + [mod.EXAMPLES[-1]]
-    shown = [(inp, out, "範例") for inp, out in picked]
+    shown = [(inp, out, "example") for inp, out in picked]
     seen = {repr(i) for i, _, _ in shown}
     more = []
 
@@ -189,7 +188,7 @@ def _likeness(mod, extra=3):
     def run(inp):
         if len(more) < extra and repr(inp) not in seen:
             try:
-                more.append((inp, mod.REFERENCE(**copy.deepcopy(inp)), "照這份契約算"))
+                more.append((inp, mod.REFERENCE(**copy.deepcopy(inp)), "computed by the draft's reference function"))
                 seen.add(repr(inp))
             except Exception:
                 pass
@@ -201,19 +200,19 @@ def _likeness(mod, extra=3):
 
 def _show_charge(mod):
     from . import conjuration
-    print(f"\n這次的差事：{mod.DESCRIPTION}")
+    print(f"\nContract purpose: {mod.DESCRIPTION}")
     if getattr(mod, "CONJURATION", False):
-        print(f"固定咒文（每份都有，不用看）：{conjuration.text()}")
-    print(f"\n{tag('dantalion')} 異象：照這份契約，會是這樣——")
+        print(f"Built-in rules: {conjuration.text()}")
+    print(f"\nExample inputs and expected outputs:")
     for inp, out, src in _likeness(mod):
-        print(f"  {inp}  →  {out!r}　（{src}）")
-    print(f"\n專屬規則 {len(mod.RULES)} 條寫在契約檔裡，凱姆會替你挑漏洞，不用逐條讀。")
+        print(f"  {inp}  →  {out!r} ({src})")
+    print(f"\nReview the {len(mod.RULES)} rules in the draft contract before sealing.")
 
 
 def interview(request: str, medium, out_path, drafts=DRAFTS) -> bool:
     import json
     out_path = Path(out_path)
-    print(f"{tag('dantalion')} 我來讀你的心思……（AI 來源：{medium.label}）")
+    print(f"Drafting a contract. Source: {medium.label}")
     codes = _blocks(medium.write(build_prompt_v2(request, drafts)))
     folder = out_path.with_name(out_path.stem + ".drafts")
     folder.mkdir(parents=True, exist_ok=True)
@@ -223,20 +222,20 @@ def interview(request: str, medium, out_path, drafts=DRAFTS) -> bool:
         f.write_text(code, encoding="utf-8")
         problems = scan_draft(code)
         if problems:
-            print(f"{tag('andromalius')} 第 {n} 份讀法沒通過安全檢查，沒有載入：{problems[0]}")
+            print(f"Draft {n} did not pass static checks and was not loaded: {problems[0]}")
             continue
         try:
             mod = _load_code(code, f"draft_{n}")
         except Exception as e:
-            print(f"  第 {n} 份讀法載入失敗：{type(e).__name__}")
+            print(f"  Draft {n} could not be loaded: {type(e).__name__}")
             continue
         own = _self_check(mod)
         if own:
-            print(f"  第 {n} 份讀法自相矛盾，不採用：{own[0]}")
+            print(f"  Draft {n} is inconsistent: {own[0]}")
             continue
         good.append((f, mod))
     if not good:
-        print(f"{tag('dantalion')} 沒有一份讀法站得住，請換個說法再叫我。")
+        print(f"No draft passed the checks. Clarify the requirement and try again.")
         return False
     split = None
     for f, mod in good[1:]:
@@ -246,7 +245,7 @@ def interview(request: str, medium, out_path, drafts=DRAFTS) -> bool:
             break
     ask = out_path.with_name(out_path.stem + ".ask.json")
     if split is None:
-        print(f"\n{tag('dantalion')} {len(good)} 份讀法在我試過的輸入上答案都一樣，不用問你。")
+        print(f"\nAll {len(good)} drafts agree on the checked inputs. No clarification is needed.")
         if ask.exists():
             ask.unlink()
         return finalize(out_path, good[0][0])
@@ -254,16 +253,16 @@ def interview(request: str, medium, out_path, drafts=DRAFTS) -> bool:
     rel = lambda f: str(Path(f).relative_to(out_path.parent))  # 只記相對於草稿的位置，換資料夾也能回答
     ask.write_text(json.dumps({"A": rel(fa), "B": rel(fb), "input": repr(inp), "a": repr(xa), "b": repr(xb)},
                               ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n{tag('dantalion')} 只問你一題：")
-    print(f"  輸入 {inp}")
-    print(f"  A：{xa!r}")
-    print(f"  B：{xb!r}")
+    print(f"\nOne clarification is needed:")
+    print(f"  Input: {inp}")
+    print(f"  A: {xa!r}")
+    print(f"  B: {xb!r}")
     import sys
     if sys.stdin.isatty():
-        pick = input("選 A 或 B：").strip().upper()
+        pick = input("Choose A or B: ").strip().upper()
         if pick in ("A", "B"):
             return choose(out_path, pick)
-    print(f"用 `python3 solomon.py choose {out_path} A` 或 `… B` 回答。")
+    print(f"Run solomon choose {out_path} A (or use B).")
     return True
 
 
@@ -276,13 +275,13 @@ def choose(out_path, pick) -> bool:
     data = json.loads(ask.read_text(encoding="utf-8"))
     pick = pick.strip().upper()
     if pick not in ("A", "B"):
-        print("只能回答 A 或 B。")
+        print("Choose A or B.")
         return False
     chosen = out_path.parent / data[pick]
     answer = _ast.literal_eval(data["a" if pick == "A" else "b"])
     inp = _ast.literal_eval(data["input"])
     code = chosen.read_text(encoding="utf-8")
-    code += f"\n# 你在但他林的問題裡選了 {pick}\nEXAMPLES = EXAMPLES + [({inp!r}, {answer!r})]\n"
+    code += f"\n# Selected answer: {pick}\nEXAMPLES = EXAMPLES + [({inp!r}, {answer!r})]\n"
     chosen.write_text(code, encoding="utf-8")
     ask.unlink()
     return finalize(out_path, chosen)
@@ -294,15 +293,15 @@ def finalize(out_path, draft) -> bool:
     code = Path(draft).read_text(encoding="utf-8")
     problems = scan_draft(code)
     if problems:
-        print(f"{tag('andromalius')} 補齊後的草稿沒通過安全檢查：{problems[0]}")
+        print(f"The updated draft did not pass static checks: {problems[0]}")
         return False
     out_path.write_text(code, encoding="utf-8")
     mod = _load_code(code, out_path.stem)
     own = _self_check(mod)
     if own:
-        print(f"{tag('dantalion')} 補上你的答案後，參考函式和範例對不上：{own[0]}")
+        print(f"After applying your answer, the reference function does not match the examples: {own[0]}")
         return False
     _show_charge(mod)
     consistent = report_audit(mod)
-    print(f"\n草稿存在 {out_path}（還沒封印）。看過差事和異象，滿意再用 seal 封印。")
+    print(f"\nUnsealed draft saved to {out_path}. Review it before running solomon seal.")
     return consistent

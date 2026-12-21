@@ -24,9 +24,9 @@ def _resolve(root, path):
     p = Path(path)
     p = (p if p.is_absolute() else root / p).resolve()
     if p != root and root not in p.parents:
-        raise ToolError(f"只認專案資料夾 {root.name}/ 裡的契約檔")
+        raise ToolError(f"Contract path must be inside the project directory {root.name}/")
     if p.suffix != ".py" or not p.is_file():
-        raise ToolError(f"找不到契約檔：{path}")
+        raise ToolError(f"Contract file not found: {path}")
     return p
 
 
@@ -36,18 +36,18 @@ def _load(root, path):
         try:
             mod = contract.load(p)
         except Exception as e:
-            raise ToolError(f"契約載入失敗：{type(e).__name__}: {e}") from e
+            raise ToolError(f"Could not load contract: {type(e).__name__}: {e}") from e
     if getattr(mod, "BENCHMARK", None) is not None:
-        raise ToolError("這份契約帶題庫，是魔神自己改良用的，不開放給工具呼叫")
+        raise ToolError("Contracts with benchmarks are not available through MCP.")
     return p, mod
 
 
 def _sealed(p):
     seal = contract.read_seal(p)
     if not seal:
-        raise ToolError("這份契約還沒封印。請由人讀過後執行 python3 solomon.py seal <契約.py>")
+        raise ToolError("Contract is not sealed. Review it, then run solomon seal <contract.py>.")
     if contract.fingerprint(p) != seal.get("sha256"):
-        raise ToolError("契約在封印後被改過，指紋對不上。請由人檢查後重新封印")
+        raise ToolError("Contract changed after sealing. Review the changes before sealing it again.")
     return seal
 
 
@@ -56,13 +56,13 @@ def describe(root, path):
     p, mod = _load(root, path)
     seal = contract.read_seal(p)
     if not seal:
-        state = "還沒封印（judge 不收，audit 可以用）"
+        state = "Not sealed. You can audit the draft but cannot judge against it."
     elif contract.fingerprint(p) != seal.get("sha256"):
-        state = "封印後被改過，指紋對不上（judge 不收）"
+        state = "Changed after sealing. Review and seal again before judging."
     else:
-        state = f"已封印，指紋 {seal['sha256'][:16]}…，由 {seal.get('sealed_by', '?')} 封印"
-    label = "有狀態的契約" if getattr(mod, "KIND", None) == "machine" else "函式名稱"
-    return f"封印狀態：{state}\n{label}：{mod.NAME}\n{contract.public_view(mod)}"
+        state = f"Sealed; fingerprint {seal['sha256'][:16]}…; sealed by {seal.get('sealed_by', '?')}"
+    label = "Stateful contract" if getattr(mod, "KIND", None) == "machine" else "Function"
+    return f"Contract seal: {state}\n{label}: {mod.NAME}\n{contract.public_view(mod)}"
 
 
 def judge(root, path, code, trials=200):
@@ -76,11 +76,11 @@ def judge(root, path, code, trials=200):
         trial, verdict = result.trial, result.verdict
         archived = vassago.archive_counterexamples(trial, replay)
     if verdict["passed"]:
-        lines = [f"通過。範例和 {len(trial['rules'])} 條規則都過了（每條規則隨機測 {trials} 組以上）。"]
+        lines = [f"Passed. All examples and {len(trial['rules'])} rules passed."]
     else:
-        lines = ["沒有通過，原因如下："] + [f"- {r}" for r in verdict["reasons"]]
+        lines = ["Candidate rejected:"] + [f"- {r}" for r in verdict["reasons"]]
     if archived:
-        lines.append(f"新的反例 {archived} 組已存進 counterexamples.json，下次會先重跑。")
+        lines.append(f"Saved {archived} new counterexample(s) to counterexamples.json for replay on the next run.")
     return verdict["passed"], "\n".join(lines)
 
 
@@ -92,17 +92,17 @@ def audit(root, path, limit=10):
     lines = []
     if getattr(mod, "KIND", None) == "machine":
         for where, _exp, broken in conflicts:
-            lines.append(f"矛盾：{where} 違反了規則 {', '.join(broken)}。範例和規則至少有一個寫錯了。")
+            lines.append(f"Conflict: {where} violates rule(s) {', '.join(broken)}. Correct the example or the rules.")
         for where, exp, m in gaps[:limit]:
-            lines.append(f"漏洞：{where}，契約說是 {exp}，但改成 {m} 也能通過全部規則。"
-                         "如果這個不能接受，就少了一條規則。")
+            lines.append(f"Possible gap: {where}; expected {exp}, but {m} also passes every rule. "
+                         "If that is incorrect, add a rule.")
     for inp, exp, broken in ([] if getattr(mod, "KIND", None) == "machine" else conflicts):
-        lines.append(f"矛盾：範例 {inp} → {exp!r} 違反了規則 {', '.join(broken)}。範例和規則至少有一個寫錯了。")
+        lines.append(f"Conflict: example {inp} → {exp!r} violates rule(s) {', '.join(broken)}. Correct the example or the rules.")
     for inp, exp, m in ([] if getattr(mod, "KIND", None) == "machine" else gaps[:limit]):
-        lines.append(f"漏洞：輸入 {inp}，契約說答案是 {exp!r}，但 {m!r} 也能通過全部規則。"
-                     "如果這個答案不能接受，就少了一條規則。")
+        lines.append(f"Possible gap: input {inp}; expected {exp!r}, but {m!r} also passes every rule. "
+                     "If that is incorrect, add a rule.")
     if len(gaps) > limit:
-        lines.append(f"（另外還有 {len(gaps) - limit} 個類似的漏洞候選）")
+        lines.append(f"{len(gaps) - limit} more possible gaps")
     if not lines:
-        lines.append("找不到漏洞：每個變造過的答案都至少被一條規則擋下。")
+        lines.append("No gaps found in the checked examples.")
     return not conflicts and not gaps, "\n".join(lines)

@@ -115,7 +115,7 @@ def extract_code(text: str) -> str:
 
 class ScriptedMedium:
     """劇本模式：從資料夾讀 attempt_1.py、attempt_2.py……與 refine.py。"""
-    label = "劇本模式（預先寫好的版本，沒有呼叫 AI）"
+    label = "Scripted candidates (no AI calls)"
 
     def __init__(self, folder):
         self.folder = Path(folder)
@@ -148,13 +148,13 @@ class ClaudeCLIMedium:
         self.exe = exe or os.environ.get("SOLOMON_CLAUDE") or "claude"
         self.model = model
         self.timeout = timeout
-        self.label = "Claude Code CLI（claude -p" + (f"，模型 {model}" if model else "") + "）"
+        self.label = "Claude Code CLI (claude -p" + (f", model {model}" if model else "") + ")"
 
     def command(self):
         found = shutil.which(self.exe)
         if not found:
-            raise RuntimeError(f"找不到 {self.exe} 指令：請先安裝 Claude Code 並登入（在終端機打 claude 一次），"
-                               "或改用 --medium inbox")
+            raise RuntimeError(f"Command {self.exe} not found. Install Claude Code and sign in by running claude, "
+                               "or use --medium inbox.")
         cmd = [found, "-p", "--output-format", "json", "--tools", ""]
         if self.model:
             cmd += ["--model", self.model]
@@ -172,10 +172,10 @@ class ClaudeCLIMedium:
             data = None
         if not isinstance(data, dict):
             detail = (proc.stderr or out or "").strip()[:500]
-            raise RuntimeError(f"claude -p 沒有回傳可讀的結果（結束碼 {proc.returncode}）：{detail}")
+            raise RuntimeError(f"claude -p returned no readable response (exit {proc.returncode}): {detail}")
         result = data.get("result")
         if data.get("is_error") or proc.returncode != 0 or not isinstance(result, str):
-            raise RuntimeError(f"claude -p 回報錯誤：{str(result or proc.stderr or data.get('subtype'))[:500]}")
+            raise RuntimeError(f"claude -p reported an error: {str(result or proc.stderr or data.get('subtype'))[:500]}")
         return result
 
 
@@ -193,7 +193,7 @@ class InboxMedium:
         self.inbox = Path(tempfile.mkdtemp(prefix="run-", dir=root))
         self.timeout = timeout
         self.n = 0
-        self.label = f"信箱模式（題目寫到 {self.inbox.name}/，由外部 AI 回答）"
+        self.label = f"File inbox ({self.inbox.name}/)"
 
     def write(self, prompt):
         import time
@@ -201,13 +201,13 @@ class InboxMedium:
         q = self.inbox / f"prompt_{self.n}.md"
         a = self.inbox / f"answer_{self.n}.md"
         q.write_text(prompt, encoding="utf-8")
-        print(f"     （題目已放進 {q}，等待 {a}……）", flush=True)
+        print(f"     Prompt: {q}. Waiting for answer: {a}", flush=True)
         waited = 0
         while not a.exists():
             time.sleep(1)
             waited += 1
             if waited > self.timeout:
-                raise TimeoutError(f"等了 {self.timeout} 秒沒有收到 {a}")
+                raise TimeoutError(f"No response at {a} after {self.timeout} seconds")
         time.sleep(0.5)
         return a.read_text(encoding="utf-8")
 
@@ -215,12 +215,12 @@ class InboxMedium:
 def make_medium(kind, script_dir=None, inbox=None, model=None, timeout=600):
     if kind == "scripted":
         if not script_dir:
-            raise ValueError("劇本模式需要 --script 資料夾")
+            raise ValueError("Scripted mode requires a --script directory.")
         return ScriptedMedium(script_dir)
     if kind == "inbox":
         if not inbox:
-            raise ValueError("信箱模式需要 --inbox 資料夾")
+            raise ValueError("File-inbox mode requires an --inbox directory.")
         return InboxMedium(inbox)
     if kind == "claude-cli":
         return ClaudeCLIMedium(model=model, timeout=timeout)
-    raise ValueError(f"不認得的 AI 來源：{kind}")
+    raise ValueError(f"Unknown candidate source:{kind}")

@@ -59,8 +59,8 @@ class MachineContractTests(unittest.TestCase):
         mod = contract.load(self.contract)
         self.assertTrue(machine.is_machine(mod))
         view = contract.public_view(mod)
-        self.assertIn("offer(amount=12) → 回傳 12", view)
-        self.assertIn("丟出 ValueError", view)
+        self.assertIn("offer(amount=12) → returned 12", view)
+        self.assertIn("raised ValueError", view)
         self.assertIn("M2", view)
 
     def test_right_code_passes(self):
@@ -77,7 +77,7 @@ class MachineContractTests(unittest.TestCase):
         ok, text = self.judge(FIFTH_LOST)
         self.assertFalse(ok)
         self.assertIn("R2", text)
-        self.assertEqual(text.split("R2")[1].split("做")[0].count("offer("), 5)
+        self.assertEqual(text.split("R2")[1].split("; candidate")[0].count("offer("), 5)
 
     def test_hidden_module_state_breaks_repeatability(self):
         ok, text = self.judge(GLOBAL_STATE)
@@ -86,7 +86,7 @@ class MachineContractTests(unittest.TestCase):
 
     def test_missing_query_is_blocked_before_trial(self):
         code = GOOD.replace("def stage(state):", "def level(state):")
-        self.assertIn("沒有定義函式 stage", andromalius.scan_machine(code, machine.function_names(_load(EXAMPLE))))
+        self.assertIn("Missing required function: stage", andromalius.scan_machine(code, machine.function_names(_load(EXAMPLE))))
 
     def test_unlisted_error_counts_as_failure(self):
         ok, text = self.judge(GOOD.replace("raise ValueError", "raise KeyError"))
@@ -107,7 +107,7 @@ class MachineAuditTests(unittest.TestCase):
         mod.RULES = [r for r in mod.RULES if r["id"] != "R4"]
         conflicts, gaps = self.audit(mod)
         self.assertEqual(conflicts, [])
-        self.assertTrue(any("查詢 stage" in where for where, _e, _m in gaps))
+        self.assertTrue(any("query stage" in where for where, _e, _m in gaps))
 
     def test_example_that_breaks_a_rule_is_a_conflict(self):
         mod = _load(EXAMPLE)
@@ -184,7 +184,7 @@ class FramedContractTests(unittest.TestCase):
         for name in ("eighth_walk_dropped", "devotion_cap_global"):
             ok, text = self.judge(name)
             self.assertFalse(ok)
-            self.assertIn("函式外面", text)
+            self.assertIn("module scope", text)
 
     def test_hook_bug_is_caught(self):
         ok, text = self.judge("strict_second_threshold")

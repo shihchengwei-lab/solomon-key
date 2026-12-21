@@ -13,7 +13,7 @@
 | Use any coding assistant or a human to supply candidate code | `solomon.py summon --medium inbox`; the CLI writes prompt files and reads answer files |
 | Let Claude Code write the candidate code | `solomon.py summon --medium claude-cli`; see below |
 | Let Claude Code check its own code against a sealed contract while it works | [MCP setup](#check-code-from-inside-claude-code-mcp) |
-| Generate event sequences from a known finite-state model | `solomon.py plan` (Bathin); takes a JSON transition table, separately from function acceptance testing |
+| Generate event sequences from a known finite-state model | `solomon.py plan`; takes a JSON transition table, separately from function acceptance testing |
 | Test an optional Rust implementation compiled to WebAssembly | [Rust/Wasm walkthrough](RUST.md) |
 
 This is an acceptance-testing prototype for small, specifiable functions and bounded state-machine exercises. Passing a finite test suite does not prove an implementation correct, and the Python static checks are not a security sandbox.
@@ -45,7 +45,7 @@ A contract with `KIND = "machine"` exercises a sequence rather than one input/ou
 
 A framed contract can also supply `FRAME`, `HOOKS`, and `FRAME_TEXT`. The frame is sealed with the contract and handles agreed state-management rules. The candidate supplies just the declared hooks, which the runner checks and combines with the frame before judging it. A trusted frame can exclude classes of mistakes from the candidate interface, but the frame itself still needs review. Compare the [two-hook example](../examples/devotion_framed/contract.py) with the [single-hook example](../examples/devotion_reached/contract.py).
 
-Stateful contracts currently use Python implementations. The judge's stateful sequence generator is part of contract testing; Bathin's `plan` command instead takes a separate transition table.
+Stateful contracts currently use Python implementations. The judge's stateful sequence generator is part of contract testing; the `plan` command instead takes a separate transition table.
 
 ### Declared input domains
 
@@ -96,12 +96,12 @@ Run `solomon --help` or `solomon <command> --help` for exact flags. In a source 
 | `audit <contract>`, `seal <contract>`, `unseal <contract>` | Audit, approve, or reopen the contract for editing. |
 | `summon <contract> --medium scripted --script <folder>` | Judge prewritten attempts; no model calls. |
 | `summon <contract> --medium inbox --inbox <folder>` | Write `prompt_N.md` and wait for `answer_N.md` in a fresh run folder. |
-| `summon ... --past <run-directory>` | Give the craftsman prior failed attempts from a run with a `log.json`. |
+| `summon ... --past <run-directory>` | Give the provider prior failed candidates from a run with a `log.json`. |
 | `summon ... --base <incumbent>` | Compare an improvement candidate to the incumbent. |
 | `judge <contract> <candidate>` | Check an existing Python implementation; add `--deep` for routes beyond the regular limit. |
 | `deep-trial <contract> <candidate>` | Compatibility alias for `judge --deep`. |
-| `plan <state-table.json> --seed 7` | Have Bathin plan sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
-| `measure <contract> --current` | Use Crocell to measure how many operations make each fault visible and label planner misses. |
+| `plan <state-table.json> --seed 7` | Generate test sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
+| `measure <contract> --current` | Measure how many operations make each benchmark fault visible and label planner misses. |
 
 For both `interview` and `summon`, `--inbox` is the parent directory. Each invocation prints the exact prompt and answer paths inside its own `run-*` folder. Read and write files there; files at the parent or in earlier runs are ignored.
 
@@ -109,18 +109,18 @@ In inbox mode the tool provides rule text, examples, and failure feedback. Use a
 
 ## The pipeline, step by step
 
-1. **Draft:** write the contract yourself, or let Dantalion (`solomon.py interview`) draft one from a plain request. Dantalion asks at most one A/B question when two readings of the request disagree; answer it with `solomon.py choose`.
-2. **Audit:** Caim (`solomon.py audit`) tries answers that look like plausible mistakes against your rules and reports any that slip through. A slipped answer usually means a missing rule.
-3. **Seal:** you read the rules and examples and seal the contract (`solomon.py seal`). Only a person seals.
-4. **Summon:** Marbas, the AI craftsman, sees only the rule text, the examples and why earlier attempts failed. It never sees the contract source, the checks, or any benchmark.
-5. **Trial:** Andromalius checks the seal and scans the code for cheating. Vassago runs the examples, replays saved counterexamples, then runs Hypothesis property tests per rule. Orobas gives the verdict without any AI. With the same inputs, configuration, and stored counterexamples, the judge is deterministic.
-6. **Refine:** after a pass, Zagan tries to make the code shorter. The shorter version only replaces the passing one if it passes everything again. The passing version is saved before refinement starts.
+1. **Draft:** write a contract or use `solomon interview` to turn a written requirement into one. If it asks an A/B question, answer with `solomon choose`.
+2. **Audit:** run `solomon audit` to check for inconsistent examples or possible missing rules.
+3. **Seal:** review the rules and examples, then run `solomon seal`. Only a person seals the contract.
+4. **Provide a candidate:** run `solomon judge` for an existing implementation. For a generation-and-retry workflow, use `solomon summon`. In that workflow the tool sends rule text, examples, and feedback to the chosen provider, not the contract source or benchmark cases.
+5. **Judge:** the tool verifies the seal, runs static checks, replays saved counterexamples, and runs examples and property tests. The judge does not call an AI model.
+6. **Refine (optional):** `summon` saves the passing candidate before trying a shorter version. A refinement replaces it only if it passes the checks again.
 
 `summon` records each attempt, `log.json`, and `report.md` under `runs/<time>/` next to the contract. The project’s [historical runs](../records/runs/) are separate from newly generated output.
 
-## The modules
+## The grimoire: optional project lore
 
-The tools are named after spirits from the *Ars Goetia*. The name is a label for a fixed job; the contract decides what the job is.
+The project borrows its character names from the *Ars Goetia*. They are labels for jobs; you do not need them to use the CLI, CI, or MCP.
 
 | Name | Job | Uses AI? |
 | --- | --- | --- |

@@ -43,7 +43,7 @@ class _Fixture(unittest.TestCase):
 class McpToolTests(_Fixture):
     def test_describe_shows_rules_and_seal_state(self):
         text = mcp_tools.describe(self.root, "c/contract.py")
-        self.assertIn("已封印", text)
+        self.assertIn("Contract seal: Sealed", text)
         self.assertIn("split_offering", text)
         self.assertIn("R1", text)
 
@@ -52,7 +52,7 @@ class McpToolTests(_Fixture):
         self.assertTrue(ok, text)
         ok, text = mcp_tools.judge(self.root, "c/contract.py", WRONG, trials=50)
         self.assertFalse(ok)
-        self.assertIn("沒有通過", text)
+        self.assertIn("Candidate rejected", text)
 
     def test_judge_blocks_cheating_code(self):
         ok, text = mcp_tools.judge(self.root, "c/contract.py", "import os\n" + PASS, trials=10)
@@ -60,12 +60,12 @@ class McpToolTests(_Fixture):
         self.assertIn("os", text)
 
     def test_judge_refuses_unsealed_or_edited_contracts(self):
-        with self.assertRaisesRegex(mcp_tools.ToolError, "還沒封印"):
+        with self.assertRaisesRegex(mcp_tools.ToolError, "Contract is not sealed"):
             mcp_tools.judge(self.root, "c/draft.py", PASS)
         contract.make_writable(self.contract)
         with open(self.contract, "a", encoding="utf-8") as f:
             f.write("\n# 改一下\n")
-        with self.assertRaisesRegex(mcp_tools.ToolError, "指紋對不上"):
+        with self.assertRaisesRegex(mcp_tools.ToolError, "Contract changed after sealing"):
             mcp_tools.judge(self.root, "c/contract.py", PASS)
 
     def test_only_contracts_inside_the_root(self):
@@ -74,7 +74,7 @@ class McpToolTests(_Fixture):
         other = Path(outside.name) / "contract.py"
         shutil.copyfile(self.contract, other)
         for path in (str(other), "../" + Path(outside.name).name + "/contract.py"):
-            with self.assertRaisesRegex(mcp_tools.ToolError, "只認專案資料夾"):
+            with self.assertRaisesRegex(mcp_tools.ToolError, "must be inside the project directory"):
                 mcp_tools.describe(self.root, path)
 
     def test_benchmark_contracts_are_not_exposed(self):
@@ -84,13 +84,13 @@ class McpToolTests(_Fixture):
         for call in (lambda: mcp_tools.describe(self.root, "c/bench_contract.py"),
                      lambda: mcp_tools.audit(self.root, "c/bench_contract.py"),
                      lambda: mcp_tools.judge(self.root, "c/bench_contract.py", PASS)):
-            with self.assertRaisesRegex(mcp_tools.ToolError, "題庫"):
+            with self.assertRaisesRegex(mcp_tools.ToolError, "Contracts with benchmarks"):
                 call()
 
     def test_audit_finds_the_missing_rule_in_a_draft(self):
         ok, text = mcp_tools.audit(self.root, "c/draft.py")
         self.assertFalse(ok)
-        self.assertIn("漏洞", text)
+        self.assertIn("Possible gap", text)
         ok, text = mcp_tools.audit(self.root, "c/contract.py")
         self.assertTrue(ok, text)
 
@@ -118,9 +118,9 @@ class McpServerTests(_Fixture):
     def test_server_over_stdio(self):
         names, good, bad, gaps = self._call()
         self.assertEqual(names, ["audit", "describe", "judge"])   # 沒有封印、解封、題庫評分
-        self.assertIn("通過", good)
-        self.assertIn("還沒封印", bad)
-        self.assertIn("漏洞", gaps)
+        self.assertIn("Passed.", good)
+        self.assertIn("Contract is not sealed", bad)
+        self.assertIn("Possible gap", gaps)
 
 
 if __name__ == "__main__":

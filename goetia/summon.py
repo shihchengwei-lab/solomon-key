@@ -6,7 +6,6 @@ import subprocess
 from pathlib import Path
 
 from . import andromalius, contract, crocell, machine, malphas, marbas, orobas, vassago, verification, zagan
-from .grimoire import tag
 
 
 def _candidate_result(contract_path, mod, code, cand_path, trials, *, lang):
@@ -77,37 +76,37 @@ def _public_misses(mod, trial):
 
 def _say_verdict(mod, seal_p, scan_p, trial, verdict):
     if seal_p or scan_p:
-        print(f"  {tag('andromalius')} 抓到了！")
+        print(f"  Candidate rejected by static checks:")
         for p in seal_p + scan_p:
             print(f"     · {p}")
-        print("     這一版不准進入試煉。")
+        print("     Tests were not run for this candidate.")
     elif trial is not None and trial.get("loaded"):
         if trial.get("replayed"):
-            print(f"  {tag('vassago')} 先重跑存檔裡的 {trial['replayed']} 組舊反例")
+            print(f"  Replaying {trial['replayed']} saved counterexample(s)")
         ex_ok = sum(e["ok"] for e in trial["examples"])
-        print(f"  {tag('vassago')} 範例 {ex_ok}/{len(trial['examples'])} 通過；"
-              f"每條規則各轟炸 {trial['rules'][0]['trials'] if trial['rules'] else 0} 組隨機輸入")
+        print(f"  Examples passed: {ex_ok}/{len(trial['examples'])}; "
+              f"generated inputs per rule: {trial['rules'][0]['trials'] if trial['rules'] else 0}")
         for r in trial["rules"]:
             if r["ok"]:
                 print(f"     ✓ {r['id']} {r['text']}")
             else:
                 ce = r["counterexample"]
-                src = {"replay": "（存檔反例）", "v2": "（新瓦沙克）"}.get(r.get("found_by"), "")
+                src = {"replay": " (replay)", "v2": " (generated)"}.get(r.get("found_by"), "")
                 if ce.get("shown"):
-                    what = f"出錯 {ce['crash']}" if ce["crash"] else ce.get("trace", ce["got"])
-                    print(f"     ✗ {r['id']} {r['text']}\n        反例{src}：{ce['shown']}\n        結果：{what}")
+                    what = f"raised {ce['crash']}" if ce["crash"] else ce.get("trace", ce["got"])
+                    print(f"     ✗ {r['id']} {r['text']}\n        Counterexample{src}: {ce['shown']}\n        Observed: {what}")
                     continue
-                what = f"出錯 {ce['crash']}" if ce["crash"] else f"回傳 {ce['got']}"
-                print(f"     ✗ {r['id']} {r['text']}　反例{src}：{ce['input']} → {what}")
+                what = f"raised {ce['crash']}" if ce["crash"] else f"returned {ce['got']}"
+                print(f"     ✗ {r['id']} {r['text']}　Counterexample{src}: {ce['input']} → {what}")
     b = (trial or {}).get("benchmark")
     if b is not None:
-        print(f"  【題庫】{b.get('summary', '')}")
+        print(f"  Benchmark: {b.get('summary', '')}")
         measured = crocell.for_benchmark(mod, b)
         if measured and len(measured) > 1:
-            print(f"  {tag('crocell')} 漏掉的錯：")
+            print(f"  Missed benchmark faults:")
             for line in measured:
                 print(f"     · {line}")
-    print(f"  {tag('orobas')} {'通過。' if verdict['passed'] else '不通過。'}")
+    print(f"  Verdict: {'passed' if verdict['passed'] else 'failed'}")
 
 
 def _rel(p):
@@ -145,11 +144,11 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
     contract_path = Path(contract_path).resolve()
     seal_p = andromalius.check_seal(contract_path)
     if seal_p:
-        print(f"{tag('andromalius')} {seal_p[0]}")
+        print(f"Contract rejected: {seal_p[0]}")
         return None
     mod = contract.load(contract_path)
     if lang == "rust" and machine.is_machine(mod):
-        print(f"{tag('malphas')} 有狀態的契約目前只收 Python 工匠，Rust 還不支援。")
+        print(f"Stateful contracts currently require Python candidates.")
         return None
     view = contract.public_view(mod)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -159,18 +158,18 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
            "lang": lang}
     rust = lang == "rust"
     if rust and not malphas.available():
-        print(f"{tag('malphas')} 這台機器沒有 rustc、wasm32-unknown-unknown 目標或 Python 的 wasmtime，蓋不了。")
+        print(f"Rust builds require rustc, its wasm32-unknown-unknown target, and Python wasmtime.")
         return None
 
-    print(f"\n召喚開始。AI 來源：{medium.label}")
-    print(f"{tag('andromalius')} 封印完好，契約指紋 {contract.fingerprint(contract_path)[:16]}…")
+    print(f"\nGenerating candidates. Source: {medium.label}")
+    print(f"Contract seal verified. Fingerprint: {contract.fingerprint(contract_path)[:16]}…")
 
     log["base"] = None
     base_score, first_note = None, None
     if base:
         # 改良模式：先用同一份契約量底稿，報告裡並列，改良版比底稿差一眼看得出來
         base_src = Path(base).read_text(encoding="utf-8")
-        print(f"\n底稿｜{_rel(base)}")
+        print(f"\nBaseline candidate: {_rel(base)}")
         ext = ".rs" if rust else ".py"
         examine = _examine_rust if rust else _examine
         b_seal, b_scan, b_trial, b_verdict = examine(contract_path, mod, base_src, run_dir / f"base{ext}", trials)
@@ -180,7 +179,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         if b_verdict["passed"]:
             base_score = _gate_score(b_trial)
             if base_score is not None:
-                print(f"  （改良版的公開題分數要高過 {base_score} 才算數）")
+                print(f"  The candidate must beat the baseline public benchmark score of {base_score}.")
         misses = _public_misses(mod, b_trial)
         if misses:
             # 現行版本在公開題上漏掉哪些，第一次就讓工匠知道（保留題不透露）
@@ -191,9 +190,9 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         feedback = first_note
     failed = _load_past(past_run) if past_run else []
     if failed:
-        print(f"  （帶入上一次召喚的 {len(failed)} 個失敗版本給工匠比對）")
+        print(f"  Using {len(failed)} failed candidate(s) from a previous run as context.")
     for n in range(1, max_attempts + 1):
-        print(f"\n第 {n} 次｜{tag('marbas')} 交出實作")
+        print(f"\nAttempt {n}: candidate received")
         base_code = Path(base).read_text(encoding="utf-8") if base else None
         past = _pick_past(failed)
         if rust:
@@ -212,8 +211,8 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             if mine is not None and mine <= base_score:
                 # 改良模式：過了門檻但沒有贏過底稿，換上也沒有用，當作沒通過
                 verdict = {"passed": False, "reasons": [
-                    f"題庫公開題的分數 {mine} 沒有比現行版本的 {base_score} 高；改良版要贏過現行版本才算數"]}
-                print(f"  {tag('orobas')} 過了門檻，但沒有贏過底稿（{mine} 對 {base_score}），不算通過。")
+                    f"Public benchmark score {mine} did not beat the baseline score {base_score}"]}
+                print(f"  Candidate rejected: score {mine} did not beat the baseline of {base_score}.")
         log["attempts"].append({"n": n, "file": cand.name, "verdict": verdict, "trial": trial})
         if verdict["passed"]:
             final_code = code
@@ -232,7 +231,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             feedback += "\n\n更早幾次也被擋過的原因（別再犯）：\n" + "\n".join(f"- {r}" for r in older)
 
     if final_code is None:
-        print(f"\n{tag('orobas')} 試了 {max_attempts} 次都沒通過。魔神留在陣裡，沒有東西放出來。")
+        print(f"\nNo candidate passed after {max_attempts} attempt(s). No final implementation was saved.")
     else:
         final_wasm = cand.with_suffix(".wasm") if rust else None
         _save_final(run_dir, final_code, final_wasm)
@@ -240,13 +239,13 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
         if not rust:
             shrunk = zagan.shrink(final_code)
             if shrunk != final_code:
-                print(f"\n{tag('zagan')} 先用不用 AI 的精煉器刪掉保證安全的部分")
+                print(f"\nTrying a smaller candidate without an AI call.")
                 s_seal, s_scan, s_trial, s_verdict = _examine(
                     contract_path, mod, shrunk, run_dir / "shrunk.py", trials)
                 _say_verdict(mod, s_seal, s_scan, s_trial, s_verdict)
                 b0, b1 = zagan.size(final_code), zagan.size(shrunk)
                 ok = s_verdict["passed"] and b1 < b0
-                print(f"  程式碼大小 {b0} → {b1} 個語法節點，{'採用' if ok else '不採用'}")
+                print(f"  Code size: {b0} → {b1} syntax nodes ({'accepted' if ok else 'kept original'})")
                 log["shrink"] = {"file": "shrunk.py", "before": b0, "after": b1, "accepted": ok,
                                  "verdict": s_verdict, "trial": s_trial}
                 if ok:
@@ -256,7 +255,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
 
         build_prompt = marbas.build_refine_prompt_rust if rust else marbas.build_refine_prompt
         prompt = build_prompt(view, final_code)
-        print(f"\n{tag('zagan')} 試著把通過的版本精煉得更短")
+        print(f"\nTrying to shorten the passing candidate.")
         try:
             refine = getattr(medium, "refine", None)
             answer = medium.write(prompt) if refine is None else refine(prompt, lang=lang)
@@ -264,7 +263,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             # 精煉只是一個可選步驟。工匠失聯時，已通過的交付物還是有效。
             error = type(exc).__name__
             log["refine"] = {"accepted": False, "status": "unavailable", "error": error}
-            print(f"  精煉未完成（{error}），保留已通過版本。")
+            print(f"  Refinement did not complete ({error}); kept the passing candidate.")
         else:
             extract = marbas.extract_rust if rust else marbas.extract_code
             size = zagan.rust_size if rust else zagan.size
@@ -275,9 +274,9 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
             r_seal, r_scan, r_trial, r_verdict = examine(contract_path, mod, refined, r_path, trials)
             accepted = r_verdict["passed"] and after < before
             _say_verdict(mod, r_seal, r_scan, r_trial, r_verdict)
-            unit = "詞" if rust else "個語法節點"
-            print(f"  程式碼大小 {before} → {after} {unit}，"
-                  f"{'採用精煉版' if accepted else '保留原版'}")
+            unit = "tokens" if rust else "syntax nodes"
+            print(f"  Code size: {before} → {after} {unit}; "
+                  f"{'accepted refinement' if accepted else 'kept original'}")
             log["refine"] = {"file": r_path.name, "before": before, "after": after, "accepted": accepted,
                              "verdict": r_verdict, "trial": r_trial}
             if rust:
@@ -287,7 +286,7 @@ def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, ba
                 _save_final(run_dir, final_code, r_path.with_suffix(".wasm") if rust else None)
 
     _save_report(run_dir, mod, log, final_code)
-    print(f"\n報告：{_rel(run_dir / 'report.md')}")
+    print(f"\nReport: {_rel(run_dir / 'report.md')}")
     return final_code
 
 
@@ -303,27 +302,27 @@ def _save_report(run_dir, mod, log, final_code):
 
 
 def _report(mod, log, final_code, fence="python"):
-    L = [f"# 召喚報告：{mod.NAME}", "", f"- AI 來源：{log['medium']}",
-         f"- 嘗試次數：{len(log['attempts'])}",
-         f"- 結果：{'通過' if final_code else '未通過'}", "", "## 契約規則", ""]
+    L = [f"# Candidate evaluation: {mod.NAME}", "", f"- Candidate source: {log['medium']}",
+         f"- Attempts: {len(log['attempts'])}",
+         f"- Result: {'passed' if final_code else 'failed'}", "", "## Contract rules", ""]
     L += [f"- {r['id']} {r['text']}" for r in mod.RULES]
     if log.get("base"):
         bs = log["base"]
-        L += ["", "## 底稿（改良模式）", "", f"- {bs['file']}：{'通過' if bs['verdict']['passed'] else '不通過'}"
+        L += ["", "## Baseline candidate", "", f"- {bs['file']}: {'passed' if bs['verdict']['passed'] else 'failed'}"
               + (f"；{bs['benchmark']}" if bs.get("benchmark") else "")]
-    L += ["", "## 每次嘗試", ""]
+    L += ["", "## Attempts", ""]
     for a in log["attempts"]:
-        L.append(f"### 第 {a['n']} 次：{'通過' if a['verdict']['passed'] else '不通過'}")
+        L.append(f"### Attempt {a['n']}: {'passed' if a['verdict']['passed'] else 'failed'}")
         bench = (a.get("trial") or {}).get("benchmark") or {}
         if bench.get("summary"):
-            L.append(f"- 題庫：{bench['summary']}")
+            L.append(f"- Benchmark: {bench['summary']}")
             measured = crocell.for_benchmark(mod, bench)
             if measured and len(measured) > 1:
-                L.append("- 克羅賽的量尺（漏掉的錯）：")
+                L.append("- Missed benchmark faults:")
                 L += [f"  - {line}" for line in measured]
-        L += [f"- {r}" for r in a["verdict"]["reasons"]] or ["- 全部通過"]
+        L += [f"- {r}" for r in a["verdict"]["reasons"]] or ["- All checks passed"]
         L.append("")
-    L += ["## 邊界漏洞報告", "", "工匠一路上踩到的反例。這些是這個問題最容易出錯的地方：", ""]
+    L += ["## Counterexamples", "", "These inputs exposed failures in earlier candidates:", ""]
     seen = set()
     for a in log["attempts"]:
         for r in (a["trial"] or {}).get("rules", []):
@@ -331,23 +330,23 @@ def _report(mod, log, final_code, fence="python"):
                 key = (r["id"], json.dumps(r["counterexample"]["input"], sort_keys=True))
                 if key not in seen:
                     seen.add(key)
-                    L.append(f"- {r['id']}：輸入 {r['counterexample']['input']}")
+                    L.append(f"- {r['id']}: input {r['counterexample']['input']}")
     if not seen:
-        L.append("- 沒有")
+        L.append("- None")
     sh = log.get("shrink")
     if sh:
         b = (sh.get("trial") or {}).get("benchmark") or {}
-        L += ["", "## 不用 AI 的精煉器", "", f"- 大小 {sh['before']} → {sh['after']}，{'採用' if sh['accepted'] else '不採用'}",
-              f"- 重審：{'通過' if sh['verdict']['passed'] else '不通過'}"
+        L += ["", "## Refinement without AI", "", f"- Size: {sh['before']} → {sh['after']} ({'accepted' if sh['accepted'] else 'kept original'})",
+              f"- Recheck: {'passed' if sh['verdict']['passed'] else 'failed'}"
               + (f"；{b['summary']}" if b.get("summary") else "")]
         L += [f"  - {r}" for r in sh["verdict"]["reasons"]]
     if log["refine"]:
         rf = log["refine"]
         if rf.get("status") == "unavailable":
-            L += ["", "## 精煉", "", f"- 精煉未完成（{rf['error']}），保留已通過版本。"]
+            L += ["", "## Refinement", "", f"- Refinement did not complete ({rf['error']}); kept the passing candidate."]
         else:
-            L += ["", "## 精煉", "", f"- 大小 {rf['before']} → {rf['after']}{rf.get('unit', '')}，"
-                  f"{'採用精煉版' if rf['accepted'] else '保留原版'}"]
+            L += ["", "## Refinement", "", f"- Size: {rf['before']} → {rf['after']} {('tokens' if rf.get('unit') else 'syntax nodes')}; "
+                  f"{'accepted refinement' if rf['accepted'] else 'kept original'}"]
     if final_code:
-        L += ["", "## 最終程式碼", "", f"```{fence}", final_code.rstrip(), "```"]
+        L += ["", "## Final candidate", "", f"```{fence}", final_code.rstrip(), "```"]
     return "\n".join(L) + "\n"

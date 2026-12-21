@@ -81,7 +81,7 @@ class ClaudeCLITests(unittest.TestCase):
             self.assertGreater(c["prompt_len"], 0)      # 題目從標準輸入送進去
             self.assertFalse(any("split_offering" in a for a in c["argv"]))
         run = next((self.root / "runs").iterdir())
-        self.assertIn("結果：通過", (run / "report.md").read_text(encoding="utf-8"))
+        self.assertIn("Result: passed", (run / "report.md").read_text(encoding="utf-8"))
 
     @unittest.skipIf(os.name == "nt", "假的 claude 是 shebang 腳本")
     def test_login_error_stops_instead_of_becoming_an_answer(self):
@@ -97,11 +97,11 @@ class ClaudeCLITests(unittest.TestCase):
     @unittest.skipIf(os.name == "nt", "假的 claude 是 shebang 腳本")
     def test_unreadable_output_is_an_error(self):
         with patch.dict(os.environ, {"FAKE_CLAUDE_MODE": "garbage"}):
-            with self.assertRaisesRegex(RuntimeError, "沒有回傳可讀的結果"):
+            with self.assertRaisesRegex(RuntimeError, "returned no readable response"):
                 marbas.ClaudeCLIMedium().write("題目")
 
     def test_missing_claude_says_how_to_fix(self):
-        with self.assertRaisesRegex(RuntimeError, "安裝 Claude Code"):
+        with self.assertRaisesRegex(RuntimeError, "Install Claude Code"):
             marbas.ClaudeCLIMedium(exe=str(self.root / "no-such-claude")).write("題目")
 
 

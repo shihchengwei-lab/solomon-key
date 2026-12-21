@@ -46,7 +46,7 @@ class SummonPersistenceTests(unittest.TestCase):
     def _files(self, ext, code):
         run = self._run()
         self.assertEqual((run / f"final.{ext}").read_text(encoding="utf-8").strip(), code.strip())
-        self.assertIn("結果：通過", (run / "report.md").read_text(encoding="utf-8"))
+        self.assertIn("Result: passed", (run / "report.md").read_text(encoding="utf-8"))
         data = json.loads((run / "log.json").read_text(encoding="utf-8"))
         self.assertTrue(data["attempts"][-1]["verdict"]["passed"])
         return data
@@ -72,7 +72,7 @@ class SummonPersistenceTests(unittest.TestCase):
             solomon.main()
         self.assertEqual(result.exception.code, 0)
         self.assertEqual(self._files("py", PASS)["refine"]["error"], "TimeoutError")
-        self.assertIn("保留已通過版本", (self._run() / "report.md").read_text(encoding="utf-8"))
+        self.assertIn("kept the passing candidate", (self._run() / "report.md").read_text(encoding="utf-8"))
 
     def test_provider_failure_retains_accepted_and_checkpointed_shrink(self):
         (self.scripts / "attempt_1.py").write_text(PASS)

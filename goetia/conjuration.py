@@ -10,10 +10,10 @@ import ast
 import copy
 
 CLAUSES = [
-    ("C1", "合法的輸入不准出錯"),
-    ("C2", "同樣的輸入問兩次，答案要一樣"),
-    ("C3", "不准改動傳進來的輸入"),
-    ("C4", "回傳的型別要跟函式簽名寫的一樣"),
+    ("C1", "Valid inputs must not raise an exception"),
+    ("C2", "The same input must produce the same output"),
+    ("C3", "The candidate must not modify its input"),
+    ("C4", "The return type must match the function signature"),
 ]
 
 

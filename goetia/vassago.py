@@ -36,14 +36,14 @@ def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, 
         proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
                               cwd=str(Path(candidate_path).parent), preexec_fn=_limit_memory if resource else None)
     except subprocess.TimeoutExpired:
-        return {"loaded": False, "load_error": f"超過 {timeout} 秒沒跑完（可能是無窮迴圈）",
+        return {"loaded": False, "load_error": f"Trial timed out after {timeout} seconds",
                 "examples": [], "rules": []}
     lines = [l for l in proc.stdout.strip().splitlines() if l.startswith("{")]
     if proc.returncode is not None and proc.returncode < 0:
-        return {"loaded": False, "load_error": f"試煉被系統中止（訊號 {-proc.returncode}），多半是記憶體用量太大",
+        return {"loaded": False, "load_error": f"Trial terminated by signal {-proc.returncode}",
                 "examples": [], "rules": []}
     if proc.returncode != 0 or not lines:
-        return {"loaded": False, "load_error": (proc.stderr.strip().splitlines() or ["未知錯誤"])[-1],
+        return {"loaded": False, "load_error": (proc.stderr.strip().splitlines() or ["Unknown runner error"])[-1],
                 "examples": [], "rules": []}
     return json.loads(lines[-1])
 

@@ -27,9 +27,9 @@ FORBIDDEN_NAMES = {
 def check_seal(path):
     seal = contract.read_seal(path)
     if seal is None:
-        return ["契約還沒封印。請先用 seal 讓所羅門王確認。"]
+        return ["Contract is not sealed. Review it, then run solomon seal <contract.py>."]
     if contract.fingerprint(path) != seal["sha256"]:
-        return ["契約內容和封印時不一樣：有人在封印後改過考卷。"]
+        return ["Contract changed after sealing. Review the changes before sealing it again."]
     return []
 
 
@@ -38,26 +38,26 @@ def scan_code(code: str, func_name: str):
     try:
         tree = ast.parse(code)
     except SyntaxError as e:
-        return [f"程式碼有語法錯誤：第 {e.lineno} 行 {e.msg}"]
+        return [f"Syntax error on line {e.lineno}: {e.msg}"]
     defined = False
     for node in ast.walk(tree):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             mods = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
             for m in mods:
                 if m.split(".")[0] not in ALLOWED_IMPORTS:
-                    problems.append(f"第 {node.lineno} 行引入了不允許的模組 {m}")
+                    problems.append(f"Line {node.lineno}: unsupported import {m}")
         elif isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
-            problems.append(f"第 {node.lineno} 行用了禁止的功能 {node.id}")
+            problems.append(f"Line {node.lineno}: unsupported operation {node.id}")
         elif isinstance(node, ast.Name) and "__" in node.id:
-            problems.append(f"第 {node.lineno} 行碰了內部機關 {node.id}")
+            problems.append(f"Line {node.lineno}: access to internal name {node.id} is not allowed")
         elif isinstance(node, ast.Attribute) and "__" in node.attr:
-            problems.append(f"第 {node.lineno} 行碰了內部機關 .{node.attr}")
+            problems.append(f"Line {node.lineno}: access to internal attribute .{node.attr} is not allowed")
         elif isinstance(node, (ast.Global, ast.Nonlocal)):
-            problems.append(f"第 {node.lineno} 行改寫外部變數")
+            problems.append(f"Line {node.lineno}: changing variables outside the function is not allowed")
         elif isinstance(node, ast.FunctionDef) and node.name == func_name:
             defined = True
     if not defined:
-        problems.append(f"沒有定義函式 {func_name}")
+        problems.append(f"Missing required function: {func_name}")
     return problems + _v2_problems(code, func_name, problems)
 
 
@@ -69,7 +69,7 @@ def scan_machine(code: str, names):
     except SyntaxError:
         return problems
     top = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
-    return problems + [f"沒有定義函式 {n}" for n in names[1:] if n not in top]
+    return problems + [f"Missing required function: {n}" for n in names[1:] if n not in top]
 
 
 def _immutable(node):
@@ -103,7 +103,7 @@ def scan_pure(code: str):
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) \
                 and node.value is not None and _immutable(node.value):
             continue
-        problems.append(f"第 {node.lineno} 行在函式外面放了會變的東西（只准放常數、tuple、import 和函式）")
+        problems.append(f"Line {node.lineno}: module scope permits only constants, tuples, imports, and functions")
     for node in tree.body:
         # 小函式和框架接在同一個檔案：工匠若用 dict、type 這類內建名稱當名字，框架呼叫內建時會跑到工匠的程式
         names = []
@@ -116,20 +116,20 @@ def scan_pure(code: str):
             names = [n.id for t in targets for n in ast.walk(t) if isinstance(n, ast.Name)]
         for name in names:
             if hasattr(builtins, name):
-                problems.append(f"第 {node.lineno} 行用內建名稱「{name}」當名字（會蓋掉框架用的內建）")
+                problems.append(f"Line {node.lineno}: {name} shadows a built-in name used by the contract frame")
     for node in ast.walk(tree):
         if isinstance(node, ast.ClassDef):
-            problems.append(f"第 {node.lineno} 行定義了類別（小函式不准帶狀態）")
+            problems.append(f"Line {node.lineno}: classes are not allowed in contract hooks")
         elif isinstance(node, (ast.FunctionDef, ast.Lambda)):
             for d in node.args.defaults + [d for d in node.args.kw_defaults if d is not None]:
                 if not _immutable(d):
-                    problems.append(f"第 {node.lineno} 行的預設參數不是常數（會在呼叫之間留下狀態）")
+                    problems.append(f"Line {node.lineno}: default arguments must be constant")
         elif isinstance(node, (ast.Assign, ast.AugAssign, ast.AnnAssign, ast.Delete)):
             targets = node.targets if isinstance(node, (ast.Assign, ast.Delete)) else [node.target]
             for t in targets:
                 for sub in ast.walk(t):
                     if isinstance(sub, ast.Attribute):
-                        problems.append(f"第 {node.lineno} 行改了某個東西的屬性（小函式不准改外面的東西）")
+                        problems.append(f"Line {node.lineno}: contract hooks cannot modify attributes")
                         break
     return problems
 

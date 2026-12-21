@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""所羅門的小鑰匙：契約驅動的 AI 程式碼結界。
-
-  python3 solomon.py grimoire                      列出魔神分工
-  python3 solomon.py interview "<口語需求>" --out <契約.py> --medium inbox --inbox <資料夾>
-                                                   但他林把需求寫成契約草稿（不封印），最多問你一題
-  python3 solomon.py choose  <契約.py> A|B          回答但他林的那一題
-  python3 solomon.py audit   <契約.py>              凱姆挑毛病（不封印）
-  python3 solomon.py seal    <契約.py> [--yes]      所羅門王封印契約
-  python3 solomon.py unseal  <契約.py>              解除封印以修改契約
-  python3 solomon.py summon  <契約.py> --medium scripted --script <資料夾>
-  python3 solomon.py summon  <契約.py> --medium inbox --inbox <資料夾>
-  python3 solomon.py summon  <契約.py> --medium claude-cli
-"""
+"""Solomon's Key: contract-first acceptance testing for AI-written Python."""
 import argparse
 import subprocess
 import sys
@@ -22,30 +10,30 @@ from goetia.grimoire import GRIMOIRE, tag
 
 def main():
     import goetia
-    ap = argparse.ArgumentParser(description="所羅門的小鑰匙")
+    ap = argparse.ArgumentParser(description="Solomon's Key: contract-first acceptance testing.")
     ap.add_argument("--version", action="version", version=f"solomon-key {goetia.__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("grimoire")
-    a = sub.add_parser("audit"); a.add_argument("contract")
-    s = sub.add_parser("seal"); s.add_argument("contract"); s.add_argument("--yes", action="store_true")
-    s.add_argument("--sealed-by", default="使用者本人")
-    u = sub.add_parser("unseal"); u.add_argument("contract")
-    d = sub.add_parser("interview"); d.add_argument("request"); d.add_argument("--out", required=True)
+    sub.add_parser("grimoire", help="Read the project lore and roles.")
+    a = sub.add_parser("audit", help="Check a contract for inconsistent examples and missing rules."); a.add_argument("contract")
+    s = sub.add_parser("seal", help="Seal a reviewed contract before judging candidates."); s.add_argument("contract"); s.add_argument("--yes", action="store_true")
+    s.add_argument("--sealed-by", default=seal_mod.DEFAULT_SEALED_BY)
+    u = sub.add_parser("unseal", help="Reopen a sealed contract for editing."); u.add_argument("contract")
+    d = sub.add_parser("interview", help="Draft a contract from a written requirement."); d.add_argument("request"); d.add_argument("--out", required=True)
     d.add_argument("--medium", default="inbox", choices=["scripted", "inbox", "claude-cli"])
     d.add_argument("--script"); d.add_argument("--inbox")
-    d.add_argument("--model", help="claude-cli 模式用哪個模型（不填就用 Claude Code 的預設）")
-    d.add_argument("--ai-timeout", type=int, default=600, help="claude-cli 模式每題最多等幾秒")
-    ch = sub.add_parser("choose", help="回答但他林的那一題（A 或 B）"); ch.add_argument("out"); ch.add_argument("pick")
-    m = sub.add_parser("summon"); m.add_argument("contract")
+    d.add_argument("--model", help="Claude Code model (default: the model selected in Claude Code)")
+    d.add_argument("--ai-timeout", type=int, default=600, help="Maximum seconds to wait for each Claude Code response")
+    ch = sub.add_parser("choose", help="Answer the contract's clarification question (A or B)."); ch.add_argument("out"); ch.add_argument("pick")
+    m = sub.add_parser("summon", help="Generate, test, and refine candidate implementations."); m.add_argument("contract")
     m.add_argument("--medium", default="scripted", choices=["scripted", "inbox", "claude-cli"])
     m.add_argument("--script"); m.add_argument("--inbox"); m.add_argument("--max-attempts", type=int, default=5)
     m.add_argument("--trials", type=int, default=1000)
-    m.add_argument("--model", help="claude-cli 模式用哪個模型（不填就用 Claude Code 的預設）")
-    m.add_argument("--ai-timeout", type=int, default=600, help="claude-cli 模式每題最多等幾秒")
-    m.add_argument("--base", help="改良模式：給工匠看目前在用的版本，請它在上面加強")
-    m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
+    m.add_argument("--model", help="Claude Code model (default: the model selected in Claude Code)")
+    m.add_argument("--ai-timeout", type=int, default=600, help="Maximum seconds to wait for each Claude Code response")
+    m.add_argument("--base", help="Use an existing candidate as the baseline for improvement.")
+    m.add_argument("--past", help="Use failed candidates from a previous run directory as context.")
     m.add_argument("--lang", default="python", choices=["python", "rust"],
-                   help="工匠用的語言；rust 會編成 WebAssembly，在沒有外部能力的三角陣裡測")
+                   help="Candidate language. Rust candidates are built as WebAssembly.")
     for name, help_text in (("judge", "Judge an existing Python candidate against a sealed contract"),
                             ("deep-trial", "Compatibility alias for judge --deep")):
         jt = sub.add_parser(name, help=help_text)
@@ -57,14 +45,14 @@ def main():
         jt.add_argument("--max-steps", type=int, help="upper bound on one supplemental route")
         jt.add_argument("--extra-ops", type=int, help="total declared operation budget for supplemental routes")
         jt.add_argument("--json", action="store_true", help="write structured report to stdout")
-    me = sub.add_parser("measure", help="克羅賽：量出題庫裡每個錯最短要幾步才看得出來，標出漏掉的錯")
-    me.add_argument("contract"); me.add_argument("--log", help="召喚紀錄 runs/<時間>/log.json，標出每次嘗試漏掉的錯")
-    me.add_argument("--current", action="store_true", help="用工具現在的巴欽排題單再標")
-    b = sub.add_parser("plan", help="巴欽：照狀態表規劃題單")
-    b.add_argument("table", help="JSON：{\"alphabet\": 事件字母, \"model\": {\"start\", \"edges\", \"observe\"}}")
+    me = sub.add_parser("measure", help="Measure the shortest known sequence exposing each benchmark fault.")
+    me.add_argument("contract"); me.add_argument("--log", help="Compare misses in each attempt from a previous run's log.json.")
+    me.add_argument("--current", action="store_true", help="Include sequences from the current planner.")
+    b = sub.add_parser("plan", help="Generate test sequences from a finite-state transition table.")
+    b.add_argument("table", help="JSON:{\"alphabet\": event names, \"model\": {\"start\", \"edges\", \"observe\"}}")
     b.add_argument("--seed", type=int, default=0)
     b.add_argument("--strategy", choices=("bathin", "furcas"), default="bathin",
-                   help="furcas：用 Python 巴欽題單保留原轉移，再補測依情境不應改動的欄位")
+                   help="furcas: preserve baseline transitions and add checks for unchanged fields.")
     args = ap.parse_args()
     if args.cmd in ("audit", "seal", "interview", "choose"):
         try:
@@ -126,7 +114,7 @@ def main():
         try:
             ok = dantalion.interview(args.request, medium, args.out)
         except (RuntimeError, subprocess.TimeoutExpired) as exc:
-            print(f"\n工匠那邊出了問題，停下來：{exc}", file=sys.stderr)
+            print(f"\nCandidate provider failed: {exc}", file=sys.stderr)
             sys.exit(2)
         sys.exit(0 if ok else 1)
     elif args.cmd == "plan":
@@ -199,7 +187,7 @@ def main():
             code = summon_mod.summon(args.contract, medium, args.max_attempts, args.trials, base=args.base,
                                       past_run=args.past, lang=args.lang)
         except (RuntimeError, subprocess.TimeoutExpired) as exc:
-            print(f"\n工匠那邊出了問題，召喚停下來：{exc}", file=sys.stderr)
+            print(f"\nCandidate provider failed: {exc}", file=sys.stderr)
             sys.exit(2)
         sys.exit(0 if code else 1)
 
