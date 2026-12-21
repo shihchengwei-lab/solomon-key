@@ -8,7 +8,7 @@
 | --- | --- |
 | Check a draft contract for missing rules | `solomon.py audit` (Caim) |
 | Approve the checks and record the contract's fingerprint | `solomon.py seal` |
-| Judge an existing Python implementation | `solomon.py judge <contract> <candidate>` on the current source branch. Add `--deep` only when needed. |
+| Judge an existing Python implementation | `solomon.py judge <contract> <candidate>`. Add `--deep` only when needed. |
 | Generate, check and refine attempts while saving their counterexamples | `solomon.py summon` |
 | Use any coding assistant or a human to supply candidate code | `solomon.py summon --medium inbox`; the CLI writes prompt files and reads answer files |
 | Let Claude Code write the candidate code | `solomon.py summon --medium claude-cli`; see below |
@@ -63,7 +63,7 @@ Existing Hypothesis strategies still work unchanged. For a legacy field in a dee
 
 ## Optional deep trial
 
-On the current source branch, use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.
+Use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.
 
 ```sh
 # Copy these files to a scratch folder before sealing.
@@ -194,7 +194,7 @@ Run the project's tests with `python3 -m pip install pytest` and `python3 -m pyt
 If you installed only the core CLI, install the MCP extra before registration:
 
 ```sh
-python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.3.0"
+python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.4.0"
 ```
 
 `solomon_mcp.py` is an MCP server with three tools. Add it once:

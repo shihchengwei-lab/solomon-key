@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
-## Unreleased
+## [1.4.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.0) — 2026-12-21
 
 - Added `judge` for existing Python candidates and [`judge --deep`](docs/GUIDE.md#optional-deep-trial) for explicit, budgeted routes beyond a stateful contract's normal horizon. `deep-trial` remains an alias.
 - Explicit finite machine input domains no longer depend on ordinary samples. Existing Hypothesis contracts keep their normal behavior.
