@@ -16,37 +16,37 @@ EXAMPLE = ROOT / "examples" / "deep_trial"
 def example_plan():
     from goetia import contract, machine
     mod = contract.load(EXAMPLE / "contract.py")
-    return mod.DEEP_MODEL, machine.sample_pool(mod)
+    return mod.DEEP_MODEL, {"normal_steps": machine.max_steps(mod), "accepts": machine.deep_input_policy(mod)}
 
 
 class DeepPlannerTests(unittest.TestCase):
     def test_route_is_shortest_and_above_normal_horizon(self):
-        model, pool = example_plan()
-        found = deep_trial.plan(model, pool, max_steps=40, extra_ops=64)
+        model, policy = example_plan()
+        found = deep_trial.plan(model, **policy, max_steps=40, extra_ops=64)
         self.assertEqual(found["status"], "planned")
         self.assertEqual(found["extra_ops"], 25)
         self.assertEqual(found["plans"][0]["target"]["guard"], "donation_room")
         self.assertEqual(found["plans"][0]["target"]["minimum_steps"], 25)
-        self.assertEqual(found, deep_trial.plan(model, pool, max_steps=40, extra_ops=64))
+        self.assertEqual(found, deep_trial.plan(model, **policy, max_steps=40, extra_ops=64))
 
     def test_reports_budget_horizon_and_invalid_input(self):
-        model, pool = example_plan()
-        limited = deep_trial.plan(model, pool, max_steps=40, extra_ops=24)
+        model, policy = example_plan()
+        limited = deep_trial.plan(model, **policy, max_steps=40, extra_ops=24)
         self.assertEqual((limited["status"], limited["minimum_selected_ops"], limited["plans"]),
                          ("budget-exhausted", 25, []))
-        short = deep_trial.plan(model, pool, max_steps=24, extra_ops=64)
+        short = deep_trial.plan(model, **policy, max_steps=24, extra_ops=64)
         self.assertEqual(short["status"], "no-targets")
-        with self.assertRaisesRegex(ValueError, "input pool"):
-            deep_trial.plan(model | {"actions": [("unknown", {})]}, pool, max_steps=40, extra_ops=64)
+        with self.assertRaisesRegex(ValueError, "machine input policy"):
+            deep_trial.plan(model | {"actions": [("unknown", {})]}, **policy, max_steps=40, extra_ops=64)
         with self.assertRaisesRegex(ValueError, "reachable states"):
             with patch.object(deep_trial, "MAX_STATES", 2):
-                deep_trial.plan(model, pool, max_steps=40, extra_ops=64)
+                deep_trial.plan(model, **policy, max_steps=40, extra_ops=64)
 
     def test_failures_cannot_claim_model_state_change_on_denial(self):
-        model, pool = example_plan()
+        model, policy = example_plan()
         model = model | {"step": lambda state, action: (1, 0, 0, 0, 0)}
         with self.assertRaisesRegex(ValueError, "denied action"):
-            deep_trial.plan(model, pool, max_steps=40, extra_ops=64)
+            deep_trial.plan(model, **policy, max_steps=40, extra_ops=64)
 
     def test_allow_and_deny_frontiers_use_optional_lifecycle_tail(self):
         def guards(s, act):
@@ -63,12 +63,12 @@ class DeepPlannerTests(unittest.TestCase):
 
         m = {"version": 1, "init": {}, "start": 0, "actions": [(k, {}) for k in ("advance", "launch", "finish")],
              "guards": guards, "step": step}
-        pool = {"init": [{}], "commands": {k: [{}] for k in ("advance", "launch", "finish")}, "max_steps": 2}
-        found = deep_trial.plan(m, pool, max_steps=12, extra_ops=6)
+        accepts = lambda name, args: name in (None, "advance", "launch", "finish") and args == {}
+        found = deep_trial.plan(m, normal_steps=2, accepts=accepts, max_steps=12, extra_ops=6)
         self.assertEqual(found["plans"][0]["target"]["minimum_steps"], 4)
         self.assertEqual(len(found["plans"][0]["input"]["ops"]), 6)
         self.assertEqual(found["extra_ops"], 6)
-        snug = deep_trial.plan(m, pool, max_steps=12, extra_ops=4)
+        snug = deep_trial.plan(m, normal_steps=2, accepts=accepts, max_steps=12, extra_ops=4)
         self.assertEqual(snug["extra_ops"], 4)
 
 

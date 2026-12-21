@@ -58,7 +58,7 @@ def _closure(model, state, actions, slots):
     return best[0]
 
 
-def plan(model, pool, *, max_steps, extra_ops):
+def plan(model, *, normal_steps, accepts, max_steps, extra_ops):
     """Return shortest isolated guards above the normal horizon and up to two routes."""
     bounds(max_steps, extra_ops)
     required = {"version", "init", "start", "actions", "guards", "step"}
@@ -67,8 +67,8 @@ def plan(model, pool, *, max_steps, extra_ops):
     for name in ("guards", "step"):
         if not callable(model[name]):
             raise ValueError(f"DEEP_MODEL {name} must be callable")
-    if model["init"] not in pool["init"]:
-        raise ValueError("DEEP_MODEL init is not in the machine input pool")
+    if not accepts(None, model["init"]):
+        raise ValueError("DEEP_MODEL init is not accepted by the machine input policy")
     actions = model["actions"]
     if not isinstance(actions, (tuple, list)) or not 1 <= len(actions) <= MAX_ACTIONS:
         raise ValueError(f"DEEP_MODEL requires between 1 and {MAX_ACTIONS} actions")
@@ -77,13 +77,12 @@ def plan(model, pool, *, max_steps, extra_ops):
         if not isinstance(action, (tuple, list)) or len(action) != 2:
             raise ValueError("DEEP_MODEL action must be (command, args)")
         name, args = action
-        if not isinstance(name, str) or not isinstance(args, dict) or args not in pool["commands"].get(name, ()):
-            raise ValueError(f"DEEP_MODEL action is not in the machine input pool: {name!r}")
+        if not isinstance(name, str) or not isinstance(args, dict) or not accepts(name, args):
+            raise ValueError(f"DEEP_MODEL action is not accepted by the machine input policy: {name!r}")
         item = (name, deepcopy(args))
         if item not in checked:
             checked.append(item)
     actions = checked
-    normal_steps = pool["max_steps"]
     if max_steps <= normal_steps:
         raise ValueError("deep --max-steps must exceed the contract's normal MAX_STEPS")
 

@@ -46,6 +46,20 @@ A framed contract can also supply `FRAME`, `HOOKS`, and `FRAME_TEXT`. The frame 
 
 Stateful contracts currently use Python implementations. The judge's stateful sequence generator is part of contract testing; Bathin's `plan` command instead takes a separate transition table.
 
+### Declared input domains
+
+In `INIT` and each command's argument map, use a Python `range` for a finite integer interval or a tuple for explicit choices. Both ordinary generation and deep-input validation use that declaration. For example:
+
+```python
+COMMANDS = {
+    "offer": {"amount": range(-5, 121)},
+}
+```
+
+Here `0` is a legal *test input* even if the behavior contract requires rejecting it. `1` remains legal whether or not the ordinary generator sampled it; `121` is outside the declared test domain. Booleans are not integers for finite-domain membership. An example outside an explicit domain is a contract error. Stale replays outside explicit domains are left on disk but not run.
+
+Existing Hypothesis strategies still work unchanged. For a legacy field in a deep model, Solomon's Key does not attempt to infer membership from an arbitrary strategy: it retains the sampled-value restriction for that field. When several legacy fields belong to one command, they must match one sampled combination together. You may migrate finite fields one at a time.
+
 ## Optional deep trial
 
 This command is an unreleased opt-in CLI feature for **existing Python implementations** of machine contracts. It finishes the ordinary trial first. If that trial passes, it runs up to two additional routes against the *same sealed rules*. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`.
@@ -59,8 +73,8 @@ solomon deep-trial contract.py answer_1.py --trials 1000 --json
 
 The [nursery example](../examples/deep_trial/contract.py) has a fifth-donation boundary that takes 25 steps to reach. Add `DEEP_MODEL` **inside the contract** before sealing it. Version 1 accepts:
 
-- `init`: initial arguments in the machine input pool, and `start`: the corresponding immutable, hashable model state.
-- `actions`: finite `(command, args)` pairs from that pool. Values from contract examples are included in the pool; a declaration outside it is rejected.
+- `init`: initial arguments accepted by the contract input policy, and `start`: the corresponding immutable, hashable model state.
+- `actions`: finite `(command, args)` pairs admitted by the contract input policy above. The model does not need to repeat the input domain.
 - `guards(state, action)`: a dictionary of stable, named Boolean conditions. All must be true to permit an action. An empty dictionary marks an action without guard targets.
 - `step(state, action)`: a pure transition function. A denied action must return the unchanged model state.
 

@@ -73,6 +73,121 @@ def max_steps(mod):
     return int(getattr(mod, "MAX_STEPS", DEFAULT_MAX_STEPS))
 
 
+# ---------------------------------------------------------------- Input domains
+
+def _is_finite(domain):
+    return type(domain) in (range, tuple)
+
+
+def _same_value(a, b):
+    """Keep True distinct from 1, also inside compound finite values."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, (tuple, list)):
+        return len(a) == len(b) and all(_same_value(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict):
+        return len(a) == len(b) and all(
+            any(_same_value(k, j) and _same_value(v, w) for j, w in b.items()) for k, v in a.items()
+        )
+    return a == b
+
+
+def _member(domain, value):
+    if type(domain) is range:
+        return type(value) is int and value in domain
+    return any(_same_value(value, allowed) for allowed in domain)
+
+
+def _matches_finite(fields, values):
+    return isinstance(values, dict) and values.keys() == fields.keys() and all(
+        not _is_finite(domain) or _member(domain, values[name]) for name, domain in fields.items()
+    )
+
+
+def _arguments_strategy(fields):
+    from hypothesis import strategies as st
+
+    def strategy(domain):
+        if not _is_finite(domain):
+            return domain
+        if not domain:
+            raise ValueError("a declared finite input domain cannot be empty")
+        if type(domain) is range:
+            # Reuse the ordinary integer strategy for contiguous ranges, without expanding the range.
+            if domain.step == 1:
+                return st.integers(domain.start, domain.stop - 1)
+            return st.integers(0, len(domain) - 1).map(domain.__getitem__)
+        return st.sampled_from(domain)
+
+    return st.fixed_dictionaries({name: strategy(domain) for name, domain in fields.items()})
+
+
+def _finite_schemas(mod):
+    schemas = {None: mod.INIT, **mod.COMMANDS}
+    return {name: fields for name, fields in schemas.items() if any(map(_is_finite, fields.values()))}
+
+
+def validate_finite_examples(mod):
+    """An example cannot introduce a value outside an explicitly declared domain."""
+    exact = _finite_schemas(mod)
+    if not exact:
+        return
+    for fields in exact.values():
+        if any(_is_finite(domain) and not domain for domain in fields.values()):
+            raise ValueError("a declared finite input domain cannot be empty")
+    for i, example in enumerate(mod.EXAMPLES, 1):
+        calls = [(None, example["init"]), *((op, args) for op, args, *_ in example["steps"])]
+        for name, args in calls:
+            if name in exact and not _matches_finite(exact[name], args):
+                raise ValueError(f"example {i}: input outside the declared finite domain for {name or START}")
+
+
+def filter_finite_inputs(mod, cases):
+    """Discard stale replay or proposed cases outside explicitly declared domains."""
+    exact = _finite_schemas(mod)
+    if not exact:
+        return cases
+
+    def valid(case):
+        if not isinstance(case, dict) or set(case) != {"init", "ops"}:
+            return False
+        if None in exact and not _matches_finite(exact[None], case["init"]):
+            return False
+        if not isinstance(case["ops"], (tuple, list)):
+            return False
+        for action in case["ops"]:
+            if not isinstance(action, (tuple, list)) or len(action) != 2 or not isinstance(action[0], str):
+                return False
+            name, args = action
+            if name not in mod.COMMANDS or (name in exact and not _matches_finite(exact[name], args)):
+                return False
+        return True
+
+    return [case for case in cases if valid(case)]
+
+
+def deep_input_policy(mod):
+    """Check declared dimensions exactly; use samples only for legacy dimensions."""
+    validate_finite_examples(mod)
+    sample = None
+
+    def accepts(command, args):
+        nonlocal sample
+        fields = mod.INIT if command is None else mod.COMMANDS.get(command)
+        if fields is None or not _matches_finite(fields, args):
+            return False
+        legacy = tuple(name for name, domain in fields.items() if not _is_finite(domain))
+        if not legacy:
+            return True
+        if sample is None:
+            sample = sample_pool(mod)
+        rows = sample["init"] if command is None else sample["commands"][command]
+        # Keep the joint sample restriction for fields whose Hypothesis strategy has no membership API.
+        return any(all(args[name] == row[name] for name in legacy) for row in rows)
+
+    return accepts
+
+
 # ---------------------------------------------------------------- 執行一串操作
 
 def make_runner(mod, funcs):
@@ -230,8 +345,9 @@ class Reduced:
         self.SIGNATURE = mod.SIGNATURE
         self.DESCRIPTION = mod.DESCRIPTION
         self.CONJURATION = False
-        cmds = [st.tuples(st.just(name), st.fixed_dictionaries(args)) for name, args in mod.COMMANDS.items()]
-        self.INPUTS = {"init": st.fixed_dictionaries(mod.INIT),
+        validate_finite_examples(mod)
+        cmds = [st.tuples(st.just(name), _arguments_strategy(args)) for name, args in mod.COMMANDS.items()]
+        self.INPUTS = {"init": _arguments_strategy(mod.INIT),
                        "ops": st.lists(st.one_of(cmds), max_size=max_steps(mod))}
         self.EXAMPLES = [(example_input(ex), example_trace(ex)) for ex in mod.EXAMPLES]
         self.run = make_runner(mod, funcs) if funcs is not None else None
@@ -411,7 +527,8 @@ def first_difference(expected, got):
 def sample_pool(mod, k=40):
     """從契約的輸入格式固定抽出一批起始設定和各指令的參數（含範例裡用到的），給出題器挑。
     出題器只能從這裡挑值，所以排出來的操作一定在契約範圍內。"""
-    from hypothesis import HealthCheck, given, settings, strategies as st
+    from hypothesis import HealthCheck, given, settings
+    validate_finite_examples(mod)
 
     def draw(strategy, seeds):
         out = []
@@ -428,11 +545,11 @@ def sample_pool(mod, k=40):
         collect()
         return out
 
-    inits = draw(st.fixed_dictionaries(mod.INIT), [ex["init"] for ex in mod.EXAMPLES])
+    inits = draw(_arguments_strategy(mod.INIT), [ex["init"] for ex in mod.EXAMPLES])
     commands = {}
     for name, args in mod.COMMANDS.items():
         seen = [a for ex in mod.EXAMPLES for op, a, _r, _x in ex["steps"] if op == name]
-        commands[name] = draw(st.fixed_dictionaries(args), seen)
+        commands[name] = draw(_arguments_strategy(args), seen)
     return {"init": inits, "commands": commands, "max_steps": max_steps(mod)}
 
 

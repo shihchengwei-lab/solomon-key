@@ -46,7 +46,7 @@ def machine_plans(hunters, n):
             continue
         if mach.valid_plan(pool, real):
             out.append(mach.as_input(real))
-    return out
+    return mach.filter_finite_inputs(machine_contract, out)
 
 
 def shrink_ops(rule, call, inp, out, crash):
@@ -83,7 +83,8 @@ def run_deep(options, result, rules, call):
         home = os.environ["SOLOMON_HOME"]
         planner = load(os.path.join(home, "goetia", "deep_trial.py"), "deep_trial")
         report = planner.plan(getattr(machine_contract, "DEEP_MODEL", None),
-                              mach.sample_pool(machine_contract), **options)
+                              normal_steps=mach.max_steps(machine_contract),
+                              accepts=mach.deep_input_policy(machine_contract), **options)
     except Exception as e:
         return {"status": "invalid-model", "error": f"{type(e).__name__}: {e}"}
     if report["status"] != "planned":
@@ -177,6 +178,8 @@ def main():
             replay = [ast.literal_eval(x) for x in json.load(open(rp, encoding="utf-8")).get("inputs", [])]
         except Exception:
             replay = []
+    if machine_mod is not None:
+        replay = machine_mod.filter_finite_inputs(machine_contract, replay)
     result["replayed"] = len(replay)
 
     rules = list(c.RULES)

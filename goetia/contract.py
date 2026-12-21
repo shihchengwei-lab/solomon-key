@@ -19,6 +19,8 @@ def load(path):
     for field in fields:
         if not hasattr(mod, field):
             raise ValueError(f"契約缺少欄位 {field}")
+    if getattr(mod, "KIND", None) == "machine":
+        machine.validate_finite_examples(mod)
     return mod
 
 
