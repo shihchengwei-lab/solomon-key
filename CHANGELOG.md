@@ -4,6 +4,7 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 ## Unreleased
 
+- Added one CLI entry point for existing Python candidates: `judge` uses the standard profile; `judge --deep` opts in. `deep-trial` remains an alias.
 - Finite machine input domains now authorize valid deep-trial inputs independently of ordinary samples; legacy Hypothesis strategies keep their existing behavior.
 - Extracted the evaluator shared by summon, MCP and deep trial; entry points and their witness persistence policies are unchanged.
 - Added the [opt-in deep trial](docs/GUIDE.md#optional-deep-trial) for sealed Python machine contracts. It checks budgeted routes beyond the normal horizon without changing the ordinary trial or counterexample store.

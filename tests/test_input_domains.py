@@ -148,7 +148,7 @@ class FiniteDomainCliTests(unittest.TestCase):
             self.assertNotIn({"amount": 1}, pool["commands"]["offer"])
             seal = self.command(d, "seal", "contract.py", "--yes")
             self.assertEqual(seal.returncode, 0, seal.stderr)
-            r = self.command(d, "deep-trial", "contract.py", "candidate.py", "--trials", "12", "--json")
+            r = self.command(d, "judge", "--deep", "contract.py", "candidate.py", "--trials", "12", "--json")
             self.assertEqual(r.returncode, 0, (r.stderr, r.stdout))
             report = json.loads(r.stdout)["trial"]["deep"]
             self.assertEqual(report["extra_ops"], 25)
@@ -162,7 +162,7 @@ class FiniteDomainCliTests(unittest.TestCase):
             (d / "candidate.py").write_text(CANDIDATE, encoding="utf-8")
             seal = self.command(d, "seal", "contract.py", "--yes")
             self.assertEqual(seal.returncode, 0, seal.stderr)
-            r = self.command(d, "deep-trial", "contract.py", "candidate.py", "--trials", "12", "--json")
+            r = self.command(d, "judge", "--deep", "contract.py", "candidate.py", "--trials", "12", "--json")
             self.assertEqual(r.returncode, 2, (r.stderr, r.stdout))
             info = json.loads(r.stdout)
             self.assertTrue(info["baseline_passed"])

@@ -62,13 +62,13 @@ Existing Hypothesis strategies still work unchanged. For a legacy field in a dee
 
 ## Optional deep trial
 
-This command is an unreleased opt-in CLI feature for **existing Python implementations** of machine contracts. It finishes the ordinary trial first. If that trial passes, it runs up to two additional routes against the *same sealed rules*. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`.
+Use `solomon judge` for an **existing Python implementation** of a sealed contract. The default runs the ordinary trial only. With `--deep`, a passing ordinary trial can add up to two routes against the *same sealed rules* of a machine contract. Use it when a decision may only become reachable beyond the contract's regular `MAX_STEPS`. `deep-trial` remains a compatibility alias for `judge --deep`.
 
 ```sh
 # Copy these files to a scratch folder before sealing.
 solomon seal contract.py
-solomon deep-trial contract.py answer_1.py --max-steps 40 --extra-ops 64
-solomon deep-trial contract.py answer_1.py --trials 1000 --json
+solomon judge contract.py answer_1.py
+solomon judge contract.py answer_1.py --deep --max-steps 40 --extra-ops 64 --json
 ```
 
 The [nursery example](../examples/deep_trial/contract.py) has a fifth-donation boundary that takes 25 steps to reach. Add `DEEP_MODEL` **inside the contract** before sealing it. Version 1 accepts:
@@ -95,7 +95,8 @@ Run `solomon --help` or `solomon <command> --help` for exact flags. In a source 
 | `summon <contract> --medium inbox --inbox <folder>` | Write `prompt_N.md` and wait for `answer_N.md` from a person or an agent you choose. |
 | `summon ... --past <run-directory>` | Give the craftsman prior failed attempts from a run with a `log.json`. |
 | `summon ... --base <incumbent>` | Compare an improvement candidate to the incumbent. |
-| `deep-trial <contract> <candidate>` | Opt into extra routes beyond the contract’s regular limit. |
+| `judge <contract> <candidate>` | Check an existing Python implementation; add `--deep` for routes beyond the regular limit. |
+| `deep-trial <contract> <candidate>` | Compatibility alias for `judge --deep`. |
 | `plan <state-table.json> --seed 7` | Have Bathin plan sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
 | `measure <contract> --current` | Use Crocell to measure how many operations make each fault visible and label planner misses. |
 

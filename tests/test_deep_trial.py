@@ -146,6 +146,35 @@ class DeepCliTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("--extra-ops", result["error"])
 
+    def test_canonical_judge_keeps_deep_profile_and_compatibility_alias_equivalent(self):
+        for candidate, extra, expected in ((self.good, "64", 0), (self.bad, "64", 1), (self.good, "24", 2)):
+            with self.subTest(candidate=candidate.name, extra=extra):
+                common = [str(self.contract), str(candidate), "--trials", "12",
+                          "--extra-ops", extra, "--json"]
+                canonical = self.run_cli("judge", "--deep", *common)
+                alias = self.run_cli("deep-trial", *common)
+                self.assertEqual((canonical.returncode, alias.returncode), (expected, expected))
+                self.assertEqual(json.loads(canonical.stdout), json.loads(alias.stdout))
+
+    def test_ordinary_judge_does_not_turn_on_deep_implicitly(self):
+        args = ("judge", str(self.contract), str(self.bad), "--trials", "12", "--json")
+        result = self.run_cli(*args)
+        self.assertEqual(result.returncode, 0)
+        self.assertNotIn("deep", json.loads(result.stdout)["trial"])
+        error = self.run_cli(*args, "--extra-ops", "64")
+        self.assertEqual(error.returncode, 2)
+        self.assertIn("require --deep", json.loads(error.stdout)["error"])
+
+    def test_canonical_judge_accepts_existing_function_contract_without_a_deep_model(self):
+        offering = ROOT / "examples" / "offering"
+        c = self.path / "offering.py"
+        c.write_bytes((offering / "contract.py").read_bytes())
+        c.with_suffix(".seal.json").write_bytes((offering / "contract.seal.json").read_bytes())
+        p = offering / "scripted" / "attempt_5.py"
+        result = self.run_cli("judge", str(c), str(p), "--trials", "12", "--json")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertNotIn("deep", json.loads(result.stdout)["trial"])
+
     def test_unsealed_contract_does_not_run(self):
         path = self.path / "unsealed.py"
         path.write_bytes(self.contract.read_bytes())

@@ -46,16 +46,17 @@ def main():
     m.add_argument("--past", help="帶入上一次召喚（runs/<時間> 資料夾）沒通過的版本，讓工匠比對各自的錯")
     m.add_argument("--lang", default="python", choices=["python", "rust"],
                    help="工匠用的語言；rust 會編成 WebAssembly，在沒有外部能力的三角陣裡測")
-    from goetia import deep_trial as deep_mod
-    dt = sub.add_parser("deep-trial", help="Explicit extra trial for a sealed Python machine contract")
-    dt.add_argument("contract")
-    dt.add_argument("candidate", help="an existing Python implementation")
-    dt.add_argument("--trials", type=int, default=1000, help="ordinary trials per rule")
-    dt.add_argument("--max-steps", type=int, default=deep_mod.DEFAULT_DEPTH,
-                    help="upper bound on one supplemental route")
-    dt.add_argument("--extra-ops", type=int, default=deep_mod.DEFAULT_EXTRA_OPS,
-                    help="total declared operation budget for supplemental routes")
-    dt.add_argument("--json", action="store_true", help="write structured report to stdout")
+    for name, help_text in (("judge", "Judge an existing Python candidate against a sealed contract"),
+                            ("deep-trial", "Compatibility alias for judge --deep")):
+        jt = sub.add_parser(name, help=help_text)
+        jt.add_argument("contract")
+        jt.add_argument("candidate", help="an existing Python implementation")
+        jt.add_argument("--trials", type=int, default=1000, help="ordinary trials per rule")
+        if name == "judge":
+            jt.add_argument("--deep", action="store_true", help="run extra routes after an ordinary pass")
+        jt.add_argument("--max-steps", type=int, help="upper bound on one supplemental route")
+        jt.add_argument("--extra-ops", type=int, help="total declared operation budget for supplemental routes")
+        jt.add_argument("--json", action="store_true", help="write structured report to stdout")
     me = sub.add_parser("measure", help="克羅賽：量出題庫裡每個錯最短要幾步才看得出來，標出漏掉的錯")
     me.add_argument("contract"); me.add_argument("--log", help="召喚紀錄 runs/<時間>/log.json，標出每次嘗試漏掉的錯")
     me.add_argument("--current", action="store_true", help="用工具現在的巴欽排題單再標")
@@ -154,12 +155,18 @@ def main():
             label = tag("bathin")
         print(f"{label} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
         print(json.dumps(deck, ensure_ascii=False, indent=1))
-    elif args.cmd == "deep-trial":
+    elif args.cmd in ("judge", "deep-trial"):
         import json
-        from goetia import deep_cli
+        from goetia import deep_trial as deep_mod, judge_cli
+        use_deep = args.cmd == "deep-trial" or args.deep
         try:
-            report = deep_cli.deep_trial(args.contract, args.candidate, args.trials,
-                                           args.max_steps, args.extra_ops)
+            if not use_deep and (args.max_steps is not None or args.extra_ops is not None):
+                raise ValueError("--max-steps and --extra-ops require --deep")
+            plan = None
+            if use_deep:
+                plan = {"max_steps": deep_mod.DEFAULT_DEPTH if args.max_steps is None else args.max_steps,
+                        "extra_ops": deep_mod.DEFAULT_EXTRA_OPS if args.extra_ops is None else args.extra_ops}
+            report = judge_cli.judge_file(args.contract, args.candidate, args.trials, deep=plan)
         except (OSError, ValueError) as exc:
             if args.json:
                 print(json.dumps({"exit_code": 2, "error": str(exc)}, ensure_ascii=False))
@@ -180,6 +187,8 @@ def main():
                     print(f"  Selected routes need at least {deep['minimum_selected_ops']} operations.")
                 if deep.get("error"):
                     print(deep["error"], file=sys.stderr)
+            elif not use_deep and report["verdict"]["passed"]:
+                print("Judge: passed")
             for reason in report["verdict"]["reasons"]:
                 print(reason, file=sys.stderr)
         sys.exit(report["exit_code"])
