@@ -18,7 +18,7 @@ def load(path):
         fields = ("NAME", "SIGNATURE", "DESCRIPTION", "RULES", "INPUTS", "EXAMPLES")
     for field in fields:
         if not hasattr(mod, field):
-            raise ValueError(f"契約缺少欄位 {field}")
+            raise ValueError(f"Contract is missing {field}")
     if getattr(mod, "KIND", None) == "machine":
         machine.validate_finite_examples(mod)
     return mod
@@ -45,17 +45,17 @@ def public_view(mod) -> str:
     if getattr(mod, "KIND", None) == "machine":
         from . import machine
         return machine.public_view(mod)
-    lines = [f"函式簽名：{mod.SIGNATURE}", f"用途：{mod.DESCRIPTION}", "必須遵守的規則："]
+    lines = [f"Function signature: {mod.SIGNATURE}", f"Purpose: {mod.DESCRIPTION}", "Rules:"]
     for r in mod.RULES:
         lines.append(f"  {r['id']}. {r['text']}")
     if getattr(mod, "CONJURATION", False):
         from . import conjuration
-        lines.append("固定咒文（每份契約都有）：" + conjuration.text())
-    lines.append("範例（輸入 → 正確輸出）：")
+        lines.append("Built-in rules: " + conjuration.text())
+    lines.append("Examples (input → expected output):")
     for inp, out in mod.EXAMPLES:
         lines.append(f"  {inp} → {out!r}")
     if getattr(mod, "BENCHMARK_TEXT", None):
-        lines.append("另外還有一個固定題庫評分（你看不到題目）：")
+        lines.append("Additional benchmark (cases are not shown):")
         lines.append("  " + mod.BENCHMARK_TEXT)
     return "\n".join(lines)
 

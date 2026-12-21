@@ -58,7 +58,7 @@ def shrink_ops(rule, call, inp, out, crash):
         try:
             return not rule["check"](copy.deepcopy(cand), copy.deepcopy(o)), o, None
         except Exception as e:
-            return True, o, f"規則檢查時出錯 {type(e).__name__}: {e}"
+            return True, o, f"Rule check raised {type(e).__name__}: {e}"
     changed = True
     while changed:
         changed = False
@@ -99,7 +99,7 @@ def run_deep(options, result, rules, call):
             try:
                 bad = problem is not None or not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
             except Exception as e:
-                problem, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+                problem, bad = f"Rule check raised {type(e).__name__}: {e}", True
             if bad:
                 ce = {"input": inp, "got": repr(out), "crash": problem,
                       "shown": mach.show_ops(inp["init"], inp["ops"])}
@@ -133,7 +133,7 @@ def main():
             cand = load(cand_path, "candidate")
             missing = [n for n in mach.function_names(c) if not callable(getattr(cand, n, None))]
             if missing:
-                raise AttributeError(f"沒有定義函式 {', '.join(missing)}")
+                raise AttributeError(f"Missing required function(s): {', '.join(missing)}")
             global machine_contract
             machine_contract = c
             c = mach.Reduced(c, conj._type_check, {n: getattr(cand, n) for n in mach.function_names(c)})
@@ -198,7 +198,7 @@ def main():
                 try:
                     bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
                 except Exception as e:
-                    crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+                    crash, bad = f"Rule check raised {type(e).__name__}: {e}", True
             if bad:
                 replay_hit = {"input": inp, "got": repr(out), "crash": crash}
                 break
@@ -216,7 +216,7 @@ def main():
             try:
                 ok = rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
             except Exception as e:
-                raise Broken(inp, out, f"規則檢查時出錯 {type(e).__name__}: {e}")
+                raise Broken(inp, out, f"Rule check raised {type(e).__name__}: {e}")
             if not ok:
                 raise Broken(inp, out)
 
@@ -259,7 +259,7 @@ def main():
                     try:
                         bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
                     except Exception as e:
-                        crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+                        crash, bad = f"Rule check raised {type(e).__name__}: {e}", True
                 if bad:
                     entry["ok"] = False
                     entry["found_by"] = "v2"
@@ -282,7 +282,7 @@ def main():
                     try:
                         bad = not rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
                     except Exception as e:
-                        crash, bad = f"規則檢查時出錯 {type(e).__name__}: {e}", True
+                        crash, bad = f"Rule check raised {type(e).__name__}: {e}", True
                 if bad:
                     inp, out, crash = shrink_ops(rule, call, inp, out, crash)
                     entry["ok"] = False
@@ -306,7 +306,7 @@ def main():
         try:
             result["benchmark"] = bench(fn)
         except Exception as e:
-            result["benchmark"] = {"passed": False, "reasons": [f"題庫評分時出錯 {type(e).__name__}: {e}"]}
+            result["benchmark"] = {"passed": False, "reasons": [f"Benchmark raised{type(e).__name__}: {e}"]}
     if os.environ.get("SOLOMON_DEEP_TRIAL"):
         result["deep"] = run_deep(json.loads(os.environ["SOLOMON_DEEP_TRIAL"]), result, rules, call)
     print(json.dumps(result, ensure_ascii=False, default=repr))

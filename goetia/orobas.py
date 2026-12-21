@@ -7,35 +7,35 @@
 
 def judge(seal_problems, scan_problems, trial):
     reasons = []
-    reasons += [f"封印：{p}" for p in seal_problems]
-    reasons += [f"作弊檢查：{p}" for p in scan_problems]
+    reasons += [f"Contract seal: {p}" for p in seal_problems]
+    reasons += [f"Static check: {p}" for p in scan_problems]
     if trial is not None:
         if not trial.get("loaded", False):
-            reasons.append(f"實作載入失敗：{trial.get('load_error')}")
+            reasons.append(f"Could not load or run the candidate: {trial.get('load_error')}")
         for ex in trial.get("examples", []):
             if not ex["ok"] and ex.get("shown"):
-                why = f"出錯 {ex['crash']}" if ex["crash"] else ex.get("difference", "")
-                reasons.append(f"範例 {ex['shown']}：{why}")
+                why = f"raised {ex['crash']}" if ex["crash"] else ex.get("difference", "")
+                reasons.append(f"Example {ex['shown']}: {why}")
             elif not ex["ok"]:
-                got = f"出錯 {ex['crash']}" if ex["crash"] else f"回傳 {ex['got']}"
-                reasons.append(f"範例 {ex['input']}：應該是 {ex['expected']}，實際{got}")
+                got = f"raised {ex['crash']}" if ex["crash"] else f"returned {ex['got']}"
+                reasons.append(f"Example {ex['input']}: expected {ex['expected']}; candidate {got}")
         for r in trial.get("rules", []):
             if not r["ok"]:
                 ce = r["counterexample"]
                 if ce.get("shown"):
-                    what = f"程式出錯 {ce['crash']}" if ce["crash"] else f"結果是 {ce.get('trace', ce['got'])}"
-                    reasons.append(f"規則 {r['id']}（{r['text']}）被打破：照 {ce['shown']} 做，{what}")
+                    what = f"raised {ce['crash']}" if ce["crash"] else f"returned {ce.get('trace', ce['got'])}"
+                    reasons.append(f"Rule {r['id']} ({r['text']}) failed. Counterexample: {ce['shown']}; candidate {what}")
                 elif ce["input"] is None:
-                    reasons.append(f"規則 {r['id']}（{r['text']}）測試中斷：{ce['crash']}")
+                    reasons.append(f"Rule {r['id']} ({r['text']}) could not complete: {ce['crash']}")
                 elif ce["crash"]:
-                    reasons.append(f"規則 {r['id']}（{r['text']}）：輸入 {ce['input']} 時程式出錯 {ce['crash']}")
+                    reasons.append(f"Rule {r['id']} ({r['text']}) failed. Counterexample: input {ce['input']}; candidate raised {ce['crash']}")
                 else:
-                    reasons.append(f"規則 {r['id']}（{r['text']}）被打破：輸入 {ce['input']}，回傳 {ce['got']}")
+                    reasons.append(f"Rule {r['id']} ({r['text']}) failed. Counterexample: input {ce['input']}; candidate returned {ce['got']}")
         b = trial.get("benchmark")
         if b is not None and not b.get("passed"):
-            reasons += [f"題庫：{r}" for r in b.get("reasons", [])] or ["題庫：沒有達到門檻"]
+            reasons += [f"Benchmark: {r}" for r in b.get("reasons", [])] or ["Benchmark: did not meet the threshold"]
     return {"passed": not reasons, "reasons": reasons}
 
 
 def feedback_text(verdict) -> str:
-    return "上一版沒有通過，原因如下：\n" + "\n".join(f"- {r}" for r in verdict["reasons"])
+    return "The previous candidate failed:\n" + "\n".join(f"- {r}" for r in verdict["reasons"])

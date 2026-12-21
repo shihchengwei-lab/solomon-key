@@ -19,11 +19,11 @@ FIELDS = ("NAME", "SIGNATURE", "DESCRIPTION", "RULES", "INIT", "COMMANDS", "QUER
 START = "start"
 DEFAULT_MAX_STEPS = 20
 
-# 固定條款：每份有狀態的契約都有，不用逐份寫
+# Built-in rules: 每份有狀態的契約都有，不用逐份寫
 CLAUSES = [
-    ("M1", "指令只准丟契約列出的錯；查詢和 start 不准出錯"),
-    ("M2", "同樣的起始設定和同樣的操作順序，每一步的結果都要一模一樣"),
-    ("M3", "回傳值的型別要跟函式簽名寫的一樣"),
+    ("M1", "Commands may raise only declared exceptions; queries and start must not raise"),
+    ("M2", "The same initial state and operations must give the same result at every step"),
+    ("M3", "Return types must match the function signatures"),
 ]
 
 
@@ -200,27 +200,27 @@ def make_runner(mod, funcs):
             try:
                 seen[q] = funcs[q](copy.deepcopy(state))
             except Exception as e:
-                raise Broken(f"{where}查詢 {q} 出錯 {type(e).__name__}: {e}")
+                raise Broken(f"{where}: query {q} raised {type(e).__name__}: {e}")
         return seen
 
     def run(init, ops):
         try:
             state = funcs[START](**copy.deepcopy(init))
         except Exception as e:
-            raise Broken(f"start 出錯 {type(e).__name__}: {e}")
-        trace = {"start": observe(state, "start 之後"), "steps": []}
+            raise Broken(f"start raised {type(e).__name__}: {e}")
+        trace = {"start": observe(state, "After start"), "steps": []}
         for k, (op, args) in enumerate(ops, 1):
-            where = f"第 {k} 步 {op} 之後"
+            where = f"After step {k} ({op})"
             error = None
             try:
                 answer = funcs[op](copy.deepcopy(state), **copy.deepcopy(args))
             except Exception as e:
                 if type(e).__name__ not in allowed_errors(mod, op):
-                    raise Broken(f"第 {k} 步 {op}({_args(args)}) 出錯 {type(e).__name__}: {e}")
+                    raise Broken(f"Step {k}: {op}({_args(args)}) raised {type(e).__name__}: {e}")
                 error, result = type(e).__name__, None
             else:
                 if not (isinstance(answer, tuple) and len(answer) == 2):
-                    raise Broken(f"第 {k} 步 {op} 沒有回傳 (新狀態, 回傳值) 這樣的兩個值")
+                    raise Broken(f"Step {k}: {op} must return (new_state, result)")
                 state, result = answer
             trace["steps"].append({"op": op, "args": args, "result": result, "error": error,
                                    "after": observe(state, where)})
@@ -363,55 +363,55 @@ def public_view(mod):
     if is_framed(mod):
         return _framed_view(mod)
     lines = [
-        "這是一份有狀態的契約：要寫的是一組函式，狀態用一般資料（dict、list、數字等）傳進傳出。",
-        "函式簽名：", *("  " + l.strip() for l in mod.SIGNATURE.strip().splitlines()),
-        f"用途：{mod.DESCRIPTION}",
-        "寫法：",
-        f"  {START}(起始設定) 回傳起始狀態。",
-        "  每個指令收 (狀態, 參數)，回傳 (新狀態, 回傳值) 兩個值。",
-        "  每個查詢收 (狀態)，回傳一個值，不改狀態。",
-        "  裁判每次都把狀態的複本交給你，改不到裁判手上的那份；不要用模組層級的變數記東西。",
-        f"指令：{'、'.join(mod.COMMANDS)}　查詢：{'、'.join(mod.QUERIES)}",
+        "This stateful contract describes functions that accept and return plain data such as dictionaries, lists, and numbers.",
+        "Function signatures:", *("  " + l.strip() for l in mod.SIGNATURE.strip().splitlines()),
+        f"Purpose: {mod.DESCRIPTION}",
+        "Implementation:",
+        f"  {START}(initial_settings) returns the initial state.",
+        "  Each command takes state and arguments, then returns (new_state, result).",
+        "  Each query takes state and returns a value without modifying state.",
+        "  The judge passes a copy of the state. Do not store state in module-level variables.",
+        f"Commands: {', '.join(mod.COMMANDS)}. Queries: {', '.join(mod.QUERIES)}.",
     ]
     errs = getattr(mod, "ALLOWED_ERRORS", {})
     if errs:
-        lines.append("允許丟的錯（丟了狀態就維持原樣）：" +
-                     "；".join(f"{op} 可以丟 {'、'.join(e)}" for op, e in errs.items()))
-    lines.append("必須遵守的規則（每一步做完都檢查）：")
+        lines.append("Allowed exceptions (state stays unchanged): " +
+                     "; ".join(f"{op} may raise {', '.join(e)}" for op, e in errs.items()))
+    lines.append("Rules (checked after each step):")
     for r in mod.RULES:
         lines.append(f"  {r['id']}. {r['text']}")
-    lines.append("固定條款（每份有狀態的契約都有）：" + "；".join(f"{c} {t}" for c, t in CLAUSES))
-    lines.append("範例（照順序做，每一步的回傳值和做完後各查詢看到的值）：")
+    lines.append("Built-in stateful rules: " + "; ".join(f"{c} {t}" for c, t in CLAUSES))
+    lines.append("Examples (step results and observations in order):")
     for n, ex in enumerate(mod.EXAMPLES, 1):
-        lines.append(f"  範例 {n}：start({_args(ex['init'])}) 之後 {ex['start']}")
+        lines.append(f"  Example {n}: after start({_args(ex['init'])}): {ex['start']}")
         for op, args, result, after in ex["steps"]:
-            res = f"丟出 {result['raises']}" if isinstance(result, dict) and set(result) == {"raises"} \
-                else f"回傳 {result!r}"
-            lines.append(f"    {op}({_args(args)}) → {res}，之後 {after}")
+            res = f"raised {result['raises']}" if isinstance(result, dict) and set(result) == {"raises"} \
+                else f"returned {result!r}"
+            lines.append(f"    {op}({_args(args)}) → {res}; state observed: {after}")
     return "\n".join(lines)
 
 
 def _framed_view(mod):
     lines = [
-        "這是一份附框架的有狀態契約：狀態怎麼存、操作怎麼接，都由契約附的框架負責；你只要寫下面這幾個小函式。",
-        "要寫的小函式：", *("  " + l.strip() for l in mod.HOOKS.strip().splitlines()),
-        f"用途：{getattr(mod, 'HOOK_DESCRIPTION', mod.DESCRIPTION)}",
-        "框架已經保證的事（你不用、也改不到）：", *(f"  - {t}" for t in mod.FRAME_TEXT),
-        "小函式必須是純函式：同樣的參數永遠同樣的答案。函式外面只能放 import、函式定義和不會變的常數"
-        "（數字、字串、tuple），預設參數只能是常數，不能定義類別，也不能改任何東西的屬性。",
-        f"整套程式（框架接上你的小函式）對外的樣子：{mod.DESCRIPTION}",
+        "The contract frame handles state and command wiring. Implement only the hooks below.",
+        "Required hooks:", *("  " + l.strip() for l in mod.HOOKS.strip().splitlines()),
+        f"Purpose: {getattr(mod, 'HOOK_DESCRIPTION', mod.DESCRIPTION)}",
+        "Guarantees provided by the frame:", *(f"  - {t}" for t in mod.FRAME_TEXT),
+        "Hooks must be pure: the same arguments must produce the same result. Module scope permits only imports, functions, and immutable constants "
+        "(numbers, strings, and tuples). Defaults must be constant; classes and attribute mutations are not allowed.",
+        f"Behavior of the frame and hooks together: {mod.DESCRIPTION}",
     ]
-    lines.append("整套程式必須遵守的規則（每一步做完都檢查）：")
+    lines.append("Rules for the complete implementation (checked after each step):")
     for r in mod.RULES:
         lines.append(f"  {r['id']}. {r['text']}")
-    lines.append("固定條款：" + "；".join(f"{c} {t}" for c, t in CLAUSES))
-    lines.append("範例（整套程式照順序做，每一步的回傳值和做完後各查詢看到的值）：")
+    lines.append("Built-in rules: " + "; ".join(f"{c} {t}" for c, t in CLAUSES))
+    lines.append("Examples for the complete implementation (step results and observations in order):")
     for n, ex in enumerate(mod.EXAMPLES, 1):
-        lines.append(f"  範例 {n}：start({_args(ex['init'])}) 之後 {ex['start']}")
+        lines.append(f"  Example {n}: after start({_args(ex['init'])}): {ex['start']}")
         for op, args, result, after in ex["steps"]:
-            res = f"丟出 {result['raises']}" if isinstance(result, dict) and set(result) == {"raises"} \
-                else f"回傳 {result!r}"
-            lines.append(f"    {op}({_args(args)}) → {res}，之後 {after}")
+            res = f"raised {result['raises']}" if isinstance(result, dict) and set(result) == {"raises"} \
+                else f"returned {result!r}"
+            lines.append(f"    {op}({_args(args)}) → {res}; state observed: {after}")
     return "\n".join(lines)
 
 
@@ -468,14 +468,14 @@ def audit(mod, mutate, passes, type_check=None, per_spot=60):
         inp, trace = example_input(ex), example_trace(ex)
         broken = [r["id"] for r in rs if not passes(r, inp, trace)]
         if broken:
-            conflicts.append((f"範例 {n}（{show_ops(inp['init'], inp['ops'])}）", "照範例做", broken))
+            conflicts.append((f"Example {n} ({show_ops(inp['init'], inp['ops'])})", "as shown in the example", broken))
             continue
-        spots = [(("start", q), f"範例 {n} 的 start 之後，查詢 {q}") for q in trace["start"]]
+        spots = [(("start", q), f"Example {n}: after start, query {q}") for q in trace["start"]]
         for k, s in enumerate(trace["steps"]):
-            label = f"範例 {n} 第 {k + 1} 步 {s['op']}({_args(s['args'])})"
+            label = f"Example {n}, step {k + 1}: {s['op']}({_args(s['args'])})"
             if s["error"] is None:
-                spots.append((("result", k), f"{label} 的回傳值"))
-            spots += [(("after", k, q), f"{label} 之後，查詢 {q}") for q in s["after"]]
+                spots.append((("result", k), f"{label}, return value"))
+            spots += [(("after", k, q), f"After {label}, query {q}") for q in s["after"]]
         for path, label in spots:
             if path[0] == "start":
                 old = trace["start"][path[1]]
@@ -503,23 +503,23 @@ def audit(mod, mutate, passes, type_check=None, per_spot=60):
 # ---------------------------------------------------------------- 給人看的反例
 
 def _step_text(s):
-    res = f"丟出 {s['error']}" if s["error"] else f"回傳 {s['result']!r}"
-    return f"{s['op']}({_args(s['args'])}) {res}，之後 {s['after']}"
+    res = f"raised {s['error']}" if s["error"] else f"returned {s['result']!r}"
+    return f"{s['op']}({_args(s['args'])}) {res}; state observed: {s['after']}"
 
 
 def describe_trace(trace):
-    return "；".join([f"start 之後 {trace['start']}"] + [f"第 {k} 步 {_step_text(s)}"
+    return "; ".join([f"After start: {trace['start']}"] + [f"Step {k}: {_step_text(s)}"
                                                        for k, s in enumerate(trace["steps"], 1)])
 
 
 def first_difference(expected, got):
     """範例沒過時，指出第一個不一樣的地方。"""
     if expected["start"] != got["start"]:
-        return f"start 之後應該是 {expected['start']}，實際是 {got['start']}"
+        return f"After start: expected {expected['start']}; observed {got['start']}"
     for k, (e, g) in enumerate(zip(expected["steps"], got["steps"]), 1):
         if e != g:
-            return f"第 {k} 步應該是「{_step_text(e)}」，實際是「{_step_text(g)}」"
-    return "步數不一樣"
+            return f"Step {k}: expected {_step_text(e)}; observed {_step_text(g)}"
+    return "Different number of steps"
 
 
 # ---------------------------------------------------------------- 給出題器的素材

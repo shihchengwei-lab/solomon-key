@@ -6,10 +6,10 @@ cd "$(dirname "$0")"
 DEMO=$(mktemp -d)
 cp examples/offering/contract.py "$DEMO/contract.py"
 C="$DEMO/contract.py"
-echo "=== 1. 凱姆檢查草稿契約 ==="
+echo "=== 1. Audit the draft contract ==="
 python3 solomon.py audit examples/offering/contract_draft.py || true
-echo; echo "=== 2. 所羅門王封印正式契約（複本）==="
+echo; echo "=== 2. Seal a copy of the reviewed contract ==="
 python3 solomon.py seal "$C" --yes
-echo; echo "=== 3. 召喚 ==="
+echo; echo "=== 3. Test scripted candidates ==="
 python3 solomon.py summon "$C" --medium scripted --script examples/offering/scripted --max-attempts 6
-echo; echo "示範的契約複本、封印和報告都在 $DEMO"
+echo; echo "The contract copy, seal, and run reports are in $DEMO"

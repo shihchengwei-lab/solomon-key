@@ -4,6 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 ## Unreleased
 
+- Use plain-English terms in the onboarding guide, CLI help, verdicts, run reports, and MCP. Command names, exit codes, and structured fields stay the same.
+
 - Added a CI onboarding walkthrough and verified ordinary judgment, deep counterexamples, replay, and nonzero exit codes against the installed wheel.
 
 - Inbox runs use separate folders so a previous answer cannot be mistaken for a new reply. Scripted refinement is selected by the workflow, not by prompt wording.

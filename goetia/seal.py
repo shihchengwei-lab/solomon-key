@@ -3,56 +3,58 @@ import datetime
 import json
 
 from . import caim, contract
-from .grimoire import tag
+
+
+DEFAULT_SEALED_BY = "reviewer"
 
 
 def show(mod):
     if getattr(mod, "KIND", None) == "machine":
         from . import machine
-        print(f"\n有狀態的契約：{mod.NAME}\n")
+        print(f"\nStateful contract: {mod.NAME}\n")
         print(machine.public_view(mod))
         return
-    print(f"\n契約：{mod.NAME}")
-    print(f"用途：{mod.DESCRIPTION}\n")
-    print("規則（實作必須永遠遵守）：")
+    print(f"\nContract: {mod.NAME}")
+    print(f"Purpose: {mod.DESCRIPTION}\n")
+    print("Rules the candidate must satisfy:")
     for r in mod.RULES:
         print(f"  {r['id']}  {r['text']}")
     if getattr(mod, "CONJURATION", False):
         from . import conjuration
-        print(f"  （另有固定咒文：{conjuration.text()}）")
+        print(f"  Built-in rules: {conjuration.text()}")
     if getattr(mod, "BENCHMARK_TEXT", None):
-        print(f"\n題庫評分：{mod.BENCHMARK_TEXT}")
-    print("\n範例（輸入 → 你認定的正確答案）：")
+        print(f"\nBenchmark: {mod.BENCHMARK_TEXT}")
+    print("\nExamples (input → expected output):")
     for inp, out in mod.EXAMPLES:
         print(f"  {inp}  →  {out!r}")
 
 
 def report_audit(mod) -> bool:
-    print(f"\n{tag('caim')} 我來挑你契約的毛病……")
+    print(f"\nChecking the contract for inconsistent examples and missing rules...")
     conflicts, gaps = caim.audit(mod)
     if getattr(mod, "KIND", None) == "machine":
         for where, _exp, broken in conflicts:
-            print(f"  ✗ {where} 違反了你自己的規則 {', '.join(broken)}。範例和規則至少有一個寫錯了。")
+            print(f"  ✗ {where} violates rule(s) {', '.join(broken)}. Correct the example or the rules.")
         for where, exp, m in gaps[:5]:
-            print(f"  ? {where}：你說是 {exp}，但改成 {m} 也能通過全部規則。如果這個你不接受，就少了一條規則。")
+            print(f"  ? {where}: expected {exp}, but {m} also passes every rule. If that is incorrect, add a rule.")
         if len(gaps) > 5:
-            print(f"  （另外還有 {len(gaps) - 5} 個類似的漏洞候選）")
+            print(f"  {len(gaps) - 5} more possible gaps")
         if not conflicts and not gaps:
-            print("  找不到漏洞：每個變造過的答案都至少被一條規則擋下。")
+            print("  No gaps found in the checked examples.")
         return not conflicts
     for inp, exp, broken in conflicts:
-        print(f"  ✗ 範例 {inp} → {exp!r} 違反了你自己的規則 {', '.join(broken)}。"
-              "範例和規則至少有一個寫錯了。")
+        print(f"  ✗ Example {inp} → {exp!r} violates rule(s) {', '.join(broken)}. "
+              "Correct the example or the rules.")
     shown = 0
     for inp, exp, m in gaps:
         if shown < 5:
-            print(f"  ? 輸入 {inp}：你說答案是 {exp!r}，但 {m!r} 也能通過全部規則。"
-                  "如果這個答案你不接受，就少了一條規則。")
+            print(f"  ? Input {inp}: expected {exp!r}, but {m!r} also passes every rule. "
+                  "If that is incorrect, add a rule.")
         shown += 1
     if shown > 5:
-        print(f"  （另外還有 {shown - 5} 個類似的漏洞候選）")
+        print(f"  {shown - 5} more possible gaps")
     if not conflicts and not gaps:
-        print("  找不到漏洞：每個變造過的答案都至少被一條規則擋下。")
+        print("  No gaps found in the checked examples.")
     return not conflicts
 
 
@@ -66,17 +68,17 @@ def _relative(path):
         return p.name
 
 
-def seal(path, assume_yes=False, sealed_by="使用者本人") -> bool:
+def seal(path, assume_yes=False, sealed_by=DEFAULT_SEALED_BY) -> bool:
     mod = contract.load(path)
     show(mod)
     consistent = report_audit(mod)
     if not consistent:
-        print(f"\n{tag('solomon')} 契約自相矛盾，不能封印。先修好再來。")
+        print(f"\nCannot seal: resolve the contract conflicts first.")
         return False
     if not assume_yes:
-        ans = input(f"\n{tag('solomon')} 以上規則與範例就是你要的嗎？封印後工匠不能修改。(y/N) ")
+        ans = input(f"\nSeal the reviewed rules and examples? (y/N) ")
         if ans.strip().lower() != "y":
-            print("沒有封印。")
+            print("Contract not sealed.")
             return False
     data = {
         "contract": _relative(path),
@@ -87,7 +89,7 @@ def seal(path, assume_yes=False, sealed_by="使用者本人") -> bool:
     }
     contract.seal_path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     contract.make_readonly(path)
-    print(f"\n{tag('solomon')} 已封印。指紋 {data['sha256'][:16]}…，契約檔改為唯讀。")
+    print(f"\nContract sealed. Fingerprint: {data['sha256'][:16]}…; the file is now read-only.")
     return True
 
 
@@ -96,4 +98,4 @@ def unseal(path):
     if sp.exists():
         sp.unlink()
     contract.make_writable(path)
-    print("已解除封印，契約可以修改了。改完記得重新封印。")
+    print("Contract unsealed. Review the changes and seal it again before judging.")

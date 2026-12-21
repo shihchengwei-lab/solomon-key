@@ -42,7 +42,7 @@ def evaluate(contract_path, mod, code, trials, *, lang="python", replay_file=Non
             if lang == "rust":
                 built = malphas.build(prepared_code, work / "candidate.wasm")
                 if not built["ok"]:
-                    trial = {"loaded": False, "load_error": "編譯失敗：" + " / ".join(built["errors"][:6]),
+                    trial = {"loaded": False, "load_error": "Build failed: " + " / ".join(built["errors"][:6]),
                              "examples": [], "rules": []}
                 else:
                     scan_p = andromalius.check_build(built)
@@ -56,7 +56,7 @@ def evaluate(contract_path, mod, code, trials, *, lang="python", replay_file=Non
                 snapshot = work / "sealed_contract.py"
                 shutil.copyfile(contract_path, snapshot)
                 if contract.fingerprint(snapshot) != contract.read_seal(contract_path)["sha256"]:
-                    seal_p = ["契約複本和封印指紋不符"]
+                    seal_p = ["The contract copy does not match its seal"]
                 else:
                     options = {"deep": deep} if deep is not None else {}
                     trial = vassago.trial(snapshot, candidate, trials,
