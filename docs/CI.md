@@ -82,6 +82,7 @@ If an unchanged example fails its seal check after pulling new Git attributes, t
 
 ## Support boundary
 
+- Read redirected CLI output (both stdout and stderr) as UTF-8, including `judge --json`. Interactive terminals keep their own encoding. On non-UTF-8 terminals, JSON uses Unicode escapes so a parser recovers the original text. Plain text escapes only characters the terminal cannot display. This applies to the CLI only.
 - The project's CI exercises Ubuntu with Python 3.12 and 3.13. The current tooling uses plain English for its interface; contract rules, data, and provider replies stay in the language they were authored in. Older pinned releases may still display Chinese messages. The installed-wheel job uses Ubuntu and Python 3.12. On Windows, use WSL to follow this Bash walkthrough; native Windows is not covered by this CI matrix.
 - The example uses an existing Python candidate and a reviewed executable contract. The Python checks and subprocess are **not a security sandbox**. Do not use this workflow to execute untrusted contributions, and do not use a runner with production secrets or deployment credentials. Keep candidate code under the same review policy as other executable tests.
 - No Claude, API key, MCP server, or Rust toolchain is needed here. Deep checking is optional and requires an explicit model on a stateful contract; see [the guide](GUIDE.md#optional-deep-trial).
