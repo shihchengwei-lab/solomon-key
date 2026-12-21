@@ -31,7 +31,7 @@ To replay it yourself, run `solomon judge "$report_dir/contract.py" "$report_dir
 Start with a self-contained Python function or state machine in one candidate file. The judge loads that file on its own and accepts only [supported imports](../goetia/andromalius.py#L15); this is not a package integration test, and candidate imports from your own project are not supported.
 
 1. Pick one important behavior, then define its inputs, expected result, and one previously wrong result. Use the [function contract example](../examples/offering/contract.py) as the starting point.
-2. Review the executable contract. Run `solomon seal acceptance/contract.py --yes` yourself, then commit the contract and its `contract.seal.json` together. Keep the candidate in a separate file. If using a reviewed replay input, commit `acceptance/counterexamples.json` alongside the contract.
+2. Seals cover exact file bytes, including line endings. Add `acceptance/contract.py text eol=lf` to your repository's `.gitattributes` and save the contract with LF line endings before sealing. Review the contract, run `solomon seal acceptance/contract.py --yes`, then commit the contract, its `contract.seal.json` and the attributes together. Keep the candidate in a separate file. If using a reviewed replay input, commit `acceptance/counterexamples.json` alongside the contract.
 3. Put the following in `.github/workflows/solomon.yml`, replace the example paths, and run it on a trusted ref. Use a known wrong candidate to check that it blocks, then switch to the corrected candidate.
 
 ```yaml
@@ -69,6 +69,8 @@ jobs:
 A nonzero judge exit fails the check. This example checks trusted revisions; it does not make a pull-request check required. Keep the report private if it contains sensitive inputs or outputs, or omit the upload step.
 
 ## When the check turns red
+
+If an unchanged example fails its seal check after pulling new Git attributes, try a fresh checkout. Git can leave existing working files in CRLF format. Verify the original seal before considering any change to it.
 
 | What you see | What to inspect | Next action |
 | --- | --- | --- |
