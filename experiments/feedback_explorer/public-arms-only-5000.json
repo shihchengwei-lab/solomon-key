@@ -1,0 +1,1210 @@
+{
+ "benchmark": "examples/vassago_machine5/contract.py",
+ "sequences_per_arm": 5000,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "random_phase": false,
+ "by_group": {
+  "hard": {
+   "cases": 10,
+   "planner": 10,
+   "explorer": 9
+  },
+  "scored": {
+   "cases": 6,
+   "planner": 3,
+   "explorer": 3
+  },
+  "cache": {
+   "cases": 9,
+   "planner": 9,
+   "explorer": 9
+  },
+  "index": {
+   "cases": 9,
+   "planner": 9,
+   "explorer": 9
+  }
+ },
+ "cases": {
+  "devotion/hard__day_counter_cap": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R3",
+     82
+    ],
+    [
+     "R3",
+     122
+    ],
+    [
+     "R3",
+     98
+    ]
+   ],
+   "explorer": [
+    [
+     "R3",
+     20
+    ],
+    [
+     "R3",
+     56
+    ],
+    [
+     "R3",
+     10
+    ]
+   ]
+  },
+  "devotion/hard__eighth_walk_dropped": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     1
+    ],
+    [
+     "R2",
+     1
+    ],
+    [
+     "R2",
+     1
+    ]
+   ],
+   "explorer": [
+    [
+     "R2",
+     3
+    ],
+    [
+     "R2",
+     6
+    ],
+    [
+     "R2",
+     2
+    ]
+   ]
+  },
+  "devotion/hard__fourth_deity_unswitchable": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R3",
+     4
+    ],
+    [
+     "R3",
+     4
+    ],
+    [
+     "R3",
+     4
+    ]
+   ],
+   "explorer": [
+    [
+     "R3",
+     93
+    ],
+    [
+     "R3",
+     65
+    ],
+    [
+     "R3",
+     22
+    ]
+   ]
+  },
+  "devotion/hard__last_threshold_strict": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R5",
+     37
+    ],
+    [
+     "R5",
+     37
+    ],
+    [
+     "R5",
+     37
+    ]
+   ],
+   "explorer": [
+    [
+     "R5",
+     2142
+    ],
+    [
+     "R5",
+     12
+    ],
+    [
+     "R5",
+     27
+    ]
+   ]
+  },
+  "devotion/hard__levelup_free_switch": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R3",
+     91
+    ],
+    [
+     "R3",
+     87
+    ],
+    [
+     "R3",
+     109
+    ]
+   ],
+   "explorer": [
+    [
+     "R3",
+     82
+    ],
+    [
+     "R3",
+     33
+    ],
+    [
+     "R3",
+     34
+    ]
+   ]
+  },
+  "devotion/hard__new_day_after_switch_moves_steps": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R4",
+     4
+    ],
+    [
+     "R4",
+     4
+    ],
+    [
+     "R4",
+     4
+    ]
+   ],
+   "explorer": [
+    [
+     "R4",
+     351
+    ],
+    [
+     "R4",
+     44
+    ],
+    [
+     "R4",
+     202
+    ]
+   ]
+  },
+  "devotion/hard__one_stage_per_walk": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R5",
+     1
+    ],
+    [
+     "R5",
+     1
+    ],
+    [
+     "R5",
+     1
+    ]
+   ],
+   "explorer": [
+    [
+     "R5",
+     5
+    ],
+    [
+     "R5",
+     3
+    ],
+    [
+     "R5",
+     15
+    ]
+   ]
+  },
+  "devotion/hard__stage_from_companion_total": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R3",
+     4
+    ],
+    [
+     "R3",
+     4
+    ],
+    [
+     "R3",
+     4
+    ]
+   ],
+   "explorer": [
+    [
+     "R3",
+     18
+    ],
+    [
+     "R3",
+     6
+    ],
+    [
+     "R3",
+     21
+    ]
+   ]
+  },
+  "devotion/hard__switch_back_locked": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R3",
+     82
+    ],
+    [
+     "R3",
+     99
+    ],
+    [
+     "R3",
+     98
+    ]
+   ],
+   "explorer": [
+    [
+     "R3",
+     84
+    ],
+    [
+     "R3",
+     56
+    ],
+    [
+     "R3",
+     10
+    ]
+   ]
+  },
+  "devotion/hard__zero_walk_resets_switch": {
+   "kind": "hard",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R3",
+     85
+    ],
+    [
+     "R3",
+     544
+    ],
+    [
+     "R3",
+     311
+    ]
+   ],
+   "explorer": [
+    [
+     "R3",
+     3744
+    ],
+    null,
+    [
+     "R3",
+     423
+    ]
+   ]
+  },
+  "devotion/loop__fifteenth_rebuild_strict": {
+   "kind": "scored",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R4",
+     1182
+    ],
+    [
+     "R4",
+     4260
+    ],
+    [
+     "R4",
+     454
+    ]
+   ],
+   "explorer": [
+    [
+     "R4",
+     2043
+    ],
+    [
+     "R4",
+     764
+    ],
+    [
+     "R4",
+     1690
+    ]
+   ]
+  },
+  "devotion/loop__fortnight_cycle": {
+   "kind": "scored",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    null,
+    [
+     "R3",
+     437
+    ],
+    [
+     "R3",
+     338
+    ]
+   ],
+   "explorer": [
+    null,
+    null,
+    null
+   ]
+  },
+  "devotion/loop__neglect_decay": {
+   "kind": "scored",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R4",
+     695
+    ],
+    [
+     "R4",
+     201
+    ],
+    [
+     "R4",
+     3735
+    ]
+   ],
+   "explorer": [
+    [
+     "R4",
+     2043
+    ],
+    [
+     "R4",
+     65
+    ],
+    [
+     "R4",
+     409
+    ]
+   ]
+  },
+  "devotion/loop__seven_active_days_bonus": {
+   "kind": "scored",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     750
+    ],
+    [
+     "R2",
+     800
+    ],
+    [
+     "R2",
+     155
+    ]
+   ],
+   "explorer": [
+    [
+     "R2",
+     836
+    ],
+    [
+     "R2",
+     347
+    ],
+    [
+     "R2",
+     1993
+    ]
+   ]
+  },
+  "devotion/loop__seventh_switch_achievement": {
+   "kind": "scored",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    null,
+    null,
+    null
+   ],
+   "explorer": [
+    null,
+    null,
+    null
+   ]
+  },
+  "devotion/loop__stint_log_keep_three": {
+   "kind": "scored",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    null,
+    [
+     "R3",
+     650
+    ],
+    null
+   ],
+   "explorer": [
+    null,
+    null,
+    null
+   ]
+  },
+  "block_cache/gate__capacity_counts_old": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     3
+    ],
+    [
+     "R2",
+     3
+    ],
+    [
+     "R2",
+     3
+    ]
+   ],
+   "explorer": [
+    [
+     "R2",
+     34
+    ],
+    [
+     "R2",
+     12
+    ],
+    [
+     "R2",
+     45
+    ]
+   ]
+  },
+  "block_cache/gate__evict_gone_still_subtracts": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R5",
+     145
+    ],
+    [
+     "R5",
+     134
+    ],
+    [
+     "R5",
+     131
+    ]
+   ],
+   "explorer": [
+    [
+     "R5",
+     42
+    ],
+    [
+     "R5",
+     314
+    ],
+    [
+     "R5",
+     178
+    ]
+   ]
+  },
+  "block_cache/gate__evict_returns_stale": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R5",
+     276
+    ],
+    [
+     "R5",
+     178
+    ],
+    [
+     "R5",
+     219
+    ]
+   ],
+   "explorer": [
+    [
+     "R5",
+     91
+    ],
+    [
+     "R5",
+     320
+    ],
+    [
+     "R5",
+     129
+    ]
+   ]
+  },
+  "block_cache/gate__evict_stale_size": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R6",
+     276
+    ],
+    [
+     "R6",
+     178
+    ],
+    [
+     "R6",
+     219
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     91
+    ],
+    [
+     "R6",
+     320
+    ],
+    [
+     "R6",
+     129
+    ]
+   ]
+  },
+  "block_cache/gate__evict_stale_type": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R6",
+     308
+    ],
+    [
+     "R6",
+     350
+    ],
+    [
+     "R6",
+     182
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     647
+    ],
+    [
+     "R6",
+     525
+    ],
+    [
+     "R6",
+     129
+    ]
+   ]
+  },
+  "block_cache/gate__put_clears_pending": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     19
+    ],
+    [
+     "R2",
+     19
+    ],
+    [
+     "R2",
+     19
+    ]
+   ],
+   "explorer": [
+    [
+     "R2",
+     7
+    ],
+    [
+     "R2",
+     40
+    ],
+    [
+     "R2",
+     127
+    ]
+   ]
+  },
+  "block_cache/gate__replace_count_twice": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R6",
+     3
+    ],
+    [
+     "R6",
+     3
+    ],
+    [
+     "R6",
+     3
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     2
+    ],
+    [
+     "R6",
+     12
+    ],
+    [
+     "R6",
+     30
+    ]
+   ]
+  },
+  "block_cache/gate__replace_ignores_type": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R6",
+     3
+    ],
+    [
+     "R6",
+     3
+    ],
+    [
+     "R6",
+     3
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     38
+    ],
+    [
+     "R6",
+     30
+    ],
+    [
+     "R6",
+     42
+    ]
+   ]
+  },
+  "block_cache/gate__replace_no_subtract": {
+   "kind": "cache",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     3
+    ],
+    [
+     "R2",
+     3
+    ],
+    [
+     "R2",
+     3
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     2
+    ],
+    [
+     "R6",
+     12
+    ],
+    [
+     "R6",
+     30
+    ]
+   ]
+  },
+  "index_cache/gate__cleaner_after_restore": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     160
+    ],
+    [
+     "R2",
+     112
+    ],
+    [
+     "R2",
+     163
+    ]
+   ],
+   "explorer": [
+    [
+     "R2",
+     371
+    ],
+    [
+     "R2",
+     792
+    ],
+    [
+     "R2",
+     114
+    ]
+   ]
+  },
+  "index_cache/gate__close_leaks_pending": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R7",
+     191
+    ],
+    [
+     "R7",
+     181
+    ],
+    [
+     "R7",
+     332
+    ]
+   ],
+   "explorer": [
+    [
+     "R7",
+     41
+    ],
+    [
+     "R7",
+     69
+    ],
+    [
+     "R7",
+     228
+    ]
+   ]
+  },
+  "index_cache/gate__evict_newest": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R4",
+     143
+    ],
+    [
+     "R4",
+     101
+    ],
+    [
+     "R4",
+     167
+    ]
+   ],
+   "explorer": [
+    [
+     "R4",
+     56
+    ],
+    [
+     "R4",
+     231
+    ],
+    [
+     "R4",
+     319
+    ]
+   ]
+  },
+  "index_cache/gate__fail_leaks_pending": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R7",
+     160
+    ],
+    [
+     "R7",
+     112
+    ],
+    [
+     "R7",
+     163
+    ]
+   ],
+   "explorer": [
+    [
+     "R7",
+     41
+    ],
+    [
+     "R7",
+     69
+    ],
+    [
+     "R7",
+     114
+    ]
+   ]
+  },
+  "index_cache/gate__fail_stays_init": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     1
+    ],
+    [
+     "R2",
+     1
+    ],
+    [
+     "R2",
+     1
+    ]
+   ],
+   "explorer": [
+    [
+     "R2",
+     7
+    ],
+    [
+     "R2",
+     2
+    ],
+    [
+     "R2",
+     114
+    ]
+   ]
+  },
+  "index_cache/gate__hit_reopens": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R7",
+     5
+    ],
+    [
+     "R7",
+     5
+    ],
+    [
+     "R7",
+     5
+    ]
+   ],
+   "explorer": [
+    [
+     "R7",
+     38
+    ],
+    [
+     "R7",
+     35
+    ],
+    [
+     "R7",
+     94
+    ]
+   ]
+  },
+  "index_cache/gate__stop_keeps_tasks": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     160
+    ],
+    [
+     "R2",
+     112
+    ],
+    [
+     "R2",
+     163
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     41
+    ],
+    [
+     "R6",
+     69
+    ],
+    [
+     "R2",
+     114
+    ]
+   ]
+  },
+  "index_cache/gate__stopped_cleaner_still_runs": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R2",
+     160
+    ],
+    [
+     "R2",
+     112
+    ],
+    [
+     "R2",
+     163
+    ]
+   ],
+   "explorer": [
+    [
+     "R6",
+     41
+    ],
+    [
+     "R6",
+     69
+    ],
+    [
+     "R2",
+     114
+    ]
+   ]
+  },
+  "index_cache/gate__tick_keeps_handle": {
+   "kind": "index",
+   "random": [
+    null,
+    null,
+    null
+   ],
+   "planner": [
+    [
+     "R7",
+     191
+    ],
+    [
+     "R7",
+     163
+    ],
+    [
+     "R7",
+     140
+    ]
+   ],
+   "explorer": [
+    [
+     "R7",
+     41
+    ],
+    [
+     "R7",
+     57
+    ],
+    [
+     "R7",
+     221
+    ]
+   ]
+  }
+ }
+}

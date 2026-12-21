@@ -1,0 +1,86 @@
+# Feedback explorer: a generator that looks before it chooses
+
+Date: 2026-12-22. Status: experiment only. Nothing here is loaded by the tool.
+
+## Question
+
+The default sequence generator for stateful contracts must hand over all its sequences at once. It never sees the
+implementation or any result, so it can only improve by adding more guessed patterns. Would a generator that sees
+the judge's own observations after each sequence, and builds on the sequences that showed something new, do better
+with far less code?
+
+[explorer.py](explorer.py) is that generator: about 100 lines, no pattern names a contract, a command, or a
+number of steps. [compare.py](compare.py) runs it against the default generator (`vassago_machine_v3.py`) on
+every case of the [fifth stateful-generator benchmark](../../examples/vassago_machine5/contract.py): same
+material, same number of sequences, same three seeds, a case counts only when every seed catches it.
+
+## Result: the hypothesis was not supported
+
+With the benchmark's random phase, all groups ([results-200.json](results-200.json),
+[results-1000.json](results-1000.json)):
+
+| Group | Cases | 200 sequences: default / explorer | 1000 sequences: default / explorer |
+| --- | --- | --- | --- |
+| Devotion, earlier public | 20 | 20 / 20 | 20 / 20 |
+| Devotion, hard public | 10 | 9 / 8 | 10 / 9 |
+| HBase cache public | 9 | 9 / 7 | 9 / 9 |
+| Kafka index cache public | 9 | 9 / 5 | 9 / 9 |
+| Long-cycle public (scored only) | 6 | 1 / 0 | 1 / 0 |
+| Held-out | 24 | 18 / 16 | 21 / 18 |
+| Correct versions flagged | 9 | 0 / 0 | 0 / 0 |
+
+The explorer never beat the default generator, on public or held-out cases. It was tuned once, on public cases
+only, to stop spending a fifth of its budget on empty sequences. One implementation losing does not show the
+approach cannot work; it shows there is no evidence here that it does.
+
+## What the experiment did show: the budget matters more than the method
+
+Public cases, generators alone without the random phase
+([200](public-arms-only-200.json), [1000](public-arms-only-1000.json), [5000](public-arms-only-5000.json)):
+
+| Sequences per arm | Default | Explorer |
+| --- | --- | --- |
+| 200 | 27 / 34 | 17 / 34 |
+| 1000 | 29 / 34 | 26 / 34 |
+| 5000 | 31 / 34 | 30 / 34 |
+
+The prediction was that the default generator would level off and the explorer would overtake it. Both kept
+improving and the default stayed ahead or level. At 5000 sequences the default generator catches
+`hard__zero_walk_resets_switch` at sequences 85, 544 and 311 for the three seeds, a case that seventeen
+improvement attempts never caught in all three, and three of the six long-cycle cases. Those cases were not
+beyond the generator; its turn had ended. Two long-cycle cases stay uncaught at 5000.
+
+The benchmark gives each generator 200 sequences. The CLI's default is 1000 trials per rule, and the generator's
+budget follows it, so the benchmark measures a tighter budget than ordinary use.
+
+## A second finding: sampled inputs depend on which local source files are loaded
+
+While checking these numbers against the benchmark, one case disagreed: the benchmark recorded two of three
+seeds for the default generator, this harness three of three. The generator's output, the shrinker, case order
+and call history were each ruled out by direct test. Logging what the generator receives showed the material
+itself differed.
+
+Cause, confirmed in the pinned Hypothesis 6.177.1 source (`internal/conjecture/providers.py`,
+`_get_local_constants`): Hypothesis collects constants from every loaded module that is not under
+`site-packages`, and sometimes draws them as inputs. A launcher script with a few extra numbers and strings in
+it produced a different sample pool from the same contract; the same script twice produced the same pool.
+
+Consequences:
+
+- The benchmark itself is stable. Three runs of the same generator through the official path agreed on every
+  case and seed. Comparisons made through that path at one commit stand.
+- Per-seed details are comparable only at the same commit and through the same entry point. A change to the
+  runner's own source can change the inputs every contract is tested with.
+- An installed copy (under `site-packages`) and a source checkout are different environments in this sense and
+  can draw different inputs for the same contract and candidate.
+- This harness runs in its own process, so its counts for the default generator are not the benchmark's
+  official counts. Both arms share one pool, so the comparison between them is like for like.
+- The candidate's own source is loaded by path and never enters `sys.modules`, so a candidate cannot steer its
+  inputs this way.
+
+## Not done
+
+- No change to the tool's defaults. Raising the budget changes verdicts and run time; the time for a correct
+  candidate at larger budgets was not measured.
+- No change to how Hypothesis collects constants. Removing the dependence would change the inputs for every
+  contract and every recorded benchmark score.
