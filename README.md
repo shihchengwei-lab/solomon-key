@@ -21,7 +21,7 @@ The contract allows four donations. The buggy version accepts a fifth. It passes
 Install the latest tagged release with Python 3.12 or later:
 
 ```sh
-python3 -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.4.0"
+python3 -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.4.1"
 solomon --version
 ```
 

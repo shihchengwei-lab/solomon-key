@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "solomon-key"
-version = "1.4.0"
+version = "1.4.1"
 description = "Contract-first acceptance testing for AI-written code: sealed rules, deterministic property tests, replayable counterexamples."
 readme = "README.md"
 license = "MIT"

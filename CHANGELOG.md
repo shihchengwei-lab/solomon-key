@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
-## Unreleased
+## [1.4.1](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.4.1) — 2026-12-22
 
 - Use plain-English terms in the onboarding guide, CLI help, verdicts, run reports, and MCP. Command names and structured fields stay the same.
 
