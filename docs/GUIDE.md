@@ -70,7 +70,7 @@ Two optional settings belong in the contract before sealing. Both default to fal
 - Set `REPLAY_IGNORE_KEY_ORDER = True` only if dictionary insertion order cannot affect the behavior under test. New archive entries then ignore key order recursively for JSON values. List and operation order always matter.
 - Set `SHRINK_REPLAY = True` to shorten failing machine replays. Generated machine plans already use this search. The judge saves the full verdict first, then tries up to 200 shorter sequences per failure, removing single steps or pairs separated by zero or one step. It keeps the same rule violation or matching crash. If the search times out, the report retains the original evidence and sets `shrink_error`. The search never edits the saved sequence.
 
-When JSON loses a Python type such as a tuple, `input_literal` carries the replay value. If no literal can restore it, the archive writer warns and skips that entry.
+When JSON loses a Python type such as a tuple, `input_literal` carries the replay value. If no literal can restore it, the archive writer warns and skips that entry. The writer replaces the archive only after the new file has been written and closed. The runner delivers verdicts separately from any text printed by the candidate.
 
 ## Optional deep trial
 

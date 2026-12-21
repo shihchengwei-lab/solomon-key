@@ -1,11 +1,10 @@
-"""瓦沙克的實地試煉。這支檔案在獨立的子程序裡跑，結果用 JSON 印到標準輸出。
+"""瓦沙克的實地試煉。子程序將判決寫入指定檔案，獨立執行時印到標準輸出。
 
 用法：python3 -I vassago_runner.py <契約.py> <實作.py> <每條規則的轟炸次數>
 """
 import copy
 import importlib.util
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -67,12 +66,16 @@ def deletions(ops):
             yield ops[:i] + ops[i + 1:i + gap] + ops[i + gap + 1:]
 
 
+class MachineFailure(str):
+    """Keep the report's display string separate from the failing operation."""
+    def __new__(cls, error):
+        message = super().__new__(cls, f"Broken: {error}")
+        message.identity = error.identity
+        return message
+
+
 def failure_kind(crash):
-    # Deleting earlier steps renumbers a machine failure. Keep the operation,
-    # arguments, exception type and message in the comparison.
-    if crash and crash.startswith("Broken: "):
-        return re.sub(r"^Broken: ((?:After )?[Ss]tep) \d+", r"Broken: \1", crash)
-    return crash
+    return crash.identity if isinstance(crash, MachineFailure) else crash
 
 
 def shrink_ops(rule, call, inp, out, crash, budget=200):
@@ -158,7 +161,18 @@ def run_deep(options, result, rules, call):
 def main():
     contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
     c = load(contract_path, "sealed_contract")
+    import os
+    archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
+    destination = os.environ.get("SOLOMON_REPORT")
     result = {"examples": [], "rules": [], "loaded": True}
+
+    def publish():
+        text = archive.report(result, mach is not None)
+        if destination:
+            archive.publish(Path(destination), text)
+        else:
+            print(text)
+
     if getattr(c, "REPLAY_IGNORE_KEY_ORDER", False) is True:
         result["ignore_key_order"] = True
     pending = []
@@ -195,13 +209,15 @@ def main():
         import traceback
         result["load_error"] = f"{type(e).__name__}: {e}"
         result["traceback"] = traceback.format_exc()[-1500:]
-        print(json.dumps(result, ensure_ascii=False))
+        publish()
         return
 
     def call(inp):
         try:
             return fn(**copy.deepcopy(inp)), None
         except Exception as e:
+            if mach is not None and isinstance(e, mach.Broken):
+                return None, MachineFailure(e)
             return None, f"{type(e).__name__}: {e}"
 
     machine_mod = mach   # 只有有狀態的契約才會載入
@@ -218,9 +234,6 @@ def main():
     from hypothesis import HealthCheck, given, settings, strategies as st
 
     # 反例存檔：先重跑以前抓到過的反例（MacIver 的建議），再做隨機轟炸
-    import os
-    archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
-
     def prepare(value):
         if machine_mod is not None:
             if not machine_mod.valid_input(machine_contract, value):
@@ -336,26 +349,16 @@ def main():
             result["benchmark"] = {"passed": False, "reasons": [f"Benchmark raised{type(e).__name__}: {e}"]}
     if os.environ.get("SOLOMON_DEEP_TRIAL"):
         result["deep"] = run_deep(json.loads(os.environ["SOLOMON_DEEP_TRIAL"]), result, rules, call)
-    def report():
-        return archive.report(result, mach is not None)
 
-    if pending and os.environ.get("SOLOMON_CONFIRMED"):
-        # Finish judging before any optional work. The parent can return this
-        # complete verdict even if a single shorter candidate never returns.
-        confirmed = Path(os.environ["SOLOMON_CONFIRMED"])
-        temporary = confirmed.with_suffix(".tmp")
-        try:
-            temporary.write_text(report(), encoding="utf-8")
-            temporary.replace(confirmed)
-        except OSError:
-            result["shrink_error"] = "could not save confirmed result"
-            print(report())
-            return
+    # Publish the complete verdict before optional probes. Only another
+    # complete verdict can replace it, regardless of candidate stdout.
+    if pending and destination:
+        publish()
         for ce, rule, inp, out, crash in pending:
             best = shrink_ops(rule, call, inp, out, crash)
             ce.clear()
             ce.update(evidence(*best))
-    print(report())
+    publish()
 
 
 if __name__ == "__main__":

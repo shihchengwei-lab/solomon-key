@@ -139,15 +139,54 @@ def test_wire_limit_is_local_to_one_input(tmp_path):
     assert json.loads(path.read_text())["inputs"] == ["{'x': 2}"]
 
 
-def test_crash_shrinks_only_to_same_error():
-    def call(i):
-        ops = i["ops"]
-        op = "fail" if "fail" in ops else "idle"
-        return None, f"Broken: Step {len(ops)}: {op}() raised KeyError: missing"
+@pytest.mark.parametrize("failure", ["return", "query", "command"])
+def test_crash_shrinks_only_to_same_error(tmp_path, failure):
+    example = Path(__file__).resolve().parents[1] / "examples/incense_stage"
+    contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
+    contract.write_text((example / "contract.py").read_text(encoding="utf-8")
+                        + "\nEXAMPLES = []\nSHRINK_REPLAY = True\n", encoding="utf-8")
+    fn.write_text((example / "scripted/attempt_1.py").read_text(encoding="utf-8")
+                  + f"\nmode = {failure!r}\n" + """
+original = offer
+def offer(state, amount):
+    bad = (state["n"], amount) in [(0, 1), (10, 2)]
+    if bad and mode == "return":
+        return None
+    if bad and mode == "command":
+        raise KeyError("missing")
+    state["bad"] = bad
+    return original(state, amount)
+def stage(state):
+    if state.get("bad"):
+        raise KeyError("missing")
+    return 0
+""", encoding="utf-8")
+    ops = [["offer", {"amount": n}] for n in [0] * 10 + [9, 1, 2]]
+    archive(path, {"init": {"thresholds": [10, 30, 60, 100]}, "ops": ops})
+    result = vassago.trial(contract, fn, 1, use_v2=False, replay_file=path)
+    ce = result["rules"][0]["counterexample"]
+    assert ce["input"]["ops"] == ops[-3:]
+    assert "step 3" in ce["crash"].lower()
 
-    inp = {"init": {}, "ops": ["idle"] * 10 + ["fail"]}
-    case, _, crash = shrink_ops({}, call, inp, *call(inp))
-    assert case["ops"] == ["fail"] and crash == "Broken: Step 1: fail() raised KeyError: missing"
+
+def test_archive_replacement_preserves_old_entries(tmp_path, monkeypatch):
+    path = tmp_path / "saved.json"
+    entries = ["1", chr(0xd800), "2"]
+    path.write_text(json.dumps({"inputs": entries}))
+    with pytest.warns(UserWarning):
+        assert archive(path, 3) == 1
+    assert json.loads(path.read_text(encoding="utf-8"))["inputs"] == entries + ["3"]
+    original = path.read_bytes()
+
+    def fail_replace(self, target):
+        raise OSError("disk failure")
+
+    monkeypatch.setattr(Path, "replace", fail_replace)
+    with pytest.warns(UserWarning) as warnings:
+        assert archive(path, 4) == 0
+    assert any("disk failure" in str(w.message) for w in warnings)
+    assert path.read_bytes() == original
+    assert list(tmp_path.iterdir()) == [path]
 
 
 @pytest.mark.parametrize("unordered", [False, True])
@@ -207,32 +246,35 @@ RULES = [{"id": "R", "text": "fail", "check": lambda i, o: False}]
     assert not path.exists()
 
 
-@pytest.mark.parametrize("slow", [False, True])
-def test_machine_replay_keeps_evidence(tmp_path, slow):
+@pytest.mark.parametrize("mode", ["invalid", "slow", "noisy"])
+def test_machine_replay_keeps_evidence(tmp_path, mode):
     example = Path(__file__).resolve().parents[1] / "examples/incense_stage"
     contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
     contract.write_text((example / "contract.py").read_text(encoding="utf-8")
-                        + f"\nSHRINK_REPLAY = {slow}\n", encoding="utf-8")
+                        + f"\nSHRINK_REPLAY = {mode != 'invalid'}\n", encoding="utf-8")
     code = (example / "scripted/attempt_1.py").read_text(encoding="utf-8")
-    fn.write_text(code + """
+    fn.write_text(code + f"\nmode = {mode!r}\n" + """
 original = offer
 def offer(state, amount):
     if amount == 7 and state["n"] == 0:
-        import time
-        time.sleep(10)
+        if mode == "slow":
+            import time
+            time.sleep(10)
+        if mode == "noisy":
+            print('{"not": "a verdict"}', end="")
     return original(state, amount)
 """, encoding="utf-8")
     case = {"init": {"thresholds": [10, 30, 60, 100]},
             "ops": [["offer", {"amount": x}] for x in [3, 7]]}
-    entries = [] if slow else ["Oops(", "{}", repr({**case, "ops": [["offer", {}]]})]
+    entries = ["Oops(", "{}", repr({**case, "ops": [["offer", {}]]})] if mode == "invalid" else []
     path.write_text(json.dumps({"inputs": entries + [repr(case)]}))
     result = vassago.trial(contract, fn, 1, timeout=4, use_v2=False, replay_file=path)
     assert result["loaded"], result
     failure = next(r for r in result["rules"] if r["id"] == "R4")
     assert failure["found_by"] == "replay"
     assert failure["counterexample"]["input"] == case
-    if slow:
+    if mode == "slow":
         assert result["shrink_error"] == "timeout"
-    else:
+    elif mode == "invalid":
         assert result["skipped"] == 3
         assert [e["index"] for e in result["replay_errors"]] == [0, 1, 2]

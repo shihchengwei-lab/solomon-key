@@ -2,7 +2,20 @@
 import ast
 import json
 import math
+import tempfile
 from pathlib import Path
+
+
+def publish(path, text):
+    """Replace a complete snapshot only after the new file has closed."""
+    staging = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    temporary = Path(staging.name)
+    try:
+        with staging:
+            staging.write(text.encode("utf-8"))
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def read(path, prepare):
