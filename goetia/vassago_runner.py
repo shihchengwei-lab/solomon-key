@@ -233,9 +233,14 @@ def main():
         @given(st.fixed_dictionaries(c.INPUTS))
         def trial(inp):
             out, crash = call(inp)
-            ok, crash = check(rule, inp, out, crash)
+            if crash is not None:
+                raise Broken(inp, None, crash)
+            try:
+                ok = rule["check"](copy.deepcopy(inp), copy.deepcopy(out))
+            except Exception as e:
+                raise Broken(inp, out, f"Rule check raised {type(e).__name__}: {e}")
             if not ok:
-                raise Broken(inp, out, crash)
+                raise Broken(inp, out)
 
         entry = {"id": rule["id"], "text": rule["text"], "trials": n, "ok": True}
         try:
