@@ -1,14 +1,22 @@
 # Solomon's Key
 
-**A contract-first test harness for AI-written code.** You define the rules, examples, and inputs. The AI writes an implementation. A deterministic judge runs property-based tests and returns counterexamples you can replay.
+**Solomon had seventy-two demons. You get the signet ring.**
 
-[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [User guide](docs/GUIDE.md) · [Examples](examples/README.md) · [Changelog](CHANGELOG.md)
+Seal the rules before the AI writes the code. If the implementation fails its trial, the judge hands you a counterexample you can replay.
+
+**Solomon's Key is a contract-first test harness for AI-written Python.** Keep acceptance rules in a separate, reviewed contract. The local judge runs deterministic property-based tests and returns a pass/fail verdict, replayable inputs, and a JSON report for CI. Judging does not require an AI account.
 
 ![A signet ring seals a contract while a spirit offers a second sheet from the triangle.](docs/assets/sealing-the-contract-ring-a585961d.webp)
 
-## Quick start
+## The fifth plant, at step 25
 
-For an existing candidate, start with the [CI walkthrough: wrong, replayed, fixed](docs/CI.md).
+The contract allows four donations. The buggy version accepts a fifth. It passes the routine check with a 12-step horizon, but the opt-in deep check reaches operation 25 and catches it. Save that counterexample and the ordinary judge can replay the failure; the fixed version passes both checks.
+
+[Run the wrong → replay → fixed demo](docs/CI.md#see-a-wrong-candidate-fail-then-replay-and-fix-it) · [Add it to GitHub Actions](docs/CI.md#copy-the-gate-into-a-trusted-repository)
+
+[![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [User guide](docs/GUIDE.md) · [Examples](examples/README.md) · [Changelog](CHANGELOG.md)
+
+## Quick start
 
 Install the latest tagged release with Python 3.12 or later:
 
