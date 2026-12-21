@@ -7,6 +7,7 @@ except ImportError:  # Windows 沒有這個模組，就不限制記憶體
     resource = None
 import subprocess
 import sys
+import tempfile
 import warnings
 from pathlib import Path
 
@@ -35,12 +36,19 @@ def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, 
         env["SOLOMON_DEEP_TRIAL"] = json.dumps(deep)
     if replay_file and Path(replay_file).exists():
         env["SOLOMON_REPLAY"] = str(Path(replay_file).resolve())
-    try:
-        proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
-                              cwd=str(Path(candidate_path).parent), preexec_fn=_limit_memory if resource else None)
-    except subprocess.TimeoutExpired:
-        return {"loaded": False, "load_error": f"Trial timed out after {timeout} seconds",
-                "examples": [], "rules": []}
+    with tempfile.TemporaryDirectory() as folder:
+        baseline = Path(folder) / "confirmed.json"
+        env["SOLOMON_CONFIRMED"] = str(baseline)
+        try:
+            proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout,
+                                  cwd=str(candidate_path.parent), preexec_fn=_limit_memory if resource else None)
+        except subprocess.TimeoutExpired:
+            if baseline.exists():
+                return {**json.loads(baseline.read_text(encoding="utf-8")), "shrink_error": "timeout"}
+            return {"loaded": False, "load_error": f"Trial timed out after {timeout} seconds",
+                    "examples": [], "rules": []}
+        if proc.returncode and baseline.exists():
+            return {**json.loads(baseline.read_text(encoding="utf-8")), "shrink_error": "runner exited"}
     lines = [l for l in proc.stdout.strip().splitlines() if l.startswith("{")]
     if proc.returncode is not None and proc.returncode < 0:
         return {"loaded": False, "load_error": f"Trial terminated by signal {-proc.returncode}",
@@ -56,21 +64,25 @@ def archive_counterexamples(trial_result, replay_file):
     if not trial_result:
         return 0
     path = Path(replay_file)
+    unordered = trial_result.get("ignore_key_order") is True
     try:
-        data, existing, _ = replay.read(path)
+        data, existing, errors = replay.read(path, lambda x: replay.identity(x, unordered))
+        for error in errors:
+            warnings.warn(f"Cannot index saved input {error['index']}: {error['error']}")
     except FileNotFoundError:
         data, existing = {"inputs": []}, []
     except (OSError, ValueError, RecursionError) as exc:
         warnings.warn(f"Cannot read replay archive, leaving it unchanged: {exc}")
         return 0
-    seen = {replay.identity(value) for value in existing}
+    seen = set(existing)
     added = 0
     for r in trial_result.get("rules", []):
         ce = r.get("counterexample") or {}
         if not r.get("ok", True) and ce.get("input") is not None:
             try:
-                text = replay.encode(ce["input"])
-                key = replay.identity(ce["input"])
+                value = replay.saved_value(ce)
+                text = replay.encode(value)
+                key = replay.identity(value, unordered)
             except Exception as exc:
                 warnings.warn(f"Skipping non-replayable input: {type(exc).__name__}")
                 continue

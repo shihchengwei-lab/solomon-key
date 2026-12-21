@@ -7,9 +7,9 @@ from goetia import vassago
 from goetia.vassago_runner import shrink_ops
 
 
-def archive(path, *inputs):
+def archive(path, *inputs, unordered=False):
     rules = [{"ok": False, "counterexample": {"input": x}} for x in inputs]
-    return vassago.archive_counterexamples({"rules": rules}, path)
+    return vassago.archive_counterexamples({"rules": rules, "ignore_key_order": unordered}, path)
 
 
 @pytest.mark.parametrize("entries", [["1", "Oops(", "2"], ["{'x': 1}", "Oops(", "{'x': 2}"]])
@@ -35,7 +35,8 @@ RULES = [{"id": "R", "text": "echo", "check": check}]
     assert (tmp_path / "seen").read_text().startswith("12")
     assert result["skipped"] == 1
     assert result["replay_errors"] == [{"index": 1, "error": "SyntaxError"}]
-    assert archive(path, 2 if entries[0] == "1" else {"x": 2}) == 0
+    with pytest.warns(UserWarning, match="saved input 1"):
+        assert archive(path, 2 if entries[0] == "1" else {"x": 2}) == 0
     path.write_text("{")
     result = vassago.trial(contract, candidate, 1, replay_file=path)
     assert result["replay_error"] == "JSONDecodeError"
@@ -47,12 +48,15 @@ RULES = [{"id": "R", "text": "echo", "check": check}]
 def test_archive_identity_and_round_trip(tmp_path):
     path = tmp_path / "saved.json"
     assert archive(path, {"ops": [{"a": 1, "b": 2}, 3]}) == 1
-    assert archive(path, {"ops": [{"b": 2, "a": 1}, 3]}) == 0
+    assert archive(path, {"ops": [{"b": 2, "a": 1}, 3]}, unordered=True) == 0
     assert archive(path, {"ops": [3, {"a": 1, "b": 2}]}) == 1
     assert archive(path, [1], (1,), {1: 2}, {"1": 2}) == 4
     before = path.read_bytes()
+    class CustomList(list):
+        pass
+
     with pytest.warns(UserWarning):
-        assert archive(path, object(), float("nan")) == 0
+        assert archive(path, object(), float("nan"), {"nested": [CustomList()]}) == 0
     assert path.read_bytes() == before
 
 
@@ -94,16 +98,126 @@ def test_keep_last_confirmed_result_when_check_raises_or_budget_runs_out():
     assert best == ({"init": {}, "ops": [1, 2]}, 2, None)
 
 
-def test_replay_reports_selected_trace(tmp_path):
+@pytest.mark.parametrize("shrink", [False, True])
+def test_replay_reports_selected_trace(tmp_path, shrink):
     example = Path(__file__).resolve().parents[1] / "examples/incense_stage"
     path = tmp_path / "saved.json"
     archive(path, {"init": {"thresholds": [10, 30, 60, 100]},
                    "ops": [["offer", {"amount": x}] for x in [0, 10]]})
-    result = vassago.trial(example / "contract.py", example / "scripted/attempt_1.py",
+    contract = tmp_path / "contract.py"
+    contract.write_text((example / "contract.py").read_text(encoding="utf-8")
+                        + f"\nSHRINK_REPLAY = {shrink}\n", encoding="utf-8")
+    result = vassago.trial(contract, example / "scripted/attempt_1.py",
                            1, replay_file=path)
     failure = next(r for r in result["rules"] if r["id"] == "R4")
     assert failure["found_by"] == "replay"
     ce = failure["counterexample"]
+    if not shrink:
+        assert len(ce["input"]["ops"]) == 2
+        return
     assert ce["input"]["ops"] == [["offer", {"amount": 10}]]
     assert "ValueError" not in ce["got"]
     assert "ValueError" not in str(ce["trace"])
+
+
+def test_archive_keeps_unindexable_entry(tmp_path):
+    path = tmp_path / "saved.json"
+    huge = "0x" + "f" * 4000
+    path.write_text(json.dumps({"inputs": [huge]}))
+    with pytest.warns(UserWarning):
+        assert archive(path, {"x": 2}) == 1
+    assert json.loads(path.read_text())["inputs"] == [huge, "{'x': 2}"]
+
+
+def test_crash_shrinks_only_to_same_error():
+    def call(i):
+        ops = i["ops"]
+        op = "fail" if "fail" in ops else "idle"
+        return None, f"Broken: Step {len(ops)}: {op}() raised KeyError: missing"
+
+    inp = {"init": {}, "ops": ["idle"] * 10 + ["fail"]}
+    case, _, crash = shrink_ops({}, call, inp, *call(inp))
+    assert case["ops"] == ["fail"] and crash == "Broken: Step 1: fail() raised KeyError: missing"
+
+
+@pytest.mark.parametrize("unordered", [False, True])
+def test_contract_controls_equivalence(tmp_path, unordered):
+    contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
+    contract.write_text("""
+from hypothesis import strategies as st
+NAME = "f"
+EXAMPLES = []
+INPUTS = {"x": st.just({"b": 2, "a": 1})}
+RULES = [{"id": "R", "text": "first", "check": lambda i, o: o == "a"}]
+""" + ("REPLAY_IGNORE_KEY_ORDER = True\n" if unordered else ""))
+    fn.write_text("def f(x): return next(iter(x))")
+    archive(path, {"x": {"a": 1, "b": 2}})
+    first = vassago.trial(contract, fn, 1, replay_file=path)
+    assert vassago.archive_counterexamples(first, path) == int(not unordered)
+    if not unordered:
+        again = vassago.trial(contract, fn, 1, replay_file=path)
+        assert again["rules"][0]["found_by"] == "replay"
+
+
+def test_tuple_survives_trial_archive_replay(tmp_path):
+    contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
+    contract.write_text("""
+from hypothesis import strategies as st
+NAME = "f"
+EXAMPLES = []
+INPUTS = {"x": st.just((1,))}
+RULES = [{"id": "R", "text": "type", "check": lambda i, o: not o}]
+""")
+    fn.write_text("def f(x): return isinstance(x, tuple)")
+    archive(path, {"x": [1]})
+    first = vassago.trial(contract, fn, 1, replay_file=path)
+    assert vassago.archive_counterexamples(first, path) == 1
+    again = vassago.trial(contract, fn, 1, replay_file=path)
+    assert again["rules"][0]["found_by"] == "replay"
+
+
+def test_nonliteral_cannot_be_archived_as_a_string(tmp_path):
+    contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
+    contract.write_text("""
+from hypothesis import strategies as st
+NAME = "f"
+EXAMPLES = []
+INPUTS = {"x": st.just(frozenset({1}))}
+RULES = [{"id": "R", "text": "fail", "check": lambda i, o: False}]
+""")
+    fn.write_text("def f(x): return 1")
+    first = vassago.trial(contract, fn, 1)
+    with pytest.warns(UserWarning, match="non-replayable"):
+        assert vassago.archive_counterexamples(first, path) == 0
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("slow", [False, True])
+def test_machine_replay_keeps_evidence(tmp_path, slow):
+    example = Path(__file__).resolve().parents[1] / "examples/incense_stage"
+    contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
+    contract.write_text((example / "contract.py").read_text(encoding="utf-8")
+                        + f"\nSHRINK_REPLAY = {slow}\n", encoding="utf-8")
+    code = (example / "scripted/attempt_1.py").read_text(encoding="utf-8")
+    fn.write_text(code + """
+original = offer
+def offer(state, amount):
+    if amount == 7 and state["n"] == 0:
+        import time
+        time.sleep(10)
+    return original(state, amount)
+""", encoding="utf-8")
+    case = {"init": {"thresholds": [10, 30, 60, 100]},
+            "ops": [["offer", {"amount": x}] for x in [3, 7]]}
+    entries = [] if slow else ["Oops(", "{}", repr({**case, "ops": [["offer", {}]]})]
+    path.write_text(json.dumps({"inputs": entries + [repr(case)]}))
+    result = vassago.trial(contract, fn, 1, timeout=4, use_v2=False, replay_file=path)
+    assert result["loaded"], result
+    failure = next(r for r in result["rules"] if r["id"] == "R4")
+    assert failure["found_by"] == "replay"
+    assert failure["counterexample"]["input"] == case
+    if slow:
+        assert result["shrink_error"] == "timeout"
+    else:
+        assert result["skipped"] == 3
+        assert [e["index"] for e in result["replay_errors"]] == [0, 1, 2]

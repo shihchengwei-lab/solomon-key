@@ -142,28 +142,23 @@ def validate_finite_examples(mod):
                 raise ValueError(f"example {i}: input outside the declared finite domain for {name or START}")
 
 
+def valid_input(mod, case):
+    """Check call shape even when no finite domain is declared."""
+    if (not isinstance(case, dict) or set(case) != {"init", "ops"}
+            or not isinstance(case["ops"], (tuple, list))
+            or not _matches_finite(mod.INIT, case["init"])):
+        return False
+    for action in case["ops"]:
+        if (not isinstance(action, (tuple, list)) or len(action) != 2
+                or not isinstance(action[0], str) or action[0] not in mod.COMMANDS
+                or not _matches_finite(mod.COMMANDS[action[0]], action[1])):
+            return False
+    return True
+
+
 def filter_finite_inputs(mod, cases):
     """Discard stale replay or proposed cases outside explicitly declared domains."""
-    exact = _finite_schemas(mod)
-    if not exact:
-        return cases
-
-    def valid(case):
-        if not isinstance(case, dict) or set(case) != {"init", "ops"}:
-            return False
-        if None in exact and not _matches_finite(exact[None], case["init"]):
-            return False
-        if not isinstance(case["ops"], (tuple, list)):
-            return False
-        for action in case["ops"]:
-            if not isinstance(action, (tuple, list)) or len(action) != 2 or not isinstance(action[0], str):
-                return False
-            name, args = action
-            if name not in mod.COMMANDS or (name in exact and not _matches_finite(exact[name], args)):
-                return False
-        return True
-
-    return [case for case in cases if valid(case)]
+    return [case for case in cases if valid_input(mod, case)]
 
 
 def deep_input_policy(mod):

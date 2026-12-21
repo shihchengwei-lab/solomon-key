@@ -5,7 +5,9 @@
 import copy
 import importlib.util
 import json
+import re
 import sys
+from pathlib import Path
 
 
 def load(path, name):
@@ -65,9 +67,18 @@ def deletions(ops):
             yield ops[:i] + ops[i + 1:i + gap] + ops[i + gap + 1:]
 
 
+def failure_kind(crash):
+    # Deleting earlier steps renumbers a machine failure. Keep the operation,
+    # arguments, exception type and message in the comparison.
+    if crash and crash.startswith("Broken: "):
+        return re.sub(r"^Broken: ((?:After )?[Ss]tep) \d+", r"Broken: \1", crash)
+    return crash
+
+
 def shrink_ops(rule, call, inp, out, crash, budget=200):
-    """Only a false result from this same rule can replace a violation."""
-    while crash is None and budget > 0:
+    """Only keep a violation of this rule or the original crash."""
+    original = failure_kind(crash)
+    while budget > 0:
         for ops in deletions(inp["ops"]):
             if not budget:
                 return inp, out, crash
@@ -75,25 +86,32 @@ def shrink_ops(rule, call, inp, out, crash, budget=200):
             candidate = {**inp, "ops": ops}
             output, error = call(candidate)
             passed, error = check(rule, candidate, output, error)
-            if not passed and error is None:
-                inp, out = candidate, output
+            if not passed and failure_kind(error) == original:
+                inp, out, crash = candidate, output, error
                 break
         else:
             break
     return inp, out, crash
 
 
-def first_failure(rule, call, inputs, *, machine=False):
+def evidence(inp, out, crash):
+    ce = {"input": inp, "got": repr(out), "crash": crash}
+    if mach is not None:
+        ce["shown"] = mach.show_ops(inp["init"], inp["ops"])
+        if crash is None:
+            ce["trace"] = mach.describe_trace(out)
+    return ce
+
+
+def first_failure(rule, call, inputs, pending=None):
     for inp in inputs:
         out, crash = call(inp)
         passed, crash = check(rule, inp, out, crash)
         if passed:
             continue
-        if machine:
-            inp, out, crash = shrink_ops(rule, call, inp, out, crash)
-        ce = {"input": inp, "got": repr(out), "crash": crash}
-        if machine and crash is None:
-            ce["trace"] = mach.describe_trace(out)
+        ce = evidence(inp, out, crash)
+        if pending is not None and inp["ops"]:
+            pending.append((ce, rule, inp, out, crash))
         return ce
 
 
@@ -141,6 +159,10 @@ def main():
     contract_path, cand_path, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
     c = load(contract_path, "sealed_contract")
     result = {"examples": [], "rules": [], "loaded": True}
+    if getattr(c, "REPLAY_IGNORE_KEY_ORDER", False) is True:
+        result["ignore_key_order"] = True
+    pending = []
+    shrink_replay = getattr(c, "SHRINK_REPLAY", False) is True
     try:
         if cand_path.endswith(".wasm"):
             # Rust 工匠：模組在三角陣（沒有外部匯入的 WebAssembly）裡跑，這裡拿到的是陣外的傳話函式
@@ -197,22 +219,28 @@ def main():
 
     # 反例存檔：先重跑以前抓到過的反例（MacIver 的建議），再做隨機轟炸
     import os
+    archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
+
+    def prepare(value):
+        if machine_mod is not None:
+            if not machine_mod.valid_input(machine_contract, value):
+                raise ValueError("invalid machine input")
+            return value
+        if not isinstance(value, dict) and len(c.INPUTS) == 1:
+            value = {next(iter(c.INPUTS)): value}
+        if not isinstance(value, dict) or value.keys() != c.INPUTS.keys():
+            raise ValueError("invalid function arguments")
+        return value
+
     replay, errors = [], []
     rp = os.environ.get("SOLOMON_REPLAY")
     if rp:
-        archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
         try:
-            _, replay, errors = archive.read(rp)
+            _, replay, errors = archive.read(rp, prepare)
         except (OSError, ValueError, RecursionError) as exc:
             result["replay_error"] = type(exc).__name__
     result["skipped"] = len(errors)
     result["replay_errors"] = errors
-    if machine_mod is not None:
-        replay = machine_mod.filter_finite_inputs(machine_contract, replay)
-    elif replay and len(c.INPUTS) == 1:
-        # A bare value has an unambiguous argument only for unary contracts.
-        name, = c.INPUTS
-        replay = [x if isinstance(x, dict) else {name: x} for x in replay]
     result["replayed"] = len(replay)
 
     rules = list(c.RULES)
@@ -223,7 +251,7 @@ def main():
         rules += conj.rules_for(c, fn)
 
     for rule in rules:
-        replay_hit = first_failure(rule, call, replay, machine=machine_mod is not None)
+        replay_hit = first_failure(rule, call, replay, pending if mach and shrink_replay else None)
         if replay_hit is not None:
             result["rules"].append({"id": rule["id"], "text": rule["text"], "trials": n, "ok": False,
                                     "found_by": "replay", "counterexample": replay_hit})
@@ -285,7 +313,7 @@ def main():
         result["machine_plans"] = len(extra)
         for entry, rule in zip(result["rules"], rules):
             if entry["ok"]:
-                hit = first_failure(rule, call, extra, machine=True)
+                hit = first_failure(rule, call, extra, pending)
                 if hit:
                     entry.update(ok=False, found_by="v2", counterexample=hit)
     if machine_mod is not None:
@@ -308,7 +336,26 @@ def main():
             result["benchmark"] = {"passed": False, "reasons": [f"Benchmark raised{type(e).__name__}: {e}"]}
     if os.environ.get("SOLOMON_DEEP_TRIAL"):
         result["deep"] = run_deep(json.loads(os.environ["SOLOMON_DEEP_TRIAL"]), result, rules, call)
-    print(json.dumps(result, ensure_ascii=False, default=repr))
+    def report():
+        return archive.report(result, mach is not None)
+
+    if pending and os.environ.get("SOLOMON_CONFIRMED"):
+        # Finish judging before any optional work. The parent can return this
+        # complete verdict even if a single shorter candidate never returns.
+        confirmed = Path(os.environ["SOLOMON_CONFIRMED"])
+        temporary = confirmed.with_suffix(".tmp")
+        try:
+            temporary.write_text(report(), encoding="utf-8")
+            temporary.replace(confirmed)
+        except OSError:
+            result["shrink_error"] = "could not save confirmed result"
+            print(report())
+            return
+        for ce, rule, inp, out, crash in pending:
+            best = shrink_ops(rule, call, inp, out, crash)
+            ce.clear()
+            ce.update(evidence(*best))
+    print(report())
 
 
 if __name__ == "__main__":
