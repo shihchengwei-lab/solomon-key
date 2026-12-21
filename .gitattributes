@@ -1,0 +1,4 @@
+# Seals cover the exact bytes. Keep the packaged example identical to its source.
+examples/**/contract.py text eol=lf
+experiments/portfolio_rsi/exam.py text eol=lf
+goetia/templates/offering_contract.py text eol=lf

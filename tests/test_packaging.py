@@ -2,13 +2,15 @@
 
 import os
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import goetia
-from goetia import bathin
+from goetia import andromalius, bathin
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +27,25 @@ class PackagingTests(unittest.TestCase):
     def test_bundled_example_matches_the_original(self):
         self.assertEqual((ROOT / "goetia/templates/offering_contract.py").read_bytes(),
                          (ROOT / "examples/offering/contract.py").read_bytes())
+
+    @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"), "requires a Git checkout")
+    def test_seals_survive_autocrlf_checkout(self):
+        # Preserve empty Git config values after Windows environment mocks.
+        env = os.environ.copy()
+        seals = subprocess.check_output(
+            ["git", "ls-files", "-z", "*.seal.json"], cwd=ROOT, env=env
+        ).decode("utf-8").split("\0")[:-1]
+        self.assertTrue(seals)
+        contracts = [s.removesuffix(".seal.json") + ".py" for s in seals]
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)
+            subprocess.run(
+                ["git", "-c", "core.autocrlf=true", "checkout-index",
+                 f"--prefix={target.as_posix()}/", "--", *seals, *contracts],
+                cwd=ROOT, env=env, check=True,
+            )
+            broken = [p for p in contracts if andromalius.check_seal(target / p)]
+            self.assertEqual(broken, [])
 
     def test_build_cache_falls_back_when_package_folder_is_not_writable(self):
         with tempfile.TemporaryDirectory() as tmp:
