@@ -81,30 +81,71 @@ Consequences:
 ### Measured: installed copy against source checkout
 
 One interpreter, one set of installed packages, the v1.5.0 code in both places; the only difference was whether
-`solomon` ran from `site-packages` or from the checkout. `solomon judge --trials 1000` on 202 contract and
-candidate pairs from `examples/` (the three stateful contracts and the function contracts of the `vassago`
-benchmarks), with no stored counterexamples to replay.
+`solomon` ran from `site-packages` or from the checkout. `solomon judge --trials 1000` on contract and candidate
+pairs from `examples/` (the three stateful contracts and the function contracts of the `vassago` benchmarks),
+with no stored counterexamples to replay. Of 202 pairs, 23 were refused before any trial because `lot`, `names`
+and `dedupe` have no seal file; 179 were judged. Per-pair results: [layout-verdicts.json](layout-verdicts.json).
 
-| | Installed | Checkout |
-| --- | --- | --- |
-| Rejected (exit 1) | 154 | 158 |
-| Passed (exit 0) | 48 | 44 |
+| 179 judged pairs | Rejected | Passed | Reports identical to installed (of 202) |
+| --- | --- | --- | --- |
+| Installed | 131 | 48 | 202 |
+| Checkout | 135 | 44 | 105 |
+| Checkout, local constants switched off | 136 | 43 | 118 |
+| Checkout, local constants off and no schema table | 131 | 48 | 202 |
 
-Six pairs got opposite verdicts; they are three distinct faulty programs, because the benchmark folders repeat
-files. Each was repeated twice more with the same outcome.
+Six pairs got opposite verdicts between installed and checkout; they are three distinct faulty programs, because
+the benchmark folders repeat files. Each was repeated twice more with the same outcome. All three are faulty by
+construction, so each disagreement is a missed fault on one side.
 
-| Faulty program | Installed | Checkout |
-| --- | --- | --- |
-| `devotion/bench_loop1/heldout_loop__four_deities_achievement.py` | rejected | passed |
-| `merit` `wrong__float.py` | passed | rejected |
-| `merit` `wrong__tie_by_weight.py` | passed | rejected |
+| Faulty program | Installed | Checkout | Cause |
+| --- | --- | --- | --- |
+| `devotion/bench_loop1/heldout_loop__four_deities_achievement.py` | rejected | passed | local constants |
+| `merit` `wrong__float.py` | passed | rejected | generator not run when installed |
+| `merit` `wrong__tie_by_weight.py` | passed | rejected | generator not run when installed |
 
-Every candidate that either side passed and the other rejected is faulty by construction, so each disagreement
-is a missed fault on one side, not a false alarm. 105 of the 202 reports were identical to the byte; the rest
-mostly reached the same verdict through different counterexamples.
+There are two causes, and together they account for every difference: with both removed from the checkout, all
+202 reports match the installed copy to the byte.
+
+1. **Local constants.** A probe in the trial subprocess recorded 79 collected constants when run from the
+   checkout and none when installed. The subprocess's own entry file, `vassago_runner.py`, is the local module.
+2. **The function-input generator does not run from an installed copy.** When a contract does not declare
+   `INPUT_SCHEMA`, the runner asks `goetia/hunters/schemas.py`, which reads the schemas out of
+   `examples/vassago/contract.py` and matches by function name. `examples/` is not in the wheel; the lookup
+   fails, the failure is swallowed, and the generator is skipped. In this measurement the generator supplied
+   inputs for 84 pairs from the checkout and for none installed.
+
+The second cause reaches further than the layout. The table covers only the nine function names of the
+benchmark, no contract in `examples/` declares `INPUT_SCHEMA`, and the name appears nowhere in the tracked
+files outside `schemas.py` and the runner. Checked with a fresh contract: the `merit` contract and
+`wrong__float.py` with the function renamed and nothing else changed. Under the benchmark's name the checkout
+rejects that program; under the new name both layouts report no generator inputs and pass it. For a function
+contract a user writes, the function-input generator does not run, so the function benchmarks measure
+something such a user does not get. The stateful generator needs no table and is not affected.
 
 What this does not show: the earlier disagreement between this harness and the benchmark on one case is not
 attributed by this measurement. Those two runs differed in more than module location.
+
+A first attempt at switching the constants off was placed in the package's `__init__` and had no effect; the
+trial subprocess loads its modules by path and never imports the package. That run matched the checkout on all
+202 reports and is not in the table.
+
+### Measured: benchmark scores with local constants switched off
+
+The same checkout scored four generator benchmarks through `tools/score_file.py` with and without the local
+constants, run side by side. The switch was a prototype patch to a private Hypothesis function in a scratch
+copy; it is not in this repository.
+
+| Benchmark | Generator | As is | Local constants off |
+| --- | --- | --- | --- |
+| `vassago2` | `vassago_v5.py` | output identical | output identical |
+| `vassago3` | `vassago_v5.py` | output identical | output identical |
+| `vassago_machine3` | `vassago_machine_v3.py` | gate groups 20/20, 9/10, 9/9; scored 0/6; held-out 13/18 | same, except scored 1/6 |
+| `vassago_machine5` | `vassago_machine_v3.py` | gate groups 20/20, 9/10, 9/9, 9/9; scored 0/6; held-out 18/24 | same, except scored 1/6 |
+
+No gate or held-out count moved and no correct version was flagged either way. Nine `devotion` cases changed in
+which of the three seeds caught them; one, `loop__seven_active_days_bonus`, went from two seeds to all three.
+The pinned Hypothesis 6.177.1 has no setting for this behaviour; none was found in its source or its settings
+documentation.
 
 ## Not done
 

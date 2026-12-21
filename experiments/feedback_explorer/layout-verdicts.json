@@ -1,0 +1,5704 @@
+{
+ "note": "solomon judge --trials 1000 --json, v1.5.0 code, one interpreter; see REPORT.md",
+ "identical_full_reports_vs_installed": {
+  "installed": 202,
+  "checkout": 105,
+  "checkout_constants_off": 118,
+  "checkout_constants_off_no_schema_table": 202
+ },
+ "pairs": {
+  "block_cache/bench/gate__capacity_counts_old.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "block_cache/bench/gate__evict_gone_still_subtracts.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   }
+  },
+  "block_cache/bench/gate__evict_returns_stale.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "block_cache/bench/gate__evict_stale_size.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
+  "block_cache/bench/gate__evict_stale_type.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   }
+  },
+  "block_cache/bench/gate__put_clears_pending.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "block_cache/bench/gate__replace_count_twice.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   }
+  },
+  "block_cache/bench/gate__replace_ignores_type.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   }
+  },
+  "block_cache/bench/gate__replace_no_subtract.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
+  "block_cache/bench/heldout__data_flag_sticky.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "block_cache/bench/heldout__drop_clears_pending.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "block_cache/bench/heldout__full_fit_rejected.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "block_cache/bench/heldout__get_no_refresh.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "block_cache/bench/heldout__replace_capacity_counts_old.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "block_cache/bench/heldout__select_newest.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "block_cache/bench/legit__fixed_counters.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "block_cache/bench/legit__recompute.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench/gate__cap_at_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench/gate__day_decay.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   }
+  },
+  "devotion/bench/gate__failed_switch_used.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/gate__greater_than.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench/gate__negative_walk.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6"
+    ]
+   }
+  },
+  "devotion/bench/gate__no_daily_reset.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/gate__reset_companion.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "devotion/bench/gate__return_steps.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench/gate__stage_names_swapped.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench/gate__three_thresholds.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench/gate__unlimited_switch.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/gate__walk_first_deity.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench/heldout__devotion_capped.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench/heldout__new_day_resets_companion.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "devotion/bench/heldout__new_day_toggles_switch.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/heldout__starter_not_switchable_back.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/heldout__switch_to_self_allowed.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/heldout__threshold_strict.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench/heldout__two_switches_per_day.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench/heldout__walk_uses_day_companion.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench/legit__ai_craftsman.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench/legit__bisect.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench/legit__good.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench/legit__heldout_event_log.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench/legit__heldout_parallel_lists.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_hard/hard__day_counter_cap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__eighth_walk_dropped.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__fourth_deity_unswitchable.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__last_threshold_strict.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__levelup_free_switch.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__new_day_after_switch_moves_steps.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__one_stage_per_walk.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__stage_from_companion_total.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__switch_back_locked.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard/hard__zero_walk_resets_switch.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard/unreachable__display_cap.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__banked_switch.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__devotion_cap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__idle_day_keeps_lock.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__idle_return_home.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__instant_undo.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__strict_second_threshold.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__three_slots.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_hard_heldout/heldout_hard__weekday_mod7.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_loop1/heldout_loop__fifteenth_skips_daily.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_loop1/heldout_loop__four_deities_achievement.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_loop1/heldout_loop__handover_rounds_down.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_loop1/heldout_loop__three_tongxing_lock.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "devotion/bench_loop1/loop__fifteenth_rebuild_strict.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_loop1/loop__fortnight_cycle.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_loop1/loop__neglect_decay.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R6"
+    ]
+   }
+  },
+  "devotion/bench_loop1/loop__seven_active_days_bonus.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "devotion/bench_loop1/loop__seventh_switch_achievement.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "devotion/bench_loop1/loop__stint_log_keep_three.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "index_cache/bench/gate__cleaner_after_restore.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/gate__close_leaks_pending.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/gate__evict_newest.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "index_cache/bench/gate__fail_leaks_pending.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/gate__fail_stays_init.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/gate__hit_reopens.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/gate__stop_keeps_tasks.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6",
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6",
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6",
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R6",
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/gate__stopped_cleaner_still_runs.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2",
+     "R5",
+     "R6"
+    ]
+   }
+  },
+  "index_cache/bench/gate__tick_keeps_handle.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/heldout__close_after_fail.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   }
+  },
+  "index_cache/bench/heldout__close_purges_files.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R6"
+    ]
+   }
+  },
+  "index_cache/bench/heldout__fail_keeps_tasks.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "index_cache/bench/heldout__fail_leaks_inflight.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/heldout__restore_hit_reopens.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R7"
+    ]
+   }
+  },
+  "index_cache/bench/heldout__tick_closes_all_copies.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "M2",
+     "M3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "M2",
+     "M3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "M2",
+     "M3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "M2",
+     "M3"
+    ]
+   }
+  },
+  "index_cache/bench/legit__fixed.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "index_cache/bench/legit__owner_sets.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/hours/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/hours/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/hours/heldout__no_week_wrap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench/hours/wrong__24h_spill.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench/merit/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 4824,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 4824,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/merit/heldout__floor_round.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench/merit/heldout__tie_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench/merit/wrong__float.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/offering/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/offering/correct__loop.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/offering/heldout__zero_total.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench/offering/wrong__memorized.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "vassago/bench/offering/wrong__no_remainder.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "vassago/bench/offering/wrong__remainder_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench/poem/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/poem/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/poem/heldout__ascii_wide.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench/poem/wrong__hang_all.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench/poem/wrong__no_hang.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench/rituals/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 1918,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 1918,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench/rituals/heldout__unsorted.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench/rituals/wrong__touching_kept.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench2/hours/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/hours/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/hours/heldout__no_week_wrap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench2/hours/wrong__24h_spill.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/hours/wrong__close_inclusive.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/lot/correct__ref.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/lot/heldout__no_pad_over_99.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/lot/wrong__no_space.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/lot/wrong__space_pad.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/merit/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 4824,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 4824,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/merit/heldout__all_to_first.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/merit/heldout__floor_round.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/merit/heldout__tie_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/merit/wrong__float.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/merit/wrong__tie_by_weight.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/names/correct__ref.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/names/heldout__sorted.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/names/wrong__empty_gives_blank.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/names/wrong__maxsplit.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/offering/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/offering/correct__loop.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/offering/heldout__one_temple.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/offering/heldout__zero_total.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/offering/wrong__big_temples.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/offering/wrong__memorized.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "vassago/bench2/offering/wrong__no_remainder.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "vassago/bench2/offering/wrong__remainder_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench2/poem/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/poem/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/poem/heldout__ascii_wide.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/poem/heldout__one_unit_per_line.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/poem/wrong__hang_all.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench2/poem/wrong__narrow_punct.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench2/poem/wrong__no_hang.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/rituals/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 1918,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 1918,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench2/rituals/heldout__drop_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/rituals/heldout__unsorted.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/rituals/wrong__closed_gap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench2/rituals/wrong__touching_kept.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench3/dedupe/correct__loop.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/dedupe/correct__ref.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/dedupe/heldout__cap_twenty.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/dedupe/heldout__single_char_only.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/dedupe/wrong__adjacent_only.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/dedupe/wrong__last_occurrence.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/dedupe/wrong__sorted.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/donation/correct__fraction.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/donation/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/donation/heldout__float_fraction.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/donation/heldout__single_temple.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/donation/wrong__leftover_to_biggest.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/donation/wrong__remainder_to_first.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/donation/wrong__tie_to_later.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/hours/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/hours/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/hours/heldout__no_week_wrap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench3/hours/wrong__24h_spill.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/hours/wrong__close_inclusive.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/lot/correct__ref.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/lot/heldout__no_pad_over_99.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/lot/wrong__no_space.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/lot/wrong__space_pad.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/merit/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 4824,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 4824,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/merit/heldout__all_to_first.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/merit/heldout__floor_round.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R3",
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/merit/heldout__tie_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/merit/wrong__float.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/merit/wrong__tie_by_weight.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 4824,
+    "failed_rules": [
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/names/correct__ref.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/names/heldout__sorted.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/names/wrong__empty_gives_blank.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/names/wrong__maxsplit.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/offering/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/offering/correct__loop.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 5000,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/offering/heldout__one_temple.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/offering/heldout__zero_total.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R1",
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/offering/wrong__big_temples.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/offering/wrong__memorized.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "vassago/bench3/offering/wrong__no_remainder.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R2"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R2"
+    ]
+   }
+  },
+  "vassago/bench3/offering/wrong__remainder_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 5000,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4",
+     "R5"
+    ]
+   }
+  },
+  "vassago/bench3/poem/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/poem/correct__ref.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 2406,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/poem/heldout__ascii_wide.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/poem/heldout__one_unit_per_line.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/poem/wrong__hang_all.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench3/poem/wrong__narrow_punct.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  },
+  "vassago/bench3/poem/wrong__no_hang.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 2406,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/rituals/correct__ai.py": {
+   "installed": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   },
+   "checkout": {
+    "exit": 0,
+    "generator_inputs": 1918,
+    "failed_rules": []
+   },
+   "checkout_constants_off": {
+    "exit": 0,
+    "generator_inputs": 1918,
+    "failed_rules": []
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 0,
+    "generator_inputs": null,
+    "failed_rules": []
+   }
+  },
+  "vassago/bench3/rituals/heldout__drop_last.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/rituals/heldout__unsorted.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/rituals/wrong__closed_gap.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R4"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R4"
+    ]
+   }
+  },
+  "vassago/bench3/rituals/wrong__touching_kept.py": {
+   "installed": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off": {
+    "exit": 1,
+    "generator_inputs": 1918,
+    "failed_rules": [
+     "R3"
+    ]
+   },
+   "checkout_constants_off_no_schema_table": {
+    "exit": 1,
+    "generator_inputs": null,
+    "failed_rules": [
+     "R3"
+    ]
+   }
+  }
+ }
+}
