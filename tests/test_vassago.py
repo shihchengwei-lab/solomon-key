@@ -176,17 +176,22 @@ RULES = [{"id": "R", "text": "type", "check": lambda i, o: not o}]
     assert again["rules"][0]["found_by"] == "replay"
 
 
-def test_nonliteral_cannot_be_archived_as_a_string(tmp_path):
+@pytest.mark.parametrize("expression", ["frozenset({1})", "cycle"])
+def test_nonliteral_cannot_be_archived_as_a_string(tmp_path, expression):
     contract, fn, path = (tmp_path / n for n in ("c.py", "f.py", "saved.json"))
     contract.write_text("""
 from hypothesis import strategies as st
 NAME = "f"
 EXAMPLES = []
-INPUTS = {"x": st.just(frozenset({1}))}
+cycle = []
+cycle.append(cycle)
+INPUTS = {"x": st.just(VALUE)}
 RULES = [{"id": "R", "text": "fail", "check": lambda i, o: False}]
-""")
+""".replace("VALUE", expression))
     fn.write_text("def f(x): return 1")
     first = vassago.trial(contract, fn, 1)
+    assert first["loaded"] and not first["rules"][0]["ok"]
+    assert first["rules"][0]["counterexample"]["input_literal"] is None
     with pytest.warns(UserWarning, match="non-replayable"):
         assert vassago.archive_counterexamples(first, path) == 0
     assert not path.exists()

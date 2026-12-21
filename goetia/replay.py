@@ -75,16 +75,19 @@ def report_input(ce, machine):
     if machine:
         # Operation pairs are protocol framing. Only their arguments are user data.
         value = {"init": value["init"], "ops": [list(op) for op in value["ops"]]}
-    if _json_value(value):
-        return
     try:
+        if _json_value(value):
+            return
         ce["input_literal"] = encode(value)
     except Exception:
+        # One non-literal (including a cycle) must not break the whole verdict.
         ce["input_literal"] = None
+        ce["input"] = "<unserializable input>"
+        return
     try:
         json.dumps(value)
-    except (TypeError, ValueError, OverflowError):
-        ce["input"] = ce["input_literal"] or "<unserializable input>"
+    except (TypeError, ValueError, OverflowError, RecursionError):
+        ce["input"] = ce["input_literal"]
 
 
 def saved_value(ce):
