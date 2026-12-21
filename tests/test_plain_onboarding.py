@@ -9,7 +9,7 @@ import sys
 import pytest
 
 import solomon
-from goetia import mcp_tools
+from goetia import judge_cli, mcp_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 NURSERY = ROOT / "examples" / "deep_trial"
@@ -53,10 +53,44 @@ def test_redirected_cli_preserves_authored_text(tmp_path, monkeypatch, command):
             assert text in run.stderr
 
 
+class Terminal(io.BytesIO):
+    def isatty(self):
+        return True
+
+
+@pytest.mark.parametrize("encoding", ["ascii", "cp936", "cp950"])
+@pytest.mark.parametrize("stdout_is_terminal", [True, False])
+@pytest.mark.parametrize("command, code", [("judge", 0), ("deep-trial", 1), ("judge", 2)])
+def test_mixed_streams_preserve_json(monkeypatch, encoding, stdout_is_terminal, command, code):
+    text = "café 臺灣 🌏"
+    terminal = io.TextIOWrapper(Terminal(), encoding=encoding, errors="strict")
+    pipe = io.TextIOWrapper(io.BytesIO(), encoding=encoding, errors="strict")
+    stdout, stderr = (terminal, pipe) if stdout_is_terminal else (pipe, terminal)
+    monkeypatch.setattr(sys, "stdout", stdout)
+    monkeypatch.setattr(sys, "stderr", stderr)
+    monkeypatch.setattr(sys, "argv", ["solomon", command, "c.py", "f.py", "--json"])
+
+    def judge(*args, **kwargs):
+        print(text, file=sys.stderr)
+        if code == 2:
+            raise ValueError(text)
+        return {"exit_code": code, "text": text}
+
+    monkeypatch.setattr(judge_cli, "judge_file", judge)
+    with pytest.raises(SystemExit) as exit_info:
+        solomon.main()
+    stdout.flush()
+    stderr.flush()
+    assert terminal.encoding == encoding and pipe.encoding == "utf-8"
+    report = json.loads(stdout.buffer.getvalue().decode(stdout.encoding))
+    assert report["exit_code"] == exit_info.value.code == code
+    assert report["error" if code == 2 else "text"] == text
+    assert text.encode("utf-8") in pipe.buffer.getvalue()
+    expected = text.encode(stderr.encoding, errors="backslashreplace")
+    assert stderr.buffer.getvalue().rstrip() == expected
+
+
 def test_terminal_keeps_its_codec_and_escapes_unsupported_text(monkeypatch):
-    class Terminal(io.BytesIO):
-        def isatty(self):
-            return True
 
     buffer = Terminal()
     terminal = io.TextIOWrapper(buffer, encoding="ascii", errors="strict")

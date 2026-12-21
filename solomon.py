@@ -2,11 +2,18 @@
 """Solomon's Key: contract-first acceptance testing for AI-written Python."""
 import argparse
 import io
+import json
 import subprocess
 import sys
 
 from goetia import contract, marbas, seal as seal_mod, summon as summon_mod
 from goetia.grimoire import GRIMOIRE, tag
+
+
+def _print_json(value, **options):
+    # Let JSON escape Unicode before a legacy stream can insert \x or \U escapes.
+    encoding = getattr(sys.stdout, "encoding", None)
+    print(json.dumps(value, ensure_ascii=encoding not in (None, "utf-8"), **options))
 
 
 def main():
@@ -81,7 +88,6 @@ def main():
     elif args.cmd == "unseal":
         seal_mod.unseal(args.contract)
     elif args.cmd == "measure":
-        import json
         from goetia import crocell
         mod = contract.load(args.contract)
         bench = getattr(mod, "BENCH", None)
@@ -126,7 +132,6 @@ def main():
             sys.exit(2)
         sys.exit(0 if ok else 1)
     elif args.cmd == "plan":
-        import json
         from goetia import bathin
         task = json.loads(open(args.table, encoding="utf-8").read())
         if args.strategy == "furcas":
@@ -150,9 +155,8 @@ def main():
                                lambda s, e: model["edges"][s][e], args.seed)
             label = tag("bathin")
         print(f"{label} 題單（{len(deck)} 條，每條 {bathin.WIDTH} 步，用{bathin.used_engine()}）：")
-        print(json.dumps(deck, ensure_ascii=False, indent=1))
+        _print_json(deck, indent=1)
     elif args.cmd in ("judge", "deep-trial"):
-        import json
         from goetia import deep_trial as deep_mod, judge_cli
         use_deep = args.cmd == "deep-trial" or args.deep
         try:
@@ -165,12 +169,12 @@ def main():
             report = judge_cli.judge_file(args.contract, args.candidate, args.trials, deep=plan)
         except (OSError, ValueError) as exc:
             if args.json:
-                print(json.dumps({"exit_code": 2, "error": str(exc)}, ensure_ascii=False))
+                _print_json({"exit_code": 2, "error": str(exc)})
             else:
                 print(str(exc), file=sys.stderr)
             sys.exit(2)
         if args.json:
-            print(json.dumps(report, ensure_ascii=False, default=repr))
+            _print_json(report, default=repr)
         else:
             deep = (report["trial"] or {}).get("deep", {})
             if deep:
