@@ -71,12 +71,40 @@ Consequences:
   case and seed. Comparisons made through that path at one commit stand.
 - Per-seed details are comparable only at the same commit and through the same entry point. A change to the
   runner's own source can change the inputs every contract is tested with.
-- An installed copy (under `site-packages`) and a source checkout are different environments in this sense and
-  can draw different inputs for the same contract and candidate.
+- An installed copy (under `site-packages`) and a source checkout are different environments in this sense, and
+  the verdicts differ. Measured below.
 - This harness runs in its own process, so its counts for the default generator are not the benchmark's
   official counts. Both arms share one pool, so the comparison between them is like for like.
 - The candidate's own source is loaded by path and never enters `sys.modules`, so a candidate cannot steer its
   inputs this way.
+
+### Measured: installed copy against source checkout
+
+One interpreter, one set of installed packages, the v1.5.0 code in both places; the only difference was whether
+`solomon` ran from `site-packages` or from the checkout. `solomon judge --trials 1000` on 202 contract and
+candidate pairs from `examples/` (the three stateful contracts and the function contracts of the `vassago`
+benchmarks), with no stored counterexamples to replay.
+
+| | Installed | Checkout |
+| --- | --- | --- |
+| Rejected (exit 1) | 154 | 158 |
+| Passed (exit 0) | 48 | 44 |
+
+Six pairs got opposite verdicts; they are three distinct faulty programs, because the benchmark folders repeat
+files. Each was repeated twice more with the same outcome.
+
+| Faulty program | Installed | Checkout |
+| --- | --- | --- |
+| `devotion/bench_loop1/heldout_loop__four_deities_achievement.py` | rejected | passed |
+| `merit` `wrong__float.py` | passed | rejected |
+| `merit` `wrong__tie_by_weight.py` | passed | rejected |
+
+Every candidate that either side passed and the other rejected is faulty by construction, so each disagreement
+is a missed fault on one side, not a false alarm. 105 of the 202 reports were identical to the byte; the rest
+mostly reached the same verdict through different counterexamples.
+
+What this does not show: the earlier disagreement between this harness and the benchmark on one case is not
+attributed by this measurement. Those two runs differed in more than module location.
 
 ## Not done
 
