@@ -1,26 +1,17 @@
 """瓦沙克：在獨立子程序裡轟炸實作，找出最小反例。"""
 import json
 import os
-try:
-    import resource
-except ImportError:  # Windows 沒有這個模組，就不限制記憶體
-    resource = None
 import subprocess
 import sys
 import tempfile
 import warnings
 from pathlib import Path
 
-from . import replay
+from . import confined, replay
 
 RUNNER = Path(__file__).with_name("vassago_runner.py")
 MEMORY_LIMIT = 3 * 1024 ** 3  # 試煉最多用 3 GB，超過就讓試煉自己失敗，不拖垮整台機器
 
-
-def _limit_memory():
-    if resource is None:
-        return
-    resource.setrlimit(resource.RLIMIT_AS, (MEMORY_LIMIT, MEMORY_LIMIT))
 HUNTERS = Path(__file__).with_name("hunters")
 GENERATOR = HUNTERS / "vassago_v5.py"   # 現行的函式契約出題器；換版只改這一行
 # 現行的有狀態出題器；換版只改這一行。vassago_machine_v2.py 留在同一個資料夾，是 experiments/ 凍結實驗的對照組。
@@ -45,8 +36,8 @@ def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, 
         }), encoding="utf-8")
         cmd = [sys.executable, "-I", str(RUNNER), str(job)]
         try:
-            proc = subprocess.run(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=timeout,
-                                  cwd=str(candidate_path.parent), preexec_fn=_limit_memory if resource else None)
+            proc = confined.run(cmd, MEMORY_LIMIT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                                timeout=timeout, cwd=str(candidate_path.parent))
         except subprocess.TimeoutExpired:
             if report.exists():
                 return {**json.loads(report.read_text(encoding="utf-8")), "shrink_error": "timeout"}

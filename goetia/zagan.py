@@ -36,11 +36,10 @@ def shrink(code: str, timeout=30) -> str:
     """用不用 AI 的精煉器縮短程式碼。出任何問題就原樣回傳。"""
     if not HUNTER.exists():
         return code
-    from . import vassago
+    from . import confined, vassago
     try:
-        proc = subprocess.run([sys.executable, "-I", "-c", _RUNNER, str(HUNTER)], input=code,
-                              capture_output=True, text=True, timeout=timeout,
-                              preexec_fn=vassago._limit_memory if vassago.resource else None)
+        proc = confined.run([sys.executable, "-I", "-c", _RUNNER, str(HUNTER)], vassago.MEMORY_LIMIT, input=code,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=timeout)
     except Exception:
         return code
     if proc.returncode != 0 or size(proc.stdout) >= size(code):
