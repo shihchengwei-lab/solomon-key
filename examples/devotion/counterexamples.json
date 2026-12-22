@@ -1,18 +1,19 @@
 {
   "inputs": [
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': 5}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': 1}], ['new_day', {}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['switch', {'deity': '甲'}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': -1}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '丁']}, 'ops': [['switch', {'deity': '丁'}], ['new_day', {}], ['switch', {'deity': '甲'}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲']}, 'ops': [['walk', {'steps': 1}], ['walk', {'steps': 0}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '乙']}, 'ops': [['switch', {'deity': '乙'}], ['switch', {'deity': '甲'}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '乙']}, 'ops': [['switch', {'deity': '乙'}], ['walk', {'steps': 1}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['甲', '乙']}, 'ops': [['new_day', {}], ['switch', {'deity': '乙'}]]}",
-    "{'init': {'thresholds': [1333, 5000, 55238, 132627], 'deities': ['乙', '甲', '丙', '丁']}, 'ops': [['new_day', {}], ['switch', {'deity': '丁'}], ['new_day', {}], ['switch', {'deity': '乙'}], ['new_day', {}], ['switch', {'deity': '丁'}]]}",
-    "{'init': {'thresholds': [10000, 50000, 200000, 500000], 'deities': ['甲', '乙']}, 'ops': [['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}]]}",
-    "{'init': {'deities': ['甲'], 'thresholds': [1, 2, 4, 22]}, 'ops': [['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}]]}",
-    "{'init': {'thresholds': [706, 3490, 7616, 49352], 'deities': ['丁', '乙', '丙', '甲']}, 'ops': [['switch', {'deity': '丙'}], ['walk', {'steps': 490000}], ['switch', {'deity': '乙'}]]}",
-    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['乙', '甲']}, 'ops': [['walk', {'steps': 20000}], ['switch', {'deity': '甲'}], ['new_day', {}]]}"
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532']}, 'ops': [['walk', {'steps': 5}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532']}, 'ops': [['walk', {'steps': 1}], ['new_day', {}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532']}, 'ops': [['switch', {'deity': '\u7532'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532']}, 'ops': [['walk', {'steps': -1}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532', '\u4e01']}, 'ops': [['switch', {'deity': '\u4e01'}], ['new_day', {}], ['switch', {'deity': '\u7532'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532']}, 'ops': [['walk', {'steps': 1}], ['walk', {'steps': 0}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532', '\u4e59']}, 'ops': [['switch', {'deity': '\u4e59'}], ['switch', {'deity': '\u7532'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532', '\u4e59']}, 'ops': [['switch', {'deity': '\u4e59'}], ['walk', {'steps': 1}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532', '\u4e59']}, 'ops': [['new_day', {}], ['switch', {'deity': '\u4e59'}]]}",
+    "{'init': {'thresholds': [1333, 5000, 55238, 132627], 'deities': ['\u4e59', '\u7532', '\u4e19', '\u4e01']}, 'ops': [['new_day', {}], ['switch', {'deity': '\u4e01'}], ['new_day', {}], ['switch', {'deity': '\u4e59'}], ['new_day', {}], ['switch', {'deity': '\u4e01'}]]}",
+    "{'init': {'thresholds': [10000, 50000, 200000, 500000], 'deities': ['\u7532', '\u4e59']}, 'ops': [['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}], ['walk', {'steps': 490000}]]}",
+    "{'init': {'deities': ['\u7532'], 'thresholds': [1, 2, 4, 22]}, 'ops': [['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}], ['walk', {'steps': 2}]]}",
+    "{'init': {'thresholds': [706, 3490, 7616, 49352], 'deities': ['\u4e01', '\u4e59', '\u4e19', '\u7532']}, 'ops': [['switch', {'deity': '\u4e19'}], ['walk', {'steps': 490000}], ['switch', {'deity': '\u4e59'}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u4e59', '\u7532']}, 'ops': [['walk', {'steps': 20000}], ['switch', {'deity': '\u7532'}], ['new_day', {}]]}",
+    "{'init': {'thresholds': [1, 2, 3, 4], 'deities': ['\u7532', '\u4e59']}, 'ops': [['switch', {'deity': '\u4e59'}], ['walk', {'steps': 0}], ['switch', {'deity': '\u7532'}]]}"
   ]
 }

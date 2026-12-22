@@ -2,7 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
-## Unreleased
+## [1.6.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.6.0) — 2026-12-22
+
+- The same contract and candidate now meet the same inputs whether the tool runs from an installed copy or from a source checkout. Hypothesis draws some inputs from numbers and strings found in loaded local source files; from a checkout that included this tool's own source, so three bundled faulty programs got opposite verdicts in the two layouts. The collection is now switched off in the trial runner and in the contract-reading comparison. An installed copy collected nothing before, so this alone does not change its inputs; a checkout now matches it. The [measurement](experiments/feedback_explorer/REPORT.md) has the details.
+
+- Benchmark scores taken from a checkout before this version included those local constants. Gate and held-out counts on the four generator benchmarks that were re-scored did not move; which seed catches a case can differ.
 
 - The boundary-input generator for function contracts now runs for any contract whose `INPUTS` it can read, and from an installed copy. It used to look the input shape up by function name in a benchmark file that the wheel does not ship, so it ran only from a source checkout and only for the bundled benchmark's functions. A function candidate that passed before can now be rejected. Contracts built from `st.integers`, `st.lists`, `st.tuples`, `st.text` with an explicit alphabet, `st.none() | ...` and `.filter` are read directly; others can declare `INPUT_SCHEMA` and `INPUT_VALID`, described in the [guide](docs/GUIDE.md).
 

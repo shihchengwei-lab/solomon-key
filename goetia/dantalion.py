@@ -16,6 +16,14 @@ from .andromalius import ALLOWED_IMPORTS, FORBIDDEN_NAMES
 from .marbas import extract_code
 from .seal import show
 
+
+def _hypothesis():
+    """Hypothesis 的抽樣工具；先關掉本地常數收集，比對結果才不會跟著工具的安裝位置變。"""
+    from hypothesis import HealthCheck, given, settings, strategies as st
+    from . import sampling
+    sampling.pin()
+    return HealthCheck, given, settings, st
+
 # 給但他林看的契約格式範例。從原始碼資料夾跑時用 examples/ 裡那份；用 pip 裝的時候用套件裡附的同一份。
 _REPO_EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "offering" / "contract.py"
 EXAMPLE = _REPO_EXAMPLE if _REPO_EXAMPLE.exists() else Path(__file__).with_name("templates") / "offering_contract.py"
@@ -106,7 +114,7 @@ def _blocks(text):
 def _self_check(mod, trials=150):
     """REFERENCE 要通過自己那份的範例和規則，不然這份讀法自相矛盾。回傳問題清單。"""
     import copy
-    from hypothesis import HealthCheck, given, settings, strategies as st
+    HealthCheck, given, settings, st = _hypothesis()
     ref = getattr(mod, "REFERENCE", None)
     if ref is None:
         return ["Missing REFERENCE function"]
@@ -143,7 +151,7 @@ def _self_check(mod, trials=150):
 def _disagreement(a, b, trials=300):
     """找一個兩份讀法答案不同的輸入，交給 hypothesis 縮到最小。找不到回傳 None。"""
     import copy
-    from hypothesis import HealthCheck, given, settings, strategies as st
+    HealthCheck, given, settings, st = _hypothesis()
 
     class Split(Exception):
         pass
@@ -174,7 +182,7 @@ def _disagreement(a, b, trials=300):
 def _likeness(mod, extra=3):
     """但他林的異象：不看整份契約，只看幾組具體的輸入和答案。"""
     import copy
-    from hypothesis import HealthCheck, given, settings, strategies as st
+    HealthCheck, given, settings, st = _hypothesis()
     picked = list(mod.EXAMPLES[:4])
     if len(mod.EXAMPLES) > 4:   # 最後一個範例常是你剛回答的那一題，一定要讓你看到
         picked = picked[:3] + [mod.EXAMPLES[-1]]

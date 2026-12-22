@@ -9,7 +9,7 @@ In a source checkout containing this guide, create a clean Python 3.12 or 3.13 e
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.5.0"
+python -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.6.0"
 report_dir="$(mktemp -d)/judge-demo"
 python examples/deep_trial/ci_demo.py "$report_dir"
 ```
@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          python -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.5.0"
+          python -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/solomon-key@v1.6.0"
       - name: Judge the candidate
         run: solomon judge acceptance/contract.py src/candidate.py --json > solomon-report.json
       - uses: actions/upload-artifact@v4

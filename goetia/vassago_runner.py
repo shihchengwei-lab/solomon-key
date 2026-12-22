@@ -166,8 +166,10 @@ def run_deep(options, result, rules, call):
 def main():
     job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     contract_path, cand_path, n = job["contract"], job["candidate"], int(job["trials"])
-    c = load(contract_path, "sealed_contract")
     import os
+    # 抽出來的測試值不能跟著這個工具放在哪裡變：在任何抽樣之前先關掉 Hypothesis 的本地常數收集
+    load(os.path.join(os.path.dirname(__file__), "sampling.py"), "sampling").pin()
+    c = load(contract_path, "sealed_contract")
     archive = load(os.path.join(os.path.dirname(__file__), "replay.py"), "replay")
     destination = job.get("report")
     result = {"examples": [], "rules": [], "loaded": True}

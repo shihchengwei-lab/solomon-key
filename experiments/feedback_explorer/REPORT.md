@@ -151,7 +151,8 @@ documentation.
 
 This report describes v1.5.0, the version measured. The generator lookup was replaced afterwards: the runner
 reads the input shape from the contract through `goetia/input_schema.py`, and `schemas.py` moved to
-`goetia/hunters/archive/`. The local-constants behaviour is unchanged.
+`goetia/hunters/archive/`. The local-constants collection is switched off in the trial runner by
+`goetia/sampling.py`. Both changes are in v1.6.0. The sequence budget is unchanged.
 
 - No change to the tool's defaults. Raising the budget changes verdicts and run time; the time for a correct
   candidate at larger budgets was not measured.
