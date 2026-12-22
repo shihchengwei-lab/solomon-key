@@ -1,7 +1,7 @@
 """瓦沙克的實地試煉。子程序將判決寫入工作單指定的檔案；沒指定時印到標準輸出。
 
 用法：python3 -I vassago_runner.py <工作單.json>
-工作單欄位：contract、candidate、trials 必填；hunters（出題器資料夾）、generator、machine_generator（函式契約與有狀態契約各自的出題器檔案）、replay（反例存檔）、
+工作單欄位：contract、candidate、trials 必填；hunters（填了才用出題器補試；子程序只看有沒有填，不讀這個資料夾）、generator、machine_generator（函式契約與有狀態契約各自的出題器檔案）、replay（反例存檔）、
 deep（深度試煉的預算）、report（判決要寫到哪）沒有就填 null。試煉的設定只從工作單來。
 """
 import copy
@@ -304,25 +304,24 @@ def main():
                                            "crash": f"{type(err).__name__}: {err}"}
         result["rules"].append(entry)
 
-    # 新瓦沙克（現行出題器，檔名由工作單的 generator 指定）：舊的轟炸之後，再用邊界導向的題目補試一輪
+    # 函式契約的出題器（檔名由工作單的 generator 指定）：隨機測試之後，再用邊界導向的題目補試一輪。
+    # 輸入長什麼樣子只由契約決定；讀不出來就不出題，並把原因寫進結果，不默默跳過。
     hunters = job.get("hunters")
-    schema = getattr(c, "INPUT_SCHEMA", None)
-    valid = getattr(c, "INPUT_VALID", lambda i: True)
-    if hunters and schema is None:
+    if hunters and machine_mod is None:
+        shapes = load(os.path.join(os.path.dirname(__file__), "input_schema.py"), "input_schema")
         try:
-            schema, v2 = load(f"{hunters}/schemas.py", "hunter_schemas").lookup(c.NAME)
-            valid = v2 or valid
-        except Exception:
-            schema = None
-    if hunters and schema is not None:
-        gen = load(job["generator"], "vassago_current").generate_inputs
-        extra = [i for i in gen(copy.deepcopy(schema), n * len(rules), 0) if valid(i)]
-        result["v2_inputs"] = len(extra)
-        for entry, rule in zip(result["rules"], rules):
-            if entry["ok"]:
-                hit = first_failure(rule, call, extra)
-                if hit:
-                    entry.update(ok=False, found_by="v2", counterexample=hit)
+            schema, valid = shapes.for_contract(c)
+        except shapes.NotDerivable as why:
+            result["generator"] = {"skipped": str(why)}
+        else:
+            gen = load(job["generator"], "vassago_current").generate_inputs
+            extra = [i for i in gen(copy.deepcopy(schema), n * len(rules), 0) if valid(i)]
+            result["generator"] = {"inputs": len(extra)}
+            for entry, rule in zip(result["rules"], rules):
+                if entry["ok"]:
+                    hit = first_failure(rule, call, extra)
+                    if hit:
+                        entry.update(ok=False, found_by="v2", counterexample=hit)
     if machine_mod is not None and hunters:
         # 有狀態的契約：隨機測試之後，再補跑現行出題器排的操作
         try:

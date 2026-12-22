@@ -37,6 +37,16 @@ EXAMPLES = [({"total": 10, "temples": 3}, [4, 3, 3]), ...]
 
 A person only needs to read each rule's `text` and the `EXAMPLES`. If a `check` disagrees with an example, Caim reports the conflict and the contract cannot be sealed.
 
+After the random inputs, the judge tries a second batch aimed at boundaries: the ends of each range, empty and full lists, ties. It reads the ranges from `INPUTS`, and can do so when every input is built from `st.integers` with both bounds, `st.lists` with a `max_size`, `st.tuples`, `st.text` with an explicit alphabet and a `max_size`, `st.none() | ...`, and `.filter(...)` on any of these. With anything else, such as `st.sampled_from`, `.map` or `st.builds`, the second batch is skipped; the JSON report's `trial.generator` and the run report say which input stopped it. To get the second batch for such a contract, declare the shape yourself next to `INPUTS`:
+
+```python
+INPUT_SCHEMA = {"fields": {"sessions": {"type": "list", "min_size": 0, "max_size": 25, "of": {"type": "tuple", "items": [
+    {"type": "int", "min": 0, "max": 360}, {"type": "int", "min": 0, "max": 360}]}}}}
+INPUT_VALID = lambda i: all(start < end for start, end in i["sessions"])   # optional; drops records the contract does not allow
+```
+
+The types are `int` (`min`, `max`), `str` (`alphabet`, `min_size`, `max_size`), `list` (`of`, `min_size`, `max_size`), `tuple` (`items`) and `optional` (`of`). A declared schema is a second description of the inputs, so keep it inside what `INPUTS` allows.
+
 These contracts are acceptance criteria, not Design by Contract. They are checked from the outside before code is accepted, not as runtime pre- and post-conditions. Since v1.1.0, a stateful contract (`KIND = "machine"`) can test a sequence of operations and the state observed after each step. See the [stateful examples](../examples/README.md).
 
 ## Stateful contracts and frames

@@ -93,6 +93,12 @@ def _say_verdict(mod, seal_p, scan_p, trial, verdict):
         ex_ok = sum(e["ok"] for e in trial["examples"])
         print(f"  Examples passed: {ex_ok}/{len(trial['examples'])}; "
               f"generated inputs per rule: {trial['rules'][0]['trials'] if trial['rules'] else 0}")
+        generator = trial.get("generator") or {}
+        if "inputs" in generator:
+            print(f"  Boundary inputs from the generator: {generator['inputs']}")
+        elif "skipped" in generator:
+            print(f"  Input generator not used: {generator['skipped']}. "
+                  "Declare INPUT_SCHEMA in the contract to use it.")
         for r in trial["rules"]:
             if r["ok"]:
                 print(f"     ✓ {r['id']} {r['text']}")

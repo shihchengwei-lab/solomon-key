@@ -13,8 +13,10 @@ printf 'def split_offering(total, temples):\n    q, r = divmod(total, temples)\n
 solomon --version
 solomon audit c/contract.py
 solomon seal c/contract.py --yes
-solomon summon c/contract.py --medium scripted --script s --max-attempts 1 --trials 50
+solomon summon c/contract.py --medium scripted --script s --max-attempts 1 --trials 50 | tee summon.txt
 grep -q "Result: passed" c/runs/*/report.md
+# 出題器在安裝版也要真的出題：它只靠契約自己的輸入定義，不依賴專案資料夾裡的檔案
+grep -q "Boundary inputs from the generator: [1-9]" summon.txt
 
 python "$src/examples/deep_trial/ci_demo.py" "$work/judge-demo"
 

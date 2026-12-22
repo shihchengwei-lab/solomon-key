@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
+## Unreleased
+
+- The boundary-input generator for function contracts now runs for any contract whose `INPUTS` it can read, and from an installed copy. It used to look the input shape up by function name in a benchmark file that the wheel does not ship, so it ran only from a source checkout and only for the bundled benchmark's functions. A function candidate that passed before can now be rejected. Contracts built from `st.integers`, `st.lists`, `st.tuples`, `st.text` with an explicit alphabet, `st.none() | ...` and `.filter` are read directly; others can declare `INPUT_SCHEMA` and `INPUT_VALID`, described in the [guide](docs/GUIDE.md).
+
+- The JSON report's `trial.generator` says how many boundary inputs were tried, or which input prevented it; run reports print the same. It replaces `trial.v2_inputs`.
+
+- From a source checkout, the bundled `rituals`, `poem` and `hours` examples no longer get boundary inputs, because their `INPUTS` use `st.builds`, `.map` and a general `st.one_of`. Installed copies never gave them any.
+
 ## [1.5.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.5.0) — 2026-12-22
 
 - Improve mode can tell the provider what a missed public benchmark case tests. A benchmark contract may attach an `about` sentence to a public case; `summon --base` relays it with the case name. Held-out cases are never described. Existing sealed benchmarks attach nothing, so their feedback is unchanged.
