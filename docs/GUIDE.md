@@ -121,7 +121,7 @@ Run `solomon --help` or `solomon <command> --help` for exact flags. In a source 
 | `summon ... --base <incumbent>` | Compare an improvement candidate to the incumbent. |
 | `judge <contract> <candidate>` | Check an existing Python implementation; add `--deep` for routes beyond the regular limit. |
 | `deep-trial <contract> <candidate>` | Compatibility alias for `judge --deep`. |
-| `plan <state-table.json> --seed 7` | Generate test sequences from a transition table. Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
+| `plan <state-table.json> --seed 7` | Generate test sequences from a transition table. Without the Rust toolchain it uses a weaker Python planner and says so; see [the measured gap](RUST.md#execution-and-limits). Add `--strategy furcas` for the Python variant that looks for faults visible a step later. |
 | `measure <contract> --current` | Measure how many operations make each benchmark fault visible and label planner misses. |
 
 Exit codes `0` and `1` are judgments: the contract or candidate was checked and either passed or was rejected. Exit code `2` means the command could not reach a judgment, for example a missing file or flag, a provider that did not answer, or an incomplete deep check. The reason is one line on standard error, or the `error` field with `--json`. Set `SOLOMON_DEBUG=1` to add the traceback.
