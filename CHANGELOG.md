@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). For trial budgets and reports, see the [trial index](docs/TRIALS.md). The [previous changelog](https://github.com/shihchengwei-lab/solomon-key/blob/2c723870c04af5665f57e4568acd44faf1acab84/CHANGELOG.md) preserves the original historical detail.
 
-## Unreleased
+## [1.7.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.7.0) — 2026-12-23
 
 - MCP's `judge` now runs 1000 trials per rule by default, the same as the CLI; it used to run 200. A candidate that passed through MCP before can now be rejected, and a call on a correct candidate takes longer (measured on two bundled examples: about 2–5 seconds at 200, 4–20 seconds at 1000). Clients can still pass `trials`.
 

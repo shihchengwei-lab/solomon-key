@@ -219,7 +219,7 @@ Run the project's tests with `python3 -m pip install pytest` and `python3 -m pyt
 If you installed only the core CLI, install the MCP extra before registration:
 
 ```sh
-python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.6.0"
+python3 -m pip install "solomon-key[mcp] @ git+https://github.com/shihchengwei-lab/solomon-key@v1.7.0"
 ```
 
 `solomon_mcp.py` is an MCP server with three tools. Add it once:
@@ -237,4 +237,4 @@ There is no seal or unseal tool: only a person seals a contract, and `judge` ref
 
 ## Current limits
 
-Passing a finite suite is not proof. Python static checks are not a sandbox; use trusted code and contracts. The Claude CLI integration is tested with a fake executable; the project's reported live-model trials used inbox mode. See the [trial index](TRIALS.md) for measurements and the [records index](../records/README.md) for original artifacts.
+Passing a finite suite is not proof. Python static checks are not a sandbox; use trusted code and contracts. Each trial runs in its own process with a time limit and a 3 GB memory ceiling on every platform; a candidate that exceeds either fails its trial and is rejected. These limits protect the machine from a runaway candidate and are not a security boundary. The Claude CLI integration is tested with a fake executable; the project's reported live-model trials used inbox mode. See the [trial index](TRIALS.md) for measurements and the [records index](../records/README.md) for original artifacts.
