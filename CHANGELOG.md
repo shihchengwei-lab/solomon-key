@@ -4,6 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org/). For trial budgets an
 
 ## Unreleased
 
+- MCP's `judge` now runs 1000 trials per rule by default, the same as the CLI; it used to run 200. A candidate that passed through MCP before can now be rejected, and a call on a correct candidate takes longer (measured on two bundled examples: about 2–5 seconds at 200, 4–20 seconds at 1000). Clients can still pass `trials`.
+
 - On Windows a trial now has the same 3 GB memory ceiling it already had elsewhere. A candidate that asks for more fails inside its own trial with `MemoryError` and is rejected; before, Windows set no ceiling and such a candidate could pass or exhaust the machine. The ceiling covers the trial process and anything it starts. If the ceiling cannot be set the trial does not run.
 
 ## [1.6.0](https://github.com/shihchengwei-lab/solomon-key/releases/tag/v1.6.0) — 2026-12-22

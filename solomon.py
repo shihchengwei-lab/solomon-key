@@ -9,7 +9,7 @@ import subprocess
 import sys
 import traceback
 
-from goetia import contract, marbas, seal as seal_mod, summon as summon_mod
+from goetia import contract, marbas, seal as seal_mod, summon as summon_mod, vassago
 from goetia.grimoire import GRIMOIRE, tag
 
 
@@ -73,7 +73,7 @@ def _arguments():
     m = sub.add_parser("summon", help="Generate, test, and refine candidate implementations."); m.add_argument("contract")
     m.add_argument("--medium", default="scripted", choices=["scripted", "inbox", "claude-cli"])
     m.add_argument("--script"); m.add_argument("--inbox"); m.add_argument("--max-attempts", type=int, default=5)
-    m.add_argument("--trials", type=int, default=1000)
+    m.add_argument("--trials", type=int, default=vassago.DEFAULT_TRIALS)
     m.add_argument("--model", help="Claude Code model (default: the model selected in Claude Code)")
     m.add_argument("--ai-timeout", type=int, default=600, help="Maximum seconds to wait for each Claude Code response")
     m.add_argument("--base", help="Use an existing candidate as the baseline for improvement.")
@@ -85,7 +85,7 @@ def _arguments():
         jt = sub.add_parser(name, help=help_text)
         jt.add_argument("contract")
         jt.add_argument("candidate", help="an existing Python implementation")
-        jt.add_argument("--trials", type=int, default=1000, help="ordinary trials per rule")
+        jt.add_argument("--trials", type=int, default=vassago.DEFAULT_TRIALS, help="ordinary trials per rule")
         if name == "judge":
             jt.add_argument("--deep", action="store_true", help="run extra routes after an ordinary pass")
         jt.add_argument("--max-steps", type=int, help="upper bound on one supplemental route")

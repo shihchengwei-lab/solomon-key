@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from goetia import mcp_tools  # noqa: E402
+from goetia import mcp_tools, vassago  # noqa: E402
 
 
 def build_server(root):
@@ -43,7 +43,7 @@ def build_server(root):
             return f"Could not run the check: {e}"
 
     @server.tool()
-    async def judge(contract_path: str, code: str, trials: int = 200) -> str:
+    async def judge(contract_path: str, code: str, trials: int = vassago.DEFAULT_TRIALS) -> str:
         """Test Python candidate source against a sealed contract. The source must define the required functions.
         Runs static checks, examples, and property tests without an AI call. Returns counterexamples when a rule fails."""
         return _run(mcp_tools.judge, contract_path, code, trials)[1]

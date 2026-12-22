@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from goetia import contract, mcp_tools, seal
+from goetia import contract, mcp_tools, seal, vassago
 
 ROOT = Path(__file__).resolve().parents[1]
 PASS = """def split_offering(total, temples):
@@ -107,7 +107,11 @@ class McpServerTests(_Fixture):
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
-                    names = sorted(t.name for t in (await session.list_tools()).tools)
+                    tools = (await session.list_tools()).tools
+                    names = sorted(t.name for t in tools)
+                    shape = next(t for t in tools if t.name == "judge").model_dump()
+                    shape = shape.get("input_schema") or shape.get("inputSchema")   # 欄位名隨 mcp 套件版本不同
+                    self.offered_trials = shape["properties"]["trials"]["default"]
                     good = await session.call_tool("judge", {"contract_path": "c/contract.py", "code": PASS,
                                                              "trials": 30})
                     bad = await session.call_tool("judge", {"contract_path": "c/draft.py", "code": PASS})
@@ -121,6 +125,7 @@ class McpServerTests(_Fixture):
         self.assertIn("Passed.", good)
         self.assertIn("Contract is not sealed", bad)
         self.assertIn("Possible gap", gaps)
+        self.assertEqual(self.offered_trials, vassago.DEFAULT_TRIALS)   # AI 工具看到的預設，和命令列是同一個
 
 
 if __name__ == "__main__":

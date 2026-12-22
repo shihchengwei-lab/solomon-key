@@ -147,7 +147,7 @@ def _load_past(run_dir):
             for a in log["attempts"] if not a["verdict"]["passed"]]
 
 
-def summon(contract_path, medium, max_attempts=5, trials=1000, out_root=None, base=None, past_run=None,
+def summon(contract_path, medium, max_attempts=5, trials=vassago.DEFAULT_TRIALS, out_root=None, base=None, past_run=None,
            lang="python"):
     try:
         sealed = contract.open_sealed(contract_path)

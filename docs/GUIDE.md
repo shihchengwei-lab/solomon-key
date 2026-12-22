@@ -230,7 +230,7 @@ claude mcp add solomon -- solomon-mcp --root /your/project
 ```
 
 - `describe`: show a contract's rules, examples and seal state.
-- `judge`: check a Python implementation against a sealed contract (static cheating checks, examples, property tests per rule). Failures come back with counterexamples, which are also saved for replay.
+- `judge`: check a Python implementation against a sealed contract (static cheating checks, examples, property tests per rule). It runs 1000 trials per rule unless the client passes `trials` (at most 2000), the same default as the CLI. Failures come back with counterexamples, which are also saved for replay.
 - `audit`: Caim looks for missing rules in a draft contract.
 
 There is no seal or unseal tool: only a person seals a contract, and `judge` refuses unsealed or modified contracts. Contracts that carry a benchmark (used to improve the tool's own modules) are refused by all three tools, so a client cannot probe hidden or held-out cases. Only contract files inside `--root` are loaded, because contracts are Python and get executed. The server does not hide files from Claude Code, which can already read your disk; it keeps the verdict deterministic and keeps the contract under human control. Python implementations only for now.

@@ -10,6 +10,7 @@ from pathlib import Path
 from . import confined, replay
 
 RUNNER = Path(__file__).with_name("vassago_runner.py")
+DEFAULT_TRIALS = 1000  # 每條規則預設測幾組；命令列、召喚、MCP 都從這裡取，入口不各訂各的
 MEMORY_LIMIT = 3 * 1024 ** 3  # 試煉最多用 3 GB，超過就讓試煉自己失敗，不拖垮整台機器
 
 HUNTERS = Path(__file__).with_name("hunters")
@@ -18,7 +19,7 @@ GENERATOR = HUNTERS / "vassago_v5.py"   # 現行的函式契約出題器；換�
 MACHINE_GENERATOR = HUNTERS / "vassago_machine_v3.py"
 
 
-def trial(contract_path, candidate_path, trials=1000, timeout=120, use_v2=True, replay_file=None, deep=None):
+def trial(contract_path, candidate_path, trials=DEFAULT_TRIALS, timeout=120, use_v2=True, replay_file=None, deep=None):
     contract_path, candidate_path = Path(contract_path).resolve(), Path(candidate_path).resolve()
     # 試煉怎麼跑全寫在這張工作單上，子程序不從環境變數讀設定。
     # SOLOMON_HOME 例外：帶題庫的契約自己用它找專案根目錄。

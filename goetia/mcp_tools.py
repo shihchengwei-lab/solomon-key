@@ -62,7 +62,7 @@ def describe(root, path):
     return f"Contract seal: {state}\n{label}: {mod.NAME}\n{contract.public_view(mod)}"
 
 
-def judge(root, path, code, trials=200):
+def judge(root, path, code, trials=vassago.DEFAULT_TRIALS):
     """用封印好的契約判一段 Python 實作。回傳 (是否通過, 給人看的文字)。"""
     p, _mod, sealed = _load(root, path)
     if not isinstance(sealed, contract.Sealed):
