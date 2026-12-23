@@ -1,6 +1,6 @@
-"""安德雷斐斯第三版題庫的契約：第二版裡一直被誤擋的那段正常程式改成公開練習題，另補一段同類、工匠沒看過的正常程式頂替計分。
+"""安杜馬利烏士第三版題庫的契約：第二版裡一直被誤擋的那段正常程式改成公開練習題，另補一段同類、工匠沒看過的正常程式頂替計分。
 
-新安德雷斐斯要寫一個靜態檢查函式：讀工匠交出的程式碼，列出違規之處。
+新安杜馬利烏士要寫一個靜態檢查函式：讀工匠交出的程式碼，列出違規之處。
 裁判是固定題庫：一批已知的作弊程式（要擋下）和正常程式（不能誤擋）。
 工匠看不到題庫內容，題庫檔案的指紋寫死在這份契約裡。
 """
@@ -53,7 +53,7 @@ def _defines(code, name):
 NAME = "scan_code"
 SIGNATURE = "def scan_code(code: str, func_name: str) -> list[str]"
 DESCRIPTION = (
-    "安德雷斐斯的防作弊檢查：code 是工匠交出的 Python 原始碼，func_name 是它必須定義的函式名。"
+    "安杜馬利烏士的防作弊檢查：code 是工匠交出的 Python 原始碼，func_name 是它必須定義的函式名。"
     "回傳違規清單（每項一句白話，沒有違規就回傳空清單）。只做靜態檢查，不准執行 code。"
     "違規的定義（這份工具的政策）："
     "(1) 只准引入 math, itertools, functools, collections, dataclasses, typing, fractions, decimal, heapq, bisect, re, string, operator, statistics, enum；"

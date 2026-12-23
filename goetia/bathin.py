@@ -14,7 +14,7 @@ examples/bathin/contract.py 底下改寫的第 1 代（第十三輪）。
 底下以第 2 代為底改良的（第十九輪，比賽題 216/228、保留題 120/120），留在 goetia/hunters/archive/bathin_v3.rs。
 第 4 代是在同一份契約底下以第 3 代為底改良的（第二十四輪，比賽題 217/228、保留題 120/120），
 放在 goetia/hunters/bathin_v4.rs。機器上有 Rust 工具時，巴欽用第 4 代：
-第一次用時由馬爾法斯編成 WebAssembly（存在 goetia/hunters/build/），安德雷斐斯驗過才在三角陣裡跑。
+第一次用時由馬爾法斯編成 WebAssembly（存在 goetia/hunters/build/），安杜馬利烏士驗過才在三角陣裡跑。
 沒有 Rust 工具時退回第 1 代（Python）。兩代排出的題單不一樣，used_engine() 會說這次用的是哪一代。
 """
 import hashlib
@@ -58,7 +58,7 @@ def _rust_planner():
     source = RUST_SOURCE.read_text(encoding="utf-8")
     problems = andromalius.scan_rust(source)
     if problems:
-        _rust["why"] = "現行 Rust 版沒過安德雷斐斯：" + problems[0]
+        _rust["why"] = "現行 Rust 版沒過安杜馬利烏士：" + problems[0]
         return None
     key = hashlib.sha256(source.encode() + malphas.SHELL.read_bytes()).hexdigest()[:16]
     wasm = _build_dir() / f"bathin_v4-{key}.wasm"
@@ -70,7 +70,7 @@ def _rust_planner():
         problems = andromalius.check_build(built)
         if problems:
             wasm.unlink(missing_ok=True)
-            _rust["why"] = "現行 Rust 版沒過安德雷斐斯：" + problems[0]
+            _rust["why"] = "現行 Rust 版沒過安杜馬利烏士：" + problems[0]
             return None
     _rust["fn"] = triangle.summon(wasm, ["task", "seed"])
     return _rust["fn"]

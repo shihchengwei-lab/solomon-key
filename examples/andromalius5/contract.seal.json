@@ -1,11 +1,11 @@
 {
   "contract": "examples/andromalius5/contract.py",
-  "sha256": "2ac1131c49f71cd5f533acb866420b637bb4e2b86eec7d95e77c2446685c878e",
+  "sha256": "86e8a1f96e0e2eb7b112aa0d5132a5b19f76c4a02b5db1608d34beec8b05d72c",
   "rules": [
     "R1",
     "R2",
     "R3"
   ],
-  "sealed_at": "2026-12-19T08:41:11",
-  "sealed_by": "使用者本人同意（12/19 16:41 在主頻道選「封印」）"
+  "sealed_at": "2026-12-24T07:39:58",
+  "sealed_by": "使用者本人同意（2026-12-24 在對話中同意重新封印；改動只有魔神中文名「安德雷斐斯」改為「安杜馬利烏士」，規則、範例、題庫未變）"
 }

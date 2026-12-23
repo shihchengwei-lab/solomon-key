@@ -25,7 +25,7 @@ GRIMOIRE = {
         "role": "寫實作的工匠（AI）。碰不到契約，只看得到規則文字與失敗回報。",
     },
     "andromalius": {
-        "name": "安德雷斐斯 Andromalius", "no": 72,
+        "name": "安杜馬利烏士 Andromalius", "no": 72,
         "lore": "追回失物、揪出竊賊與一切不正行為",
         "role": "防作弊：檢查契約封印有沒有被動過、實作有沒有偷碰系統或考卷。",
     },
@@ -52,7 +52,7 @@ GRIMOIRE = {
     "malphas": {
         "name": "馬爾法斯 Malphas", "no": 39,
         "lore": "建造房屋與高塔",
-        "role": "把工匠寫的 Rust 編成封閉的 WebAssembly 模組，交出編譯紀錄給安德雷斐斯驗。不用 AI。",
+        "role": "把工匠寫的 Rust 編成封閉的 WebAssembly 模組，交出編譯紀錄給安杜馬利烏士驗。不用 AI。",
     },
     "crocell": {
         "name": "克羅賽 Crocell", "no": 49,
