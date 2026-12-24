@@ -2,7 +2,15 @@
 
 Solomon's Key lets a team seal a Python acceptance contract, check a candidate against it in CI, and rerun the exact input that made a rule fail. This walkthrough shows the complete wrong → replay → fixed loop on an installed release, then gives you a GitHub Actions workflow to copy. The judge runs locally without calling an AI model. Start with the routine check; use deep testing only when the behavior depends on a longer state history.
 
-## See a wrong candidate fail, then replay and fix it
+## The Fifth Plant
+
+The nursery accepts at most four donations. Each donation takes five steps, so the routine check stops at step 12 before it can catch the bug. A deep check reaches step 25.
+
+<p align="center">
+  <img src="assets/the-fifth-plant.webp" width="600" alt="The deep check catches Berith accepting a fifth plant. Save the 25 steps in counterexamples.json to replay the failure. After the fix, Berith rejects the fifth plant and both replay and deep testing pass.">
+</p>
+
+### See a wrong candidate fail, then replay and fix it
 
 In a source checkout containing this guide, create a clean Python 3.12 or 3.13 environment. These commands use Bash (use WSL on Windows):
 
@@ -13,8 +21,6 @@ python -m pip install "solomon-key @ git+https://github.com/shihchengwei-lab/sol
 report_dir="$(mktemp -d)/judge-demo"
 python examples/deep_trial/ci_demo.py "$report_dir"
 ```
-
-The sample nursery allows at most four donations. Preparing each donation takes five operations, so the wrong implementation accepts a fifth donation only at operation 25, beyond the routine check's 12-step limit.
 
 | Report | Exit | What happened |
 | --- | --- | --- |

@@ -12,15 +12,27 @@
 
 **Solomon's Key is a contract-first test harness for AI-written Python.** Keep acceptance rules in a separate, reviewed contract. The local judge runs deterministic property-based tests and returns a pass/fail verdict, replayable inputs, and a JSON report for CI. Judging does not require an AI account.
 
-## The fifth plant, at step 25
-
-The nursery accepts up to four plants. Each donation takes five steps, so the routine check stops at step 12 before it can catch the bug. Run the deep check to see what happens at step 25.
+## Fixed!
 
 <p align="center">
-  <img src="docs/assets/the-fifth-plant.webp" width="600" alt="The deep check catches Berith accepting a fifth plant. Save the 25 steps in counterexamples.json to replay the failure. After the fix, Berith rejects the fifth plant and both replay and deep testing pass.">
+  <img src="docs/assets/fixed.webp" width="600" alt="Berith changes the answer on the board to match his broken calculator. Alloces still has the sealed original.">
 </p>
 
-[Run the wrong → replay → fixed demo](docs/CI.md#see-a-wrong-candidate-fail-then-replay-and-fix-it) · [Add it to GitHub Actions](docs/CI.md#copy-the-gate-into-a-trusted-repository)
+**Let AI write the code. You keep the answer key.**
+
+<details>
+<summary>Read the six-panel comic as text</summary>
+
+1. Alloces writes **1 + 1 = 2** on the board. “Berith, build me a calculator.” Berith salutes. “On it!”
+2. Barbatos tries the calculator. It reads **1 + 1 = 3**. “Huh?”
+3. Alloces points at the calculator. “The board says 2. Yours says 3. Fix it!” Berith replies, “Got it!”
+4. Berith erases the **2** on the board and writes **3**. Barbatos and his bird watch in silence.
+5. “Fixed! Now they match!” Berith gives a thumbs-up. The bird keels over.
+6. Alloces unrolls a sealed answer key. **1 + 1 = 2**. “I kept the original.”
+
+</details>
+
+[Advanced tutorial: The Fifth Plant](docs/CI.md#the-fifth-plant) · [Add it to GitHub Actions](docs/CI.md#copy-the-gate-into-a-trusted-repository)
 
 [![tests](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml/badge.svg)](https://github.com/shihchengwei-lab/solomon-key/actions/workflows/tests.yml) · [User guide](docs/GUIDE.md) · [Examples](examples/README.md) · [Changelog](CHANGELOG.md)
 
