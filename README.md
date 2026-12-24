@@ -6,11 +6,15 @@ Seal the rules before the AI writes the code. If the implementation fails its tr
 
 **Solomon's Key is a contract-first test harness for AI-written Python.** Keep acceptance rules in a separate, reviewed contract. The local judge runs deterministic property-based tests and returns a pass/fail verdict, replayable inputs, and a JSON report for CI. Judging does not require an AI account.
 
-![A signet ring seals a contract while a spirit offers a second sheet from the triangle.](docs/assets/sealing-the-contract-ring-a585961d.webp)
+![Berith grins and offers a replacement contract while your signet ring hovers over the sealed original.](docs/assets/berith-contract-7ec32896.webp)
 
 ## The fifth plant, at step 25
 
-The contract allows four donations. The buggy version accepts a fifth. It passes the routine check with a 12-step horizon, but the opt-in deep check reaches operation 25 and catches it. Save that counterexample and the ordinary judge can replay the failure; the fixed version passes both checks.
+The nursery accepts up to four plants. Each donation takes five steps, so the routine check stops at step 12 before it can catch the bug. Run the deep check to see what happens at step 25.
+
+<p align="center">
+  <img src="docs/assets/the-fifth-plant.webp" width="600" alt="The deep check catches Berith accepting a fifth plant. Save the 25 steps in counterexamples.json to replay the failure. After the fix, Berith rejects the fifth plant and both replay and deep testing pass.">
+</p>
 
 [Run the wrong → replay → fixed demo](docs/CI.md#see-a-wrong-candidate-fail-then-replay-and-fix-it) · [Add it to GitHub Actions](docs/CI.md#copy-the-gate-into-a-trusted-repository)
 
