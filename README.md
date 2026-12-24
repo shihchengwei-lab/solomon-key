@@ -2,11 +2,15 @@
 
 **Solomon had seventy-two demons. You get the signet ring.**
 
-Seal the rules before the AI writes the code. If the implementation fails its trial, the judge hands you a counterexample you can replay.
+![Berith grins and offers a replacement contract while your signet ring hovers over the sealed original.](docs/assets/berith-contract-7ec32896.webp)
+
+> **“I fixed the code!”**<br>
+> *“I also fixed your tests.”*<br>
+> — Berith
+
+**Seal the rules before the AI writes the code.** If the implementation fails its trial, the judge hands you a counterexample you can replay.
 
 **Solomon's Key is a contract-first test harness for AI-written Python.** Keep acceptance rules in a separate, reviewed contract. The local judge runs deterministic property-based tests and returns a pass/fail verdict, replayable inputs, and a JSON report for CI. Judging does not require an AI account.
-
-![Berith grins and offers a replacement contract while your signet ring hovers over the sealed original.](docs/assets/berith-contract-7ec32896.webp)
 
 ## The fifth plant, at step 25
 
