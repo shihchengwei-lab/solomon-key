@@ -4,11 +4,25 @@ Solomon's Key lets a team seal a Python acceptance contract, check a candidate a
 
 ## The Fifth Plant
 
-The nursery accepts at most four donations. Each donation takes five steps, so the routine check stops at step 12 before it can catch the bug. A deep check reaches step 25.
+The nursery can donate at most four plants. Each donation takes five steps. The routine check stops after 12 steps, when only two plants could have gone through the gate. The deep check reaches step 25, when the gate should stop the fifth plant.
 
 <p align="center">
-  <img src="assets/the-fifth-plant.webp" width="600" alt="The deep check catches Berith accepting a fifth plant. Save the 25 steps in counterexamples.json to replay the failure. After the fix, Berith rejects the fifth plant and both replay and deep testing pass.">
+  <img src="assets/the-fifth-plant.webp" width="600" alt="Marbas’s gate lets the fifth plant through at step 25. Solomon saves the steps and replays the failure. After the fix, the gate stops the fifth plant.">
 </p>
+
+**Save the steps. Replay the bug. Check the fix.**
+
+<details>
+<summary>Read the six-panel comic as text</summary>
+
+1. Solomon seals the rule. “You can donate four plants. No more.” Marbas salutes beside his gate.
+2. Marbas holds up a passing report for **12 steps**. “It passed!” Orobas points out, “Each plant takes five steps.”
+3. A scroll marks donations at steps **5, 10, 15, 20 and 25**. The fifth plant slips through the open gate. **Fail at step 25.**
+4. Solomon ties a ribbon around the scroll and labels it **Replay**. “I saved all 25 steps.”
+5. The same steps let the fifth plant through again. Marbas asks, “Maybe it was a fluke?” Orobas replies, “Twice?”
+6. Marbas fixes the gate. It stops the fifth plant, and both replay and deep testing pass. Orobas delivers the verdict. “You may pass. The plant may not.”
+
+</details>
 
 ### See a wrong candidate fail, then replay and fix it
 

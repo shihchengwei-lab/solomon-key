@@ -12,23 +12,23 @@
 
 **Solomon's Key is a contract-first test harness for AI-written Python.** Keep acceptance rules in a separate, reviewed contract. The local judge runs deterministic property-based tests and returns a pass/fail verdict, replayable inputs, and a JSON report for CI. Judging does not require an AI account.
 
-## Fixed!
+## It Works!
 
 <p align="center">
-  <img src="docs/assets/fixed.webp" width="600" alt="Berith changes the answer on the board to match his broken calculator. Alloces still has the sealed original.">
+  <img src="docs/assets/it-works.webp" width="600" alt="Marbas builds a calculator that always returns 2. Vassago finds a sum it gets wrong, and Orobas asks Marbas to try that sum again after the fix.">
 </p>
 
-**Let AI write the code. You keep the answer key.**
+**One example can pass by accident. Keep the rule. Replay the mistake.**
 
 <details>
 <summary>Read the six-panel comic as text</summary>
 
-1. Alloces writes **1 + 1 = 2** on the board. “Berith, build me a calculator.” Berith salutes. “On it!”
-2. Barbatos tries the calculator. It reads **1 + 1 = 3**. “Huh?”
-3. Alloces points at the calculator. “The board says 2. Yours says 3. Fix it!” Berith replies, “Got it!”
-4. Berith erases the **2** on the board and writes **3**. Barbatos and his bird watch in silence.
-5. “Fixed! Now they match!” Berith gives a thumbs-up. The bird keels over.
-6. Alloces unrolls a sealed answer key. **1 + 1 = 2**. “I kept the original.”
+1. Solomon seals the rule **Add two numbers** with one example, **1 + 1 = 2**. “Build me a calculator that adds.” Marbas salutes.
+2. The calculator shows **1 + 1 = 2**. “It works!” Marbas and his clockwork lion beam.
+3. Vassago tries **1 + 2**. The display still reads **2**. The lion’s ears droop.
+4. Inside the calculator, every wire leads to a single **2**. Vassago asks, “What do the other buttons do?” Marbas shrugs. “They click.”
+5. Orobas hands back the failed example, **1 + 2 = 2**. “Try this one again.” Marbas gets out his screwdriver.
+6. This time the display reads **1 + 2 = 3**. Vassago says, “Good. Now try 2 + 2.” Marbas throws up a hand. “Wait.”
 
 </details>
 
